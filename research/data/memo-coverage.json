@@ -1,0 +1,39 @@
+{
+  "issue_pr_combined": 478,
+  "issues": {
+    "closed": 194,
+    "open": 35
+  },
+  "pull_requests": {
+    "merged": 207,
+    "closed": 1,
+    "open": 41
+  },
+  "draft_open": 41,
+  "comments": 389,
+  "counts": {
+    "STORAGE_CANDIDATE": 402,
+    "NO_MATCH": 34,
+    "MANUAL_REVIEW": 41,
+    "EXPORT_CANDIDATE": 1
+  },
+  "first": "2026-07-12T11:09:13Z",
+  "last": "2026-12-11T07:54:04Z",
+  "missing_numbers": [
+    274
+  ],
+  "pages": [
+    6,
+    6,
+    4
+  ],
+  "rules": {
+    "storage": "ローカル保存|永続|保存(共通|基盤|競合|先|領域|機構|処理|経路|失敗|状態|完了|断)|書込|書き込|読戻|読戻し|read.?back|persist|storage|autosave|saveTargetGeneration|\\bsav(e|ing)\\b",
+    "collision": "巻き戻|巻戻|上書|競合|複数タブ|重複タブ|\\bCAS\\b|revision|tombstone|\\brollback\\b|generation|conflict|排他|世代",
+    "database": "IndexedDB|\\bIDB\\b|OPFS|File System Access|transaction|トランザクション|object.?store|Blob保存",
+    "recovery": "復元|復旧|原稿救済|バックアップ|退避|移行|隔離救済|完全削除|削除履歴|削除済|recover|restor|backup|migration|crash",
+    "replication": "同期|オフライン|旧版|Service Worker|キャッシュ|offline|\\bsync\\b|stale|replay|rollback",
+    "boundary": "保存権限|権限喪失|quota|容量不足|外部媒体|外部フォルダ|再接続|上限容量|起動停止|not.?respond|blocked.*upgrade|NTFS|媒体離脱",
+    "related": "添付|MCP受信|Webクリップ|ZIP|起動|読込|読み込|権限|削除|attachment|startup|file.?handle|受領票|clipboard|初期化|空白画面|停止"
+  }
+}

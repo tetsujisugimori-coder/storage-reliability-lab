@@ -1,0 +1,24 @@
+{
+  "contract": "srl.save-evidence.v1",
+  "combination": "INDEPENDENT",
+  "required_scope": ["subject", "head", "tree", "backend", "environment", "condition", "observed_at", "evidence_uri"],
+  "statuses": {
+    "PASS": "適用条件と照合方法を満たした原証拠あり",
+    "FAIL": "期待値または拒否条件と不一致",
+    "PARTIAL": "該当項目の一部だけ成立",
+    "UNKNOWN": "観測・照合不能または結果が曖昧",
+    "NOT_TESTED": "試験を実施していない",
+    "BLOCKED": "環境・権限・前提が未成立",
+    "NOT_APPLICABLE": "対象操作に適用されない"
+  },
+  "checks": [
+    {"id":"S1","label":"保存API成功","evidence":"確定イベント・返却コード・操作ID。要求単体のsuccessを確定と扱わない。"},
+    {"id":"S2","label":"保存直後の再取得・照合","evidence":"新しい読取で対象・世代・本文・添付の照合結果。相違・取得不能は別表示。"},
+    {"id":"S3","label":"アプリ再起動後の一致","evidence":"アプリ終了、再起動、新規読取りの原票。単なる画面の同一内容と区別。"},
+    {"id":"S4","label":"OS再起動後の一致","evidence":"実機とOS起動識別子、対象媒体、再起動方法および読戻し。"},
+    {"id":"S5","label":"所定の障害からの復旧","evidence":"故障条件、前後の状態、正常／異常対照、復旧操作および読戻し。"},
+    {"id":"S6","label":"別端末との同期・照合","evidence":"独立端末で世代・内容・削除履歴を確認した配送ログ。"},
+    {"id":"S7","label":"所定の保持期間後の取得","evidence":"保持期限、実効アクセス、再取得経路、SHA-256と全バイト照合。"}
+  ],
+  "display": "S1・S2がPASSのとき「保存直後の読戻し確認済み」。S1のみPASSのとき「API成功・読戻し未確認」。最新性や同期は独立した判定。未確認は対応する状態名で表示。"
+}
