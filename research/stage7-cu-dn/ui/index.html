@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>保存技術実験室｜第7次</title>
+<style>
+:root{color-scheme:light;--ink:#152b34;--soft:#465d63;--bg:#eef3ef;--surface:#fffdf6;--accent:#006552;--line:#baccc2}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,sans-serif}
+main{width:min(100% - 28px,1040px);margin:0 auto;padding:18px 0 64px}
+header{background:#123a3b;color:#f3fbf4;padding:clamp(20px,5vw,52px);border-radius:20px}
+h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(28px,6vw,48px);line-height:1.2}h2{font-size:clamp(19px,3vw,25px)}
+.eyebrow{letter-spacing:.12em;font-size:.75rem;font-weight:700;color:#b4ecce}.lead{max-width:63ch}
+nav,.actions,.leg{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}button,a.btn{min-height:44px;padding:7px 14px;font:inherit;color:var(--ink);background:#fff;border:1px solid #829d91;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;text-align:center}button[aria-pressed=true],button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}button:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #c57100;outline-offset:2px}
+section,aside{margin:10px 0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:clamp(13px,3vw,24px);min-width:0}
+.layout{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:12px;align-items:start}
+@media(max-width:720px){.layout{grid-template-columns:minmax(0,1fr)}}
+.status{padding:10px 12px;border-inline-start:4px solid var(--accent);background:#e3efe8;overflow-wrap:anywhere}
+.muted{color:var(--soft)}.layers,.chain{padding:0;list-style:none;display:grid;gap:8px;margin:0 0 10px}.chain li,.layers li{padding:7px 11px;background:#edf4ef;border-radius:9px}.chain li[data-mark="true"]{border:2px solid #c57100}.layers strong{margin-right:.5em}.exp{display:block;color:var(--soft);font-size:.9em}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:5px 0 12px;background:#e9f0eb;padding:10px;border-radius:8px;min-height:2em}textarea{width:100%;font:inherit;min-height:92px;resize:vertical;border:1px solid #829d91;border-radius:8px;padding:8px}
+select,input[type=text]{font:inherit;padding:7px;border:1px solid #829d91;border-radius:8px;max-width:100%}
+summary{cursor:pointer;font-weight:700}details{margin:12px 0}small{line-height:1.5}ol#log{padding-left:23px;overflow-wrap:anywhere;max-height:24em;overflow:auto}
+[hidden]{display:none!important}
+</style>
+</head>
+<body><main>
+<header><p class="eyebrow">STORAGE RELIABILITY LAB · 第7次</p><h1>保存技術実験室</h1><p class="lead">保存できた、壊れていない、最新である、復旧できる。似ていても別の性質です。合成原稿で一つずつ確かめます。</p></header>
+<nav aria-label="実験段階">
+ <button data-page="sim" aria-pressed="true">1. 合成モデル</button>
+ <button data-page="real" aria-pressed="false">2. 実 IndexedDB</button>
+ <button data-page="physical" aria-pressed="false">3. 物理・環境比較</button>
+</nav>
+<p class="muted"><label><input type="checkbox" id="technical"> 技術者向け詳細を表示</label></p>
+<div class="layout"><div>
+<section id="sim"><h2>合成モデル：同時巻き戻り</h2>
+<p>本文と内部台帳が一緒に古い版に戻ると、二つは一致したままです。別の観測点がある場合だけ、古さを見分けられます。</p>
+<div class="actions"><button id="scommit" class="primary">新版を確定</button><button id="srollback">本文と内部台帳を巻き戻す</button><button id="switness" aria-pressed="true">独立台帳：接続中</button></div>
+<div id="simstate" class="status"></div>
+<details class="tech" hidden><summary>このモデルの前提</summary><p>独立台帳はメモリ上の状態です。保存境界、SSDの電源断対策、製品の最新性を実証しません。</p></details>
+</section>
+<section id="real" hidden><h2>実 IndexedDB：合成原稿専用</h2>
+<p id="role" class="status"></p>
+<p id="instructions">このHTMLを直接開いた場合は合成モデルが動きます。実験は付属スクリプトでループバックから開始してください。</p>
+<div id="live" hidden>
+<div class="actions"><a id="same" target="_blank" rel="noopener" class="btn">同じオリジンを別タブで</a><a id="other" target="_blank" rel="noopener" class="btn">別オリジンを開く</a></div>
+<label for="draft">ラボ専用の合成原稿（固定プリセット）</label><br>
+<select id="draft"><option value="first">原稿A：日本語と末尾改行</option><option value="second">原稿B：CRLF・空行</option><option value="third">原稿C：代替候補</option></select>
+<div class="actions"><button id="open">DB作成／再接続</button><button id="read">読取り・世代確認</button><button id="save" class="primary">保存／更新</button><button id="abort">中途アボート</button><button id="bypass" hidden>旧版の検査なし書込み対照</button></div>
+<p id="dbstate" class="status" role="status"></p>
+<details open><summary>書出し・移行候補・救済</summary>
+<p>旧側でコピーした候補票を新側に貼り付けます。プレビューは書込みません。救済先は稼働中の原稿領域と別です。</p>
+<div class="actions"><button id="export">現在版を候補票に書出し</button><button id="preview">候補をプレビュー</button><button id="restore" disabled>選択候補を救済領域へ復元</button><button id="cancel" disabled>選択を取り消す</button></div>
+<label for="ticket">候補票（複数票はJSON配列にして貼付可）</label><textarea id="ticket" spellcheck="false"></textarea>
+<label for="candidate" id="candidateLabel" hidden>復元する候補</label><select id="candidate" hidden></select><pre id="previewout">候補未選択</pre>
+</details>
+<details><summary>旧Service Workerと古いキャッシュの隔離対照</summary><p>旧側で専用の合成フィクスチャだけにキャッシュを登録します。再読み込み後、旧側と新側で応答を読み比べてください。本番のワーカーを登録・更新しません。</p><div class="actions"><button id="install-sw" hidden>旧側ラボのワーカーを登録</button><button id="fetch-sw">フィクスチャを読む</button></div><p class="status" id="swstate" role="status">未実行</p></details>
+<details class="tech" hidden><summary>保存の境界</summary><p>同じオリジンのタブでDBを共有します。別ポートは別オリジンです。書込みと世代制御は一つの readwrite トランザクション。確定／アボートは IDBTransaction の完了イベントで観測します。電源断または独立台帳の耐ロールバック性はここでは試験しません。</p></details>
+</div></section>
+<section id="physical" hidden><h2>アプリから NAND まで</h2>
+<p>選んだ保存経路で、故障し得る箇所を確認します。装置の内部動作は模式図です。</p>
+<label for="failure">故障箇所（模式）</label>
+<select id="failure"><option value="">選択なし</option><option>保存API</option><option>OS・ファイルシステム</option><option>SSDコントローラー</option><option>NANDフラッシュ</option></select>
+<ol class="chain" id="chain"><li>アプリケーション<span class="exp">CPUで処理し、RAM上の原稿を保存APIに渡す。</span></li><li>保存API<span class="exp">IndexedDB のトランザクションなど。完了通知はこの層で観測できます。</span></li><li>OS・ファイルシステム<span class="exp">バッファーやジャーナル。APIの確定と電源断後の結果は別です。</span></li><li>ストレージ制御<span class="exp">I/Oの順序付けと、装置に確定を要求する仕組み。</span></li><li>SSDコントローラー<span class="exp">内部キャッシュ、FTL、ウェアレベリング。電源断保護は機種・条件次第です。</span></li><li>NANDフラッシュ<span class="exp">消去単位と書込み単位が異なり、書込み増幅と媒体寿命に影響します。</span></li></ol>
+<p id="physicalout" class="status">実装置は操作しません。物理測定は NOT_TESTED。</p></section>
+</div><div><aside><h2>6層の判定</h2><p class="muted" id="layerinfo"></p><ul class="layers" id="layers"></ul></aside>
+<aside><h2>操作ログ</h2><ol id="log" aria-live="polite"></ol></aside></div></div>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const names=['完全性','整合性','原子性','永続性','最新性','復旧可能性'];
+const originNames={8767:'旧版',8768:'新版'};
+const isLoopback=['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+const role=isLoopback?originNames[location.port]:null;
+const ready=Boolean(role&&location.protocol==='http:'&&globalThis.indexedDB&&globalThis.crypto?.subtle);
+const texts={first:'合成原稿：第1世代\n山中城 A\n',second:'合成原稿：第2世代\r\n\r\n山中城 B\r\n',third:'合成原稿：比較候補 C\n'};
+const status=(a,b)=>[a,b]; const no=status('NOT_TESTED','この画面の試験対象外');
+let page='sim', generation=1, modelLedger=1, externalWitness=true, db=null, seen=0, busy=false, candidates=[], dialogReady=false;
+let liveLayers=Array.from({length:6},()=>status('NOT_TESTED','操作前'));
+function activity(message){const li=document.createElement('li');li.textContent=new Date().toLocaleTimeString('ja-JP')+' '+message;$('log').prepend(li);while($('log').children.length>30)$('log').lastElementChild.remove();}
+function drawLayers(items,info){$('layerinfo').textContent=info;$('layers').replaceChildren(...names.map((item,i)=>{const li=document.createElement('li'),b=document.createElement('strong'),ex=document.createElement('span');b.textContent=item;ex.className='exp';ex.textContent=items[i][1];li.append(b,document.createTextNode(items[i][0]),ex);return li;}));}
+function show(){for(const name of ['sim','real','physical']){$(name).hidden=name!==page;document.querySelector('[data-page="'+name+'"]').setAttribute('aria-pressed',String(name===page));}
+ if(page==='sim'){const freshness=externalWitness?(generation===modelLedger?status('PASS','モデル上の独立照合一致'):status('FAIL','別観測点がより新しい世代を保持')):status('UNKNOWN','独立台帳が利用不可');
+ $('simstate').textContent='本文 v'+generation+'／内部台帳 v'+generation+'／独立台帳 '+(externalWitness?'v'+modelLedger:'参照不可')+'。';
+ drawLayers([status('PASS','合成本文に欠落なし'),status('PASS','内部台帳と本文が一致'),no,no,freshness,no],'合成モデルの結果。実媒体の結果ではありません。');
+ }else if(page==='real'){drawLayers(liveLayers,'実ブラウザーの操作結果。独立台帳および物理装置の保証はありません。');}
+ else {drawLayers(names.map(()=>no),'経路の模式図。物理耐久性の実測ではありません。');}
+}
+for(const button of document.querySelectorAll('[data-page]'))button.onclick=()=>{page=button.dataset.page;show();};
+$('technical').onchange=()=>{for(const el of document.querySelectorAll('.tech'))el.hidden=!$('technical').checked;};
+$('scommit').onclick=()=>{if(!externalWitness){activity('独立台帳が利用不可：モデルの確定書込みを停止');return;}generation=++modelLedger;activity('モデルを確定：v'+generation);show();};
+$('srollback').onclick=()=>{generation=Math.max(1,generation-1);activity('合成障害：本文と内部台帳が同時に巻き戻り');show();};
+$('switness').onclick=()=>{externalWitness=!externalWitness;$('switness').textContent='独立台帳：'+(externalWitness?'接続中':'利用不可');$('switness').setAttribute('aria-pressed',String(externalWitness));show();};
+$('failure').onchange=()=>{const f=$('failure').value;for(const li of $('chain').children)li.dataset.mark=String(Boolean(f&&li.firstChild.data===f));$('physicalout').textContent=f?f+'の障害を想定。実機での再現・回復は NOT_TESTED。':'実装置は操作しません。物理測定は NOT_TESTED。';activity('模式：'+(f||'故障解除'));};
+async function hash(body){return [...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(body)))].map(b=>b.toString(16).padStart(2,'0')).join('');}
+const result=req=>new Promise((ok,fail)=>{req.onsuccess=()=>ok(req.result);req.onerror=()=>fail(req.error);});
+function done(tx){return new Promise((ok,fail)=>{tx.oncomplete=()=>ok();tx.onabort=()=>fail(tx.error||new DOMException('明示的アボート','AbortError'));});}
+async function openDb(){if(db)return db;const req=indexedDB.open('srl7-synthetic-lab-v1',1);req.onupgradeneeded=()=>{for(const name of ['draft','rescued'])req.result.createObjectStore(name,{keyPath:'id'});};req.onblocked=()=>activity('DB更新を別接続が妨げています');db=await result(req);db.onversionchange=()=>{db.close();db=null;};return db;}
+async function get(store,id){const connection=await openDb();return result(connection.transaction(store).objectStore(store).get(id));}
+function updateMessage(record,operation){seen=record?.generation??0;$('dbstate').textContent=operation+'｜確定世代 '+seen+(record?'｜'+record.sha256.slice(0,12)+'…':'｜未保存');}
+async function write(force,abort){
+ const db0=await openDb(),record={id:'synthetic-A',body:texts[$('draft').value],created:new Date().toISOString(),source:location.origin};
+ record.sha256=await hash(record.body);const tx=db0.transaction('draft','readwrite'),store=tx.objectStore('draft');let refused='',deliberate=false;
+ const donePromise=done(tx),req=store.get(record.id);
+ req.onsuccess=()=>{const now=req.result?.generation??0;if(!force&&seen!==now){refused='競合：読取り世代 '+seen+' ≠ 現在 '+now;deliberate=true;tx.abort();return;}
+  record.generation=(force?seen:now)+1;let put=store.put(record);if(abort)put.onsuccess=()=>{deliberate=true;tx.abort();};
+ };
+ try {await donePromise;}catch(e){if(!deliberate)throw e;const after=await get('draft',record.id);$('dbstate').textContent=(refused||'アボート：確定しない')+'｜実際の確定世代 '+(after?.generation??0);liveLayers[2]=status(e.name==='AbortError'?'PASS':'UNKNOWN','試行はコミットされなかった');activity($('dbstate').textContent);show();return;}
+ const after=await get('draft',record.id);const verified=after&&await hash(after.body)===record.sha256&&after.generation===record.generation;updateMessage(after,force?'旧版対照：世代検査を迂回':'合成原稿の保存・直後再読取り');
+ liveLayers[0]=status(verified?'PASS':'FAIL','直後の本文SHA-256照合');liveLayers[1]=status(verified?'PASS':'FAIL','本文・世代を一つのレコードで照合');liveLayers[2]=status('PARTIAL','トランザクション完了を観測');liveLayers[3]=status('UNKNOWN','電源断耐性は未検証');liveLayers[4]=status('UNKNOWN','独立台帳のない合成実験。製品の確定には使用不可');activity($('dbstate').textContent);show();
+}
+function clearPreview(){candidates=[];dialogReady=false;$('candidate').hidden=$('candidateLabel').hidden=true;$('restore').disabled=$('cancel').disabled=true;$('previewout').textContent='候補未選択';}
+function displayCandidate(){const r=candidates[$('candidate').value];$('restore').disabled=!r||role!=='新版';if(!r){$('previewout').textContent='復元する候補を選択してください';return;}$('previewout').textContent='世代 '+r.generation+'｜'+new TextEncoder().encode(r.body).length+' B\nSHA-256 '+r.sha256+'\n保存時刻 '+r.created+'\n自己申告の出所 '+r.source+'\n最新性 UNKNOWN\n本文：\n'+r.body;}
+async function parseCandidates(){clearPreview();if($('ticket').value.length>16000)throw Error('候補票が大きすぎます');const input=JSON.parse($('ticket').value),rows=Array.isArray(input)?input:[input];if(!rows.length||rows.length>12)throw Error('候補は1〜12件');let pending=[];
+ for(const r of rows){if(!r||r.id!=='synthetic-A'||r.schema!=='srl7-recovery-v1'||!Object.values(texts).includes(r.body)||!Number.isSafeInteger(r.generation)||r.generation<1||!/^http:\/\/(127\.0\.0\.1|localhost|\[::1\]):(8767|8768)$/.test(r.source)||!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(r.created)||await hash(r.body)!==r.sha256)throw Error('合成データの形式・出所形式・ハッシュが不一致');
+ pending.push({id:r.id,body:r.body,generation:r.generation,sha256:r.sha256,created:r.created,source:r.source});}
+ candidates=pending;$('candidate').replaceChildren(new Option('復元する候補を選択',''),...candidates.map((r,i)=>new Option('候補 '+(i+1)+'：世代 '+r.generation,i)));$('candidate').hidden=$('candidateLabel').hidden=false;dialogReady=true;$('cancel').disabled=false;displayCandidate();activity('候補プレビュー。原稿領域への書込みなし');
+}
+async function restore(){if(!dialogReady||role!=='新版')throw Error('救済領域への復元は新版側で候補選択後のみ');const r=candidates[$('candidate').value];if(!r)throw Error('候補なし');const connection=await openDb(), key=r.id+':'+r.generation+':'+r.sha256;
+ const tx=connection.transaction('rescued','readwrite'),completion=done(tx),store=tx.objectStore('rescued'),req=store.get(key);let existed=false,conflict=false;const matches=row=>row&&row.id===key&&row.documentId===r.id&&row.generation===r.generation&&row.sha256===r.sha256&&row.body===r.body&&row.created===r.created&&row.source===r.source;req.onsuccess=()=>{if(req.result){existed=true;if(!matches(req.result)){conflict=true;tx.abort();}return;}store.add({...r,id:key,documentId:r.id});};try{await completion;}catch(e){if(conflict)throw Error('既存の救済候補と来歴メタデータが異なるため停止');throw e;}
+ const reread=await get('rescued',key),valid=matches(reread)&&await hash(reread.body)===r.sha256;
+ liveLayers[5]=status(valid?'PASS':'FAIL','別領域へ復元し、直後の本文・ID・世代・自己申告の来歴メタデータを照合。最新版とは判定しない');$('previewout').textContent+=(existed?'\n再送：保存済み。追加書込みなし':'\n別領域に保存')+(valid?'／本文・ID・世代・来歴メタデータ一致':'／復元後不一致');activity(existed?'冪等再送：救済版を再利用':'救済領域へ復元');show();
+}
+function handler(id,fn){$(id).onclick=async()=>{if(busy)return;busy=true;try{await fn();}catch(e){activity('停止：'+e.message);$('dbstate').textContent='停止：'+e.message;}finally{busy=false;}};}
+$('role').textContent=ready?role+'の隔離ラボ · '+location.origin:'実験接続なし · 直接表示は模式モード';
+if(ready){$('instructions').textContent='専用テスト原稿だけを使用。稼働中の Memo-Nexus や他のDOMデータにはアクセスしません。';$('live').hidden=false;$('same').href=location.href;$('other').href='http://'+location.hostname+':'+(role==='旧版'?8768:8767)+'/index.html?mode=real';$('bypass').hidden=role!=='旧版';$('dbstate').textContent='未接続';
+ handler('open',async()=>{await openDb();updateMessage(await get('draft','synthetic-A'),'DB接続');activity($('dbstate').textContent);});
+ handler('read',async()=>{updateMessage(await get('draft','synthetic-A'),'再読取り');activity($('dbstate').textContent);});
+ handler('save',()=>write(false,false));handler('abort',()=>write(false,true));handler('bypass',()=>write(true,false));
+ handler('export',async()=>{const r=await get('draft','synthetic-A');if(!r)throw Error('原稿が未保存');clearPreview();$('ticket').value=JSON.stringify({schema:'srl7-recovery-v1',...r},null,2);activity('確定版から候補票を書出し');});
+ $('install-sw').hidden=role!=='旧版'||!navigator.serviceWorker;
+ handler('install-sw',async()=>{if(role!=='旧版'||!navigator.serviceWorker)throw Error('利用不可');await navigator.serviceWorker.register('/srl7-sw.js',{scope:'/'});$('swstate').textContent='登録要求受理。ページを再読み込みすると制御状態を確認できます。';activity('合成ラボの旧ワーカー登録要求');});
+ handler('fetch-sw',async()=>{const r=await fetch('/srl7-sw-fixture',{cache:'no-store'});if(!r.ok)throw Error('フィクスチャ応答 '+r.status);const value=await r.text();$('swstate').textContent='応答：'+value+'｜現在のページのコントローラー '+(navigator.serviceWorker?.controller?'あり':'なし');activity($('swstate').textContent);});
+ handler('preview',parseCandidates);handler('restore',restore);$('cancel').onclick=clearPreview;$('ticket').oninput=clearPreview;$('candidate').onchange=displayCandidate;
+}
+if(new URLSearchParams(location.search).get('mode')==='real')page='real';show();
+</script>
+</body></html>
