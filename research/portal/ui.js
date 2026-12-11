@@ -1,6 +1,6 @@
 (async function () {
   'use strict';
-  const { labels, scenario, IndexedStore, record, save, token } = SRL;
+  const { labels, scenario, IndexedStore, record, reconcilePending, save, token } = SRL;
   const get = id => document.getElementById(id);
   function element(tag, text, classname) {
     const node = document.createElement(tag);
@@ -12,6 +12,8 @@
   const descriptions = {
     VERIFIED_AT_READ: '読戻し一致', API_ACCEPTED: 'API成功のみ', CONFLICT: '競合で拒否',
     WRITE_FAILED: '書込み失敗', COMMIT_UNVERIFIED: '確定後の読戻し不明',
+    READBACK_MISMATCH: '読戻し不一致', VERIFICATION_PENDING: '検証待ちのため書込み保留',
+    VERIFIED_WRITE_HELD: '読戻し一致・書込み保留', QUARANTINE_LOCAL_CORRUPT: '現用データの破損を隔離',
     WRITE_BLOCKED: '書込み停止', SUPERSEDED: '確認前に後続世代が確定',
     TOMBSTONE: '削除履歴により拒否', FRESHNESS_UNCONFIRMED: '最新性未確立',
     MATCHED: '独立受領票と一致', ROLLED_BACK: '巻き戻り検知', UNKNOWN: '最新性不明',
@@ -37,7 +39,7 @@
     const box = element('article', undefined, defended ? 'panel result safe' : 'panel result');
     const record = result.state.current;
     const metrics = element('dl', undefined, 'metrics');
-    metrics.append(metric('現在世代', record.generation), metric('書込み停止', result.state.blocked ? '停止' : '継続'),
+    metrics.append(metric('現在世代', record.generation), metric('書込み停止', result.state.blocked ? '停止' : result.state.pending ? '検証待ち' : '継続'),
       metric('現在の原稿', record.deleted ? '削除済み' : record.value),
       metric('最後の処理', explain(result.log.at(-1)?.status)));
     const log = element('ol');
@@ -110,7 +112,11 @@
       sessionStorage.setItem('srl:last-draft', lastDraft);
       const result = await save(await getStore(), { id: lastDraft, expected, value: get('tab-value').value });
       report(`S1 ${result.S1} / S2 ${result.S2} / 原稿 ${result.draft ?? '未確認'}`, explain(result.status));
+      if (result.S1 === 'PASS' && result.head && result.status !== 'VERIFIED_AT_READ') {
+        sessionStorage.setItem('srl:held-head', JSON.stringify(result.head));
+      }
       if (result.status === 'VERIFIED_AT_READ') {
+        sessionStorage.removeItem('srl:held-head');
         expected = result.head;
         get('tab-gen').textContent = expected.generation;
       }
@@ -125,6 +131,19 @@
       get('tab-value').value = draft.value;
       report('原稿を入力欄に戻しました。', '救済完了');
     } catch (error) { report(error.message, '失敗'); }
+  });
+  get('tab-verify').addEventListener('click', async () => {
+    try {
+      const receipt = JSON.parse(sessionStorage.getItem('srl:held-head'));
+      if (!receipt || !await reconcilePending(await getStore(), receipt)) {
+        report('照合票がないか、現在のデータを照合できません。原稿は回収できます。', '書込み保留');
+        return;
+      }
+      expected = receipt;
+      get('tab-gen').textContent = expected.generation;
+      sessionStorage.removeItem('srl:held-head');
+      report('以前の操作結果と読み直した保存内容が一致しました。', '保留を解除');
+    } catch (error) { report(error.message, '書込み保留'); }
   });
   await run();
 })();

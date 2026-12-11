@@ -80,6 +80,9 @@
     try {
       const observed = await store.read();
       if (safe && observed.blocked) return outcome('WRITE_BLOCKED', { draft, S1: 'NOT_APPLICABLE' });
+      if (safe && observed.pending && same(token(observed.current), request.expected)) {
+        return outcome('VERIFICATION_PENDING', { draft, S1: 'NOT_APPLICABLE' });
+      }
       if (safe && !(await valid(observed.current))) {
         await store.change(current => same(current.current, observed.current)
           ? { state: { ...current, blocked: true } } : {});
@@ -97,37 +100,60 @@
         if (safe && (!same(actual.current, observed.current) || !same(token(actual.current), request.expected))) {
           return { result: 'CONFLICT' };
         }
+        if (safe && actual.pending) return { result: 'VERIFICATION_PENDING' };
         if (safe && actual.current.deleted && !request.deleted && !request.restore) return { result: 'TOMBSTONE' };
-        return { state: { ...actual, current: next, previous: actual.current }, result: 'COMMITTED' };
+        return { state: { ...actual, current: next, previous: actual.current, pending: safe ? token(next) : null },
+          result: 'COMMITTED' };
       });
     } catch (error) {
       return outcome('WRITE_FAILED', { draft, S1: 'FAIL', reason: error.name === 'Error' ? error.message : error.name });
     }
     if (committed !== 'COMMITTED') return outcome(committed, { draft, S1: 'NOT_APPLICABLE' });
     if (!safe) return outcome('API_ACCEPTED', { draft, S1: 'PASS', head: token(next) });
+    let actual;
+    let matched = false;
     try {
       const readback = await store.readback();
-      if (same(readback.current, next) && await valid(readback.current)) {
-        return outcome('VERIFIED_AT_READ', { draft, S1: 'PASS', S2: 'PASS', head: token(next) });
-      }
-      if (readback.current?.parent === next.hash && same(readback.previous, next) && await valid(readback.current)) {
+      actual = readback.current;
+      matched = same(actual, next) && await valid(actual);
+      if (!matched && actual?.parent === next.hash && same(readback.previous, next) && await valid(actual)) {
         return outcome('SUPERSEDED', { draft, S1: 'PASS', S2: 'PARTIAL', head: token(next) });
       }
     } catch {
       // A committed write can have an unreadable result.
     }
-    try {
-      const stopPersisted = await store.change(actual => same(actual.current, next)
-        ? { state: { ...actual, blocked: true }, result: true } : { result: actual.blocked });
-      return outcome('COMMIT_UNVERIFIED', { draft, S1: 'PASS', S2: 'UNKNOWN', stopPersisted });
-    } catch {
-      return outcome('COMMIT_UNVERIFIED', { draft, S1: 'PASS', S2: 'UNKNOWN', stopPersisted: false });
+    if (matched) {
+      const cleared = await clearPending(store, next).catch(() => false);
+      return outcome(cleared ? 'VERIFIED_AT_READ' : 'VERIFIED_WRITE_HELD',
+        { draft, S1: 'PASS', S2: 'PASS', head: token(next) });
     }
+    const mismatch = actual?.epoch === next.epoch && actual.generation === next.generation;
+    const blocked = await store.change(state => same(state.current, next)
+      ? { state: { ...state, blocked: true }, result: true } : { result: Boolean(state.blocked) }).catch(() => false);
+    return outcome(mismatch ? 'READBACK_MISMATCH' : 'COMMIT_UNVERIFIED',
+      { draft, S1: 'PASS', S2: mismatch ? 'FAIL' : 'UNKNOWN', stopPersisted: blocked, head: token(next) });
+  }
+
+  async function clearPending(store, verified) {
+    return store.change(state => {
+      if (state.blocked || !same(state.pending, token(verified)) || !same(state.current, verified)) {
+        return { result: false };
+      }
+      return { state: { ...state, pending: null }, result: true };
+    });
+  }
+
+  async function reconcilePending(store, expected) {
+    const { current, pending, blocked } = await store.readback();
+    if (blocked || !expected || !same(pending, expected) ||
+        !same(token(current), expected) || !(await valid(current))) return false;
+    return clearPending(store, current);
   }
 
   async function packetDecision(packet, current, options = {}) {
     if (!options.online) return 'DEFERRED';
     if (!options.complete || !(await valid(packet))) return 'QUARANTINE_INCOMPLETE';
+    if (!(await valid(current))) return 'QUARANTINE_LOCAL_CORRUPT';
     if (packet.epoch !== current.epoch) return 'QUARANTINE_EPOCH';
     if (packet.hash === current.hash) return 'DUPLICATE';
     if (packet.generation < current.generation) return 'STALE';
@@ -138,5 +164,5 @@
     return 'ACCEPT_NEXT';
   }
 
-  root.SRL = { MemoryStore, copy, freshness, packetDecision, record, save, sha256, token, valid };
+  root.SRL = { MemoryStore, copy, freshness, packetDecision, reconcilePending, record, save, sha256, token, valid };
 })(globalThis);

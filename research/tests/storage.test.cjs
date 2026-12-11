@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const { generateKeyPairSync, sign, verify } = require('node:crypto');
 require('../lib/storage.js');
 require('../lib/scenarios.js');
-const { MemoryStore, freshness, packetDecision, record, save, scenario, token, valid } = globalThis.SRL;
+const { MemoryStore, freshness, packetDecision, reconcilePending, record, save, scenario, token, valid } = globalThis.SRL;
 
 const setup = async () => new MemoryStore(await record('fixture', 0, null, 'original'));
 const request = (id, rec, value = 'next') => ({ id, expected: token(rec), value });
@@ -45,7 +45,7 @@ for (const fault of ['readback', 'mismatch']) {
     const initial = (await store.read()).current;
     store.fault = fault;
     const result = await save(store, request('1', initial));
-    assert.deepEqual([result.S1, result.S2, result.stopPersisted], ['PASS', 'UNKNOWN', true]);
+    assert.deepEqual([result.S1, result.S2, result.stopPersisted], ['PASS', fault === 'mismatch' ? 'FAIL' : 'UNKNOWN', true]);
     const state = await store.read();
     assert.equal(state.blocked, true);
     assert.equal((await save(store, request('2', state.current))).status, 'WRITE_BLOCKED');
@@ -97,7 +97,7 @@ test('fault comparisons preserve failure, recovery, and wrong success', async ()
   const lost = await scenario('draft', false);
   assert.equal(rescued.recovered.value, '救済対象の原稿');
   assert.equal(lost.recovered, undefined);
-  assert.equal((await scenario('falseSuccess')).log[0].S2, 'UNKNOWN');
+  assert.equal((await scenario('falseSuccess')).log[0].S2, 'FAIL');
   assert.equal((await scenario('falseSuccess', false)).log[0].status, 'API_ACCEPTED');
 });
 
@@ -153,4 +153,46 @@ test('a duplicate draft ID cannot replace the retained original', async () => {
   const result = await save(store, request('once', (await store.read()).current, 'second attempt'));
   assert.equal(result.status, 'DRAFT_FAILED');
   assert.equal((await store.recover('once')).value, 'first attempt');
+});
+
+test('commit fence survives failed readback and failed stop write until explicit recheck', async () => {
+  class IntermittentStore extends MemoryStore {
+    async readback() { throw new Error('readback unavailable'); }
+    async change(edit) {
+      if (this.state.pending) throw new Error('cannot persist stop');
+      return super.change(edit);
+    }
+  }
+  const initial = (await (await setup()).read()).current;
+  const store = new IntermittentStore(initial);
+  const result = await save(store, request('1', initial, 'committed'));
+  assert.deepEqual([result.S1, result.S2, result.stopPersisted], ['PASS', 'UNKNOWN', false]);
+  const restarted = new MemoryStore(initial);
+  restarted.state = await store.read();
+  assert.equal((await save(restarted, request('2', restarted.state.current))).status, 'VERIFICATION_PENDING');
+  assert.equal(await reconcilePending(restarted, token(initial)), false);
+  assert.equal(await reconcilePending(restarted, result.head), true);
+  assert.equal((await save(restarted, request('3', restarted.state.current))).status, 'VERIFIED_AT_READ');
+});
+
+test('failed clearing keeps a successfully verified head on hold', async () => {
+  class ClearFails extends MemoryStore {
+    async change(edit) {
+      if (this.state.pending) throw new Error('cannot clear marker');
+      return super.change(edit);
+    }
+  }
+  const initial = (await (await setup()).read()).current;
+  const store = new ClearFails(initial);
+  const result = await save(store, request('1', initial));
+  assert.deepEqual([result.status, result.S1, result.S2], ['VERIFIED_WRITE_HELD', 'PASS', 'PASS']);
+  assert.deepEqual((await store.read()).pending, result.head);
+});
+
+test('an unchanged stored hash cannot classify a corrupt local head as duplicate', async () => {
+  const store = await setup();
+  const packet = (await store.read()).current;
+  assert.equal(await packetDecision(packet, packet, { online: true, complete: true }), 'DUPLICATE');
+  const corrupt = { ...packet, value: 'damaged local data' };
+  assert.equal(await packetDecision(packet, corrupt, { online: true, complete: true }), 'QUARANTINE_LOCAL_CORRUPT');
 });

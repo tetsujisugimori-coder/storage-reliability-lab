@@ -84,7 +84,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px;padding
    <form id="tab-form">
     <label for="tab-value">試験用の原稿</label>
     <textarea id="tab-value" rows="3" maxlength="500">合成データの原稿</textarea>
-    <div class="actions"><button id="tab-load" type="button" class="secondary">世代を読み込む</button><button id="tab-save" type="submit">読み込んだ世代で保存</button><button id="tab-recover" type="button" class="secondary">最後に送信した原稿を回収</button></div>
+    <div class="actions"><button id="tab-load" type="button" class="secondary">世代を読み込む</button><button id="tab-save" type="submit">読み込んだ世代で保存</button><button id="tab-recover" type="button" class="secondary">最後に送信した原稿を回収</button><button id="tab-verify" type="button" class="secondary">保留中の保存を再照合</button></div>
    </form>
    <dl class="metrics"><div><dt>読込み世代</dt><dd id="tab-gen">—</dd></div><div><dt>保存状態</dt><dd id="tab-state">未操作</dd></div></dl>
    <p id="tab-status" role="status">最初に世代を読み込んでください。</p>
@@ -190,6 +190,9 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px;padding
     try {
       const observed = await store.read();
       if (safe && observed.blocked) return outcome('WRITE_BLOCKED', { draft, S1: 'NOT_APPLICABLE' });
+      if (safe && observed.pending && same(token(observed.current), request.expected)) {
+        return outcome('VERIFICATION_PENDING', { draft, S1: 'NOT_APPLICABLE' });
+      }
       if (safe && !(await valid(observed.current))) {
         await store.change(current => same(current.current, observed.current)
           ? { state: { ...current, blocked: true } } : {});
@@ -207,37 +210,60 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px;padding
         if (safe && (!same(actual.current, observed.current) || !same(token(actual.current), request.expected))) {
           return { result: 'CONFLICT' };
         }
+        if (safe && actual.pending) return { result: 'VERIFICATION_PENDING' };
         if (safe && actual.current.deleted && !request.deleted && !request.restore) return { result: 'TOMBSTONE' };
-        return { state: { ...actual, current: next, previous: actual.current }, result: 'COMMITTED' };
+        return { state: { ...actual, current: next, previous: actual.current, pending: safe ? token(next) : null },
+          result: 'COMMITTED' };
       });
     } catch (error) {
       return outcome('WRITE_FAILED', { draft, S1: 'FAIL', reason: error.name === 'Error' ? error.message : error.name });
     }
     if (committed !== 'COMMITTED') return outcome(committed, { draft, S1: 'NOT_APPLICABLE' });
     if (!safe) return outcome('API_ACCEPTED', { draft, S1: 'PASS', head: token(next) });
+    let actual;
+    let matched = false;
     try {
       const readback = await store.readback();
-      if (same(readback.current, next) && await valid(readback.current)) {
-        return outcome('VERIFIED_AT_READ', { draft, S1: 'PASS', S2: 'PASS', head: token(next) });
-      }
-      if (readback.current?.parent === next.hash && same(readback.previous, next) && await valid(readback.current)) {
+      actual = readback.current;
+      matched = same(actual, next) && await valid(actual);
+      if (!matched && actual?.parent === next.hash && same(readback.previous, next) && await valid(actual)) {
         return outcome('SUPERSEDED', { draft, S1: 'PASS', S2: 'PARTIAL', head: token(next) });
       }
     } catch {
       // A committed write can have an unreadable result.
     }
-    try {
-      const stopPersisted = await store.change(actual => same(actual.current, next)
-        ? { state: { ...actual, blocked: true }, result: true } : { result: actual.blocked });
-      return outcome('COMMIT_UNVERIFIED', { draft, S1: 'PASS', S2: 'UNKNOWN', stopPersisted });
-    } catch {
-      return outcome('COMMIT_UNVERIFIED', { draft, S1: 'PASS', S2: 'UNKNOWN', stopPersisted: false });
+    if (matched) {
+      const cleared = await clearPending(store, next).catch(() => false);
+      return outcome(cleared ? 'VERIFIED_AT_READ' : 'VERIFIED_WRITE_HELD',
+        { draft, S1: 'PASS', S2: 'PASS', head: token(next) });
     }
+    const mismatch = actual?.epoch === next.epoch && actual.generation === next.generation;
+    const blocked = await store.change(state => same(state.current, next)
+      ? { state: { ...state, blocked: true }, result: true } : { result: Boolean(state.blocked) }).catch(() => false);
+    return outcome(mismatch ? 'READBACK_MISMATCH' : 'COMMIT_UNVERIFIED',
+      { draft, S1: 'PASS', S2: mismatch ? 'FAIL' : 'UNKNOWN', stopPersisted: blocked, head: token(next) });
+  }
+
+  async function clearPending(store, verified) {
+    return store.change(state => {
+      if (state.blocked || !same(state.pending, token(verified)) || !same(state.current, verified)) {
+        return { result: false };
+      }
+      return { state: { ...state, pending: null }, result: true };
+    });
+  }
+
+  async function reconcilePending(store, expected) {
+    const { current, pending, blocked } = await store.readback();
+    if (blocked || !expected || !same(pending, expected) ||
+        !same(token(current), expected) || !(await valid(current))) return false;
+    return clearPending(store, current);
   }
 
   async function packetDecision(packet, current, options = {}) {
     if (!options.online) return 'DEFERRED';
     if (!options.complete || !(await valid(packet))) return 'QUARANTINE_INCOMPLETE';
+    if (!(await valid(current))) return 'QUARANTINE_LOCAL_CORRUPT';
     if (packet.epoch !== current.epoch) return 'QUARANTINE_EPOCH';
     if (packet.hash === current.hash) return 'DUPLICATE';
     if (packet.generation < current.generation) return 'STALE';
@@ -248,7 +274,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px;padding
     return 'ACCEPT_NEXT';
   }
 
-  root.SRL = { MemoryStore, copy, freshness, packetDecision, record, save, sha256, token, valid };
+  root.SRL = { MemoryStore, copy, freshness, packetDecision, reconcilePending, record, save, sha256, token, valid };
 })(globalThis);
 
 (function (root) {
@@ -436,7 +462,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px;padding
 
 (async function () {
   'use strict';
-  const { labels, scenario, IndexedStore, record, save, token } = SRL;
+  const { labels, scenario, IndexedStore, record, reconcilePending, save, token } = SRL;
   const get = id => document.getElementById(id);
   function element(tag, text, classname) {
     const node = document.createElement(tag);
@@ -448,6 +474,8 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px;padding
   const descriptions = {
     VERIFIED_AT_READ: '読戻し一致', API_ACCEPTED: 'API成功のみ', CONFLICT: '競合で拒否',
     WRITE_FAILED: '書込み失敗', COMMIT_UNVERIFIED: '確定後の読戻し不明',
+    READBACK_MISMATCH: '読戻し不一致', VERIFICATION_PENDING: '検証待ちのため書込み保留',
+    VERIFIED_WRITE_HELD: '読戻し一致・書込み保留', QUARANTINE_LOCAL_CORRUPT: '現用データの破損を隔離',
     WRITE_BLOCKED: '書込み停止', SUPERSEDED: '確認前に後続世代が確定',
     TOMBSTONE: '削除履歴により拒否', FRESHNESS_UNCONFIRMED: '最新性未確立',
     MATCHED: '独立受領票と一致', ROLLED_BACK: '巻き戻り検知', UNKNOWN: '最新性不明',
@@ -473,7 +501,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px;padding
     const box = element('article', undefined, defended ? 'panel result safe' : 'panel result');
     const record = result.state.current;
     const metrics = element('dl', undefined, 'metrics');
-    metrics.append(metric('現在世代', record.generation), metric('書込み停止', result.state.blocked ? '停止' : '継続'),
+    metrics.append(metric('現在世代', record.generation), metric('書込み停止', result.state.blocked ? '停止' : result.state.pending ? '検証待ち' : '継続'),
       metric('現在の原稿', record.deleted ? '削除済み' : record.value),
       metric('最後の処理', explain(result.log.at(-1)?.status)));
     const log = element('ol');
@@ -546,7 +574,11 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px;padding
       sessionStorage.setItem('srl:last-draft', lastDraft);
       const result = await save(await getStore(), { id: lastDraft, expected, value: get('tab-value').value });
       report(`S1 ${result.S1} / S2 ${result.S2} / 原稿 ${result.draft ?? '未確認'}`, explain(result.status));
+      if (result.S1 === 'PASS' && result.head && result.status !== 'VERIFIED_AT_READ') {
+        sessionStorage.setItem('srl:held-head', JSON.stringify(result.head));
+      }
       if (result.status === 'VERIFIED_AT_READ') {
+        sessionStorage.removeItem('srl:held-head');
         expected = result.head;
         get('tab-gen').textContent = expected.generation;
       }
@@ -561,6 +593,19 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px;padding
       get('tab-value').value = draft.value;
       report('原稿を入力欄に戻しました。', '救済完了');
     } catch (error) { report(error.message, '失敗'); }
+  });
+  get('tab-verify').addEventListener('click', async () => {
+    try {
+      const receipt = JSON.parse(sessionStorage.getItem('srl:held-head'));
+      if (!receipt || !await reconcilePending(await getStore(), receipt)) {
+        report('照合票がないか、現在のデータを照合できません。原稿は回収できます。', '書込み保留');
+        return;
+      }
+      expected = receipt;
+      get('tab-gen').textContent = expected.generation;
+      sessionStorage.removeItem('srl:held-head');
+      report('以前の操作結果と読み直した保存内容が一致しました。', '保留を解除');
+    } catch (error) { report(error.message, '書込み保留'); }
   });
   await run();
 })();
