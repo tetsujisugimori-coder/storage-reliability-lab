@@ -10,6 +10,8 @@ on:
       - 'research/data/save-contract.json'
       - 'research/data/topics.json'
       - 'research/tools/build-portal.py'
+      - 'research/stage2/**'
+      - 'research/stage3/**'
       - '.github/workflows/srl.yml'
 permissions:
   contents: read
@@ -42,6 +44,8 @@ jobs:
           cmp "$RUNNER_TEMP/srl-portal.html" research/index.html
           node --test --test-reporter=tap research/tests/storage.test.cjs | tee srl-ci-evidence/core.tap
           python3 research/tests/sqlite-faults.py | tee srl-ci-evidence/sqlite.json
+          python3 -m unittest discover -s research/stage2/prototype -v 2>&1 | tee srl-ci-evidence/stage2.txt
+          python3 -m unittest discover -s research/stage3/model -v 2>&1 | tee srl-ci-evidence/stage3.txt
       - name: Run the isolated Chromium fixture
         shell: bash
         run: |
