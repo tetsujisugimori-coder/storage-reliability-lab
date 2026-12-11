@@ -1,5 +1,5 @@
 """Synthetic separate-file commit experiment. Not a production ledger."""
-import hashlib, json, os, tempfile
+import hashlib, json, os, tempfile, re
 from pathlib import Path
 
 class Unknown(Exception): pass
@@ -31,7 +31,16 @@ def inspect(root, expected_anchor):
     if expected_anchor is None: raise Unknown('freshness anchor absent')
     p, l = read(root/'primary.json'), read(root/'ledger.json')
     try:
-        record=l['records'][-1]
+        records=l['records']
+        if not isinstance(records, list) or not records: raise Unknown('missing history')
+        for i, item in enumerate(records, 1):
+            if not isinstance(item, dict) or type(item.get('generation')) is not int or type(item.get('parent')) is not int:
+                raise Unknown('invalid history record')
+            if item['generation'] != i or item['parent'] != i-1:
+                raise Unknown('invalid history chain')
+            if not isinstance(item.get('hash'), str) or not re.fullmatch(r'[0-9a-f]{64}', item['hash']):
+                raise Unknown('invalid history hash')
+        record=records[-1]
         if record['status'] != 'committed' or record['revoked']:
             raise Unknown('uncommitted or revoked')
         if p['generation'] != record['generation'] or hash_value(p['payload']) != record['hash']:
@@ -63,6 +72,9 @@ def main():
         write(primary,p2); check('primary-only','UNKNOWN/STOP',lambda: inspect(root,anchor1))
         put(p1,l2); check('ledger-only','UNKNOWN/STOP',lambda: inspect(root,anchor2))
         put(p2,l2); check('completed','accepted',lambda: inspect(root,anchor2))
+        put(p2,{'records':[dict(l2['records'][-1],parent=999)]}); check('invalid parent and missing history','UNKNOWN/STOP',lambda: inspect(root,anchor2))
+        put(p2,{'records':[l1['records'][0],dict(l2['records'][-1],parent=999)]}); check('invalid parent','UNKNOWN/STOP',lambda: inspect(root,anchor2))
+        put(p2,l2)
         check('replayed old writer/anchor','UNKNOWN/STOP',lambda: inspect(root,anchor1))
         put(p1,l1); check('both rolled back with external anchor','UNKNOWN/STOP',lambda: inspect(root,anchor2))
         check('both rolled back with absent anchor','UNKNOWN/STOP',lambda: inspect(root,None))
