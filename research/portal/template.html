@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Storage Reliability Lab | 保存の故障実験</title>
+<style>/* STYLES */</style>
+</head>
+<body>
+<header class="hero">
+ <div class="wrap intro">
+  <span class="brand">Storage Reliability Lab</span>
+  <h1>保存の故障実験</h1>
+  <p>古い世代、保存中断、同期の順序逆転を起こし、防御を入れる前後で保存状態がどう変わるかを確認します。</p>
+  <nav aria-label="研究ポータル"><a href="#sandbox">故障実験</a><a href="#tabs">複数タブ</a><a href="#contract">保存の保証</a><a href="#registry">研究台帳・原証拠</a></nav>
+ </div>
+</header>
+<main class="wrap">
+ <section id="sandbox">
+  <div class="section-head"><div><p class="category">合成データ・メモリー上の模擬</p><h2>故障を選んで比較</h2></div></div>
+  <div class="workspace">
+   <div class="controls">
+    <label for="example">実験</label>
+    <select id="example"></select>
+    <button id="run" type="button">防御あり・なしを比較</button>
+    <p class="muted">選択した実験を同じ初期状態から2回実行します。</p>
+    <p id="run-status" role="status"></p>
+   </div>
+   <div id="results" class="comparison" aria-label="実験結果"></div>
+  </div>
+ </section>
+ <section id="tabs">
+  <p class="category">実ブラウザー API・合成データ</p>
+  <h2>2つのタブで同じ原稿を編集</h2>
+  <p>localhost または HTTPS で開きます。両タブで世代を読み込んでから順に保存すると、後から保存したタブで競合と原稿の救済を確認できます。</p>
+  <div class="panel tabs-panel">
+   <form id="tab-form">
+    <label for="tab-value">試験用の原稿</label>
+    <textarea id="tab-value" rows="3" maxlength="500">合成データの原稿</textarea>
+    <div class="actions"><button id="tab-load" type="button" class="secondary">世代を読み込む</button><button id="tab-save" type="submit">読み込んだ世代で保存</button><button id="tab-recover" type="button" class="secondary">最後に送信した原稿を回収</button><button id="tab-verify" type="button" class="secondary">保留中の保存を再照合</button></div>
+   </form>
+   <dl class="metrics"><div><dt>読込み世代</dt><dd id="tab-gen">—</dd></div><div><dt>保存状態</dt><dd id="tab-state">未操作</dd></div></dl>
+   <p id="tab-status" role="status">最初に世代を読み込んでください。</p>
+   <pre id="tab-history" aria-label="タブ操作履歴"></pre>
+  </div>
+ </section>
+ <section id="contract">
+  <p class="category">保存の保証条件</p><h2>成功応答と復旧結果を確認</h2>
+  <div class="two">
+   <div class="panel"><h3>保存成功の共通契約</h3><dl id="contract-items" class="list"></dl></div>
+   <div class="panel"><h3>保存技術の7層モデル</h3><ol class="layers"><li>アプリの操作・原稿</li><li>保存APIと確定通知</li><li>トランザクションとロック</li><li>ブラウザー・OS・ファイルシステム</li><li>デバイスと物理媒体</li><li>分散同期・独立受領票</li><li>保持・再取得・原証拠</li></ol></div>
+  </div>
+ </section>
+ <section id="registry">
+  <p class="category">研究記録</p><h2>研究課題台帳と試験証拠</h2>
+  <div class="two">
+   <div class="panel"><h3>研究課題</h3><ul id="topics"></ul></div>
+   <div class="panel"><h3>試験結果・研究資料・原証拠</h3><ul id="evidence-links"></ul><p class="muted">実iPhone Safari、通常Edge、実NTFS、外部媒体の試験状態は成果物の「環境・原証拠台帳」で確認できます。</p></div>
+  </div>
+ </section>
+</main>
+<footer class="wrap">Storage Reliability Lab <span id="version"></span></footer>
+<script>/* SCRIPT */</script>
+</body></html>

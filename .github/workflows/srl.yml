@@ -1,0 +1,58 @@
+name: SRL synthetic storage
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'research/lib/**'
+      - 'research/portal/**'
+      - 'research/tests/**'
+      - 'research/index.html'
+      - 'research/data/save-contract.json'
+      - 'research/data/topics.json'
+      - 'research/tools/build-portal.py'
+      - '.github/workflows/srl.yml'
+permissions:
+  contents: read
+concurrency:
+  group: srl-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  synthetic:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.24.0'
+      - name: Record fixed checkout and run smoke tests
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir srl-ci-evidence
+          git rev-parse HEAD HEAD^{tree} | tee srl-ci-evidence/checkout.txt
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          node --version | tee srl-ci-evidence/versions.txt
+          python3 --version | tee -a srl-ci-evidence/versions.txt
+          python3 research/tools/build-portal.py --output "$RUNNER_TEMP/srl-portal.html"
+          cmp "$RUNNER_TEMP/srl-portal.html" research/index.html
+          node --test --test-reporter=tap research/tests/storage.test.cjs | tee srl-ci-evidence/core.tap
+          python3 research/tests/sqlite-faults.py | tee srl-ci-evidence/sqlite.json
+      - name: Run the isolated Chromium fixture
+        shell: bash
+        run: |
+          set -o pipefail
+          npm install --prefix "$RUNNER_TEMP/srl-browser" --no-package-lock --ignore-scripts playwright@1.62.1
+          "$RUNNER_TEMP/srl-browser/node_modules/.bin/playwright" install --only-shell chromium
+          export SRL_PLAYWRIGHT_PATH="$RUNNER_TEMP/srl-browser/node_modules/playwright"
+          node research/tests/portal.cjs | tee srl-ci-evidence/browser.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: srl-synthetic-evidence
+          path: srl-ci-evidence/
+          retention-days: 14
