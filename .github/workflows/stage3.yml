@@ -1,0 +1,35 @@
+name: Stage 3 synthetic checks
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'research/stage3/**'
+      - 'research/museum/**'
+      - '.github/workflows/stage3.yml'
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Record revision and run synthetic tests
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir evidence
+          git rev-parse HEAD 'HEAD^{tree}' | tee evidence/checkout.txt
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          python3 --version | tee evidence/versions.txt
+          python3 -m unittest discover -s research/stage3/prototype -v 2>&1 | tee evidence/prototype.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage3-synthetic-evidence
+          path: evidence/
+          retention-days: 14
