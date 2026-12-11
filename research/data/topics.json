@@ -1,0 +1,168 @@
+[
+  {
+    "id": "SRL-001",
+    "title": "巻き戻りの検知・防止",
+    "priority": "P1",
+    "memo_github_numbers": [
+      476,
+      479
+    ]
+  },
+  {
+    "id": "SRL-002",
+    "title": "アトミック保存・永続化保証",
+    "priority": "P2",
+    "memo_github_numbers": [
+      127,
+      400,
+      479
+    ]
+  },
+  {
+    "id": "SRL-003",
+    "title": "複数タブ・端末の保存競合",
+    "priority": "P1",
+    "memo_github_numbers": [
+      429,
+      431,
+      435,
+      448
+    ]
+  },
+  {
+    "id": "SRL-004",
+    "title": "旧版アプリケーションの書込み防御",
+    "priority": "P1",
+    "memo_github_numbers": [
+      472,
+      477,
+      478,
+      479
+    ]
+  },
+  {
+    "id": "SRL-005",
+    "title": "OneDrive同期・分散世代管理",
+    "priority": "P2",
+    "memo_github_numbers": [
+      467,
+      470
+    ]
+  },
+  {
+    "id": "SRL-006",
+    "title": "IndexedDB・OPFS・Safari",
+    "priority": "P2",
+    "memo_github_numbers": [
+      396,
+      400,
+      460
+    ]
+  },
+  {
+    "id": "SRL-007",
+    "title": "SSD・HDD・ファイルシステム",
+    "priority": "P2",
+    "memo_github_numbers": [
+      436,
+      476
+    ]
+  },
+  {
+    "id": "SRL-008",
+    "title": "故障注入・復旧試験",
+    "priority": "P2",
+    "memo_github_numbers": [
+      431,
+      445,
+      479
+    ]
+  },
+  {
+    "id": "SRL-009",
+    "title": "共通保存エンジン",
+    "priority": "P2",
+    "memo_github_numbers": [
+      124,
+      127,
+      128
+    ]
+  },
+  {
+    "id": "SRL-010",
+    "title": "研究ポータル",
+    "priority": "P2",
+    "memo_github_numbers": []
+  },
+  {
+    "id": "SRL-011",
+    "title": "全書込み経路の監査・迂回防止",
+    "priority": "P1",
+    "memo_github_numbers": [
+      124,
+      134,
+      448
+    ]
+  },
+  {
+    "id": "SRL-012",
+    "title": "バックアップ・復元・原稿救済",
+    "priority": "P2",
+    "memo_github_numbers": [
+      326,
+      466,
+      474,
+      479
+    ]
+  },
+  {
+    "id": "SRL-013",
+    "title": "保存先切替・権限・媒体離脱",
+    "priority": "P2",
+    "memo_github_numbers": [
+      132,
+      134,
+      462,
+      473
+    ]
+  },
+  {
+    "id": "SRL-014",
+    "title": "削除履歴・データ復活防止",
+    "priority": "P1",
+    "memo_github_numbers": [
+      448,
+      467,
+      470
+    ]
+  },
+  {
+    "id": "SRL-015",
+    "title": "保存成功表示・読戻し検証",
+    "priority": "P1",
+    "memo_github_numbers": [
+      474,
+      479
+    ]
+  },
+  {
+    "id": "SRL-016",
+    "title": "オフライン起動・旧版キャッシュ",
+    "priority": "P2",
+    "memo_github_numbers": [
+      460,
+      472,
+      473,
+      479
+    ]
+  },
+  {
+    "id": "SRL-017",
+    "title": "独立した最新世代の証明",
+    "priority": "P1",
+    "memo_github_numbers": [
+      477,
+      479
+    ]
+  }
+]
