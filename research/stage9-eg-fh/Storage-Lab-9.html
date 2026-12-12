@@ -1,0 +1,53 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Storage Lab 9 | 保存保証実験室</title><style>
+:root{color-scheme:dark;--ink:#f4f7ff;--muted:#a9b7d4;--panel:#172238;--line:#445573;--accent:#8fe7dc;--bg:#0d1527;--hit:#f9c476;font:16px/1.6 system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}main{max-width:1080px;margin:auto;padding:clamp(16px,5vw,48px)}header{padding-bottom:20px;border-bottom:1px solid var(--line)}h1{font-size:clamp(2rem,6vw,3.4rem);margin:.1em 0;line-height:1.1}h2{margin:.1em 0 .5em}h3{margin:0}p{margin:.5rem 0 1rem;max-width:65ch}a{color:var(--accent)}.muted,small{color:var(--muted)}.label{font-size:.88rem;letter-spacing:.09em;color:var(--accent);font-weight:bold}section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(12px,4vw,26px);margin:18px 0}.columns{display:grid;grid-template-columns:1fr 1fr;gap:1rem}label{display:block;font-weight:700}button,select{padding:.6rem .75rem;border-radius:8px;border:1px solid #8d9cbd;color:var(--ink);background:#22324e;min-height:44px;font:inherit;max-width:100%}button:hover{background:#35516b}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}.actions{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}ol.route,.monitor{padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:.65rem;list-style:none}.route li,.monitor li{padding:.7rem;border:1px solid var(--line);border-radius:8px;overflow-wrap:anywhere}.route li.active{border:2px solid var(--accent)}.route li.fault{border:2px dashed var(--hit)}.monitor[data-view=B]{display:block}.monitor[data-view=B] li{margin:.35rem 0;display:grid;grid-template-columns:7em 1fr;gap:.5rem}strong.status{display:block}[data-state=FAIL]{color:#ffb4a8}[data-state=PASS]{color:var(--accent)}[data-state=HOLD]{color:var(--hit)}pre{white-space:pre-wrap;overflow-wrap:anywhere;display:block;background:#0d1527;border-radius:8px;padding:.8rem}summary{cursor:pointer;padding:.5rem 0}code{overflow-wrap:anywhere}@media(max-width:600px){.columns{grid-template-columns:1fr}}
+</style></head><body><main><header><div class="label">SRL · STAGE 9 / EDUCATION</div><h1>保存保証実験室</h1><p>「保存要求を受けた」と「最新の原稿を復元できる」は別です。合成モデルで壊れる場所を選び、別枠でブラウザーの実APIを試します。</p></header>
+<section><div class="label">MODEL / 合成実験 · 製品試験ではない</div><h2>保存経路に障害を入れる</h2><div class="columns"><div><label for="case">シナリオ</label><select id="case"></select><div class="actions"><button id="run">選んだ実験を実行</button></div><p id="scenario-output" role="status">シナリオ未実行</p><label for="stack">経路を見る</label><select id="stack"><option value="browser">ブラウザー / IndexedDB</option><option value="sqlite">アプリ / SQLite</option><option value="sync">外部媒体 / クラウド同期</option></select></div>
+<div><h3>6層保存保証モニター</h3><div class="actions"><button id="a" aria-pressed="true">A：カード</button><button id="b" aria-pressed="false">B：一覧</button></div><ol id="monitor" class="monitor" data-view="A"></ol><small>同じ判定を二つのレイアウトで比較。使いやすさの実機評価は未実施です。</small></div></div>
+<h3>概念図：処理された箇所と障害候補</h3><ol id="route" class="route"></ol><p class="muted">枠は合成モデルの注目箇所です。実ブラウザーの内部実装、物理書込み完了、クラウドの独立性を示すものではありません。</p></section>
+<section><div class="label">BROWSER API / 実IndexedDB</div><h2>このブラウザーで確定と中止を確かめる</h2><p>ループバックHTTPの専用テストページでのみ実行できます。研究用DB名は <code>srl9-isolated-demo-v1</code>。実利用のデータは読まず、合成値の行だけを作成します。永続性・最新性・物理媒体は判定しません。</p><div class="actions"><button id="commit" disabled>実API：確定して再読取り</button><button id="abort" disabled>実API：中止前後を照合</button></div><pre id="api" role="status">実行可否を確認中</pre></section>
+<section><div class="label">STORAGE / 概念と未検証</div><h2>トランザクションの外側</h2><details><summary>SQLite・WALとチェックポイント</summary><p>コミットがWALに記録された後、その内容をDB本体へ移す処理がチェックポイント。同じ未確定コピーを同期しても、一貫したDBになる保証はありません。ここではSQLiteを起動しません。実験キットが別にある場合はそちらを使います。</p><p><a href="https://sqlite.org/wal.html">SQLite公式：WAL</a></p></details>
+<details><summary>OSキャッシュ、デバイスキャッシュ、媒体</summary><p>アプリの成功応答、OSへの同期要求、機器側の確定は別段階です。HDDは磁気記録、SSDはNANDと制御層を利用します。NANDの消去単位と書込み単位の違いから、制御層でアドレスの対応や書換えの偏り、不要領域、誤り訂正を扱います。ここで媒体故障は模擬だけ。物理電源断、SSD寿命試験、OS再起動は未実施です。</p><p><a href="https://man7.org/linux/man-pages/man2/fsync.2.html">fsync(2)：同期要求とディレクトリーの注意</a></p></details>
+<details><summary>OneDrive：同期と最新性は別</summary><p>DB本体の同期と、閉じた確定済みスナップショットの同期を区別します。世代ごとの保管は候補の喪失を減らしますが、到着順の逆転や古い端末で「最新版」が戻る事象を単独では防げません。同期に含まれない独立台帳と内容ハッシュで候補を確認し、不明なら確定を保留します。このページは合成比較のみでOneDriveへ接続しません。</p></details></section></main><script>
+'use strict';
+const $=id=>document.getElementById(id);
+const layers=['完全性','整合性','原子性','永続性','最新性','復旧可能性'];
+const labels={P:'PASS',F:'FAIL',H:'HOLD',U:'UNKNOWN',N:'NOT_TESTED'};
+const cases=[
+['normal','正常保存','PPPUUP','要求どおりにモデル内の版を再取得。物理永続性と独立最新性は未確認。','tx',null],
+['stop','保存途中の終了','UUUUNN','終了前に確定応答なし。読み戻すまで確定・非確定のいずれとも断言しない。','api','tx'],
+['abort','トランザクション失敗','PPPUUN','トランザクションが中止され、直前の版のみを保持。これは保存成功ではない。','tx','tx'],
+['overwrite','旧版による上書き','PPPUFN','古い構造の正しいデータが書かれた。完全性の成功と最新性の喪失が同時に成立。','tx','api'],
+['origin','保存領域分離','PPPUUN','異なるオリジンの直書きを拒否する想定。外部フォルダー等の共有経路は別の試験が必要。','api','api'],
+['tabs','複数タブの競合','PPPUHN','同じ親版を前提にした書込みの片方を保留し、二重確定しない想定。','tx','tx'],
+['ledger','台帳と保存データの不一致','PUUUHN','台帳の世代またはハッシュが不一致。最新だと宣言せず、確定を止める。','tx','independent'],
+['restore','古いバックアップからの復元','PPPUFP','古い版の復元には成功した。最新候補として採用してはいけない。','device','independent'],
+['sync','同期競合','PUUUHN','到着順では採用しない。競合する版は保ち、独立台帳を確認。','independent','independent'],
+['media','媒体故障の模擬','UNUFUN','媒体が使用不能という想定。物理媒体に障害を与えていない。','device','device'],
+['independent','独立経路からの復元','PPPUUP','別媒体にある固定コピーから復元する想定。実効権限、保持期限、最新性はここでは立証しない。','independent',null]];
+const routes={
+browser:[['app','アプリ'],['api','ブラウザーAPI'],['tx','IndexedDBトランザクション'],['os','OS・キャッシュ'],['fs','ファイルシステム'],['device','制御機構・SSD/HDD'],['independent','別経路・台帳']],
+sqlite:[['app','アプリ'],['api','SQLite API'],['tx','SQLite・WAL'],['os','OS・キャッシュ'],['fs','ファイルシステム'],['device','制御機構・SSD/HDD'],['independent','別経路・台帳']],
+sync:[['app','アプリ'],['api','書き出し'],['tx','確定済み版'],['os','OS・キャッシュ'],['fs','ファイルシステム'],['device','外部媒体'],['independent','クラウド同期・別台帳（別概念）']]};
+for(const [key,label] of cases){const o=document.createElement('option');o.value=key;o.textContent=label;$('case').append(o)}
+let current=null;
+function show(){
+ $('monitor').replaceChildren(...layers.map((x,i)=>{const el=document.createElement('li'),title=document.createElement('span'),status=document.createElement('strong');title.textContent=x;status.className='status';status.textContent=current?labels[current[2][i]]:'NOT_TESTED';status.dataset.state=status.textContent;el.append(title,status);return el}));
+ $('route').replaceChildren(...routes[$('stack').value].map(([id,name])=>{const el=document.createElement('li');el.textContent=name;if(current&&id===current[4]){el.classList.add('active');el.textContent+='｜注目'}if(current&&id===current[5]){el.classList.add('fault');el.textContent+='｜障害・保留'}return el}));
+}
+$('run').onclick=()=>{current=cases.find(x=>x[0]===$('case').value);$('scenario-output').textContent=current[1]+'：'+current[3];show()};
+$('stack').onchange=show;
+for(const mode of ['A','B']){$(mode.toLowerCase()).onclick=()=>{$('monitor').dataset.view=mode;for(const x of ['a','b'])$(x).setAttribute('aria-pressed',String(x.toUpperCase()===mode))}}show();
+const secureLocal=location.protocol==='http:'&&['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&isSecureContext&&Boolean(globalThis.indexedDB);
+const dbName='srl9-isolated-demo-v1',storeName='records';
+const open=()=>new Promise((resolve,reject)=>{const r=indexedDB.open(dbName,1);r.onupgradeneeded=()=>r.result.createObjectStore(storeName);r.onerror=()=>reject(r.error);r.onblocked=()=>reject(Error('ほかのタブがDBを占有しています'));r.onsuccess=()=>resolve(r.result)});
+const write=(db,k,v,abort=false)=>new Promise((resolve,reject)=>{const t=db.transaction(storeName,'readwrite');t.oncomplete=()=>resolve('COMMIT');let requestedAbort=false;t.onabort=()=>requestedAbort?resolve('ABORT'):reject(t.error||Error('aborted before deliberate abort'));const op=t.objectStore(storeName).put(v,k);if(abort)op.onsuccess=()=>{requestedAbort=true;t.abort()}});
+const read=(db,k)=>new Promise((resolve,reject)=>{const t=db.transaction(storeName,'readonly'),r=t.objectStore(storeName).get(k);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});
+async function exercise(abort){
+ $('commit').disabled=$('abort').disabled=true;$('api').textContent='実API試験中';
+ let db;
+ try{const key='synthetic-'+(globalThis.crypto?.randomUUID?.()||Date.now());db=await open();const committed=await write(db,key,'確定済み試験値');db.close();db=await open();const before=await read(db,key);let ctrl='NOT_TESTED';if(abort){const ack=await write(db,key,'中止される試験値',true);const after=await read(db,key);ctrl=(ack==='ABORT'&&before===after&&after==='確定済み試験値')?'PASS':'FAIL'}$('api').textContent='確定・DB再オープン：'+(committed==='COMMIT'&&before==='確定済み試験値'?'PASS':'FAIL')+'\n中止・直前値維持：'+ctrl+'\nプロセス終了・物理永続性・最新性：NOT_TESTED';}
+ catch(e){$('api').textContent='実API試験失敗：'+String(e.message||e)}finally{db?.close();$('commit').disabled=$('abort').disabled=false}
+}
+$('api').textContent=secureLocal?'実API待機中。ボタンで確定または中止を試せます。':'NOT_TESTED：単体閲覧または専用ループバックHTTP以外。実APIは起動しません。';
+if(secureLocal){$('commit').disabled=$('abort').disabled=false;$('commit').onclick=()=>exercise(false);$('abort').onclick=()=>exercise(true)}
+</script></body></html>
