@@ -88,7 +88,7 @@ function nameFor(){
 }
 function selected(){return [...$("rows").querySelectorAll("input:checked")].map(x=>rows[Number(x.value)])}
 async function load(inputs){
- const n=++epoch; rows=[];$("difference").textContent="";$("check").textContent="このタブの未照合出力 "+pending.size+" 件";
+ const n=++epoch; rows=[];$("difference").textContent="";$("check").textContent="このタブの照合候補 "+pending.size+" 件";
  $("rows").replaceChildren();$("status").textContent="読取り中";
  if (!crypto?.subtle){$("status").textContent="利用不可：SHA-256には安全な閲覧環境が必要です";return;}
  if(!inputs.length||inputs.length>api.MAX_BATCH){$("status").textContent="停止：1〜8件を選択してください";return;}
