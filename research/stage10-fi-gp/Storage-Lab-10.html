@@ -1,0 +1,78 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Storage Lab 10 | 保存タイムライン</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:light;font:100%/1.5 system-ui;background:#edf3f3;color:#163133}body{margin:0}header{padding:1.8rem max(1rem,calc((100vw - 65rem)/2));background:#153b3e;color:#fff}header p{max-width:44rem}h1,h2,h3,p{margin:.5rem 0;overflow-wrap:anywhere}main{max-width:66rem;margin:auto;padding:1rem;display:grid;gap:1rem}section{background:white;border:1px solid #a6c5c3;border-radius:.7rem;padding:clamp(.7rem,3vw,1.3rem);min-width:0}.controls,.diagram,.mon{display:flex;flex-wrap:wrap;gap:.5rem;align-items:stretch}.controls{align-items:end}.controls label{flex:1 1 12rem;min-width:0}select,button{font:inherit;min-height:2.75rem;border:1px solid #568480;border-radius:.45rem;padding:.4rem .6rem;color:#123637;background:#f1faf7}select{display:block;width:100%;min-width:0}button{cursor:pointer}button[aria-pressed=true]{background:#153b3e;color:white}.node{border:1px solid #91b0af;border-radius:.4rem;padding:.3rem .5rem}.node[data-active=true]{border:3px solid #1a6553;font-weight:700;padding:calc(.3rem - 2px) calc(.5rem - 2px);background:#def5ea}.node[data-fault=true]{border-color:#a9362d;background:#fae9e3}.track{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.55rem}.track article{border-left:.25rem solid #4f8c7d;background:#eef7f4;padding:.5rem}.track article[data-state=FAULT]{border-color:#a9362d;background:#f8eeea}.track article[data-state=WAIT]{border-color:#959c97;background:#f2f3f2}.mon div{flex:1 1 8rem;min-width:0;border:1px solid #b3c8c5;padding:.3rem .5rem;border-radius:.4rem;overflow-wrap:anywhere}.mon span{display:block;font-size:.88em}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:17rem;overflow:auto;padding:.7rem;background:#eff4f4}small{display:block}button:focus-visible,select:focus-visible{outline:3px solid #d07621;outline-offset:1px}@media(max-width:25rem){main{padding:.55rem}header{padding:1.05rem .7rem}.controls button{flex-grow:1}}
+</style><body><header><p>STORAGE RELIABILITY LAB · 第10次</p><h1>保存を一段ずつ追う</h1><p>アプリの「確定」、媒体への永続化、最新版の確認、別の場所からの復元は別々です。止めたい場所を選び、正常条件と見比べてください。</p><strong>合成モデル・概念図。実API・物理媒体は操作しません。</strong></header><main>
+<section aria-labelledby="set"><h2 id="set">実験条件</h2><div class="controls"><label>保存経路<select id="route"><option value="idb">IndexedDB</option><option value="sql">SQLite / WAL</option><option value="sync">世代別スナップショット / 同期</option></select></label><label>障害箇所<select id="fault"><option value="none">正常条件</option><option value="write">書込み途中で停止</option><option value="witness">台帳が利用不能</option><option value="archive">外部保全に失敗</option><option value="restore">媒体故障を模擬</option></select></label></div><p id="boundary"></p><div class="controls"><button type="button" id="play" aria-pressed="false">再生</button><button type="button" id="step">段階送り</button><button type="button" id="reset">初めから</button><button type="button" id="recover">復旧／再照合</button></div><p id="now" role="status" aria-live="polite"></p></section>
+<section><h2>保存が通る場所</h2><p>「現在」はモデル上の場所。CPU・OS・NANDを直接観察したものではありません。</p><div class="diagram" id="diagram"></div></section>
+<section><h2>時間軸・分岐</h2><p>①アプリの書込み、②永続化と台帳はそれぞれ独立、③外部保全・復元は別の検査です。同じ時点に複数のイベントが出ます。</p><div class="track" id="timeline"></div></section>
+<section><h2>6層の比較</h2><p>「モデル内成立」は証明ではありません。正常条件の同じ時点と、選んだ条件を比較します。</p><h3>選択中</h3><div class="mon" id="actual"></div><h3>正常条件</h3><div class="mon" id="control"></div></section>
+<section><h2>イベントログ</h2><pre id="log" tabindex="0"></pre><noscript>タイムライン操作にはJavaScriptが必要です。</noscript></section></main>
+<script>
+"use strict";
+const r={
+ idb:{path:['アプリ','ブラウザー','IndexedDB','OS','OSキャッシュ','ファイルシステム','装置制御','SSD / HDD','外部媒体','クラウド同期'],api:'IndexedDB',note:'ブラウザー実装の物理配置は製品やOSで異なります。完了イベントだけで装置保持を断定しません。'},
+ sql:{path:['アプリ','ブラウザー（表示のみ）','SQLite / WAL','OS','OSキャッシュ','ファイルシステム','装置制御','SSD / HDD','外部媒体','クラウド同期'],api:'SQLite / WAL',note:'DB確定とWALのチェックポイントは別です。アプリが要求した同期と電源断耐性も分けます。'},
+ sync:{path:['アプリ','ブラウザー','確定済みスナップショット','OS','OSキャッシュ','ファイルシステム','装置制御','SSD / HDD','外部媒体','クラウド同期'],api:'確定済みスナップショット',note:'ファイル転送の完了は、その版が最新版だという証明ではありません。'}};
+const phases=[
+ [0,'アプリ','編集','開始'],[1,'アプリ','保存要求','APP'],
+ [2,'api','書込み','APP'],[3,'api','トランザクション確定','APP'],
+ [4,'OSキャッシュ','永続化確認','媒体確認'],[4,'外部媒体','最新性確認','独立台帳'],
+ [5,'外部媒体','外部保全','保全'],[6,'外部媒体','復元確認','保全']];
+const L=['完全性','整合性','原子性','永続性','最新性','復旧可能性'];
+const flags={none:null,write:2,witness:4,archive:5,restore:6};
+let time=0,timer=null,retried=false,previous=[];
+const q=id=>document.getElementById(id), el=(tag,txt)=>{const e=document.createElement(tag); e.textContent=txt;return e;};
+const label=(s)=>({WAIT:'未確認',MODEL:'モデル内成立',FAULT:'モデル内障害',HOLD:'停止'}[s]);
+function state(p,f,retry,upto){
+ const [tick,,,lane]=p; if(tick>upto)return 'WAIT';
+ if(f==='write' && tick===2 && !retry)return 'FAULT';
+ if(f==='write' && tick>2 && !retry)return 'HOLD';
+ if(f==='witness' && tick===4 && lane==='独立台帳')return retry?'MODEL':'FAULT';
+ if(f==='witness' && tick>4 && !retry)return 'HOLD';
+ if(f==='archive' && tick===5)return retry?'MODEL':'FAULT';
+ if(f==='archive' && tick===6 && !retry)return 'HOLD';
+ if(f==='restore' && tick===6)return retry?'MODEL':'FAULT';
+ return 'MODEL';
+}
+function layer(t,f,retry){
+ const s=t<3?'WAIT':f==='write'&&!retry?'HOLD':'MODEL';
+ return [s,s,s,...[phases[4],phases[5],phases[7]].map(p=>state(p,f,retry,t))];
+}
+function draw(){
+ const route=r[q('route').value], f=q('fault').value;
+ q('boundary').textContent=route.note;
+ const nodeName=n=>n==='api'?route.api:n;
+ const nodeStates=new Map();
+ let event=[];
+ q('timeline').replaceChildren();
+ for(const p of phases){
+   const [tick,where,title,lane]=p,s=state(p,f,retried,time);
+   const a=el('article','');a.dataset.state=s;
+   a.append(el('small','t'+tick+' · '+lane),el('strong',title),el('small',label(s)));q('timeline').append(a);
+   if(tick===time){const k=nodeName(where);nodeStates.set(k,s==='FAULT'||nodeStates.get(k)==='FAULT'?'FAULT':s);}
+   if(tick<=time)event.push('t'+tick+'  '+lane+' / '+title+'：'+label(s));
+ }
+ if(retried)event.push('再照合：模型内のみ。元の媒体・物理端末は操作していません。');
+ q('log').textContent=(retried?['初回のイベント（消去せず保存）',...previous,'回復試行（同一の合成時計で再計算）']:[]).concat(event).join('\n');
+ q('diagram').replaceChildren();
+ for(const n of route.path){
+   const s=nodeStates.get(n),e=el('span',(s?'現在：':'')+n+(s==='FAULT'?'（障害）':''));
+   e.className='node';if(s)e.dataset.active='true';if(s==='FAULT')e.dataset.fault='true';
+   q('diagram').append(e);
+ }
+ for(const [id,list] of [['actual',layer(time,f,retried)],['control',layer(time,'none',false)]]){
+  q(id).replaceChildren();
+  for(let i=0;i<L.length;i++){const a=el('div','');a.append(el('strong',L[i]),el('span',label(list[i])));q(id).append(a);}
+ }
+ q('recover').disabled=f==='none'||retried||time<flags[f];
+ q('now').textContent='合成時刻 '+time+' / 6'+(retried?' · 再照合済み':'');
+}
+function stop(){if(timer!==null){clearInterval(timer);timer=null;}q('play').textContent='再生';q('play').setAttribute('aria-pressed','false');}
+function advance(){if(time<6)time++;draw();if(time>=6)stop();}
+function reset(){stop();time=0;retried=false;previous=[];draw();}
+q('play').addEventListener('click',()=>{if(timer!==null){stop();return;} if(time===6)reset();q('play').textContent='一時停止';q('play').setAttribute('aria-pressed','true');timer=setInterval(advance,680);});
+q('step').addEventListener('click',()=>{stop();advance();});
+q('reset').addEventListener('click',reset);q('route').addEventListener('change',reset);q('fault').addEventListener('change',reset);
+q('recover').addEventListener('click',()=>{if(q('recover').disabled)return;stop();previous=q('log').textContent.split('\n');retried=true;draw();});
+draw();
+</script></body></html>
