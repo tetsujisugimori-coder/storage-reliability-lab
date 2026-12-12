@@ -1,0 +1,5 @@
+{
+ "scope":"Memo-Nexus, first-party observations are insufficient to authorize a run",
+ "draft_trigger":{"state":"VERIFIED","value":true,"evidence":"public fixed workflow on pull_request","observed_utc":"2026-12-12T02:48:00Z"},
+ "budget_cap":{"state":"UNKNOWN"},"usage":{"state":"UNKNOWN"},"artifact_capacity":{"state":"UNKNOWN"},"retention":{"state":"UNKNOWN"},"independent_readback":{"state":"UNKNOWN"}
+}
