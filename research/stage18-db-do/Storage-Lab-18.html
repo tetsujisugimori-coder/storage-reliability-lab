@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>原稿が残る場所 | Storage Reliability Museum</title>
+<style>
+:root{color-scheme:light;background:#f0eee5;color:#172c2c;font:1rem/1.6 system-ui,sans-serif;--ink:#173f3e;--light:#fdfbf5;--line:#adc0b7;--warn:#863f2d}
+*{box-sizing:border-box}body{margin:0}main{width:min(100%,76rem);padding:clamp(1rem,3.5vw,3rem);margin:auto}
+header{padding:clamp(1rem,4vw,3rem) 0;border-top:.6rem solid var(--ink);border-bottom:1px solid var(--line)}
+h1,h2{font-family:Georgia,"Yu Mincho",serif;line-height:1.25}h1{font-size:clamp(2.25rem,6.5vw,4.4rem);max-width:14em;margin:.1em 0 .3em}h2{margin:0 0 .5rem}
+header p{max-width:52rem;margin:.25em 0}.hint{color:#3b5654}
+section{margin:1rem 0;background:var(--light);border:1px solid var(--line);padding:clamp(.85rem,2.5vw,1.5rem)}
+label{font-weight:650}select,button{font:inherit;min-height:44px;padding:.45em .65em;border:1px solid var(--ink);border-radius:.25rem}
+select{background:white;color:#172c2c;max-width:100%;margin:.35rem 0}
+button{background:var(--ink);color:#fff;cursor:pointer}button+button{margin-left:.25rem}
+button:disabled{background:#e0e5de;color:#3e5753;border-color:#93a69e;cursor:default}
+:is(button,select):focus-visible{outline:3px solid var(--warn);outline-offset:3px}
+#route,#status{overflow-wrap:anywhere}#route{border-left:4px solid var(--ink);padding:.35em .8em;background:#eff4ee;margin:.7em 0}
+#status{background:#f6ede1;color:#613322;padding:.65em .8em;margin:.6em 0 0}button[id=advance]{font-weight:700}
+.board,.guarantees{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.55rem;margin:.85em 0 0}
+.guarantees{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{padding:.65rem;border:1px solid var(--line);background:#edf0e9;overflow-wrap:anywhere}.card[data-change=true]{background:#d9e9df;border:2px solid var(--ink);padding:calc(.65rem - 1px)}
+.card span,.card b{display:block}.card span{font-size:.9rem;color:#253e3d}
+.card[data-status=失敗]{background:#f7e8de;border-color:#99513a}.card[data-status=保留]{background:#f5ecd6;border-color:#9d7229}
+@media(max-width:50rem){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:32rem){.guarantees{grid-template-columns:repeat(2,minmax(0,1fr))}button{margin-top:.25rem}}
+</style>
+<main>
+<header>
+  <p class="hint">Storage Reliability Museum 第18次</p>
+  <h1>原稿が残る場所</h1>
+  <p>旧版で保存が成功しても、新しい正本に入るとは限りません。故障や後着書込みを起こし、どの領域の原稿が変わるか観察できます。</p>
+</header>
+<section aria-labelledby="experiment">
+  <h2 id="experiment">故障を起こして確かめる</h2>
+  <p class="hint">単体HTMLの教材模型です。実IndexedDB、Edge、Win32の試験は別紙のWindows確認キットを使用します。</p>
+  <label for="case">実験を選ぶ</label><br>
+  <select id="case"></select>
+  <p id="route" aria-label="現在のデータ経路"></p>
+  <button type="button" id="advance"></button>
+  <button type="button" id="back">一手戻す</button>
+  <button type="button" id="reset">最初から</button>
+  <p id="status" role="status"></p>
+</section>
+<section aria-labelledby="location">
+  <h2 id="location">原稿・添付がある場所</h2>
+  <p class="hint">枠の濃い場所は直前の操作で状態が変わりました。rは原稿のrevisionです。</p>
+  <div class="board" id="board"></div>
+</section>
+<section aria-labelledby="proof">
+  <h2 id="proof">保存の6層保証</h2>
+  <p class="hint">実験で証明できる範囲を示します。対象の変化や観測欠落があれば保留になります。</p>
+  <div class="guarantees" id="proof-cards"></div>
+</section>
+</main>
+<script>
+"use strict";
+const units = {
+  tab: ["ブラウザー・タブ", "旧版と新版の編集画面"],
+  profile: ["プロファイル・オリジン", "専用プロファイルと別オリジン"],
+  memory: ["メモリー", "未保存変更なし"],
+  old: ["旧 IndexedDB", "旧原稿 r2 ・ 添付1件"],
+  next: ["新 IndexedDB", "新正本 r2 ・ 添付1件"],
+  web: ["Web Storage", "原稿ミラー r2"],
+  worker: ["Service Worker", "旧キャッシュを保持"],
+  os: ["Windows・OS", "停止票なし"],
+  ssd: ["SSD・保存媒体", "通常の読戻し可能"],
+  external: ["外部フォルダー", "未接続"],
+  sync: ["クラウド同期・他端末", "オフライン端末の状態は不明"],
+  ledger: ["独立台帳", "最新性の証明なし"],
+};
+const layers = ["完全性","整合性","原子性","永続性","最新性","復旧可能性"];
+const cases = [
+  ["最終採取後に旧版が保存", "旧 IndexedDB → 最終候補 → 新 IndexedDB", [
+    ["最終採取", {next:"候補 r2 ・ 添付1件"}, [1,1,0,0,0,1], "旧領域r2で候補を固定。"],
+    ["旧版で r3 を保存", {old:"旧原稿 r3 ・ 添付2件"}, [2,1,0,0,0,1], "採取後の原稿・添付が新候補に入っていません。"],
+    ["確定を照合", {next:"候補 r2 ・ 採用保留", os:"停止確認なし"}, [1,1,1,0,0,1], "確定保留。旧r3と候補r2の両方を保持。"],
+  ]],
+  ["停止成功と停止失敗", "旧タブ → Windowsの停止制御 → 旧 IndexedDB", [
+    ["確認だけで停止を試す", {tab:"旧版が書込み可能", old:"旧原稿 r3 ・ 添付1件", os:"停止記録の裏付けなし"}, [0,0,0,0,2,1], "旧側の保存が成功。書込みを実際に遮断できていません。"],
+    ["対象ライターを遮断", {tab:"対象書込みが拒否", os:"有効な停止票", next:"候補 r3 ・ 添付1件"}, [1,1,1,0,0,1], "旧側r3を最終採取。停止票が有効な間だけ確定可能。"],
+    ["停止を解除して再試行", {os:"停止票失効", next:"候補 r3 ・ 採用保留"}, [1,1,1,0,0,1], "期限内の承認も停止解除で失効。"],
+  ]],
+  ["同一保存領域と別保存領域", "旧版 → 同一 IndexedDB または旧専用 IndexedDB", [
+    ["同じオリジンとプロファイルを使う", {profile:"同じオリジン・同じプロファイル", next:"共有正本 r1 に巻戻り"}, [2,2,0,0,2,0], "同じDBに旧版の書込みが届きました。"],
+    ["新側を別領域に置いて旧版を動かす", {profile:"独立プロファイルと別オリジン", old:"旧原稿 r3 ・ 添付1件", next:"隔離新正本 r2 ・ 添付1件"}, [1,1,0,0,0,1], "旧側だけ変化。旧側の最新性と新側隔離は別に確認します。"],
+  ]],
+  ["双方編集と差分救済", "旧 IndexedDB と新 IndexedDB → 三者比較 → 別ID", [
+    ["新旧で別々に編集", {old:"旧原稿 r3 ・ 添付2件", next:"新正本 r3 ・ 内容は旧版と異なる"}, [1,0,0,0,0,1], "revisionは同じでも本文と添付の指紋が異なります。"],
+    ["比較して別IDへ救済", {next:"新正本 r3 ＋ 救済原稿 r1 ・ 添付2件", memory:"受領票を読戻し済み"}, [1,1,1,0,0,1], "新正本を保持し、旧側の変更を別IDに保存。"],
+  ]],
+  ["IndexedDBの容量不足", "編集メモリー → IndexedDBの上限 → ロールバック", [
+    ["容量上限で保存", {memory:"編集中 r3 ・ 保存失敗", next:"新正本 r2 ・ 添付1件", ssd:"ブラウザーのオリジン割当が不足"}, [0,1,1,0,0,0], "保存成功を表示しません。元の正本は保持しました。"],
+    ["上限を緩和し再試行", {memory:"保存応答を読戻し", next:"新正本 r3 ・ 添付2件", ssd:"ブラウザー割当を緩和"}, [1,1,1,1,0,1], "再試行後の原稿と添付を照合。物理SSDの枯渇は別試験です。"],
+  ]],
+  ["未保存原稿の救済", "編集メモリー＋添付 → 明示ダウンロード → 独立ファイル", [
+    ["本文と添付が未保存になる", {memory:"未保存本文 r3 と未保存添付1件", web:"ミラーはr2のみ"}, [0,0,1,0,0,0], "編集中のタブにr3が残っています。タブを閉じると失われる可能性があります。"],
+    ["救済ZIPへ退避し読戻す", {memory:"本文 r3 と失敗添付を読戻し済み", external:"救済ZIP原物を保持"}, [1,1,0,1,0,1], "元の保存先の権限や空き容量に依存せず別に保持しました。"],
+  ]],
+  ["外部フォルダーの接続と切断", "ブラウザー許可 → Windows → 外部フォルダー", [
+    ["専用フォルダーへ接続", {external:"専用フォルダーに読取り許可", os:"Windowsの書込み権限は未照合"}, [0,0,0,0,0,0], "ブラウザーの許可とOSのアクセス権は別です。"],
+    ["保存直前に外部先を切断", {external:"フォルダー到達不能", memory:"未保存本文 r3 を保持"}, [0,0,0,0,0,0], "外部先の保存は保留。メモリーから別出力できます。"],
+  ]],
+  ["同期の遅延書込み", "オフライン端末 → 同期キュー → 旧 IndexedDB", [
+    ["オフライン端末で編集", {sync:"端末内の同期待ち r4"}, [0,0,0,0,0,0], "他端末のr4は確定時点に観測できません。"],
+    ["再接続して後着させる", {sync:"遅れてr4を配送", old:"旧側 r4 ・ 添付2件", next:"新正本 r3 を維持"}, [1,0,1,0,0,1], "旧領域を再採取し、差分を救済候補にします。"],
+  ]],
+  ["確定の前後で異常終了", "候補 → 原子的受領票 → 新 IndexedDB", [
+    ["確定前に異常終了", {tab:"確定前に終了", next:"未採用候補 r3 ・ 正本 r2"}, [0,1,1,0,0,1], "確定トランザクションが中止。候補は正本になりません。"],
+    ["再試行し確定直後に応答喪失", {tab:"確定後に表示が途絶", next:"新正本 r3 ・ 受領票あり"}, [1,1,1,0,0,1], "画面の成功表示がないため、再試行前に受領票を読みます。"],
+    ["受領票を読み戻す", {tab:"確定済みと分かる", memory:"同じ実行IDで重複登録を拒否"}, [1,1,1,1,0,1], "確定は一回。救済や切替を重複して作成しません。"],
+  ]],
+  ["独立台帳による最新性", "新 IndexedDB → 比較 → 独立台帳", [
+    ["原稿だけ古い世代に戻す", {next:"新領域 r2 (巻戻り)", ledger:"別障害領域の下限 r3"}, [1,1,0,0,2,0], "原稿が壊れていなくても台帳と合わず、最新性は失敗。"],
+    ["正本を戻し台帳と照合", {next:"新正本 r3 ・ 添付1件", ledger:"独立下限 r3 と指紋一致"}, [1,1,1,1,1,1], "この模型では台帳と正本の両方が別の故障領域で確認済み。"],
+    ["独立台帳を見失う", {ledger:"到達不能 ・ 代替基準なし"}, [1,1,1,1,0,1], "正本は保持。独立台帳が読めないため最新性は保留。"],
+  ]],
+];
+const by = id => document.getElementById(id);
+const selection = by("case");
+cases.forEach(([name], i) => selection.add(new Option(name, i)));
+function renderCards(target, entries) {
+  by(target).replaceChildren(...entries.map(([title, value, state]) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    if (state === true) card.dataset.change = "true";
+    else if (state) card.dataset.status = state;
+    const label = document.createElement("b");
+    const text = document.createElement("span");
+    label.textContent = title;
+    text.textContent = value;
+    card.append(label, text);
+    return card;
+  }));
+}
+let step = 0;
+function show() {
+  const [, route, phases] = cases[Number(selection.value)];
+  const state = Object.fromEntries(Object.entries(units).map(([key, [, value]]) => [key, value]));
+  for (const phase of phases.slice(0, step)) Object.assign(state, phase[1]);
+  const current = phases[step - 1];
+  by("route").textContent = route;
+  by("status").textContent = current?.[3] ?? "開始前。全項目の証明を保留しています。";
+  by("advance").textContent = phases[step]?.[0] ?? "実験完了";
+  by("advance").disabled = step === phases.length;
+  by("back").disabled = step === 0;
+  renderCards("board", Object.entries(units).map(([key, [title]]) => [title, state[key], Object.hasOwn(current?.[1] ?? {}, key)]));
+  renderCards("proof-cards", layers.map((name, i) => {
+    const result = ["保留", "確認", "失敗"][current?.[2][i] ?? 0];
+    return [name, result, result];
+  }));
+}
+by("advance").addEventListener("click", () => { step++; show(); });
+by("back").addEventListener("click", () => { step--; show(); });
+function reset() { step = 0; show(); }
+selection.addEventListener("change", reset);
+by("reset").addEventListener("click", reset);
+show();
+</script>
