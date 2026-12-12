@@ -1,0 +1,182 @@
+{
+  "runId": "CL-BY-CL-20261212-RETRIEVAL",
+  "specification": "SRL16-BY-CL/1",
+  "checkedAt": "2026-12-12T23:01:03.398039+09:00",
+  "packages": [
+    {
+      "file": "16534685289-original.zip",
+      "size": 3336,
+      "sha256": "9fc7cede34122a8b90ba9f14274fee870355e3259c57e5ce48588a916719bbaf",
+      "validZipMembers": 7
+    },
+    {
+      "file": "Memo-MR11-Windows.zip",
+      "size": 40639712,
+      "sha256": "d82182f74a4715dea69ce11ab3bb261e797bd67851add4de3da7514b803e6419",
+      "validZipMembers": 1086
+    },
+    {
+      "file": "memo-mr11.bundle",
+      "size": 7379,
+      "sha256": "585dbc1769f8f6a9f82468502a5031d28078a5a8b70c42fb552779ca42a90722"
+    },
+    {
+      "file": "srl-cycle15.bundle",
+      "size": 68343,
+      "sha256": "5a609092d09195d186ce87838518906a47054e605cf21b9bd7a1116e93af81ae"
+    },
+    {
+      "file": "SRL15-Local-Evidence.zip",
+      "size": 264687,
+      "sha256": "057aa52780dd6bd4bcd134d610ba2d426b62db3262683d19e9e4441f1a24c39b",
+      "validZipMembers": 49
+    },
+    {
+      "file": "SRL15-Windows-Test-Kit.zip",
+      "size": 79304,
+      "sha256": "9097bc929c48a6fadd5f85f238ada1b2315cc49bdc2c449d0edd501b8e785e43",
+      "validZipMembers": 28
+    }
+  ],
+  "releases": [
+    {
+      "repo": "memo-bi-bx",
+      "head": "2cce592fc99a67d04a6d93132959a6e44014db99",
+      "tree": "f71f70733c5e1503a0ca46324147dacc16a8a1da",
+      "bundle": "memo-mr11.bundle",
+      "prerequisite": "7d9bc0d18bdea9fec18976fe3319ff0604251538"
+    },
+    {
+      "repo": "srl-bi-bx",
+      "head": "5ed3db2fb8f03fe9b9b6c8e0911150349dc3f0db",
+      "tree": "a81e7b87117416aff6289375151d96e2000c079e",
+      "bundle": "srl-cycle15.bundle",
+      "prerequisite": "8bf24a40a42a2865f1f9acc7f70280b5850f70e1"
+    }
+  ],
+  "memoProductFilesMatched": 1014,
+  "priorIndependentReview": {
+    "localReportSha256": "5ee5a07a00918f0463b910ed40b9f84812500693d0f6edb93f684d67c1c7ff01",
+    "priorPublicReportSha256": "5a60a563360db5556d8ebcacdfb0005bc619108564a4f02dc5f888c19c72d129",
+    "brokenReferencesRecovered": 9,
+    "verifiedRawRecords": 48,
+    "checkedLedgerRecords": 18,
+    "sources": [
+      {
+        "path": "BW-raw/BW-candidate-files.json",
+        "size": 3947,
+        "sha256": "3cda64ac22f0adf388aee5272b706b3bf9815466035c51c998a81aa6ad83d481",
+        "priorZipProvenance": "LOCAL_AND_SRL15_ORIGINAL_EVIDENCE_ZIP"
+      },
+      {
+        "path": "BW-raw/BW-fixed-source-check.json",
+        "size": 653,
+        "sha256": "4d8b1f4c2828c6a2f651617033aa29aec4f2e159b2e972ecc0914bbd78ac948d",
+        "priorZipProvenance": "LOCAL_AND_SRL15_ORIGINAL_EVIDENCE_ZIP"
+      },
+      {
+        "path": "BW-raw/BW-focused-node.tap",
+        "size": 35212,
+        "sha256": "57747f52f7286880dc22e892dbea79e0c62a08b36e9fc0da91cd218fbcc9fdf5",
+        "priorZipProvenance": "LOCAL_AND_SRL15_ORIGINAL_EVIDENCE_ZIP"
+      },
+      {
+        "path": "BW-raw/MR-11-BI-BK.md",
+        "size": 15302,
+        "sha256": "ce8cdda08d032ec79b5e18c25b4ab0e444b6ac15bd248b022371e991be9ad76a",
+        "priorZipProvenance": "LOCAL_AND_SRL15_ORIGINAL_EVIDENCE_ZIP"
+      },
+      {
+        "path": "BW-raw/bw-review-20261212/BW-latestness.json",
+        "size": 1406,
+        "sha256": "c3ccee1d080a83a1393f0406df501e970433ca2de33ded5dbf204901f0996e7e",
+        "priorZipProvenance": "LOCAL_AND_SRL15_ORIGINAL_EVIDENCE_ZIP"
+      },
+      {
+        "path": "BW-raw/bw-review-20261212/BW-sqlite.json",
+        "size": 1245,
+        "sha256": "461cd0bbc08398c38f0acc47a421315dce0d386bf5785f0fbde86ada821e46f0",
+        "priorZipProvenance": "LOCAL_AND_SRL15_ORIGINAL_EVIDENCE_ZIP"
+      },
+      {
+        "path": "BW-raw/bw-review-20261212/mr11-kit/runs/compare-d2Qut1/results.json",
+        "size": 14326,
+        "sha256": "7179c3b0f28d7422dfdf1e49889d4540447e70116408b6a22a1e33803ffa6805",
+        "priorZipProvenance": "LOCAL_AND_SRL15_ORIGINAL_EVIDENCE_ZIP"
+      },
+      {
+        "path": "BW-raw/bw-review-20261212/mr11-kit/runs/compare-YDalTf/results.json",
+        "size": 7514,
+        "sha256": "69617d4234d056a77c24b6cbe28d53d6d85a64d19a43f8b5173af9061b487073",
+        "priorZipProvenance": "LOCAL_AND_SRL15_ORIGINAL_EVIDENCE_ZIP"
+      },
+      {
+        "path": "BW-raw/bw-review-20261212/mr11-kit/runs/bw-baseline-dxSQYc/baseline.json",
+        "size": 6305,
+        "sha256": "1b0669b259159465ab0d5b14b2336f363ed64af596788f5917a0ba1ec9911e9d",
+        "priorZipProvenance": "LOCAL_AND_SRL15_ORIGINAL_EVIDENCE_ZIP"
+      },
+      {
+        "path": "BW-raw/bw-review-20261212/mr11-kit/runs/migration-ctf5lB/migration.json",
+        "size": 1686,
+        "sha256": "5f625a55bc72b1da48e8c9f27bee202fce51d55da46bbd31178ed458ff503f2e",
+        "priorZipProvenance": "LOCAL_AND_SRL15_ORIGINAL_EVIDENCE_ZIP"
+      },
+      {
+        "path": "BW-raw/bw-review-20261212/mr11-kit/runs/rescue-Zeb1RF/rescue-and-lab.json",
+        "size": 602,
+        "sha256": "cc9b0dc6691a01339bbedcf0ca67a4e351647a34d2e189a2f84fea16c3b364b0",
+        "priorZipProvenance": "LOCAL_AND_SRL15_ORIGINAL_EVIDENCE_ZIP"
+      },
+      {
+        "path": "BW-raw/bw-review-20261212/mr11-kit/replay-baseline.cjs",
+        "size": 3737,
+        "sha256": "8365416e9c304ce18aeae918f6eeb33cb880a6131c53fd4c5dc3eb13b2105c06",
+        "priorZipProvenance": "LOCAL_FILE_ONLY_PRIOR_ZIP_OMISSION"
+      }
+    ]
+  },
+  "ciOriginal": {
+    "runId": 48804195710,
+    "artifactId": 16534685289,
+    "size": 3336,
+    "sha256": "9fc7cede34122a8b90ba9f14274fee870355e3259c57e5ce48588a916719bbaf",
+    "crc32": [
+      {
+        "name": "core.tap",
+        "size": 5561,
+        "crc32": "5fd143eb"
+      },
+      {
+        "name": "sqlite.json",
+        "size": 813,
+        "crc32": "e4323f9b"
+      },
+      {
+        "name": "checkout.txt",
+        "size": 82,
+        "crc32": "dc9c8e2d"
+      },
+      {
+        "name": "browser.json",
+        "size": 1340,
+        "crc32": "de4cc2af"
+      },
+      {
+        "name": "stage2.txt",
+        "size": 2287,
+        "crc32": "0da0c955"
+      },
+      {
+        "name": "stage3.txt",
+        "size": 523,
+        "crc32": "c639b660"
+      },
+      {
+        "name": "versions.txt",
+        "size": 23,
+        "crc32": "4558fca8"
+      }
+    ]
+  }
+}
