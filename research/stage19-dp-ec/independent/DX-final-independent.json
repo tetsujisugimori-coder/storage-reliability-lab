@@ -1,0 +1,49 @@
+{
+  "spec": "SRL18-DG-INDEPENDENT/1",
+  "runId": "dg-independent-5b65bd76-fc80-4463-9b2b-c01865182377",
+  "startedAt": "2026-12-12T22:29:06.141Z",
+  "head": "8be5da4252f11e76bcf54de55575b361a15e7b8e",
+  "tree": "2268bcebd5a0e02f3238e6db2dd6471df599610c",
+  "tracked": "",
+  "node": "v24.24.0",
+  "cases": [
+    {
+      "id": "bounded backlog catches every fingerprinted source state including reverted body",
+      "status": "PASS",
+      "first": {
+        "status": "BACKLOG",
+        "version": 17,
+        "count": 16
+      },
+      "final": {
+        "status": "CHANGED",
+        "version": 22,
+        "count": 5
+      },
+      "detected": [
+        "same-revision-different-content",
+        "attachment-changed",
+        "attachment-only"
+      ]
+    },
+    {
+      "id": "shown-state change is rejected; commit reply loss is explicit",
+      "status": "PASS"
+    },
+    {
+      "id": "browser process close/restart and duplicate approvals resolve to receipt and one rescue",
+      "status": "PASS",
+      "bodyBranchPreserved": true,
+      "rescuedAttachmentSha256": "cc8ea1391db0c5acf078cb6d5af269130f730eb0c555259779afd1f2b05787aa",
+      "noteCount": 2
+    },
+    {
+      "id": "missing comparison baseline returns UNKNOWN without advancing",
+      "status": "PASS"
+    }
+  ],
+  "browser": "HeadlessChrome/153.0.8010.0",
+  "status": "SYNTHETIC_ONLY_PASS",
+  "finishedAt": "2026-12-12T22:29:08.053Z",
+  "deniedOffLoopbackCount": 0
+}

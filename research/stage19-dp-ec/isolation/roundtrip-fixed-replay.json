@@ -1,0 +1,41 @@
+{
+  "spec": "SRL18-DE-ISOLATED-ROUNDTRIP/1",
+  "runId": "de-roundtrip-ce52d9d7-d935-470d-9ca6-8e0cd3aeca74",
+  "startedAt": "2026-12-12T22:24:13.001Z",
+  "node": "v24.24.0",
+  "head": "bb4cf1aedef272f6cb02d3f152ffb2fe396fb75d",
+  "tree": "e4988ffcf2cefc71c04b3d5b1ddb999fc32bb80a",
+  "tracked": "",
+  "cases": [
+    {
+      "case": "new synthetic isolated backup generation commits and browser exits normally",
+      "status": "PASS"
+    },
+    {
+      "case": "isolated generation read from new process; editor database not created",
+      "status": "PASS"
+    },
+    {
+      "case": "all-record byte equality plus attachment and history references",
+      "status": "PASS",
+      "counts": {
+        "attachments": 1,
+        "collections": 1,
+        "drafts": 1,
+        "note-conflicts": 2,
+        "note-tombstones": 1,
+        "notes": 1,
+        "tags": 1
+      },
+      "comparedSections": 9,
+      "sourceSha256": "d2d0bf48ffe5a4fce28c6a51c45fcfd67a7512167a7d61191f36771805689258",
+      "restoredSha256": "43035c5d7e16a805f53d3f6b7f139b342cb89ce460a866d7ef042640dbe5c69a",
+      "attachmentSha256": "060f3cfaeca3563d46ce8e3b665cd59154ebf17c40e815903d0f929e74c8733d",
+      "versionsDiffer": true
+    }
+  ],
+  "browser": "HeadlessChrome/156.0.8078.129",
+  "status": "SYNTHETIC_ONLY_PASS",
+  "finishedAt": "2026-12-12T22:24:14.057Z",
+  "deniedOffLoopbackCount": 0
+}

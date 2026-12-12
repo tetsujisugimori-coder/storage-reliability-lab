@@ -1,0 +1,89 @@
+{
+  "spec": "SRL18-WIN-LAUNCH/1",
+  "runId": "srl19-launch-final",
+  "started": "2026-12-12T22:30:28.829295+00:00",
+  "python": "3.12.16",
+  "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "commit": "8be5da4252f11e76bcf54de55575b361a15e7b8e",
+  "tree": "2268bcebd5a0e02f3238e6db2dd6471df599610c",
+  "packageSha256": "6ce6a4bbcce36a604e7f60fa5ed935ce5fd0f4cc1f56f88cbec48778b73bdf21",
+  "cases": [
+    {
+      "id": "fresh profile cannot start offline",
+      "status": "PASS"
+    },
+    {
+      "id": "first profile is dedicated",
+      "status": "PASS"
+    },
+    {
+      "id": "matching profile can restart offline",
+      "status": "PASS"
+    },
+    {
+      "id": "existing profile rejects another release",
+      "status": "PASS"
+    },
+    {
+      "id": "offline reserves the port",
+      "status": "PASS"
+    },
+    {
+      "id": "offline does not accept HTTP",
+      "status": "PASS"
+    },
+    {
+      "id": "reserved port rejects another launcher",
+      "status": "PASS"
+    },
+    {
+      "id": "protected launch starts with verified receipt",
+      "status": "PASS"
+    },
+    {
+      "id": "served release identity matches freeze",
+      "status": "PASS"
+    },
+    {
+      "id": "exact origin serves editor bytes",
+      "status": "PASS"
+    },
+    {
+      "id": "the explicit browser proxy can reach the same origin",
+      "status": "PASS"
+    },
+    {
+      "id": "the browser proxy rejects external targets",
+      "status": "PASS"
+    },
+    {
+      "id": "alias host refused",
+      "status": "PASS"
+    },
+    {
+      "id": "other route refused",
+      "status": "PASS"
+    },
+    {
+      "id": "synchronization workspace is not distributed",
+      "status": "PASS"
+    },
+    {
+      "id": "serve-only created no profile",
+      "status": "PASS"
+    },
+    {
+      "id": "protected origin serves exact migration lab bytes",
+      "status": "PASS"
+    },
+    {
+      "id": "changed file refused by live listener",
+      "status": "PASS"
+    },
+    {
+      "id": "modified bundle fails preflight",
+      "status": "PASS"
+    }
+  ],
+  "finished": "2026-12-12T22:30:29.348837+00:00"
+}

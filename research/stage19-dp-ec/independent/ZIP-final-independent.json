@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "head": "8be5da4252f11e76bcf54de55575b361a15e7b8e",
+  "tree": "2268bcebd5a0e02f3238e6db2dd6471df599610c",
+  "zipBytes": 732967,
+  "zipSha256": "6ce6a4bbcce36a604e7f60fa5ed935ce5fd0f4cc1f56f88cbec48778b73bdf21",
+  "manifestSha256": "0b2dcc58f1dc6509b6de9b8ea32ae1b8cccd5227df99ebb13ff0db1f4a567a67",
+  "crcPassed": 158,
+  "appGitBlobs": 152,
+  "launcherGitBlobs": 5,
+  "verifiedAt": "2026-12-12T22:29:02.364445+00:00"
+}

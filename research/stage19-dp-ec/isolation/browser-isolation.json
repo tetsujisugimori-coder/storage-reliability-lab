@@ -1,0 +1,353 @@
+{
+  "format": "SRL19-B-ISOLATION/1",
+  "runId": "257f301e-12ab-427e-ba81-b6571c9d9b57",
+  "startedAt": "2026-12-12T22:24:11.096Z",
+  "platform": "linux",
+  "node": "v24.24.0",
+  "playwright": "1.62.1",
+  "chromeSandbox": true,
+  "sources": [
+    {
+      "key": "srl",
+      "head": "65442980945491d4a7010e23a508718b751566d3",
+      "tree": "24bedc443506a62506d5df161714c337eaed6c9f",
+      "appSha256": null
+    },
+    {
+      "key": "old",
+      "head": "2b53f2a64eacae9cd2a011822dd26da9e1f75a59",
+      "tree": "c8eb0e3cd7e0a4ea867938cbf8e05a11092664e2",
+      "appSha256": "1870dceb45225e08a11254aa4ca728ccd9a8d3ce0f9a72b7749558aeb54466c4"
+    },
+    {
+      "key": "candidate",
+      "head": "bb4cf1aedef272f6cb02d3f152ffb2fe396fb75d",
+      "tree": "e4988ffcf2cefc71c04b3d5b1ddb999fc32bb80a",
+      "appSha256": "451bd9ac913342d412ecb236dbda5deaa93c28464d6a67e19cf2fa2a0b77f45e"
+    }
+  ],
+  "cases": [
+    {
+      "id": "combined",
+      "splitOrigin": true,
+      "splitProfile": true,
+      "deliveryStoppedAndServedByServiceWorker": false,
+      "status": "PASS",
+      "oldBefore": {
+        "db": "48ab97c7b6ae1c3c1c92362bd35384f7e33cb07b1c54589de813b4b28241c862",
+        "attachments": [],
+        "web": {
+          "local": null,
+          "session": null,
+          "oldLocal": null,
+          "fixtureCache": false,
+          "oldCache": false,
+          "registrations": []
+        }
+      },
+      "oldAfter": {
+        "db": "a294467b9ede6ccfb1446fb6f34dd5d33dee44bd42b1b3e5bec67638437b3a6d",
+        "attachments": [],
+        "web": {
+          "local": null,
+          "session": null,
+          "oldLocal": "synthetic -old",
+          "fixtureCache": false,
+          "oldCache": true,
+          "registrations": []
+        }
+      },
+      "newBefore": {
+        "db": "5479aa00644a77a88aef8cb67cdca3ef838e3e5a634f3ea9bcea87ddbedadf01",
+        "attachments": [
+          "ef1955ae757c8b966c83248350331bd3a30f658ced11f387f8ebf05ab3368629"
+        ],
+        "web": {
+          "local": "synthetic ",
+          "session": "synthetic session ",
+          "oldLocal": null,
+          "fixtureCache": true,
+          "oldCache": false,
+          "registrations": []
+        }
+      },
+      "newAfter": {
+        "db": "5479aa00644a77a88aef8cb67cdca3ef838e3e5a634f3ea9bcea87ddbedadf01",
+        "attachments": [
+          "ef1955ae757c8b966c83248350331bd3a30f658ced11f387f8ebf05ab3368629"
+        ],
+        "web": {
+          "local": "synthetic ",
+          "session": "synthetic session ",
+          "oldLocal": null,
+          "fixtureCache": true,
+          "oldCache": false,
+          "registrations": []
+        }
+      },
+      "deniedOffLoopbackCount": 10,
+      "servedOldAppSha256": "1870dceb45225e08a11254aa4ca728ccd9a8d3ce0f9a72b7749558aeb54466c4"
+    },
+    {
+      "id": "profile-only",
+      "splitOrigin": false,
+      "splitProfile": true,
+      "deliveryStoppedAndServedByServiceWorker": false,
+      "status": "PASS",
+      "oldBefore": {
+        "db": "50e011f1e05f226b4c1e4a766d21b42f4b2248760cf7aebc18dcb4fd257ca81d",
+        "attachments": [],
+        "web": {
+          "local": null,
+          "session": null,
+          "oldLocal": null,
+          "fixtureCache": false,
+          "oldCache": false,
+          "registrations": []
+        }
+      },
+      "oldAfter": {
+        "db": "0d70852556d770ef30ced90743135e6a72dfde777a1f562980bb89736f6fbe7c",
+        "attachments": [],
+        "web": {
+          "local": null,
+          "session": null,
+          "oldLocal": "synthetic -old",
+          "fixtureCache": false,
+          "oldCache": true,
+          "registrations": []
+        }
+      },
+      "newBefore": {
+        "db": "8ff7f44c75bca9e4e347110d9a424b7b87d747afa3eafc1122f05497eb940c99",
+        "attachments": [
+          "ef1955ae757c8b966c83248350331bd3a30f658ced11f387f8ebf05ab3368629"
+        ],
+        "web": {
+          "local": "synthetic ",
+          "session": "synthetic session ",
+          "oldLocal": null,
+          "fixtureCache": true,
+          "oldCache": false,
+          "registrations": []
+        }
+      },
+      "newAfter": {
+        "db": "8ff7f44c75bca9e4e347110d9a424b7b87d747afa3eafc1122f05497eb940c99",
+        "attachments": [
+          "ef1955ae757c8b966c83248350331bd3a30f658ced11f387f8ebf05ab3368629"
+        ],
+        "web": {
+          "local": "synthetic ",
+          "session": "synthetic session ",
+          "oldLocal": null,
+          "fixtureCache": true,
+          "oldCache": false,
+          "registrations": []
+        }
+      },
+      "deniedOffLoopbackCount": 10,
+      "servedOldAppSha256": "1870dceb45225e08a11254aa4ca728ccd9a8d3ce0f9a72b7749558aeb54466c4"
+    },
+    {
+      "id": "origin-only",
+      "splitOrigin": true,
+      "splitProfile": false,
+      "deliveryStoppedAndServedByServiceWorker": false,
+      "status": "PASS",
+      "oldBefore": {
+        "db": "a99fb049c76b1de17fc78ae4d7be92f77ed1be0eeb5394f8ff514de778ea106e",
+        "attachments": [],
+        "web": {
+          "local": null,
+          "session": null,
+          "oldLocal": null,
+          "fixtureCache": false,
+          "oldCache": false,
+          "registrations": []
+        }
+      },
+      "oldAfter": {
+        "db": "bd750486c13c7bf93fd7f0fb078ebd53a82223d6acd08628aba654c6dd1c85fa",
+        "attachments": [],
+        "web": {
+          "local": null,
+          "session": null,
+          "oldLocal": "synthetic -old",
+          "fixtureCache": false,
+          "oldCache": true,
+          "registrations": []
+        }
+      },
+      "newBefore": {
+        "db": "dc75c5f19cf72c086901c5ea29de58c77f71e3f2054085ac2db8f3e70a6127f5",
+        "attachments": [
+          "ef1955ae757c8b966c83248350331bd3a30f658ced11f387f8ebf05ab3368629"
+        ],
+        "web": {
+          "local": "synthetic ",
+          "session": "synthetic session ",
+          "oldLocal": null,
+          "fixtureCache": true,
+          "oldCache": false,
+          "registrations": []
+        }
+      },
+      "newAfter": {
+        "db": "dc75c5f19cf72c086901c5ea29de58c77f71e3f2054085ac2db8f3e70a6127f5",
+        "attachments": [
+          "ef1955ae757c8b966c83248350331bd3a30f658ced11f387f8ebf05ab3368629"
+        ],
+        "web": {
+          "local": "synthetic ",
+          "session": "synthetic session ",
+          "oldLocal": null,
+          "fixtureCache": true,
+          "oldCache": false,
+          "registrations": []
+        }
+      },
+      "deniedOffLoopbackCount": 10,
+      "servedOldAppSha256": "1870dceb45225e08a11254aa4ca728ccd9a8d3ce0f9a72b7749558aeb54466c4"
+    },
+    {
+      "id": "shared",
+      "splitOrigin": false,
+      "splitProfile": false,
+      "deliveryStoppedAndServedByServiceWorker": false,
+      "status": "PASS",
+      "oldBefore": {
+        "db": "80dad1ee134672658f66d249a98fd3b9315fedc4c4a9d0279e604b74ea13182d",
+        "attachments": [
+          "ef1955ae757c8b966c83248350331bd3a30f658ced11f387f8ebf05ab3368629"
+        ],
+        "web": {
+          "local": "synthetic ",
+          "session": null,
+          "oldLocal": null,
+          "fixtureCache": true,
+          "oldCache": false,
+          "registrations": []
+        }
+      },
+      "oldAfter": {
+        "db": "c309d871f75b142bc98a03246a00cffd21d2e6f67fad64f56f0476fdcf281f4c",
+        "attachments": [
+          "ef1955ae757c8b966c83248350331bd3a30f658ced11f387f8ebf05ab3368629"
+        ],
+        "web": {
+          "local": "synthetic ",
+          "session": null,
+          "oldLocal": "synthetic -old",
+          "fixtureCache": true,
+          "oldCache": true,
+          "registrations": []
+        }
+      },
+      "newBefore": {
+        "db": "ad9b82410d36c499581f2f8cdaa2f482eba2529f43295d221150eb4a581d9d2c",
+        "attachments": [
+          "ef1955ae757c8b966c83248350331bd3a30f658ced11f387f8ebf05ab3368629"
+        ],
+        "web": {
+          "local": "synthetic ",
+          "session": "synthetic session ",
+          "oldLocal": null,
+          "fixtureCache": true,
+          "oldCache": false,
+          "registrations": []
+        }
+      },
+      "newAfter": {
+        "db": "c309d871f75b142bc98a03246a00cffd21d2e6f67fad64f56f0476fdcf281f4c",
+        "attachments": [
+          "ef1955ae757c8b966c83248350331bd3a30f658ced11f387f8ebf05ab3368629"
+        ],
+        "web": {
+          "local": "synthetic ",
+          "session": "synthetic session ",
+          "oldLocal": "synthetic -old",
+          "fixtureCache": true,
+          "oldCache": true,
+          "registrations": []
+        }
+      },
+      "deniedOffLoopbackCount": 10,
+      "servedOldAppSha256": "1870dceb45225e08a11254aa4ca728ccd9a8d3ce0f9a72b7749558aeb54466c4"
+    },
+    {
+      "id": "combined-offline",
+      "splitOrigin": true,
+      "splitProfile": true,
+      "deliveryStoppedAndServedByServiceWorker": true,
+      "status": "PASS",
+      "oldBefore": {
+        "db": "814edf20ffc34022f16f4457e28c61f5078d4813b36276eedde0422ea07a651f",
+        "attachments": [],
+        "web": {
+          "local": null,
+          "session": null,
+          "oldLocal": null,
+          "fixtureCache": false,
+          "oldCache": false,
+          "registrations": [
+            {
+              "scope": "http://127.0.0.1:46669/",
+              "script": "http://127.0.0.1:46669/offline-worker.js"
+            }
+          ]
+        }
+      },
+      "oldAfter": {
+        "db": "6f4f0c368dd5f9f58cf4b0631f987c3b7b5ccedfe611495a7b7855ef71ce9d9d",
+        "attachments": [],
+        "web": {
+          "local": null,
+          "session": null,
+          "oldLocal": "synthetic -old",
+          "fixtureCache": false,
+          "oldCache": true,
+          "registrations": [
+            {
+              "scope": "http://127.0.0.1:46669/",
+              "script": "http://127.0.0.1:46669/offline-worker.js"
+            }
+          ]
+        }
+      },
+      "newBefore": {
+        "db": "98fef4cd401ddc7e9e3a6428c4acb6974e12d374f30917aaa66a17bde585f896",
+        "attachments": [
+          "ef1955ae757c8b966c83248350331bd3a30f658ced11f387f8ebf05ab3368629"
+        ],
+        "web": {
+          "local": "synthetic ",
+          "session": "synthetic session ",
+          "oldLocal": null,
+          "fixtureCache": true,
+          "oldCache": false,
+          "registrations": []
+        }
+      },
+      "newAfter": {
+        "db": "98fef4cd401ddc7e9e3a6428c4acb6974e12d374f30917aaa66a17bde585f896",
+        "attachments": [
+          "ef1955ae757c8b966c83248350331bd3a30f658ced11f387f8ebf05ab3368629"
+        ],
+        "web": {
+          "local": "synthetic ",
+          "session": "synthetic session ",
+          "oldLocal": null,
+          "fixtureCache": true,
+          "oldCache": false,
+          "registrations": []
+        }
+      },
+      "deniedOffLoopbackCount": 15,
+      "servedOldAppSha256": "1870dceb45225e08a11254aa4ca728ccd9a8d3ce0f9a72b7749558aeb54466c4"
+    }
+  ],
+  "browser": "HeadlessChrome/156.0.8078.129",
+  "status": "PASS",
+  "finishedAt": "2026-12-12T22:24:29.091Z"
+}

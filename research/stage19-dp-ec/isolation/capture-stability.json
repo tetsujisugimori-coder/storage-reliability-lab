@@ -1,0 +1,86 @@
+{
+  "format": "SRL19-DR-SNAPSHOT-STABILITY/1",
+  "runId": "e32746b5-c7f7-4111-89b9-dcc8329e434e",
+  "startedAt": "2026-12-12T22:24:57.926Z",
+  "source": {
+    "head": "65442980945491d4a7010e23a508718b751566d3",
+    "tree": "24bedc443506a62506d5df161714c337eaed6c9f",
+    "captureScriptSha256": "496352e5204a3a91666311d8fa77ba2acb7572b6e8710c43d57d7e57f25fc0b4"
+  },
+  "platform": "linux",
+  "node": "v24.24.0",
+  "chromeSandbox": true,
+  "cases": [
+    {
+      "case": "stable-independent-readonly-captures",
+      "status": "PASS",
+      "baseline": {
+        "coverage": "partial",
+        "schemaVersion": 8,
+        "revision": 7,
+        "counts": {
+          "notes": 1,
+          "attachments": 1
+        },
+        "canonicalRecordsSha256": "1b647f46b1e35ce28697d40ec769d7215a070f6a0f02e1c527538ac89243af15",
+        "attachmentSha256": "9f64a747e1b97f131fabb6b447296c9b6f0201e79fb3c5356e6c77e89b6a806a",
+        "draftSha256": "39a7dce4d5604e43dba60b2059212ad63624a0bc959438c3380470f86cd88376",
+        "mirrorSha256": "47914b0d69e0872520caadb1dbf3254a88fc3e801b67c7e78516119232d0ea89",
+        "draftStableInTransactionWindow": true,
+        "mirrorStableInTransactionWindow": true
+      }
+    },
+    {
+      "case": "same-row-counts-hide-revision-change-readonly-pair-consistent-with-different-live-mirror",
+      "status": "PASS",
+      "before": {
+        "coverage": "partial",
+        "schemaVersion": 8,
+        "revision": 7,
+        "counts": {
+          "notes": 1,
+          "attachments": 1
+        },
+        "canonicalRecordsSha256": "1b647f46b1e35ce28697d40ec769d7215a070f6a0f02e1c527538ac89243af15",
+        "attachmentSha256": "9f64a747e1b97f131fabb6b447296c9b6f0201e79fb3c5356e6c77e89b6a806a",
+        "draftSha256": "39a7dce4d5604e43dba60b2059212ad63624a0bc959438c3380470f86cd88376",
+        "mirrorSha256": "47914b0d69e0872520caadb1dbf3254a88fc3e801b67c7e78516119232d0ea89",
+        "draftStableInTransactionWindow": true,
+        "mirrorStableInTransactionWindow": true
+      },
+      "during": {
+        "coverage": "partial",
+        "schemaVersion": 8,
+        "revision": 7,
+        "counts": {
+          "notes": 1,
+          "attachments": 1
+        },
+        "canonicalRecordsSha256": "1b647f46b1e35ce28697d40ec769d7215a070f6a0f02e1c527538ac89243af15",
+        "attachmentSha256": "9f64a747e1b97f131fabb6b447296c9b6f0201e79fb3c5356e6c77e89b6a806a",
+        "draftSha256": "39a7dce4d5604e43dba60b2059212ad63624a0bc959438c3380470f86cd88376",
+        "mirrorSha256": "47914b0d69e0872520caadb1dbf3254a88fc3e801b67c7e78516119232d0ea89",
+        "draftStableInTransactionWindow": false,
+        "mirrorStableInTransactionWindow": false
+      },
+      "after": {
+        "coverage": "partial",
+        "schemaVersion": 8,
+        "revision": 8,
+        "counts": {
+          "notes": 1,
+          "attachments": 1
+        },
+        "canonicalRecordsSha256": "20450acedaaef888f791ff18efa9e47d25cccb516021d6c5c1183cdbfbd2e491",
+        "attachmentSha256": "952b50fd4fe30aee9420f479ff3f4c6268f2865ee65a82e1f8e157abc1455272",
+        "draftSha256": "981135202d8477fa0a04a5de7963bedb956f81af56dea5957e6abf5e000f69b2",
+        "mirrorSha256": "6228e77dd79801d2bbd85bb3aa4397ea326e34a8d6e1ebf9750b925de5ad3e52",
+        "draftStableInTransactionWindow": true,
+        "mirrorStableInTransactionWindow": true
+      }
+    }
+  ],
+  "browser": "156.0.8078.129",
+  "status": "PASS",
+  "finishedAt": "2026-12-12T22:24:58.232Z"
+}

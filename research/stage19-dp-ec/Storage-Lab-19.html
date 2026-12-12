@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>保存技術実験室 第19次 | Memo-Nexus</title>
+<style>
+  :root{color-scheme:light;--ink:#15292d;--muted:#3e575b;--paper:#f3f6f2;--card:#fff;--line:#c7d6d0;--brand:#124b43;--tint:#daebe4;--none:#edf1f2;--pending:#fff0ce;--bad:#fce5e2;--yes:#d8eee1}
+  *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.62 system-ui,-apple-system,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif}h1,h2,h3,p,figure{margin:0}button,input,select{font:inherit}button,select{min-height:46px}button{cursor:pointer}button[aria-disabled="true"]{cursor:default}button:focus-visible,select:focus-visible,.scene:has(input:focus-visible){outline:3px solid #854413;outline-offset:3px}
+  .page{max-width:1152px;margin:auto;padding:0 clamp(16px,4vw,50px)}header{color:#fff;background:#123e39;padding:clamp(28px,6vw,60px) 0;border-bottom:6px solid #8dbaaa}.project{color:#d7ede5;font-size:.9rem;font-weight:700;letter-spacing:.045em}h1{font-size:clamp(1.65rem,5vw,3rem);letter-spacing:.02em;line-height:1.24;margin:.4rem 0 .7rem}header p{max-width:58ch;color:#edf7f2}.scope{margin-top:1rem;padding:.65rem .85rem;border:1px solid #9abfb3;border-radius:8px;display:inline-block;color:#fff;max-width:none;font-size:.875rem}
+  main.page{padding-top:22px;padding-bottom:38px}.card,.picker{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.6vw,24px)}fieldset{border:0;padding:0;margin:0;min-width:0}legend{font-size:1.12rem;font-weight:750;margin-bottom:10px}.choices{display:flex;flex-wrap:wrap;gap:8px}.scene{position:relative;display:flex;align-items:center;min-height:44px;padding:.45rem .72rem;border:1px solid #9bb3ad;border-radius:8px;color:var(--brand);font-weight:700;cursor:pointer}.scene:has(input:checked){background:var(--brand);border-color:var(--brand);color:#fff}.scene input{position:absolute;opacity:0;top:0;left:0;width:100%;height:100%;margin:0;cursor:pointer}
+  .workbench{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;margin-top:16px}.card{min-width:0}.wide{grid-column:1/-1}h2{font-size:1.2rem;line-height:1.4;margin-bottom:.35rem}h3{font-size:1rem;margin-bottom:.35rem}.lead{color:var(--muted);font-size:.92rem}.controls{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.6rem;margin:1rem 0}.option{flex:1 0 min(100%,14rem)}label.option span{display:block;font-size:.875rem;font-weight:700;margin-bottom:.25rem}select{display:block;width:100%;padding:.35rem .55rem;background:#fff;border:1px solid #839c95;border-radius:8px;color:var(--ink)}.actions{display:flex;flex-wrap:wrap;gap:.5rem}button{padding:.35rem .75rem;border-radius:8px;border:1px solid #8ca69e;background:#fff;color:var(--brand);font-weight:750}button.primary{background:var(--brand);color:#fff;border-color:var(--brand)}button[aria-disabled="true"]{background:#edf1ef;color:#4d625b;border-color:#b8c8c2}.readout{border:1px solid #a8c6ba;border-left:5px solid var(--brand);border-radius:8px;background:#f0f8f4;padding:.7rem .85rem}.readout strong{display:block;margin-bottom:.2rem}.chronology{margin:.8rem 0 0;padding-left:1.45rem;color:var(--muted);font-size:.91rem}.chronology [aria-current="step"]{font-weight:780;color:var(--ink)}
+  .map{margin-top:.8rem}.routes{list-style:none;margin:0;padding:0;display:grid;gap:7px}.route{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px;align-items:center;padding:.5rem .55rem;background:#f8faf9;border:1px solid #d5dfda;border-radius:7px;font-size:.84rem;line-height:1.43}.route[data-active="true"]{background:var(--tint);border-color:#8bb1a3;font-weight:680}.route span:nth-child(2){color:var(--brand);font-size:.79rem;text-align:center}.map figcaption{font-size:.83rem;color:var(--muted);margin-top:.7rem}
+  .layers{margin:.75rem 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.layer{padding:.65rem;border:1px solid #d5dfda;border-radius:8px;background:#f8faf9}.layer strong{display:flex;flex-wrap:wrap;gap:.35rem .5rem;align-items:center;font-size:.95rem}.tag{padding:.1rem .48rem;border-radius:12px;font-size:.78rem}.yes{background:var(--yes);color:#124333}.bad{background:var(--bad);color:#74221c}.pending{background:var(--pending);color:#553b05}.none{background:var(--none);color:#334a52}.layer p{font-size:.84rem;color:var(--muted);margin-top:.28rem}.evidence{margin-top:16px;color:var(--muted);font-size:.88rem}.evidence ul{margin:.35rem 0 0;padding-left:1.25rem}.evidence li{margin:.2rem 0}
+  @media(max-width:830px){.workbench{grid-template-columns:minmax(0,1fr)}.layers{grid-template-columns:repeat(2,minmax(0,1fr))}.diagram{order:1}.wide{grid-column:auto}}@media(max-width:420px){.route{grid-template-columns:1fr;gap:.16rem}.route span:nth-child(2){text-align:left}.layer{padding:.45rem}.choices{gap:6px}.scene{padding:.38rem .54rem}}
+</style>
+</head>
+<body>
+<header><div class="page">
+  <p class="project">Storage Reliability Lab / 第19次</p>
+  <h1>保存技術実験室</h1>
+  <p>Memo-Nexusの原稿が、編集から保存、退避、復元へどう移るかを操作して確認できます。</p>
+  <p class="scope"><strong>教材模型</strong>　合成データを画面内で再現します。現在お使いの原稿やブラウザー保存領域にはアクセスしません。</p>
+</div></header>
+<main class="page">
+  <section class="picker" aria-label="比較する条件">
+    <fieldset><legend>比較する条件</legend><div class="choices" id="scenes"></div></fieldset>
+    <noscript><p>操作にはJavaScriptが必要です。固定された説明はページ下部で確認できます。</p></noscript>
+  </section>
+  <div class="workbench">
+    <section class="card" aria-labelledby="experiment-title">
+      <h2 id="experiment-title">操作して辿る</h2><p class="lead" id="scene-lead"></p>
+      <div class="controls">
+        <label class="option" id="option-label"><span id="option-title">条件</span><select id="option"></select></label>
+        <div class="actions"><button type="button" class="primary" id="next">実行する</button><button type="button" id="reset">初期状態</button></div>
+      </div>
+      <div class="readout" role="status" aria-atomic="true"><strong id="state">開始前</strong><p id="result"></p></div>
+      <ol class="chronology" id="timeline" aria-label="操作の経過"></ol>
+    </section>
+    <section class="card diagram" aria-labelledby="routes-title">
+      <h2 id="routes-title">原稿と証拠が通る経路</h2>
+      <figure class="map"><ul class="routes" id="routes"></ul><figcaption>選んだ状態に関わる経路を強調しています。Service WorkerとCache Storageは配信・旧版起動の経路で、本文の保存先は別にあります。</figcaption></figure>
+    </section>
+    <section class="card wide" aria-labelledby="layers-title">
+      <h2 id="layers-title">この段階で確認できる六層</h2>
+      <p class="lead">表示は選んだ教材内の原稿または証拠に適用します。経路の検証だけで六層すべてが成立することはありません。</p>
+      <ul class="layers" id="layers"></ul>
+    </section>
+  </div>
+  <section class="card evidence" aria-labelledby="evidence-title">
+    <h2 id="evidence-title">実機試験で別に確認する項目</h2>
+    <ul>
+      <li>Windowsの実効権限、分離したEdgeプロファイル、新旧ブラウザー保存領域、外部フォルダーの権限は隔離した合成環境で記録します。</li>
+      <li>配信の送信単位と転送結果は実測原票で照合し、EdgeのGUI操作可能時刻と準備完了検知器の判定を別々に記録します。</li>
+      <li>現用原稿の取得・復元・切替は実機での確認と個別承認が必要です。この画面には実機の試験結果を含めていません。</li>
+    </ul>
+  </section>
+</main>
+<script>
+'use strict';
+const routeDefinitions = [
+  ['draft','編集中のメモリー','本文・添付の保存','IndexedDB / 新旧の正本候補'],
+  ['mirror','IndexedDB','補助コピー','Local Storage / 原稿ミラー'],
+  ['cache','Service Worker','オフライン提供','Cache Storage / アプリ資源'],
+  ['disk','IndexedDB / 外部出力','実効アクセス権限（OS）','保存媒体 / 外部フォルダー'],
+  ['ledger','保存後の読戻し','世代・指紋・受領票','独立した最新性台帳'],
+  ['rescue','編集中・後着の原稿','別IDへ確保','救済物 / 復元先'],
+  ['transfer','配信サーバー','応答資源の受信','ブラウザー / JS・GUI']
+];
+const layerDefinitions = [
+  ['bytes','完全性','本文・添付の実バイトを照合する'],
+  ['refs','整合性','原稿と添付の参照関係を照合する'],
+  ['atomic','原子性','本文と添付を一緒に確定する'],
+  ['durable','永続性','終了・再起動後に読み戻す'],
+  ['latest','最新性','独立した世代の記録と照合する'],
+  ['recover','復旧可能性','隔離先へ復元して照合する']
+];
+const labels = {yes:'教材内で確認',bad:'成立せず',pending:'条件待ち',none:'未観測'};
+const scenarioDefinitions = [
+  {id:'isolation',name:'方式A・方式B',lead:'旧版から旧領域への書込みが続く場合、新版の保存領域へ届くかを確認します。',label:'新旧の境界',choices:[['a','方式Aのみ・保存領域を共有'],['profile','方式B・プロファイルのみ分離'],['origin','方式B・オリジンのみ分離'],['b','方式B・両方と外部保存先を分離'],['shared','方式B・両方を分離、外部保存先は共有'],['same','対照・新旧の分離を解除']],initial:'b'},
+  {id:'late',name:'後着書込み',lead:'確認された世代の後に、旧版から更新が到着する場面です。',label:'到着した更新',choices:[['retry','同じ操作IDを再試行'],['attachment','添付だけの差分'],['missing','比較元が欠落']],initial:'retry'},
+  {id:'quota',name:'容量超過',lead:'保存処理の失敗後、タブのメモリーに残る本文と添付で何ができるかを確認します。',label:'故障時の条件',choices:[['open','容量超過・タブを開いたまま'],['closed','容量超過・救済前に強制終了'],['lost','容量超過・救済先の権限も喪失']],initial:'open'},
+  {id:'acl',name:'権限継承',lead:'合成フォルダーで本人・実行主体・照合担当の実効権限を比較します。',label:'子フォルダーの権限',choices:[['inherit','親の読取り権限を継承'],['owner','継承なし・本人のみ'],['review','継承なし・本人と照合担当の期限付き読取り']],initial:'inherit'},
+  {id:'transfer',name:'通信分割',lead:'合成資源を送信した後、全バイト受信、ハッシュ照合、アプリの準備完了を順に確認します。',label:'アプリの応答送信単位',choices:[['whole','一括送信'],...([4,8,16,32,64,128,256].map(size=>[String(size),`${size} KiB`])),['short','32 KiB・途中切断の対照']],initial:'32'},
+  {id:'ui',name:'保存状態UI',lead:'編集中のrevision、確定処理、読戻し、最新性、復元の証拠が揃う時点を見比べます。',label:'保存と証拠の条件',choices:[['ok','外部の世代受領票あり'],['unknown','世代受領票なし'],['reply','確定直後に応答喪失・受領票あり']],initial:'ok'}
+];
+
+const step = (title,detail,routes,effects={}) => ({title,detail,routes,effects});
+const isolation = choice => [
+  step('新旧の保存境界を確認','新版の合成原稿は世代12です。旧版のオフライン起動には合成のアプリ資源を使用します。',['cache','draft']),
+  ...(choice==='a'||choice==='same' ? [
+    step('旧版が共有領域に書込み',choice==='a'?'方式Aの世代検査を行うのは新版です。この対照の旧版は同じIndexedDBへ世代11を書き込みます。':'同じプロファイルとオリジンを使う旧版が共有IndexedDBへ世代11を書き込みます。',['cache','draft','mirror'],{latest:['bad','新版側で観測した世代が12から11に戻った。']})
+  ] : [
+    step('旧版は旧側のIndexedDBに書込み',choice==='profile'?'同じオリジンでも専用プロファイルで通常のブラウザー保存領域が分かれます。':choice==='origin'?'同じプロファイルでも別オリジンで通常のブラウザー保存領域が分かれます。':'プロファイルとオリジンが分かれ、旧版の通常書込みでは新版のブラウザー保存領域に届きません。',['cache','draft','mirror']),
+    choice==='shared'
+      ? step('共用の外部保存先で衝突','両方に書込み権限がある合成フォルダーで旧版が新版の出力を上書きしました。',['disk','rescue'],{latest:['bad','新版の外部出力が世代11に戻った。']})
+      : step('新版のブラウザー保存領域は世代12',choice==='b'?'この模型では独立した外部保存先も維持されました。独立台帳の照合はここでは行いません。':'ブラウザー保存領域の対照です。外部保存先の権限と同期経路は別途検証します。',['draft','disk'],{latest:['pending','旧版書込み後も世代12。独立台帳の照合は未実施。']})
+  ])
+];
+const late = choice => [
+  step('世代12を確認','新版の参照元と旧版の世代12を照合しました。確定操作はまだ実行していません。',['draft','ledger']),
+  step('確認後に旧側が変化',choice==='attachment'?'本文は同じですが添付の実バイトが変わりました。':'旧版由来の世代13が到着しました。',['draft','rescue'],{latest:['pending','確認した対象が変化したため、切替確定を保留。']}),
+  ...(choice==='missing'?[step('比較元が欠落・UNKNOWN','差分を確定できないため、監視点は世代12に保持します。取得できた候補は判定を付けて別に扱います。',['ledger','rescue'],{latest:['pending','比較元が見つからない。'],recover:['pending','差分救済と復元は未確認。']})]:[
+    step('別IDで救済','確定済みの原稿には上書きせず、操作ID op-19 で救済 R-01 を1件だけ記録します。',['rescue','ledger'],{recover:['pending','救済物あり。復元照合は未実施。'],latest:['pending','新版は世代12。切替確定は保留中。']}),
+    step('同じ操作IDを再試行','既存の救済 R-01 を返します。救済件数は1件のままで、確定済み世代も12です。',['rescue','ledger'],{recover:['pending','同じ操作IDの重複を防止。復元照合は未実施。'],latest:['pending','切替確定は保留中。']})
+  ])
+];
+const quota = choice => [
+  step('編集 revision 13・未保存','永続側の前回読戻しは revision 12。新しい本文と追加添付はタブのメモリーにあります。',['draft']),
+  step('保存失敗・容量超過','この模型では revision 13 の保存トランザクションは取り消されました。保存成功とは表示しません。',['draft','disk'],{atomic:['yes','失敗したトランザクションは一部確定しなかった。'],durable:['bad','revision 13 は永続側に保存されていない。']}),
+  ...(choice==='closed'?[step('原稿消失のおそれ','救済ファイルを作る前にタブが終了し、メモリー上の revision 13 と追加添付を取得できません。',['draft','rescue'],{durable:['bad','保存前のメモリーは終了により消えた。'],recover:['bad','この条件では revision 13 の救済元がない。']})]:choice==='lost'?[step('救済ファイル出力失敗','タブのメモリーには revision 13 が残っています。救済先への書込みが拒否されたため、照合済みとは表示しません。',['disk','rescue'],{durable:['bad','保存先にも救済先にも確定できなかった。'],recover:['pending','タブのメモリーが残っている間に別の許可済みの出力先が必要。']})]:[
+    step('救済ファイル出力中','メモリー上の本文と追加添付に加え、参照できる保存済み添付を集めます。',['rescue','disk'],{recover:['pending','出力処理中で照合はまだ。']}),
+    step('救済ファイル照合済み','出力した本文、保存済み添付、追加添付のハッシュと添付参照が一致しました。',['rescue','disk'],{bytes:['yes','救済ファイル内の本文と添付が一致。'],refs:['yes','救済ファイル内で添付参照が揃う。'],recover:['pending','出力を照合済み。隔離先への復元は未実施。']})
+  ])
+];
+const acl = choice => [
+  step('親の権限を確認','この模型では本人に読取り・書込み・削除があり、実行主体には親から継承する読取り許可があります。',['disk']),
+  choice==='inherit'
+    ? step('実行主体の読取りが残る','本人は読取り・書込み・削除、実行主体は読取り、照合担当は権限なし。保管時にも実行主体が読める設定です。',['disk'],{recover:['pending','本人は読取り可能。独立担当は照合できない。']})
+    : choice==='owner'
+      ? step('本人だけがアクセス可能','本人は読取り・書込み・削除、実行主体と照合担当は権限なし。本人専用の保管時を想定した例です。',['disk'],{recover:['pending','独立照合に使える経路は未確認。']})
+      : step('作業時は照合担当が読取り可能','本人は読取り・書込み・削除、照合担当は読取りのみ、実行主体は権限なし。保管時は照合担当の読取りを外す想定です。',['disk','rescue'],{recover:['pending','作業時の照合経路あり。実回収と再照合は未実施。']})
+];
+const transfer = choice => {
+  const total = 175 * 1024;
+  const short = choice === 'short';
+  const chunk = choice === 'whole' ? total : (short ? 32 : Number(choice))*1024;
+  const received = short ? chunk*2 : total;
+  const calls = Math.ceil(received/chunk);
+  return [
+    step('HTTP応答を開始','教材の JavaScript 資源は175 KiBです。回数はアプリ側で計算した送信呼出しの数です。',['transfer']),
+    step(short?'受信未完了':'全バイト受信',`${(received/1024).toLocaleString('ja-JP')} KiB受信。送信呼出し ${calls} 回。HTTP応答の区切りやTCPパケット数はこの数値から推定できません。`,['transfer'],{bytes:[short?'bad':'pending',short?'予定の175 KiBに達していない。':'全バイトを受け取った。ハッシュはまだ照合していない。']}),
+    ...(short?[step('JS・GUIの準備判定は保留','資源の全バイトを確定できず、準備成功の根拠がありません。',['transfer'],{bytes:['bad','不完全な資源。']})]:[
+      step('配信資源をハッシュ照合済み','模型内で配信された資源の照合を表します。現用の原稿や添付のハッシュとは別です。',['transfer'],{bytes:['yes','教材内の配信資源を照合。']}),
+      step('GUIの操作と準備完了検知','実測ではJS開始、アプリ初期化、GUI操作、準備完了検知器の判定を個別に観測します。この画面に実測時刻はありません。',['transfer'],{bytes:['yes','教材内の配信資源を照合。']})
+    ])
+  ];
+};
+const verifiedSave = {
+  bytes:['yes','読戻した本文・添付の実バイトが一致。'],refs:['yes','読戻し時に本文と添付の参照が一致。'],
+  atomic:['yes','同じトランザクションの本文・添付が揃った。'],durable:['yes','模型内で通常終了・再起動後に読戻し。']
+};
+const saving = choice => [
+  step('編集 revision 13・未保存','永続側から確認済みの revision は12です。',['draft']),
+  step('保存処理中','同じ取引で本文と添付を確定します。',['draft','disk'],{atomic:['pending','処理の成否がまだ観測されていない。']}),
+  step(choice==='reply'?'応答喪失・成否未確認':'保存処理完了',choice==='reply'?'処理後の応答が届かなかったため、保存先を操作IDで照合します。':'保存処理の応答を受け取りました。保存先からの読戻しはまだです。',['disk'],{durable:['pending','終了・再起動後の読戻しを待つ。']}),
+  step('保存先からの読戻し確認済み','再起動後に revision 13 の本文・添付と参照を確認しました。',['disk','ledger'],{...verifiedSave,latest:['pending','独立台帳の確認を待つ。']}),
+  step(choice==='unknown'?'最新性不明':'世代受領票照合済み',choice==='unknown'?'保存先で revision 13 を読めます。独立した受領票がなく、受領済みの最新世代かどうかは不明です。':'独立した台帳が保持していた世代と原稿集合の指紋が一致しました。',['ledger'],{...verifiedSave,latest:choice==='unknown'?['pending','独立した世代の記録を取得できていない。']:['yes','独立して保持された世代・指紋と照合。']}),
+  step('復元確認済み','隔離先に復元して本文・添付・参照を照合しました。',['rescue','disk'],{...verifiedSave,latest:choice==='unknown'?['pending','最新性の根拠は引き続き未確認。']:['yes','受領票の世代と指紋を照合済み。'],recover:['yes','隔離先への復元で本文・添付・参照が一致。']})
+];
+const scenarios = {isolation,late,quota,acl,transfer,ui:saving};
+const byId = id => document.getElementById(id);
+let scene = scenarioDefinitions[0];
+let current = 0;
+let steps = [];
+
+function addText(parent, tag, value, className) {
+  const element = document.createElement(tag);
+  element.textContent = value;
+  if (className) element.className = className;
+  parent.append(element);
+  return element;
+}
+function chooseScenario(nextScene) {
+  scene = nextScene;
+  byId('scene-lead').textContent = scene.lead;
+  byId('option-title').textContent = scene.label;
+  byId('option').replaceChildren();
+  for (const [value,label] of scene.choices) {
+    const option = addText(byId('option'),'option',label);
+    option.value = value;
+  }
+  byId('option').value = scene.initial;
+  runFromStart();
+}
+function runFromStart() {
+  current = 0;
+  steps = scenarios[scene.id](byId('option').value);
+  display();
+}
+function display() {
+  const stage = steps[current];
+  byId('state').textContent = stage.title;
+  byId('result').textContent = stage.detail;
+  const next = byId('next');
+  next.textContent = current+1 < steps.length ? '次の状態へ' : 'この条件の最後';
+  next.setAttribute('aria-disabled', String(current+1 === steps.length));
+  byId('timeline').replaceChildren();
+  for (const [index, entry] of steps.slice(0,current+1).entries()) {
+    const item = addText(byId('timeline'),'li',entry.title);
+    if (index===current) item.setAttribute('aria-current','step');
+  }
+  for (const route of byId('routes').children) route.dataset.active = String(stage.routes.includes(route.dataset.route));
+  const observed = Object.assign({}, ...steps.slice(0, current + 1).map(entry => entry.effects));
+  byId('layers').replaceChildren();
+  for (const [id,label,description] of layerDefinitions) {
+    const [status,reason] = observed[id] || ['none',description];
+    const item = addText(byId('layers'),'li','','layer');
+    const heading = addText(item,'strong',label);
+    addText(heading,'span',labels[status],`tag ${status}`);
+    addText(item,'p',reason);
+  }
+}
+for (const definition of scenarioDefinitions) {
+  const label = addText(byId('scenes'),'label',definition.name,'scene');
+  const radio = document.createElement('input');
+  radio.type = 'radio';
+  radio.name = 'scenario';
+  radio.value = definition.id;
+  radio.checked = definition === scene;
+  radio.addEventListener('change', () => chooseScenario(definition));
+  label.prepend(radio);
+}
+for (const [id,from,verb,to] of routeDefinitions) {
+  const route = addText(byId('routes'),'li','','route');
+  route.dataset.route = id;
+  for (const label of [from,verb,to]) addText(route,'span',label);
+}
+byId('option').addEventListener('change',runFromStart);
+byId('next').addEventListener('click',() => {
+  if(current+1 < steps.length) {
+    current++;
+    display();
+  }
+});
+byId('reset').addEventListener('click',runFromStart);
+chooseScenario(scene);
+</script>
+</body>
+</html>
