@@ -1,0 +1,51 @@
+﻿{
+  "specification": "SRL15-BS/1",
+  "runId": "CL-BI-BX-20261212-A",
+  "timestamp": "2026-12-12T11:49:43.541Z",
+  "node": "v24.20.0",
+  "crypto": "Ed25519",
+  "witness": "synthetic in-process observation",
+  "independentLatestness": "UNKNOWN",
+  "results": [
+    {
+      "name": "signature does not attest current revision",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN"
+    },
+    {
+      "name": "fresh witness sees replayed valid signature",
+      "expected": "HOLD",
+      "actual": "HOLD"
+    },
+    {
+      "name": "matching witness",
+      "expected": "MATCHED_OBSERVED_GENERATION",
+      "actual": "MATCHED_OBSERVED_GENERATION"
+    },
+    {
+      "name": "all observation sources roll back together",
+      "expected": "MATCHED_OBSERVED_GENERATION",
+      "actual": "MATCHED_OBSERVED_GENERATION"
+    },
+    {
+      "name": "same generation fork",
+      "expected": "HOLD",
+      "actual": "HOLD"
+    },
+    {
+      "name": "higher signed generation with unrelated parent",
+      "expected": "ABOVE_OBSERVED_FLOOR_UNVERIFIED",
+      "actual": "ABOVE_OBSERVED_FLOOR_UNVERIFIED"
+    },
+    {
+      "name": "forged bytes",
+      "expected": "INVALID_BYTES",
+      "actual": "INVALID_BYTES"
+    },
+    {
+      "name": "forged signature",
+      "expected": "INVALID_SIGNATURE",
+      "actual": "INVALID_SIGNATURE"
+    }
+  ]
+}
