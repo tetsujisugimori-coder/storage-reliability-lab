@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>旧版と正本 | 保存技術実験室</title>
+<style>
+:root{color-scheme:light;color:#133a34;background:#f4efe3;font:1rem/1.65 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0}main{max-width:58rem;margin:auto;padding:clamp(1rem,4vw,3rem)}
+header{border-top:.55rem solid #245c50;padding-top:1rem;margin-bottom:1.4rem}
+h1,h2{font-family:Georgia,"Yu Mincho",serif;line-height:1.2}
+h1{font-size:clamp(2.7rem,8vw,5rem);margin:.2em 0}h2{margin:.2em 0 .5em}
+section{padding:1.1rem;margin:1rem 0;border:1px solid #a5b8ae;background:#fffcf4}
+p{margin:.5em 0 1em}fieldset{border:0;padding:0}label{display:block}
+.state{background:#e7efe8;padding:.7rem 1rem;margin:.9rem 0}
+button{font:inherit;font-weight:650;background:#245c50;color:#fff;border:1px solid #245c50;border-radius:.25em;padding:.45em .7em;margin:.2em;cursor:pointer}
+button+button{color:#245c50;background:#fff}button:focus-visible,input:focus-visible{outline:3px solid #a7422b;outline-offset:3px}
+output{display:block;color:#8f341f;font-weight:650;min-height:2em;margin-top:.5em}summary{cursor:pointer;font-weight:650}
+</style>
+<main>
+<header><p>Storage Reliability Lab 第15次 · SRL15-BV/1</p><h1>旧版と正本</h1>
+<p>本文の巻き戻り、別領域への移行、署名と最新性を操作する概念模型です。操作内容はメモリーに保持されます。</p></header>
+<section>
+<h2>旧版から草稿を保存</h2>
+<fieldset><legend>保存領域</legend>
+<label><input type="radio" name="mode" value="shared" checked>同一オリジン・同じDB名</label>
+<label><input type="radio" name="mode" value="name">同一オリジン・異なるDB名</label>
+<label><input type="radio" name="mode" value="origin">別オリジン</label></fieldset>
+<p class="state">正本 <strong id="body"></strong> ・世代 <strong id="gen"></strong><br>旧版の本文 草稿 ・編集開始世代 2</p>
+<button id="old">通常の旧版で保存</button><button id="known">DB名を知る旧版で保存</button>
+<button id="race">基点世代2の競合保存</button><button id="restore">所有者が過去版を選択して復元</button>
+<button id="reset">初期状態</button><output id="result" aria-live="polite"></output>
+</section>
+<section><h2>コピーから切替候補を作る</h2>
+<button id="copy">別領域へコピー</button><button id="check">移行元と照合</button><button id="approve">照合票を確認</button>
+<output id="move" aria-live="polite"></output></section>
+<section><h2>署名と世代台帳</h2>
+<button id="sign">有効な署名付き世代2を提示</button><button id="witness">台帳の世代3と照合</button><button id="replay">台帳も世代2へ戻す</button>
+<output id="auth" aria-live="polite"></output></section>
+<section><h2>IndexedDBから記憶媒体まで</h2>
+<details><summary>経路と観測点</summary><ol>
+<li>編集画面から IndexedDB へ保存。基点世代と現在世代を照合。</li>
+<li>別の読取り接続でトランザクション後の本文・添付を比較。</li>
+<li>専用プロファイルでブラウザーを再起動し、確定済みデータを確認。</li>
+<li>SQLite の COMMIT 前後を専用プロセスで観測。製品の IndexedDB と別の試験。</li>
+<li>OSのファイルキャッシュ、コントローラー、SSDの内部状態は模型。</li>
+</ol></details>
+<details><summary>保存の6層保証</summary><ul>
+<li>完全性 — 本文・添付のハッシュ。</li><li>整合性 — 原稿、階層、添付、削除履歴の参照。</li>
+<li>原子性 — 確定または中止の境界。</li><li>永続性 — 再起動後に読戻し。</li>
+<li>最新性 — 巻き戻らない世代下限。</li><li>復旧可能性 — 原本を保全し別領域で復元。</li>
+</ul></details>
+<p>実ブラウザーと実SQLiteは同梱試験票・キットを参照してください。</p></section>
+</main>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const put = (id, text) => { el(id).textContent = text; };
+let body, generation, staged, verified;
+function render() { put("body", body); put("gen", generation); }
+function reset() {
+  body = "校了稿"; generation = 3; staged = null; verified = false;
+  ["result", "move", "auth"].forEach(id => put(id, ""));
+  render();
+}
+function oldSave(knowsName) {
+  const mode = document.querySelector("input[name=mode]:checked").value;
+  if (mode === "origin" || (mode === "name" && !knowsName)) {
+    put("result", "旧版の保存は自身の領域で成功。正本は同じです。"); return;
+  }
+  body = "草稿"; generation += 1; render();
+  put("result", "古い本文で置換。本文が戻っても世代番号は増加します。");
+}
+el("old").onclick = () => oldSave(false);
+el("known").onclick = () => oldSave(true);
+el("race").onclick = () => put("result", "基点2と現在" + generation + "が不一致。競合候補を保持し、正本への保存を停止。");
+el("restore").onclick = () => {
+  body = "草稿（選択して復元）"; generation += 1; render();
+  put("result", "新しい復元世代を履歴に追加しました。");
+};
+el("reset").onclick = reset;
+el("copy").onclick = () => {
+  staged = { body, generation }; verified = false;
+  put("move", "世代" + generation + "を別領域にコピーしました。");
+};
+const matches = () => staged && staged.body === body && staged.generation === generation;
+el("check").onclick = () => {
+  verified = Boolean(matches());
+  put("move", verified ? "照合一致。照合票を確認できます。" : "照合不一致。コピーを取り直してください。");
+};
+el("approve").onclick = () => put("move", verified && matches() ? "切替候補を作成しました。" : "切替保留。再照合が必要です。");
+el("sign").onclick = () => put("auth", "署名は有効。現在世代の下限が得られず、最新性 UNKNOWN。");
+el("witness").onclick = () => put("auth", "世代3を観測。提示された世代2を HOLD。");
+el("replay").onclick = () => put("auth", "世代2同士で一致。双方が戻る故障は検出できません。");
+reset();
+</script>
+</html>

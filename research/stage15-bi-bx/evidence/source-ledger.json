@@ -1,0 +1,310 @@
+{
+  "scope": "SRL15-BI-BX local original evidence digests",
+  "records": [
+    {
+      "runId": "compare-Xn5UHN",
+      "bytes": 91051,
+      "sha256": "a9c5b7ac96fe38b18d3d771576b7e6dcad7c0e94d5eb597d586ed740844e6d9a",
+      "spec": "SRL15-MR11-BROWSER-1.0",
+      "startedAt": "2026-12-12T11:56:15.831Z",
+      "endedAt": "2026-12-12T11:58:21.798Z",
+      "channel": "edge",
+      "cases": [
+        {
+          "id": "BL-01/02/03/05 before: legacy edit on shared storage",
+          "status": "PASS"
+        },
+        {
+          "id": "BO-01 after: same legacy edit on separate origin in same profile",
+          "status": "PASS"
+        },
+        {
+          "id": "BN-A same origin and alternate database names",
+          "status": "PASS"
+        },
+        {
+          "id": "BK-01 historical AW conditions with a newly generated fixture",
+          "status": "PASS"
+        },
+        {
+          "id": "BL-06 before: rollback via historical ZIP with clock skew",
+          "status": "PASS"
+        },
+        {
+          "id": "BP-01 after: rollback via historical ZIP with clock skew",
+          "status": "PASS"
+        },
+        {
+          "id": "BL-04/13 stale two-tab edit",
+          "status": "PASS"
+        },
+        {
+          "id": "BL-07 mirror restore on restart",
+          "status": "PASS"
+        },
+        {
+          "id": "BL-10 / BO-02 separate cached old shell",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "runId": "compare-620ruH",
+      "bytes": 11516,
+      "sha256": "67815b5c07db5d0cc1d9294b5d124e24092adb33b80d30ed782b724b2b8d8e69",
+      "spec": "SRL15-MR11-BROWSER-1.0",
+      "startedAt": "2026-12-12T11:58:48.031Z",
+      "endedAt": "2026-12-12T11:59:03.849Z",
+      "channel": "edge",
+      "cases": [
+        {
+          "id": "BL-11/12 isolated crash and process restart",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "runId": "compare-QXEJmW",
+      "bytes": 18889,
+      "sha256": "f36197b6273af15434beb9d3a1025c4e10c56a20c1d69ee562c7319864b55aec",
+      "spec": "SRL15-MR11-BROWSER-1.0",
+      "startedAt": "2026-12-12T11:39:15.696Z",
+      "endedAt": "2026-12-12T11:39:37.997Z",
+      "channel": "chromium",
+      "cases": [
+        {
+          "id": "BL-01/02/03/05 before: legacy edit on shared storage",
+          "status": "PASS"
+        },
+        {
+          "id": "BO-01 after: same legacy edit on separate origin in same profile",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "runId": "compare-mas48a",
+      "bytes": 44283,
+      "sha256": "bc77bf50968dd20d73c57d3df50cb88fc4b06c09eb5e4127b1555d7a909828a5",
+      "spec": "SRL15-MR11-BROWSER-1.0",
+      "startedAt": "2026-12-12T11:49:23.236Z",
+      "endedAt": "2026-12-12T11:51:48.128Z",
+      "channel": "chromium",
+      "cases": [
+        {
+          "id": "BL-01/02/03/05 before: legacy edit on shared storage",
+          "status": "FAIL"
+        },
+        {
+          "id": "BO-01 after: same legacy edit on separate origin in same profile",
+          "status": "PASS"
+        },
+        {
+          "id": "BN-A same origin and alternate database names",
+          "status": "PASS"
+        },
+        {
+          "id": "BK-01 historical AW conditions with a newly generated fixture",
+          "status": "FAIL"
+        },
+        {
+          "id": "BL-06 before: rollback via historical ZIP with clock skew",
+          "status": "FAIL"
+        },
+        {
+          "id": "BP-01 after: rollback via historical ZIP with clock skew",
+          "status": "FAIL"
+        },
+        {
+          "id": "BL-04/13 stale two-tab edit",
+          "status": "FAIL"
+        },
+        {
+          "id": "BL-07 mirror restore on restart",
+          "status": "PASS"
+        },
+        {
+          "id": "BL-10 / BO-02 separate cached old shell",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "runId": "compare-tnrQey",
+      "bytes": 50693,
+      "sha256": "1d78ba579cb8df87306ed26cce2d91ed845ee4845514b93e8628d631beef63c3",
+      "spec": "SRL15-MR11-BROWSER-1.0",
+      "startedAt": "2026-12-12T11:45:13.559Z",
+      "channel": "chromium",
+      "cases": [
+        {
+          "id": "BL-01/02/03/05 before: legacy edit on shared storage",
+          "status": "PASS"
+        },
+        {
+          "id": "BO-01 after: same legacy edit on separate origin in same profile",
+          "status": "PASS"
+        },
+        {
+          "id": "BK-01 historical AW conditions with a newly generated fixture",
+          "status": "PASS"
+        },
+        {
+          "id": "BL-06 before: rollback via historical ZIP with clock skew",
+          "status": "PASS"
+        },
+        {
+          "id": "BP-01 after: rollback via historical ZIP with clock skew",
+          "status": "PASS"
+        },
+        {
+          "id": "BL-04/13 stale two-tab edit",
+          "status": "PASS"
+        },
+        {
+          "id": "BL-07 mirror restore on restart",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "runId": "migration-hhjo2w",
+      "bytes": 1686,
+      "sha256": "708ab1c21f62e25186d5d92685ac6e58f47c4c578ec90cd01d3f84d349577525",
+      "specification": "SRL15-BR/1",
+      "started": "2026-12-12T11:42:16.328Z",
+      "finished": "2026-12-12T11:42:23.255Z",
+      "status": "PASS",
+      "cases": [
+        "product snapshot lock blocks a concurrent compatible editor",
+        "corrupt bytes and wrong transfer ticket rejected",
+        "staged transfer left no active generation",
+        "retry after staging interruption",
+        "duplicate transfer rejected",
+        "independent full note and attachment readback",
+        "source unchanged",
+        "destination editor bank absent"
+      ]
+    },
+    {
+      "runId": "rescue-zuFh2f",
+      "bytes": 602,
+      "sha256": "fe1f50da1e80c2c5849c2b2d563eb2862641d0239f483dec3f9fbd7c3925371b",
+      "specification": "SRL15-BQ-BV/1",
+      "started": "2026-12-12T11:44:33.242Z",
+      "finished": "2026-12-12T11:44:35.882Z",
+      "status": "PASS",
+      "cases": [
+        "restarted and extracted #477 title/body/GIF/tombstone/revision",
+        "separate selective export",
+        "injected IDB permission refusal keeps original unchanged",
+        "standalone model 390px interaction and rendering smoke"
+      ]
+    },
+    {
+      "runId": "compare-d2Qut1",
+      "bytes": 14326,
+      "sha256": "7179c3b0f28d7422dfdf1e49889d4540447e70116408b6a22a1e33803ffa6805",
+      "spec": "SRL15-MR11-BROWSER-1.0",
+      "startedAt": "2026-12-12T11:52:24.262Z",
+      "endedAt": "2026-12-12T11:53:15.037Z",
+      "channel": "chromium",
+      "cases": [
+        {
+          "id": "BL-01/02/03/05 before: legacy edit on shared storage",
+          "status": "FAIL"
+        },
+        {
+          "id": "BO-01 after: same legacy edit on separate origin in same profile",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "runId": "bw-baseline-dxSQYc",
+      "bytes": 6305,
+      "sha256": "1b0669b259159465ab0d5b14b2336f363ed64af596788f5917a0ba1ec9911e9d",
+      "spec": "SRL15-BW-BASELINE/1",
+      "started": "2026-12-12T11:56:56.593Z",
+      "finished": "2026-12-12T11:57:05.442Z",
+      "status": "PASS"
+    },
+    {
+      "runId": "migration-ctf5lB",
+      "bytes": 1686,
+      "sha256": "5f625a55bc72b1da48e8c9f27bee202fce51d55da46bbd31178ed458ff503f2e",
+      "specification": "SRL15-BR/1",
+      "started": "2026-12-12T11:45:28.601Z",
+      "finished": "2026-12-12T11:45:31.037Z",
+      "status": "PASS",
+      "cases": [
+        "product snapshot lock blocks a concurrent compatible editor",
+        "corrupt bytes and wrong transfer ticket rejected",
+        "staged transfer left no active generation",
+        "retry after staging interruption",
+        "duplicate transfer rejected",
+        "independent full note and attachment readback",
+        "source unchanged",
+        "destination editor bank absent"
+      ]
+    },
+    {
+      "runId": "rescue-Zeb1RF",
+      "bytes": 602,
+      "sha256": "cc9b0dc6691a01339bbedcf0ca67a4e351647a34d2e189a2f84fea16c3b364b0",
+      "specification": "SRL15-BQ-BV/1",
+      "started": "2026-12-12T11:48:57.813Z",
+      "finished": "2026-12-12T11:48:59.909Z",
+      "status": "PASS",
+      "cases": [
+        "restarted and extracted #477 title/body/GIF/tombstone/revision",
+        "separate selective export",
+        "injected IDB permission refusal keeps original unchanged",
+        "standalone model 390px interaction and rendering smoke"
+      ]
+    },
+    {
+      "runId": "candidate-focused",
+      "bytes": 21274,
+      "sha256": "14915e601e85e213e89674bf63adb40706c810c5c2a7f876464810c5de81115f"
+    },
+    {
+      "runId": "candidate-node-broad-first",
+      "bytes": 325036,
+      "sha256": "f78d52779c9779d30cbb10e4071caed87f412d885539664dec8c64d94d44e246"
+    },
+    {
+      "runId": "launcher-2cce592",
+      "bytes": 667,
+      "sha256": "9f13cfdd3d991044303e646e28bb45d57651e813bb2634c7754db4ebdf2aa6ba",
+      "spec": "SRL15-BN-LAUNCHER-1",
+      "started": "2026-12-12T20:53:59.335005+09:00"
+    },
+    {
+      "runId": "mirror-review-PheXSx",
+      "bytes": 5762,
+      "sha256": "ad78b4cbc25f2c6a1939814e2c6a83a0a523f51c0bf93d3b93ca25fbd35a480c",
+      "spec": "SRL15-BP-MIRROR-OWNER-1",
+      "startedAt": "2026-12-12T11:52:26.648Z",
+      "endedAt": "2026-12-12T11:53:04.192Z"
+    },
+    {
+      "runId": "mirror-review-readback",
+      "bytes": 3805,
+      "sha256": "c5884fdd3b6c9a8228faa1dd200a08f96077d26ff710106dd45646957d915e89",
+      "spec": "SRL15-BP-MIRROR-OWNER-READBACK-1",
+      "startedAt": "2026-12-12T11:55:22.022Z",
+      "endedAt": "2026-12-12T11:55:23.939Z"
+    },
+    {
+      "runId": "compare-vD8lJj",
+      "bytes": 11005,
+      "sha256": "52dfd287d93be212dd8ce599fc8e58a39ddb4d07e3a8c791fd2353a660b04a6b"
+    },
+    {
+      "runId": "migration-fbRzOQ",
+      "bytes": 1277,
+      "sha256": "7d40d5ee68f1aad96e4c182f7fab24191865a85c3314155f7b66dc79cfafb4a0"
+    }
+  ]
+}

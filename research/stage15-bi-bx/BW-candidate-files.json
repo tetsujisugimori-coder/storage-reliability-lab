@@ -1,0 +1,73 @@
+{
+    "head":  "2cce592fc99a67d04a6d93132959a6e44014db99",
+    "tree":  "f71f70733c5e1503a0ca46324147dacc16a8a1da",
+    "checkedAt":  "2026-12-12T20:47:06.9812501+09:00",
+    "allChangedFilesMatchGitAndAuthorsCopy":  true,
+    "files":  [
+                  {
+                      "path":  "app.js",
+                      "gitBlob":  "f6facded9501ebcde12171a7001dedcf14ae92ae",
+                      "sha256":  "7a282f0bf987cf1dff5f02b643855f71f8a478e08957c1dbc8d5fe743d3787f3"
+                  },
+                  {
+                      "path":  "daily-trial-context.js",
+                      "gitBlob":  "e98900b140d483d2c63c5b21a3667f41e0191176",
+                      "sha256":  "02069dcb69e8a8ab200e72bc284dcfe0fecbd73d82fe8802758fa24c8c159d92"
+                  },
+                  {
+                      "path":  "index.html",
+                      "gitBlob":  "3b7a499f630ea858ffd703ae2e121cd30594aea6",
+                      "sha256":  "3f68d814c1c131cab223491e90f0257d7a6c05d2c3782c88dc855b80646e7746"
+                  },
+                  {
+                      "path":  "memo-list-utils.test.js",
+                      "gitBlob":  "4e8e5e31d2686c4cedaa8e0a73f0f507b99f456a",
+                      "sha256":  "4f8c212d4d4c715c3ad0e4af6e06c2c61f83ed2954d22900515c9563a8de3c8a"
+                  },
+                  {
+                      "path":  "note-conflict-app-regressions.test.js",
+                      "gitBlob":  "62fdffc7809a01b88c3805b454c8719ab752cce8",
+                      "sha256":  "cffa76a50191f524448052bbb49dd4ef43d02ffc15c92fe91c651795dff6b8d8"
+                  },
+                  {
+                      "path":  "note-conflict-store.js",
+                      "gitBlob":  "3e44e5bf144469fd790bc566c05fb7b5c524170c",
+                      "sha256":  "891b87ac7f86c81515871f674868a8fd05ad6a8e415a30fdc9f4d819de5189a1"
+                  },
+                  {
+                      "path":  "note-conflict-store.test.js",
+                      "gitBlob":  "f60f307467b5d15caf88ddad1750f2b8ed995b00",
+                      "sha256":  "42d45fea11f89ca2418516093de9427ee43d842c63f9dc8a4b0e04f2d7bb7629"
+                  },
+                  {
+                      "path":  "note-deletion-preservation.test.js",
+                      "gitBlob":  "d9e3d38edb5543d578a61e7dd78ca1e8f65e2479",
+                      "sha256":  "f08fc9c3fdab006bf2a8dfa91d8877031ea9ce5926b017951a477e7155eb566d"
+                  },
+                  {
+                      "path":  "note-save-app-integration.test.js",
+                      "gitBlob":  "3b83c3c9496b1863a610c6132f215b73a841ff26",
+                      "sha256":  "15977fed93cfc444873e25e24b8a81b4d2881609cc40672b075086fa8f7b016d"
+                  },
+                  {
+                      "path":  "offline-shell-manifest.js",
+                      "gitBlob":  "b5cb663305a303253979a6b1ebcce77e47f1f2c3",
+                      "sha256":  "4effbe8350e4eb3e9c9e03a477d76eb93705cd8f9f214246d0ec273c4180d445"
+                  },
+                  {
+                      "path":  "restore-history.e2e.cjs",
+                      "gitBlob":  "148d70ffa5c11fd67fbe2557ad0d7273c4d4d711",
+                      "sha256":  "d9dd2e91d0b32702735f837660745fd9f2660ac07f049000fb86b9975c1b9db1"
+                  },
+                  {
+                      "path":  "tools/windows-daily-trial/launch-trial.py",
+                      "gitBlob":  "0a0954708737b2ca9d2c21c299544777f21c0fcc",
+                      "sha256":  "51336774b6ab6d82f8ccfc11015a359c2b0966e134522139e6c58b7754504e08"
+                  },
+                  {
+                      "path":  "version.test.js",
+                      "gitBlob":  "318f2bc90c3501786d5359f4f67ad8e03a78624f",
+                      "sha256":  "89b4907926370dc4738384f7224844242dddd970546036d470c16d849672018b"
+                  }
+              ]
+}

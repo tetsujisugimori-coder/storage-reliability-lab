@@ -1,0 +1,43 @@
+﻿{
+  "specification": "SRL15-BT-SQLite/1",
+  "runId": "CL-BI-BX-20261212-A",
+  "timestamp": "2026-12-12T11:38:08.724628+00:00",
+  "os": "Windows-11-10.0.26300-SP0",
+  "sqlite": "3.50.4",
+  "python": "3.14.7",
+  "data": "synthetic",
+  "results": [
+    {
+      "case": "before-COMMIT",
+      "child_exit": 1,
+      "before": {
+        "generation": 1,
+        "body": "srl15-old",
+        "asset_sha256": "a12871fee210fb8619291eaea194581cbd2531e4b23759d225f6806923f63222",
+        "quick_check": "ok"
+      },
+      "after": {
+        "generation": 1,
+        "body": "srl15-old",
+        "asset_sha256": "a12871fee210fb8619291eaea194581cbd2531e4b23759d225f6806923f63222",
+        "quick_check": "ok"
+      }
+    },
+    {
+      "case": "after-COMMIT",
+      "child_exit": 1,
+      "before": {
+        "generation": 1,
+        "body": "srl15-old",
+        "asset_sha256": "a12871fee210fb8619291eaea194581cbd2531e4b23759d225f6806923f63222",
+        "quick_check": "ok"
+      },
+      "after": {
+        "generation": 2,
+        "body": "srl15-new",
+        "asset_sha256": "0ce3940bebf2b22a5d2108ecf0c368a0541c7e3c45703f8540921b4eafc82947",
+        "quick_check": "ok"
+      }
+    }
+  ]
+}
