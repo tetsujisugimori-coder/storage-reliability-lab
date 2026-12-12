@@ -1,0 +1,316 @@
+{
+  "tested_at": "2026-12-12T22:24:18.297790+00:00",
+  "executor": "Work Cloud Linux",
+  "browser": "Chromium Headless Shell 156.0.8078.129",
+  "playwright": "1.62.0",
+  "sha256": "06fc108b851344d7c62dff76cca335f4995dd53c7222d7a8e9dc0a761e63b4f0",
+  "verdict": "PASS",
+  "combinations": 27,
+  "state_checks": 96,
+  "layouts": [
+    {
+      "width_css_px": 320,
+      "height_css_px": 700,
+      "text_scale_percent": 100,
+      "available": 320,
+      "width": 320,
+      "minTarget": 44
+    },
+    {
+      "width_css_px": 390,
+      "height_css_px": 844,
+      "text_scale_percent": 100,
+      "available": 390,
+      "width": 390,
+      "minTarget": 44
+    },
+    {
+      "width_css_px": 390,
+      "height_css_px": 844,
+      "text_scale_percent": 125,
+      "available": 390,
+      "width": 390,
+      "minTarget": 44
+    },
+    {
+      "width_css_px": 844,
+      "height_css_px": 390,
+      "text_scale_percent": 100,
+      "available": 844,
+      "width": 844,
+      "minTarget": 44
+    },
+    {
+      "width_css_px": 1280,
+      "height_css_px": 900,
+      "text_scale_percent": 100,
+      "available": 1280,
+      "width": 1280,
+      "minTarget": 44
+    }
+  ],
+  "keyboard": "PASS",
+  "external_requests": [],
+  "page_errors": [],
+  "limits": "Mobile viewport emulation. Safari, physical iPhone and screen reader are untested.",
+  "cases": [
+    {
+      "scenario": "isolation",
+      "option": "a",
+      "states": [
+        "新旧の保存境界を確認",
+        "旧版が共有領域に書込み"
+      ]
+    },
+    {
+      "scenario": "isolation",
+      "option": "profile",
+      "states": [
+        "新旧の保存境界を確認",
+        "旧版は旧側のIndexedDBに書込み",
+        "新版のブラウザー保存領域は世代12"
+      ]
+    },
+    {
+      "scenario": "isolation",
+      "option": "origin",
+      "states": [
+        "新旧の保存境界を確認",
+        "旧版は旧側のIndexedDBに書込み",
+        "新版のブラウザー保存領域は世代12"
+      ]
+    },
+    {
+      "scenario": "isolation",
+      "option": "b",
+      "states": [
+        "新旧の保存境界を確認",
+        "旧版は旧側のIndexedDBに書込み",
+        "新版のブラウザー保存領域は世代12"
+      ]
+    },
+    {
+      "scenario": "isolation",
+      "option": "shared",
+      "states": [
+        "新旧の保存境界を確認",
+        "旧版は旧側のIndexedDBに書込み",
+        "共用の外部保存先で衝突"
+      ]
+    },
+    {
+      "scenario": "isolation",
+      "option": "same",
+      "states": [
+        "新旧の保存境界を確認",
+        "旧版が共有領域に書込み"
+      ]
+    },
+    {
+      "scenario": "late",
+      "option": "retry",
+      "states": [
+        "世代12を確認",
+        "確認後に旧側が変化",
+        "別IDで救済",
+        "同じ操作IDを再試行"
+      ]
+    },
+    {
+      "scenario": "late",
+      "option": "attachment",
+      "states": [
+        "世代12を確認",
+        "確認後に旧側が変化",
+        "別IDで救済",
+        "同じ操作IDを再試行"
+      ]
+    },
+    {
+      "scenario": "late",
+      "option": "missing",
+      "states": [
+        "世代12を確認",
+        "確認後に旧側が変化",
+        "比較元が欠落・UNKNOWN"
+      ]
+    },
+    {
+      "scenario": "quota",
+      "option": "open",
+      "states": [
+        "編集 revision 13・未保存",
+        "保存失敗・容量超過",
+        "救済ファイル出力中",
+        "救済ファイル照合済み"
+      ]
+    },
+    {
+      "scenario": "quota",
+      "option": "closed",
+      "states": [
+        "編集 revision 13・未保存",
+        "保存失敗・容量超過",
+        "原稿消失のおそれ"
+      ]
+    },
+    {
+      "scenario": "quota",
+      "option": "lost",
+      "states": [
+        "編集 revision 13・未保存",
+        "保存失敗・容量超過",
+        "救済ファイル出力失敗"
+      ]
+    },
+    {
+      "scenario": "acl",
+      "option": "inherit",
+      "states": [
+        "親の権限を確認",
+        "実行主体の読取りが残る"
+      ]
+    },
+    {
+      "scenario": "acl",
+      "option": "owner",
+      "states": [
+        "親の権限を確認",
+        "本人だけがアクセス可能"
+      ]
+    },
+    {
+      "scenario": "acl",
+      "option": "review",
+      "states": [
+        "親の権限を確認",
+        "作業時は照合担当が読取り可能"
+      ]
+    },
+    {
+      "scenario": "transfer",
+      "option": "whole",
+      "states": [
+        "HTTP応答を開始",
+        "全バイト受信",
+        "配信資源をハッシュ照合済み",
+        "GUIの操作と準備完了検知"
+      ]
+    },
+    {
+      "scenario": "transfer",
+      "option": "4",
+      "states": [
+        "HTTP応答を開始",
+        "全バイト受信",
+        "配信資源をハッシュ照合済み",
+        "GUIの操作と準備完了検知"
+      ]
+    },
+    {
+      "scenario": "transfer",
+      "option": "8",
+      "states": [
+        "HTTP応答を開始",
+        "全バイト受信",
+        "配信資源をハッシュ照合済み",
+        "GUIの操作と準備完了検知"
+      ]
+    },
+    {
+      "scenario": "transfer",
+      "option": "16",
+      "states": [
+        "HTTP応答を開始",
+        "全バイト受信",
+        "配信資源をハッシュ照合済み",
+        "GUIの操作と準備完了検知"
+      ]
+    },
+    {
+      "scenario": "transfer",
+      "option": "32",
+      "states": [
+        "HTTP応答を開始",
+        "全バイト受信",
+        "配信資源をハッシュ照合済み",
+        "GUIの操作と準備完了検知"
+      ]
+    },
+    {
+      "scenario": "transfer",
+      "option": "64",
+      "states": [
+        "HTTP応答を開始",
+        "全バイト受信",
+        "配信資源をハッシュ照合済み",
+        "GUIの操作と準備完了検知"
+      ]
+    },
+    {
+      "scenario": "transfer",
+      "option": "128",
+      "states": [
+        "HTTP応答を開始",
+        "全バイト受信",
+        "配信資源をハッシュ照合済み",
+        "GUIの操作と準備完了検知"
+      ]
+    },
+    {
+      "scenario": "transfer",
+      "option": "256",
+      "states": [
+        "HTTP応答を開始",
+        "全バイト受信",
+        "配信資源をハッシュ照合済み",
+        "GUIの操作と準備完了検知"
+      ]
+    },
+    {
+      "scenario": "transfer",
+      "option": "short",
+      "states": [
+        "HTTP応答を開始",
+        "受信未完了",
+        "JS・GUIの準備判定は保留"
+      ]
+    },
+    {
+      "scenario": "ui",
+      "option": "ok",
+      "states": [
+        "編集 revision 13・未保存",
+        "保存処理中",
+        "保存処理完了",
+        "保存先からの読戻し確認済み",
+        "世代受領票照合済み",
+        "復元確認済み"
+      ]
+    },
+    {
+      "scenario": "ui",
+      "option": "unknown",
+      "states": [
+        "編集 revision 13・未保存",
+        "保存処理中",
+        "保存処理完了",
+        "保存先からの読戻し確認済み",
+        "最新性不明",
+        "復元確認済み"
+      ]
+    },
+    {
+      "scenario": "ui",
+      "option": "reply",
+      "states": [
+        "編集 revision 13・未保存",
+        "保存処理中",
+        "応答喪失・成否未確認",
+        "保存先からの読戻し確認済み",
+        "世代受領票照合済み",
+        "復元確認済み"
+      ]
+    }
+  ]
+}

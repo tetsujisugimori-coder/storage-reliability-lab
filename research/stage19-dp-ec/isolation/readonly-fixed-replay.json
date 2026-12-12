@@ -1,0 +1,29 @@
+{
+  "spec": "SRL18-CP-READONLY/1",
+  "runId": "517c1ba7-890e-414b-b078-ca227b2044d6",
+  "startedAt": "2026-12-12T22:23:36.720Z",
+  "cases": [
+    "missing DB rejected without creation",
+    "approval-reference and mismatched origin refused",
+    "single readonly transaction, complete attachment bytes, optional editor and mirror, excluded settings"
+  ],
+  "browser": "156.0.8078.129",
+  "receipt": {
+    "coverage": "partial",
+    "counts": {
+      "notes": 1,
+      "attachments": 1
+    },
+    "omitted": [
+      "settings",
+      "external-folders",
+      "independent-latestness"
+    ],
+    "mirrorStable": true,
+    "draftStable": true,
+    "bytes": 959,
+    "sha256": "29a72454381ba6a1eccdfc9c8b576f17c5741f623cf40490c9fd1e628423e065"
+  },
+  "status": "PASS",
+  "finishedAt": "2026-12-12T22:23:37.127Z"
+}

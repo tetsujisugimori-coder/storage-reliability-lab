@@ -1,0 +1,57 @@
+{
+  "format": "SRL19-DV-POSIX/1",
+  "runId": "d38e2e9a-2a6b-4b5d-97f1-2c93285cb92c",
+  "startedAt": "2026-12-12T22:22:46.471673+00:00",
+  "platform": "Linux",
+  "release": "6.18.64",
+  "python": "3.12.16",
+  "identity": {
+    "kind": "same non-root principal",
+    "effectiveUid": 1000
+  },
+  "scope": "Fresh POSIX fixture; delayed writer model; no cloud sync, browser picker permissions, physical media, or Windows ACL.",
+  "cases": [
+    {
+      "case": "separate-folders-old-writer-still-writes-old-only",
+      "status": "PASS",
+      "candidateSha256": "2e656894d671ebf33514a96909dcd79c1d3349c77633d3329e19674ab5772384",
+      "legacySha256": "34607f2a025a8336e7e841f64e49ad4b9df283d80f17b984a7e25d9f8c50041c"
+    },
+    {
+      "case": "shared-folder-late-old-write-overwrites-new",
+      "status": "PASS",
+      "beforeSha256": "2e656894d671ebf33514a96909dcd79c1d3349c77633d3329e19674ab5772384",
+      "afterSha256": "34607f2a025a8336e7e841f64e49ad4b9df283d80f17b984a7e25d9f8c50041c"
+    },
+    {
+      "case": "simultaneous-different-folders-retain-both",
+      "status": "PASS",
+      "oldSha256": "34607f2a025a8336e7e841f64e49ad4b9df283d80f17b984a7e25d9f8c50041c",
+      "newSha256": "588739fa902eb31c378b46764129e701463507c6bdd88bad3bcafe52a4dccdf0"
+    },
+    {
+      "case": "simultaneous-shared-path-one-winner",
+      "status": "PASS",
+      "winnerSha256": "34607f2a025a8336e7e841f64e49ad4b9df283d80f17b984a7e25d9f8c50041c",
+      "candidateRetained": false
+    },
+    {
+      "case": "pathname-disconnected-then-explicitly-reconnected",
+      "status": "PASS",
+      "missingPathErrno": 2,
+      "candidateSha256": "588739fa902eb31c378b46764129e701463507c6bdd88bad3bcafe52a4dccdf0"
+    },
+    {
+      "case": "file-mode-readonly-denies-new-write-open-and-restoring-permission-allows-open",
+      "status": "PASS",
+      "deniedErrno": 13
+    },
+    {
+      "case": "delayed-generation-replaces-shared-path-but-spares-distinct-folder",
+      "status": "PASS",
+      "delayedSha256": "2be0ea9edc67e57802d6f3da30517d4549a0b256ef1c978de97417a88ce5402d"
+    }
+  ],
+  "status": "PASS",
+  "finishedAt": "2026-12-12T22:22:46.482644+00:00"
+}

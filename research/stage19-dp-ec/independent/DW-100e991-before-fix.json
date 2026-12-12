@@ -1,0 +1,87 @@
+{
+  "startedAt": "2026-12-12T22:27:22.965Z",
+  "head": "100e9915d515d157653f19bf006314a47bfc3e5b",
+  "tree": "d0f690943d6dc64fec1853dceee1733e0a495579",
+  "cases": [
+    {
+      "name": "Protected launcher serves full Git-pinned app.js with Content-Length",
+      "status": "PASS",
+      "detail": {
+        "bytes": 938362,
+        "sha256": "96cb314cf738f0dab78131c767b85c550ba9ad5d592fd29c1e4e8c831ee3679f"
+      }
+    },
+    {
+      "name": "IndexedDB readback matched committed title, body and revision",
+      "status": "PASS",
+      "detail": {
+        "detail": "照合時点で保存先の本文・タイトル・revision 2 が一致しました。添付未照合・最新性不明。"
+      }
+    },
+    {
+      "name": "Combined write failures retain old durable edition and report readback mismatch",
+      "status": "PASS",
+      "detail": {
+        "faultName": "QuotaExceededError",
+        "detectedFailures": 2,
+        "durableRevision": 2,
+        "detail": "編集中の内容またはrevisionが保存先と一致しません。編集側 3、保存側 2。"
+      }
+    },
+    {
+      "name": "ZIP independently parsed with CRC and exact bytes for unsaved draft, stored and failed attachments",
+      "status": "PASS",
+      "detail": {
+        "resolution": "ZIP round-trip verified at file level",
+        "draftRevision": 3,
+        "durableRevision": null,
+        "assets": {
+          "preserved.gif": {
+            "source": "displayed",
+            "actual": "ef1955ae757c8b966c83248350331bd3a30f658ced11f387f8ebf05ab3368629",
+            "declared": "ef1955ae757c8b966c83248350331bd3a30f658ced11f387f8ebf05ab3368629"
+          },
+          "failed-original.pdf": {
+            "source": "failed-addition-original",
+            "actual": "6c88624ccf1569620c60fbdcaffe84c87e718c92ec7b48a2d4f64dd85cd26a81",
+            "declared": "6c88624ccf1569620c60fbdcaffe84c87e718c92ec7b48a2d4f64dd85cd26a81"
+          }
+        },
+        "bodySha256": "a29107b3dc022eb02fdc2ed7cadf723b2e7e53d4ecf042441ccd9dc1201af50e"
+      }
+    },
+    {
+      "name": "Same-length tampered ZIP rejected and exact ZIP acknowledged after explicit readback",
+      "status": "PASS",
+      "detail": {
+        "sha256": "b46df2defac1bb967ba3fc5f14e965d3f926a1324be4c287cf26ace402b77630",
+        "bytes": 1629617
+      }
+    },
+    {
+      "name": "TXT readback covers exact unsaved body and supersedes the active verification receipt",
+      "status": "PASS",
+      "detail": {
+        "sha256": "a29107b3dc022eb02fdc2ed7cadf723b2e7e53d4ecf042441ccd9dc1201af50e",
+        "bytes": 579413
+      }
+    },
+    {
+      "name": "Older verification does not overwrite result of later selection",
+      "status": "FAIL",
+      "detail": "救済ファイル照合済み。範囲は本文のみです。復元未確認・最新性不明。"
+    }
+  ],
+  "testFault": "CDP quota override before product navigation",
+  "childSpawnMs": 5.099814,
+  "serverReadyLogMs": 159.338634,
+  "firstFullHttpMs": 186.050377,
+  "browser": "156.0.8078.129",
+  "browserLaunchMs": 379.546285,
+  "browserHttpResponseMs": 525.791884,
+  "browserEditorVisibleMs": 1240.401741,
+  "status": "PARTIAL",
+  "untilMs": 5874.565614,
+  "offLoopbackRequestsDenied": 0,
+  "finishedAt": "2026-12-12T22:27:28.840Z"
+}
