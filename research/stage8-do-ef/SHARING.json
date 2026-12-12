@@ -1,0 +1,16 @@
+{
+  "status": "shared_readback_confirmed_receipt_unknown",
+  "previous_sharing_manifest": "第7次固定treeに存在せず、配布ZIP未確認。重複照合未完",
+  "time_jst": "2026-12-12 09:54:05–09:54:11",
+  "items": [
+    {"project":"Memo-Nexus","url":"https://github.com/tetsujisugimori-coder/memo/issues/476#issuecomment-7640569354"},
+    {"project":"Calculator Memo","url":"https://github.com/tetsujisugimori-coder/calculator-memo/issues/156#issuecomment-7640568762"},
+    {"project":"git-preservation-gate","url":"https://github.com/tetsujisugimori-coder/git-preservation-gate/issues/54#issuecomment-7640570192"},
+    {"project":"Execution Trust Lab","url":"https://github.com/tetsujisugimori-coder/execution-trust-lab/issues/17#issuecomment-7640569601"},
+    {"project":"Codex-Orchestration-Lab","url":"https://github.com/tetsujisugimori-coder/Codex-Orchestration-Lab/issues/29#issuecomment-7640569841"},
+    {"project":"WebKit Compatibility Lab","url":"https://github.com/tetsujisugimori-coder/webkit-compatibility-lab/issues/35#issuecomment-7640569037"},
+    {"project":"Intelligence UI Museum","url":"https://github.com/tetsujisugimori-coder/intelligence-ui-museum/issues/126#issuecomment-7640570477"},
+    {"project":"Visual Presentation Lab","url":"https://github.com/tetsujisugimori-coder/visual-presentation-lab/issues/6#issuecomment-7640568533"}
+  ],
+  "receipt_adoption_implementation": "UNKNOWN"
+}

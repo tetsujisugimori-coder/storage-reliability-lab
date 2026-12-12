@@ -1,0 +1,73 @@
+{
+  "schema": "srl8-sqlite-observation-v1",
+  "scope": "隔離一時ディレクトリでの実SQLiteファイル試験。物理電源断・媒体永続化は未試験。",
+  "sqlite": "3.53.1",
+  "page_size_note": "SQLiteページは論理単位。記録はファイル長でありページ単位の物理書込みではない。",
+  "lock": "2番目の書込み開始は SQLITE_BUSY",
+  "child_exit": 67,
+  "checkpoint": [
+    0,
+    0,
+    0
+  ],
+  "observations": [
+    {
+      "step": "表作成",
+      "bytes": {
+        "db": 4096,
+        "wal": 8272,
+        "shm": 32768,
+        "journal": null
+      },
+      "rows": []
+    },
+    {
+      "step": "書込み・未コミット",
+      "bytes": {
+        "db": 4096,
+        "wal": 8272,
+        "shm": 32768,
+        "journal": null
+      },
+      "rows": [
+        "synthetic-v1"
+      ]
+    },
+    {
+      "step": "論理コミット",
+      "bytes": {
+        "db": 4096,
+        "wal": 12392,
+        "shm": 32768,
+        "journal": null
+      },
+      "rows": [
+        "synthetic-v1"
+      ]
+    },
+    {
+      "step": "子プロセス途中終了後",
+      "bytes": {
+        "db": 4096,
+        "wal": 12392,
+        "shm": 32768,
+        "journal": null
+      },
+      "rows": [
+        "synthetic-v1"
+      ]
+    },
+    {
+      "step": "チェックポイント後",
+      "bytes": {
+        "db": 8192,
+        "wal": 0,
+        "shm": 32768,
+        "journal": null
+      },
+      "rows": [
+        "synthetic-v1"
+      ]
+    }
+  ]
+}
