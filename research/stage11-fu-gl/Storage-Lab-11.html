@@ -1,0 +1,89 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Storage Lab 11</title><style>
+*{box-sizing:border-box}body{margin:0;background:#ebf3f1;color:#102b31;font:16px/1.6 system-ui}main,header{max-width:1000px;margin:auto;padding:clamp(14px,4vw,36px)}header{padding-bottom:0}h1,h2,h3{line-height:1.2}section{background:white;padding:16px;border:1px solid #aac7c6;border-radius:12px;margin:14px 0}nav,.bar{display:flex;flex-wrap:wrap;gap:8px}button,select{font:inherit;border:1px solid #406164;border-radius:6px;min-height:44px;padding:6px 12px;max-width:100%;background:#eef9f7;color:#102b31}button:disabled{opacity:.56}a{color:#144c57}code,pre{overflow-wrap:anywhere;white-space:pre-wrap;background:#eaf3f2;padding:4px}pre{padding:10px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:10px}h3{margin:0 0 6px}.card{padding:10px;border:1px solid #aaccce;border-radius:8px}.active{border:3px solid #115a66;background:#e4f6f4}.hint{color:#38585a}output{display:block;white-space:pre-wrap;overflow-wrap:anywhere;background:#eef6fa;padding:10px;margin-top:8px}li{overflow-wrap:anywhere}</style>
+<header><p>STORAGE RELIABILITY LAB / 11</p><h1>保存は、どこまで進んだ？</h1><p>3つの実験を見比べます。APIの成功とSSDや独立台帳の実測は別です。</p><nav><a href="#idb">IndexedDB</a> · <a href="#sql">SQLite/WAL</a> · <a href="#path">OS/SSD</a></nav></header>
+<main><section id="idb"><h2>IndexedDB：実API（専用ループバックのみ）</h2><p id="scope" class="hint"></p><p>入力は固定の合成レコード。実験ごとに専用の新規DBを使用し、既存の製品データベース・他オリジンに触れません。この画面にはDB削除操作はありません。</p>
+<div class="grid"><div class="card"><h3>オリジン → DB → Object Store</h3><div id="dbName">専用DB未作成</div><code>記録 notes → 主キー id</code></div><div class="card"><h3>インデックス</h3><code>byTag → tag</code><div>版2では索引 <code>byValue</code> を追加。</div></div><div class="card"><h3>トランザクション</h3><div>put成功 ≠ commit。故障対照はput成功後にabortを要求。</div></div></div>
+<div class="bar"><button id="make">版1を作成</button><button id="commit">確定</button><button id="abort">途中で中止</button><button id="read">主キー・索引を再読取り</button><button id="upgrade">版2へ更新</button></div><output id="idbResult" aria-live="polite">未実行</output><p class="hint">実APIの範囲：同一ランタイム・同一オリジン内。物理永続性、最新性、独立復元は未検証。別オリジン間の到達不能をこの画面は実測しません。</p>
+<div id="idbLayers" class="grid"></div></section>
+<section id="sql"><h2>SQLiteファイルの見取り図：WAL模型</h2><p>この画面はSQLiteを起動しません。WALの表示はページ更新の概念であり、実際のバイト配列やロールバックジャーナルを再現しません。</p><label for="reader">読取り側</label> <select id="reader"><option value="fresh">新しい読取り</option><option value="old">開始済みの古い読取り</option></select>
+<div class="bar"><button id="write">書込み開始</button><button id="wc">COMMIT</button><button id="crash">プロセス停止を模擬</button><button id="ckpt">CHECKPOINT</button><button id="reset">模型をリセット</button></div><pre id="wal" aria-live="polite"></pre><p class="hint">従来型ロールバックジャーナルは更新前保護の方式。WALは更新を別ファイルに追記し、チェックポイントで本体に戻す方式。モデルの「古い読取り中は完全反映を保留」は簡略化。実SQLiteのチェックポイント結果は設定と読取り位置によります。</p></section>
+<section id="path"><h2>保存経路：OSと媒体の概念模型</h2><label for="scenario">比較する事象</label> <select id="scenario"><option value="normal">正常保存</option><option value="early">途中停止</option><option value="rollback">巻戻り</option><option value="sync">同期競合</option><option value="lost">台帳消失</option></select><button id="step">段階送り</button><button id="restart">初めから</button><p id="status" aria-live="polite"></p>
+<div id="nodes" class="grid"></div><ol id="events"></ol><div id="layers" class="grid"></div><p class="hint">キャッシュ、NTFS/ext4、FTL、NANDのページ／消去ブロックは模式図。FTLや物理書込みを観測していません。HDDなら磁気媒体、クラウド同期・バックアップは別経路です。</p></section>
+<p>一次資料：<a href="https://www.w3.org/TR/IndexedDB/">W3C IndexedDB</a> · <a href="https://sqlite.org/wal.html">SQLite WAL</a> · <a href="https://docs.kernel.org/filesystems/ext4/journal.html">Linux ext4 journal</a> · <a href="https://nvmexpress.org/specifications/">NVMe仕様</a></p>
+</main>
+<script>
+'use strict';
+const $=s=>document.getElementById(s);
+const layerNames=['完全性','整合性','原子性','永続性','最新性','復旧可能性'];
+function card(t,x,active=false){const n=document.createElement('div');n.className=active?'card active':'card';const h=document.createElement('h3');h.textContent=t;const p=document.createElement('div');p.textContent=x;n.append(h,p);return n;}
+function reportLayers(where,labels){$(where).replaceChildren(...labels.map((v,i)=>card(layerNames[i],v)));}
+const unknown=['未確認','未確認','未確認','物理未計測','UNKNOWN','未検証'];
+const wal0=()=>({db:0,wal:[],pending:null,log:'開始。'});
+function walStep(s,ev,old){
+  let v={...s,wal:[...s.wal]};
+  const current=v.wal.length?v.wal.at(-1):v.db;
+  if(ev==='write'){if(v.pending!==null)throw Error('二重開始');v.pending=current+1;v.log='トランザクション開始。別読取りには未公開。';}
+  if(ev==='commit'){if(v.pending===null)throw Error('未開始');v.wal.push(v.pending);v.pending=null;v.log='WALに確定（模型）。本体はまだ旧内容。';}
+  if(ev==='crash'){v.pending=null;v.log='未確定の更新を破棄。確定済みのWALは残る（模型）。';}
+  if(ev==='ckpt'){if(v.pending!==null)throw Error('書込み中');if(old){v.log='開始済み読取りがあり、完全反映は保留（模型）。';}else{v.db=current;v.wal=[];v.log='本体に反映しWALを空に戻した（模型）。';}}
+  return v;
+}
+let ws=wal0(), oldVersion=null;
+function renderWal(){
+ const current=ws.wal.length?ws.wal.at(-1):ws.db;
+ $('wal').textContent=['DB本体のページ: P'+ws.db,'WAL確定フレーム: '+(ws.wal.map(x=>'P'+x).join(' → ')||'なし'),'未確定ページ: '+(ws.pending===null?'なし':'P'+ws.pending),'読取り側が見るページ: P'+(oldVersion??current),ws.log].join('\n');
+}
+$('reader').onchange=()=>{oldVersion=$('reader').value==='old'?(ws.wal.at(-1)??ws.db):null;renderWal();};
+for(const [id,ev] of [['write','write'],['wc','commit'],['crash','crash'],['ckpt','ckpt']])$(id).onclick=()=>{try{ws=walStep(ws,ev,oldVersion!==null);renderWal();}catch(e){$('wal').textContent+='\n拒否: '+e.message;}};
+$('reset').onclick=()=>{ws=wal0();oldVersion=null;$('reader').value='fresh';renderWal();};renderWal();
+const stages=[['アプリ','保存を要求'],['ブラウザー／DB','IndexedDB・SQLiteで確定境界を通過する段階'],['OSキャッシュ','揮発領域と永続化要求を分ける'],['ファイルシステム','NTFS/ext4 等がデータを調停'],['ドライバー／制御装置','装置へ要求。到達の実測なし'],['SSD内部','FTLが論理先を変換。NANDページ／消去ブロック'],['同期／バックアップ','物理記録とは別。独立復元の証拠が必要']];
+const flows={normal:{end:6,msg:'保存経路を一巡（概念）。'},early:{end:1,msg:'DB確定前に停止。未確定。'},rollback:{end:2,msg:'内容と台帳が古い整合した組へ戻り得る。'},sync:{end:6,msg:'競合コピーは候補に留め、勝手に昇格しない。'},lost:{end:2,msg:'独立台帳が得られない。最新性UNKNOWN、昇格停止。'}};
+let index=-1;
+function routeState(key,i){const f=flows[key],n=Math.min(i,f.end);
+ return {i:n,msg:n===f.end?f.msg:n<0?'要段階送り':stages[n][1],labels:[n>0?'模型上の照合':'未確認',n>0?'模型上の整合':'未確認',n>0?'模型上の確定':'未確定','物理未計測','UNKNOWN','独立復元は未検証']};}
+function renderRoute(){
+ const r=routeState($('scenario').value,index);$('status').textContent=r.msg;
+ $('nodes').replaceChildren(...stages.map(([t,v],i)=>card(t,v,i===r.i)));
+ $('events').replaceChildren(...stages.slice(0,r.i+1).map(([t,v])=>{const l=document.createElement('li');l.textContent=t+'：'+($('scenario').value==='early'&&t==='ブラウザー／DB'?'確定前に停止':v);return l;}));
+ reportLayers('layers',r.labels);
+}
+$('step').onclick=()=>{index++;renderRoute();};$('restart').onclick=$('scenario').onchange=()=>{index=-1;renderRoute();};renderRoute();
+const real=window.isSecureContext && /^https?:$/.test(location.protocol) && ['127.0.0.1','localhost','[::1]'].includes(location.hostname) && !!globalThis.indexedDB;
+$('scope').textContent=real?'実API有効：'+location.origin+'（試験専用）':'単体閲覧：保存経路とWALの模型のみ。実APIは専用localhost起動を使用。';
+let conn=null, name=null, busy=false, writes=0;
+function buttons(){for(const id of ['make','commit','abort','read','upgrade'])$(id).disabled=!real||busy||(id==='make'?!!conn:!conn)||(id==='upgrade'&&conn?.version===2);}
+function openDb(n,version){
+ return new Promise((resolve,reject)=>{
+   const req=indexedDB.open(n,version);let ended=false;const timer=setTimeout(()=>{ended=true;reject(Error('DB起動が保留'));},3500);
+   req.onupgradeneeded=(event)=>{if(ended){req.transaction.abort();return;}let s;if(event.oldVersion===0){s=req.result.createObjectStore('notes',{keyPath:'id'});s.createIndex('byTag','tag');}else{s=req.transaction.objectStore('notes');}
+   if(version>=2&&!s.indexNames.contains('byValue'))s.createIndex('byValue','value');};
+   req.onblocked=()=>{ended=true;clearTimeout(timer);reject(Error('別接続の解除待ち'));};
+   req.onerror=()=>{clearTimeout(timer);reject(req.error||Error('DB起動に失敗'));};
+   req.onsuccess=()=>{clearTimeout(timer);if(ended){req.result.close();return;}req.result.onversionchange=()=>req.result.close();resolve(req.result);};
+ });
+}
+function change(abort){
+ return new Promise((resolve,reject)=>{
+  const value='合成内容 '+(writes+1);
+  const tx=conn.transaction('notes','readwrite');let requested=false;
+  const req=tx.objectStore('notes').put({id:'example',tag:'synthetic',value});
+  req.onsuccess=()=>{if(abort){requested=true;tx.abort();}};
+  tx.oncomplete=()=>{if(abort)reject(Error('中止できなかった'));else{writes++;resolve('確定イベントを確認：'+value);}};
+  tx.onabort=()=>{if(requested)resolve('put成功後に意図的なabortを確認');else reject(tx.error||Error('予期しないabort'));};
+ });
+}
+function readBoth(){
+ return new Promise((resolve,reject)=>{
+  const tx=conn.transaction('notes','readonly'),s=tx.objectStore('notes'),p=s.get('example'),i=s.index('byTag').getAll('synthetic');
+  tx.oncomplete=()=>resolve('主キー：'+(p.result?.value??'なし')+' ／ 索引：'+i.result.map(v=>v.value).join('、')+'（'+i.result.length+'件）');
+  tx.onabort=()=>reject(tx.error||Error('読取り中止'));
+ });
+}
+function click(id,fn){$(id).onclick=async()=>{if(!real||busy)return;busy=true;buttons();try{$('idbResult').textContent=await fn();}catch(e){$('idbResult').textContent='停止：'+e.message;}finally{busy=false;buttons();}};}
+click('make',async()=>{name='srl11-synthetic-'+Date.now()+'-'+Math.random().toString(36).slice(2);conn=await openDb(name,1);$('dbName').textContent=name+' / 版1';return '版1を作成';});
+click('commit',async()=>{const msg=await change(false);reportLayers('idbLayers',['再読取待ち','索引の照合待ち','commit観測','物理未計測','UNKNOWN','未検証']);return msg;});
+click('abort',async()=>{const msg=await change(true);reportLayers('idbLayers',['再読取待ち','索引の照合待ち','意図的なabort観測','物理未計測','UNKNOWN','未検証']);return msg;});
+click('read',async()=>{const r=await readBoth();return r;});
+click('upgrade',async()=>{conn.close();conn=null;conn=await openDb(name,2);$('dbName').textContent=name+' / 版2';return '版2。既存レコード保持、byValue索引追加（実API）';});
+reportLayers('idbLayers',unknown);buttons();
+</script></html>
