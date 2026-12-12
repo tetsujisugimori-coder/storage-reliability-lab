@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<title>保存技術実験室 20｜Storage Reliability Lab</title>
+<style>
+:root{color-scheme:dark;--bg:#0a141b;--panel:#11212a;--panel2:#142932;--line:#2b444d;--text:#f2f9fa;--muted:#bad1d6;--mint:#7ee4c0;--ice:#8bccfa;--amber:#ffd98b;--coral:#ffb39b;font:16px/1.6 system-ui,-apple-system,sans-serif}
+*,*::before,*::after{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#133945 0%,transparent 55%),var(--bg);color:var(--text)}
+.wrap{max-width:90rem;margin:auto;padding:clamp(1rem,3.6vw,3rem)}
+header{border-bottom:1px solid var(--line);padding:0 0 1.45rem;margin-bottom:1.35rem}
+.eyebrow,small,.caption{color:var(--muted)}.eyebrow{letter-spacing:.13em;font-size:.73rem;text-transform:uppercase;font-weight:800}
+h1,h2,h3,p{margin-top:0}h1{font-size:clamp(1.65rem,5vw,3.05rem);margin:.3rem 0 .35rem;line-height:1.2}header p{margin:0;max-width:64rem}
+.layout{display:grid;grid-template-columns:minmax(12rem,15.5rem) minmax(0,1fr);gap:1rem}
+nav,article{min-width:0}nav{display:flex;flex-direction:column;gap:.34rem}
+button,select{font:inherit;color:inherit;background:#142833;border:1px solid var(--line);border-radius:.7rem;cursor:pointer;min-height:2.75rem}
+button{padding:.55rem .75rem;text-align:left}button:hover:not(:disabled){border-color:var(--ice)}button:focus-visible,select:focus-visible,summary:focus-visible{outline:.2rem solid var(--ice);outline-offset:.2rem}
+button[aria-current=true]{background:#153e38;border-color:var(--mint);color:#e8fff6}button[aria-pressed=true]{border-color:var(--ice);background:#17415a}button:disabled{opacity:.52;cursor:default}
+.num{color:var(--mint);font-size:.78rem;margin-right:.45rem;font-variant-numeric:tabular-nums}
+article{padding:clamp(.85rem,2.5vw,2rem);background:linear-gradient(150deg,#11242e,var(--panel));border:1px solid var(--line);border-radius:1.05rem}
+article h2{font-size:clamp(1.28rem,2.6vw,2rem);line-height:1.3;margin-bottom:.35rem}article h3{font-size:1rem;margin-bottom:.3rem}
+.rows{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.8rem 0}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.2rem .65rem;color:var(--muted);font-size:.78rem;white-space:normal}
+#criterion{margin-left:auto}.result{padding:.9rem;border:1px solid var(--line);border-left:.32rem solid var(--ice);border-radius:.72rem;margin:1.1rem 0}
+.result[data-kind=good]{border-left-color:var(--mint)}.result[data-kind=warn]{border-left-color:var(--amber)}.result[data-kind=bad]{border-left-color:var(--coral)}
+.result p,.card p{margin:0}.result strong{display:block;margin-bottom:.26rem}
+.diagram{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;margin:.6rem 0}.card{background:var(--panel2);border:1px solid var(--line);border-radius:.7rem;padding:.8rem;min-width:0;overflow-wrap:anywhere}
+.card small{display:block;margin-bottom:.3rem}.card p{font-weight:700}.caption{font-size:.83rem}
+.steps{padding-left:1.45rem;color:var(--muted);margin:.75rem 0}.steps li{padding:.12rem .28rem}.steps li[aria-current=step]{color:var(--text);font-weight:700;background:#163644;border-radius:.35rem}
+summary{cursor:pointer;color:var(--ice);font-weight:700;padding:.35rem 0}
+footer{margin-top:1.25rem;padding:.95rem 0;color:var(--muted);border-top:1px solid var(--line);font-size:.88rem}
+footer strong{color:var(--text)}.mobile{display:none}.mobile select{width:100%;padding:.55rem}
+@media(max-width:48rem){.layout{display:block}nav{display:none}.mobile{display:block;margin:0 0 .9rem}#criterion{margin-left:0}.diagram{grid-template-columns:1fr}.card{padding:.64rem}.card small{margin:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="eyebrow">Storage Reliability Lab / 第20次 ED–EO</div>
+<h1>保存技術実験室 20</h1>
+<p>守るものは、新版の正本と、まだ取りこぼしていない原稿です。条件を切り替え、書込み先・確認対象・確定境界がどう変わるかを追ってください。</p>
+<div class="rows"><span class="pill">オフライン・合成教材</span><span class="pill">現用版・ファイルを変更しません</span></div>
+</header>
+<div class="layout">
+<nav id="nav" aria-label="展示一覧"></nav>
+<div class="mobile"><label for="show">展示を選択</label><select id="show"></select></div>
+<article aria-labelledby="title">
+<h2 id="title"></h2>
+<p id="intro"></p>
+<div class="rows" role="group" aria-label="比較条件">
+<button id="normal" data-mode="0" aria-pressed="true"></button>
+<button id="fault" data-mode="1" aria-pressed="false"></button>
+<span class="pill" id="criterion"></span>
+</div>
+<div class="rows" role="group" aria-label="進行操作">
+<button id="prev">前の段階</button><button id="next">次の段階</button><button id="reset">最初に戻す</button>
+<span class="pill" id="counter"></span>
+</div>
+<section class="result" id="result" data-kind="" role="status" aria-live="polite" aria-atomic="true">
+<strong id="action"></strong><p id="meaning"></p>
+</section>
+<h3>経路と状態</h3>
+<div class="diagram" id="diagram" aria-label="書込み元・経路・到達点"></div>
+<p class="caption" id="boundary"></p>
+<details open><summary>この比較の進行順</summary><ol class="steps" id="steps"></ol></details>
+</article>
+</div>
+<footer>
+<strong>証拠の境界</strong>　このHTMLは図と表示だけを動かします（実IndexedDB・実SQLite・実ファイルシステム・実OneDrive・実記憶媒体への書込みは0件）。別添の隔離実験キットや報告書で、実際に使ったエンジンと測定範囲を確認してください。ブラウザーの携帯幅試験とiPhone Safari実機試験も別です。
+</footer>
+</div>
+<noscript>操作するにはJavaScriptが必要です。このファイルは外部へアクセスしません。</noscript>
+<script>
+"use strict";
+// row: [action, explanation, source, path, destination, status tone]
+const exhibits=[
+{t:"IndexedDB・localStorage",i:"ブラウザー内の保存を分けるには、別タブを開くだけでは足りません。",c:["分離した領域","同じ領域の対照"],b:"模式出力です。実ブラウザーのorigin・プロファイル・IndexedDBの実体はここから確認できません。",r:[
+[["原稿を保存","新版は版2を保存します。","新版","新版の分離領域","新版正本：版2",""],
+["旧版が保存","旧版は旧領域の版1を書き換えます。","旧版","旧領域だけ","新版正本：版2のまま","good"],
+["分離を評価","旧版の書込み停止ではなく、新版への影響遮断です。","旧版は書込み可","旧領域と新版領域は別","新版正本：不変","good"]],
+[["原稿を保存","同じ保存領域に版2を置いた想定です。","新版","共用領域","共用正本：版2",""],
+["旧版が保存","同じ宛先を使うため、変更がまじります。","旧版","共用領域","共用正本：版1と競合","bad"],
+["分離を評価","アプリの画面やタブが別でも、宛先が共有なら保護されません。","旧版","共用領域","分離FAIL（模型）","bad"]]]},
+{t:"外部フォルダー共用",i:"内部を分けても、共用のフォルダーを正本として自動採用すれば間接経路が残ります。",c:["共用を救済専用に","共用を自動採用"],b:"実フォルダーのアクセス権は未計測です。パス名を変えるだけでは同一実体や同期共有を除外できません。",r:[
+[["旧版のバックアップ","ここは旧版が操作できる場所です。","旧版","共用の受取口","受取物：候補枠",""],
+["新版が検出","検出と採用を分離。自動で正本側へ送らない。","受取物","隔離確認","新版正本：版2","good"],
+["候補を残す","別の候補として保持し、照合後の明示操作を待ちます。","旧版原稿","候補保管","新版正本：不変","good"]],
+[["旧版のバックアップ","同じ受取口を新版も使った想定です。","旧版","共用の受取口","受取物：版1",""],
+["新版が検出","共有ファイルを新版の正本と見なす誤った扱いです。","自動取込み（模型）","共用 → 正本","競合を検出せず","bad"],
+["弱点を観測","旧版は内部領域に触れなくても影響を与えられます。","旧版原稿","外部経路","新版正本：分離FAIL（模型）","bad"]]]},
+{t:"新版専用外部保存",i:"新版の書込経路は、表示名だけでなく、設定の対象と保存先の実体が合うことを確認してから使います。",c:["専用先が確認済み","同一実体・設定不明"],b:"実運用では書込み主体・権限・実体・形式・世代を別々に検証。模型の停止はOSのアクセス拒否ではありません。",r:[
+[["保存を要求","要求に書込み主体・形式版・世代を関連付けます。","新版","専用保存先ID","候補：版3",""],
+["境界を確認","専用保存先で、期待する実体と確認情報が一致した想定です。","新版","実体・権限を照合","専用領域へ到達","good"],
+["別世代として作成","既存世代を上書きせず、新しい側を検証します。","新版：版3","非上書き保存","版2・版3を別保持","good"]],
+[["保存を要求","見かけ上の保存先名は前と同じです。","新版","保存先の設定","候補：版3",""],
+["境界を確認","別名が旧領域を指す、または書込み主体が不明です。","別名の候補先","実体未確認","確定を停止","warn"],
+["既存を保護","専用先と認定できなければ旧ファイルも新版正本も更新しません。","版3を救済候補へ","保留","版2：不変","good"]]]},
+{t:"遅延書込みと原稿救済",i:"旧版の変更は、無かったことにせず候補として残します。",c:["遅延分を候補に","候補を直接採用"],b:"この教材では旧版書込みを停止しません。新版正本の保持と原稿候補の救済を別に示します。",r:[
+[["新版が先に保存","新版正本の世代を版4とします。","新版","専用経路","正本：版4",""],
+["旧版が遅れて再接続","遅れて届いた版2は出所と内容を記録します。","旧版：版2","読み取り・隔離","候補：版2","warn"],
+["自動上書きしない","差分を比較できるよう候補を保持します。","救済候補：版2","比較待ち","正本：版4のまま","good"]],
+[["新版が先に保存","新版正本の世代は版4です。","新版","専用経路","正本：版4",""],
+["旧版が遅れて再接続","後から到着しただけで新しいとは限りません。","旧版：版2","到着順だけで判断","比較なし","warn"],
+["採用事故の対照","到着時刻の新しさで採用すると内容が巻き戻ります。","旧版：版2","誤自動採用","正本：巻き戻り（模型）","bad"]]]},
+{t:"非同期照合結果の逆転",i:"Aが遅く、次に選んだBが先に結果を返す場合を追います。",c:["要求IDで表示を守る","遅着で表示が逆転"],b:"表示状態の保護は、確定時のファイル内容の一致とは別です。次の「表示と確定の同一性」で比較できます。",r:[
+[["Aを選択","最初の照合要求A1を開始します。","原稿A","要求 A1","画面：A照合中",""],
+["Bを選択、Bが先に完了","現在の要求はB2に切り替わりました。","原稿B","要求 B2","画面：B確認済み","good"],
+["遅れてAが到着","現在の選択と要求IDが違うため、A1では画面を変えません。","旧応答 A1","不一致 → 表示拒否","画面：Bのまま","good"]],
+[["Aを選択","最初の照合要求A1を開始します。","原稿A","要求 A1","画面：A照合中",""],
+["Bを選択、Bが先に完了","現在の要求はB2です。","原稿B","要求 B2","画面：B確認済み",""],
+["遅れてAが到着","現在の選択を見ずに最後の応答だけを表示した場合です。","旧応答 A1","要求を比較しない","画面：Bを選択／Aの結果","bad"]]]},
+{t:"表示と確定の同一性",i:"名前が同じでも内容は別かもしれません。確認時と確定直前の組を比べます。",c:["確定直前も同一","内容が確定前に変化"],b:"画面の正しさ、内部照合、確定に使ったバイト列を独立評価。実装では照合したバイト列自体を確定に結び付けます。",r:[
+[["候補を照合","対象ID、世代、内容ハッシュ、要求IDの組を保持。","原稿B","B / 7 / H1 / R2","表示：照合済み",""],
+["確定直前に確認","照合した同じ内容の固定コピーを使う想定です。","固定コピーB","B / 7 / H1 / R2","対象一致","good"],
+["確定する","確認した入力だけを採用します。","原稿B","照合したコピー","確定：B / H1","good"]],
+[["候補を照合","照合後に同名ファイルが変化した想定です。","原稿B","B / 7 / H1 / R2","表示：照合済み",""],
+["確定直前に確認","内容ハッシュが変わりました。古い表示は確定に使えません。","現在の原稿B","B / 7 / H2 / R2","H1 と H2 が不一致","warn"],
+["確定を停止","新しく観測した内容は候補に分け、正本を書き換えません。","原稿B / H2","隔離・再照合","正本：不変","good"]]]},
+{t:"トランザクションと確定境界",i:"本文だけを新しくするのではなく、添付・来歴・削除履歴も一式として扱います。",c:["世代一式を確定","確定前に中断"],b:"教材は確定境界の比較です。直接上書きと一時ファイル、同一FSでの置換、世代集合、SQLiteの実測は別の試験です。",r:[
+[["元の一式","本文・添付・メタデータ・削除履歴が同世代です。","現行：G4","4要素そろう","読取：G4",""],
+["新しい一式を準備","G5を別に作り、全要素の照合を行います。","候補：G5","準備・照合","読取：まだG4",""],
+["論理的な確定","一式がそろってから参照先を変えます。","完全なG5","確定境界","読取：G5一式","good"]],
+[["元の一式","本文・添付・メタデータ・削除履歴が同世代です。","現行：G4","4要素そろう","読取：G4",""],
+["新世代が未完成","保存中断・容量超過などで添付がまだありません。","候補：G5","添付が未到着","読取：G4","warn"],
+["指す先は変えない","完全に検証できた一式を維持し、以前と新しいものを混ぜません。","未完成のG5","保留候補","読取：G4一式","good"]]]},
+{t:"ファイルシステムと媒体",i:"アプリ画面の成功、OSの書込み応答、電源断後の実データは同じ観測ではありません。",c:["応答を分けて観測","表示だけ成功の対照"],b:"OS同期要求の成否と媒体への耐久性は別です。物理電源断試験はこのHTMLでは行いません。",r:[
+[["アプリが確定","正常な画面表示は、アプリ内部の確定を示します。","アプリ","論理確定","媒体：まだ不明",""],
+["OS同期を要求","ファイル・親ディレクトリー等の条件は方式ごとに別です。","OS","同期要求の応答","媒体：電源断未試験","warn"],
+["判定を分ける","再読取りと、物理断後でも残ることを混同しません。","再読取り","観測済み範囲","物理耐久性：NOT_TESTED","warn"]],
+[["アプリに成功表示","画面だけ進んでしまった対照です。","画面：成功","同期の証拠なし","媒体：UNKNOWN","warn"],
+["再読取りで比較","事後の観測と画面表示が一致しない想定です。","実データ（模型）","版を照合","旧版・未保存の可能性","bad"],
+["画面を根拠にしない","成功表示だけを確定証拠にしません。","観測不一致","通知・救済へ","保存判定：保留","warn"]]]},
+{t:"OneDrive同期競合",i:"更新時刻順ではなく、世代、親、ハッシュ、一式がそろうかを比べます。",c:["親世代で分岐を検出","到着順・部分同期の対照"],b:"OneDriveの実サービスではありません。同期順序・完了表示は合成モデル上の設定です。",r:[
+[["基準世代を共有","二つの端末がG5を見ています。","端末A・B","親：G5","正本：G5",""],
+["オフラインで並行編集","G6AとG6Bはどちらも親がG5。直列ではありません。","A：G6A・B：G6B","兄弟世代","競合候補：2件","warn"],
+["候補として保存","競合版を消さず、本文と添付を確認してから比較します。","G6A・G6B","親とハッシュを照合","正本：G5のまま","good"]],
+[["基準世代を共有","二つの端末がG5を見ています。","端末A・B","親：G5","正本：G5",""],
+["本文だけ先着","旧版または一部のファイルが遅れて現れます。","同期表示：完了（模型）","本文あり／添付待ち","採用不可","warn"],
+["到着時刻だけでは誤採用","添付の不足や古い世代を無視すると一式を壊します。","時刻の新しい候補","親・ハッシュ確認なし","誤採用（模型）","bad"]]]},
+{t:"EAM台帳の世代管理・復元",i:"台帳を開けることと、その控えが最後に確認した履歴と同じことは別です。",c:["独立参照の控えと比較","同じ世代・件数でも別履歴"],b:"図は合成。参照値も一緒に戻る場合、最新性は保証しません。正式運用の受入とは別です。",r:[
+[["控えを開く","整合するSQLite台帳を開けた想定です。","復元候補","IDと受領票を確認","整合：合格（模型）",""],
+["独立参照を照合","台帳とは別の参照で世代・記録数・末尾ハッシュを比較します。","台帳：1世代／2記録／末尾T2","独立参照と一致","確認時点まで一致","good"],
+["証拠を別に照合","復元参照にあるバイト列、証拠ID、期限、保存先は別確認です。","台帳一致","原証拠を別照合","正式保全の判定とは別","warn"]],
+[["控えを開く","別の歴史でも、台帳の内部は整合し得ます。","復元候補","内部整合","開く：成功（模型）",""],
+["世代・件数は同じ","末尾ハッシュに差があるため別履歴と判定します。","台帳：1世代／2記録／末尾X2","独立参照：末尾T2","最新としての採用停止","warn"],
+["独立参照がなければ","内部整合が合格でも、最新とは記録しません。","控えは閲覧可","参照なし","最新性：UNKNOWN","warn"]]]}
+];
+let active=0,mode=0,step=0;
+const by=id=>document.getElementById(id);
+const put=(id,v)=>by(id).textContent=v;
+const number=i=>String(i+1).padStart(2,"0");
+exhibits.forEach((e,i)=>{
+  const button=document.createElement("button");button.type="button";button.dataset.exhibit=i;button.innerHTML="<span class='num'>"+number(i)+"</span>";button.append(e.t);button.addEventListener("click",()=>choose(i));by("nav").append(button);
+  const o=document.createElement("option");o.value=i;o.textContent=number(i)+" "+e.t;by("show").append(o);
+});
+function choose(i){active=i;mode=0;step=0;render()}
+function render(){
+ const e=exhibits[active],rows=e.r[mode],row=rows[step];
+ put("title",number(active)+" · "+e.t);put("intro",e.i);put("normal",e.c[0]);put("fault",e.c[1]);put("criterion",mode?"異常・故障対照":"正常対照");put("counter","段階 "+(step+1)+" / "+rows.length);
+ by("normal").setAttribute("aria-pressed",String(mode===0));by("fault").setAttribute("aria-pressed",String(mode===1));
+ by("prev").disabled=step===0;by("next").disabled=step===rows.length-1;
+ put("action",row[0]);put("meaning",row[1]);by("result").dataset.kind=row[5];put("boundary",e.b);
+ const cards=["書込み元・候補","経路・照合状態","到達点・世代"].map((caption,i)=>{
+   const el=document.createElement("div"),s=document.createElement("small"),p=document.createElement("p");el.className="card";s.textContent=caption;p.textContent=row[2+i];el.append(s,p);return el;
+ });by("diagram").replaceChildren(...cards);
+ by("steps").replaceChildren(...rows.map((r,i)=>{const li=document.createElement("li");li.textContent=r[0];if(i===step)li.setAttribute("aria-current","step");return li;}));
+ by("show").value=String(active);Array.from(by("nav").children).forEach((b,i)=>b.setAttribute("aria-current",String(i===active)));
+}
+by("show").addEventListener("change",e=>choose(Number(e.currentTarget.value)));
+for(const id of ["normal","fault"])by(id).addEventListener("click",e=>{mode=Number(e.currentTarget.dataset.mode);step=0;render()});
+by("next").addEventListener("click",()=>{if(step<exhibits[active].r[mode].length-1){step++;render()}});
+by("prev").addEventListener("click",()=>{if(step>0){step--;render()}});
+by("reset").addEventListener("click",()=>{step=0;render()});
+render();
+</script>
+</body>
+</html>
