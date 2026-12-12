@@ -1,0 +1,89 @@
+﻿{
+  "specification": "SRL16-CK/1",
+  "runId": "SRL16-CK-CL-13292",
+  "timestamp": "2026-12-12T13:50:09.600Z",
+  "node": "v24.20.0",
+  "externalIndependence": "UNKNOWN",
+  "results": [
+    {
+      "name": "offline draft transfer",
+      "observed": {
+        "local": "LOCAL_COMMITTED",
+        "external": "PENDING_EXTERNAL",
+        "draft": "KEEP"
+      }
+    },
+    {
+      "name": "restored authentic old data",
+      "observed": {
+        "local": "LOCAL_COMMITTED",
+        "external": "STALE",
+        "draft": "KEEP"
+      }
+    },
+    {
+      "name": "two stores rolled back together",
+      "observed": {
+        "local": "LOCAL_COMMITTED",
+        "external": "OBSERVED_MATCH",
+        "draft": "KEEP"
+      }
+    },
+    {
+      "name": "current external acknowledgment",
+      "observed": {
+        "local": "LOCAL_COMMITTED",
+        "external": "OBSERVED_MATCH",
+        "draft": "KEEP"
+      }
+    },
+    {
+      "name": "two valid competing revisions",
+      "observed": {
+        "local": "LOCAL_COMMITTED",
+        "external": "HOLD_FORK",
+        "draft": "KEEP"
+      }
+    },
+    {
+      "name": "next authenticated chain",
+      "observed": {
+        "local": "LOCAL_COMMITTED",
+        "external": "PENDING_EXTERNAL",
+        "draft": "KEEP"
+      }
+    },
+    {
+      "name": "missing predecessor",
+      "observed": {
+        "local": "LOCAL_COMMITTED",
+        "external": "HOLD_CHAIN",
+        "draft": "KEEP"
+      }
+    },
+    {
+      "name": "unrelated parent with authentic signature",
+      "observed": {
+        "local": "LOCAL_COMMITTED",
+        "external": "HOLD_CHAIN",
+        "draft": "KEEP"
+      }
+    },
+    {
+      "name": "key revocation fixture",
+      "observed": {
+        "local": "LOCAL_COMMITTED",
+        "external": "HOLD_SIGNER",
+        "draft": "KEEP"
+      }
+    },
+    {
+      "name": "content changed after signing",
+      "observed": {
+        "local": "HOLD_INTEGRITY",
+        "external": "UNKNOWN",
+        "draft": "KEEP"
+      }
+    }
+  ]
+}

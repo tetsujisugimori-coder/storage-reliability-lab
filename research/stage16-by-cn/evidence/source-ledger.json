@@ -1,0 +1,205 @@
+{
+  "runId": "CL-BY-CN-20261212",
+  "records": [
+    {
+      "evidence": "gui-integrated-earlier",
+      "name": "results.json",
+      "bytes": 10215,
+      "sha256": "ae9885ca226a6b0806b3bd8815b96bad02231ef725d75b72536e9f1801131402",
+      "runId": "windows-URiz3B",
+      "specification": "SRL16-CF-CG/1",
+      "revision": "0a0ada19eb8fdbfd907d52d064f8f0168afdae60 9e7d5454e60ef3ac0c4361b1d62663150af397a8",
+      "status": "PARTIAL",
+      "started": "2026-12-12T14:05:29.902Z",
+      "finished": "2026-12-12T14:06:07.078Z"
+    },
+    {
+      "evidence": "gui-final",
+      "name": "results.json",
+      "bytes": 10377,
+      "sha256": "d2ab8bfcbf3fed09751044ff09d8668e193761fef80f4e7bfcb99f5ad3c9cfa9",
+      "runId": "windows-vCQnub",
+      "specification": "SRL16-CF-CG/1",
+      "revision": "07ded6debd7ff860206d1fe7340bcc749b766f36 3c065db507b1f4b4e9d12e09d7ac597031365265",
+      "status": "PASS",
+      "started": "2026-12-12T14:16:59.446Z",
+      "finished": "2026-12-12T14:17:35.836Z"
+    },
+    {
+      "evidence": "gui-native-idb-quota-attempt",
+      "name": "results.json",
+      "bytes": 10932,
+      "sha256": "f9ab6e637b20f5c6a4e3501c27d6d682a0b6fc2d4428c1b425097457a84122f4",
+      "runId": "windows-HWyCTB",
+      "specification": "SRL16-CF-CG/1",
+      "revision": "2cce592fc99a67d04a6d93132959a6e44014db99 f71f70733c5e1503a0ca46324147dacc16a8a1da",
+      "status": "PARTIAL",
+      "started": "2026-12-12T13:54:40.999Z",
+      "finished": "2026-12-12T13:55:17.451Z"
+    },
+    {
+      "evidence": "legacy-final",
+      "name": "results.json",
+      "bytes": 97544,
+      "sha256": "136638ec17bf7da70711f9e03ab6be913b70e1431fa826c4009329e17ffec875",
+      "runId": "compare-o48TsD",
+      "spec": "SRL15-MR11-BROWSER-1.0",
+      "startedAt": "2026-12-12T14:17:36.538Z",
+      "endedAt": "2026-12-12T14:18:42.109Z"
+    },
+    {
+      "evidence": "native-folder-timeout",
+      "name": "results.json",
+      "bytes": 456,
+      "sha256": "490ec033c90efc8adefa930ac9ed1f3a193f15b684eaccf282d9dc2cdd73a76d",
+      "runId": "native-folder-OxYO7N",
+      "spec": "SRL16-CE-NATIVE/1",
+      "status": "FAIL",
+      "started": "2026-12-12T14:00:35.500Z",
+      "finished": "2026-12-12T14:01:26.252Z"
+    },
+    {
+      "evidence": "filesystem",
+      "name": "results.json",
+      "bytes": 925,
+      "sha256": "621df8bdd59d75a209fd7e6c5e596dafe8fe29d6c3c6f81a4c80ddf9e6c60e27",
+      "runId": "ce-win-_st1rh5k",
+      "specification": "SRL16-CE-OS/1"
+    },
+    {
+      "evidence": "activation-author",
+      "name": "activation-result.json",
+      "bytes": 6506,
+      "sha256": "094a4d8eb31d93fba2740107fa872113ec0348e3c7bdbcbee3aeb9618495d42e",
+      "runId": "activation-oCYqEw",
+      "specification": "SRL16-CA-CB-CC/1",
+      "candidateHead": "2cce592fc99a67d04a6d93132959a6e44014db99",
+      "candidateTree": "f71f70733c5e1503a0ca46324147dacc16a8a1da",
+      "status": "PASS",
+      "startedAt": "2026-12-12T13:58:17.835Z"
+    },
+    {
+      "evidence": "activation-review",
+      "name": "activation-result.json",
+      "bytes": 7721,
+      "sha256": "ba83a21918384ad080127974958d612b8c87d2e531103edc95a58f5274b3925f",
+      "runId": "activation-plPHHX",
+      "specification": "SRL16-CA-CB-CC/1",
+      "candidateHead": "c8152e9761e6dee4c79de27e684be4aa8419997f",
+      "candidateTree": "4045ff5a97220d112259232fa7b7b5341fd8e448",
+      "status": "PASS",
+      "startedAt": "2026-12-12T14:14:56.735Z"
+    },
+    {
+      "evidence": "late-source-negative",
+      "name": "activation-result.json",
+      "bytes": 7077,
+      "sha256": "5436c7eb0dd39b942014c49b7e79ebe15219726f86fe9aca3ce585c35e901962",
+      "runId": "activation-g1zqmZ",
+      "specification": "SRL16-CA-CB-CC/1",
+      "candidateHead": "c8152e9761e6dee4c79de27e684be4aa8419997f",
+      "candidateTree": "4045ff5a97220d112259232fa7b7b5341fd8e448",
+      "status": "PARTIAL",
+      "startedAt": "2026-12-12T14:15:39.784Z"
+    },
+    {
+      "evidence": "release-equivalence",
+      "name": "CM-release-equivalence.json",
+      "bytes": 422,
+      "sha256": "8d3babebcd033a81af1d192958661829aee6f65414737fe67fa13b194e26b8f9",
+      "runId": "SRL16-CM-RELEASE-EQUIVALENCE",
+      "status": "PASS"
+    },
+    {
+      "evidence": "independent-node-release",
+      "name": "CM-focused-release-node.tap",
+      "bytes": 31520,
+      "sha256": "6b22d1e3bc91d69755703591bdd27eb612e64251f43023338990576b89a47086"
+    },
+    {
+      "evidence": "node-pre-fix-failure",
+      "name": "CM-focused-final-node.tap",
+      "bytes": 32522,
+      "sha256": "b412c4eae9fe4f2e7d2f1a197fb207a1ae0431c047632e03264ae2cefff6283d"
+    },
+    {
+      "evidence": "BZ-standalone",
+      "name": "smoke.json",
+      "bytes": 1977,
+      "sha256": "22a076d6dfad9f7522f51797b45eb1cdcd63c30d711e31d8c1d4669f78b16995",
+      "runId": "bz-win-20261212-B",
+      "spec": "SRL16-BZ-WIN-LAUNCH/1",
+      "tree": "d455506b1bfe9c403548aa19722583f3318dedfc",
+      "started": "2026-12-12T13:57:05.437206+00:00",
+      "finished": "2026-12-12T13:57:08.339424+00:00"
+    },
+    {
+      "evidence": "BZ-integrated-visible",
+      "name": "visible-window.json",
+      "bytes": 579,
+      "sha256": "9e031bf533fc613cbd57cc9f59723c61d5c724246177b9d7ab88e2fadcc7c24b",
+      "runId": "cf-integrated-window-20261212",
+      "spec": "SRL16-CF-WINDOW/1",
+      "tree": "9e7d5454e60ef3ac0c4361b1d62663150af397a8",
+      "status": "PASS",
+      "started": "2026-12-12T14:04:04.783420+00:00",
+      "finished": "2026-12-12T14:04:06.563295+00:00"
+    },
+    {
+      "evidence": "local-original-archive",
+      "name": "ci-16534685289-direct.zip",
+      "bytes": 3336,
+      "sha256": "9fc7cede34122a8b90ba9f14274fee870355e3259c57e5ce48588a916719bbaf"
+    },
+    {
+      "evidence": "drive-original-archive",
+      "name": "ci-16534685289-drive-direct.zip",
+      "bytes": 3336,
+      "sha256": "9fc7cede34122a8b90ba9f14274fee870355e3259c57e5ce48588a916719bbaf"
+    },
+    {
+      "evidence": "native-wrapper-editor",
+      "name": "visible-window.json",
+      "bytes": 663,
+      "sha256": "5b759843b574b86e3e9a7ab0653c2836bc87b7dc485519d7e51094ec801cc621",
+      "spec": "SRL16-CF-WINDOW/2",
+      "runId": "cf-final-editor-20261212",
+      "status": "PASS",
+      "started": "2026-12-12T14:19:56.283473+00:00",
+      "finished": "2026-12-12T14:19:58.116279+00:00"
+    },
+    {
+      "evidence": "native-wrapper-migration",
+      "name": "visible-window.json",
+      "bytes": 848,
+      "sha256": "f451770ad527bfbb6ee63f5188075be04018151418578af843a14d58655e487d",
+      "spec": "SRL16-CF-WINDOW/2",
+      "runId": "cf-final-migration-20261212",
+      "status": "PASS",
+      "started": "2026-12-12T14:19:58.311286+00:00",
+      "finished": "2026-12-12T14:20:00.497026+00:00"
+    },
+    {
+      "evidence": "native-wrapper-rescue",
+      "name": "visible-window.json",
+      "bytes": 839,
+      "sha256": "a79b3b8919e9f960c492961e337f9aab0043e86d93cc70e027e13a88b406b946",
+      "spec": "SRL16-CF-WINDOW/2",
+      "runId": "cf-final-rescue-20261212",
+      "status": "PASS",
+      "started": "2026-12-12T14:20:00.648003+00:00",
+      "finished": "2026-12-12T14:20:02.338330+00:00"
+    },
+    {
+      "evidence": "attachment-batch-fault",
+      "runId": "windows-kdfXeo",
+      "status": "PASS",
+      "finished": "2026-12-12T14:26:57.603Z",
+      "bytes": 10760,
+      "sha256": "51d2bbf3c64551ebe0cf49fe3ca2d725e2d4dea633137eea944cf0d11b010562",
+      "attemptedWrites": 2,
+      "partialAttachments": 0,
+      "retriedAttachments": 2
+    }
+  ]
+}
