@@ -189,6 +189,17 @@
       "status": "PASS",
       "started": "2026-12-12T14:20:00.648003+00:00",
       "finished": "2026-12-12T14:20:02.338330+00:00"
+    },
+    {
+      "evidence": "attachment-batch-fault",
+      "runId": "windows-kdfXeo",
+      "status": "PASS",
+      "finished": "2026-12-12T14:26:57.603Z",
+      "bytes": 10760,
+      "sha256": "51d2bbf3c64551ebe0cf49fe3ca2d725e2d4dea633137eea944cf0d11b010562",
+      "attemptedWrites": 2,
+      "partialAttachments": 0,
+      "retriedAttachments": 2
     }
   ]
 }

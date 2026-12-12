@@ -18,6 +18,7 @@
 3. `phase16-kit\START-RESEARCH-WINDOWS.cmd gui`、`activation`、`legacy`、`filesystem`、`lab`、`freshness` を試験ごとに実行する。`native-folder` は専用Edgeの通常ピッカーを操作する実験。生成された合成フォルダー以外を選ばない。固定ポートを使うコマンドを同時実行しない。
 4. 研究用の容量対照 `node phase16-kit/windows-e2e.cjs --protected --idb-quota` は最大1 MiBの専用IndexedDBプローブ。実Edgeでは制限値の反映を観測したが、拒否は発生しなかった。既知の失敗対照として扱い、通常GUI試験とは別に実行する。
 5. 移行の切替トランザクション中止は `node mr16-switch-tests/activation.cjs --abort-cutover`。合成条件の故障注入でありOS全体の停止は不要。
+6. `node phase16-kit/windows-e2e.cjs --protected --attachment-fault` は合成添付の2件目に論理エラーを注入し、部分残留なしと再試行を検査する。
 
 ## 提出物の対応
 

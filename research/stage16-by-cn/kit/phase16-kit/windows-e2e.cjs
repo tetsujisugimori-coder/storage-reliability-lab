@@ -274,6 +274,44 @@ async function main() {
       return { injected: "QuotaExceededError", preservedRevision: before.note.revision,
         retriedRevision: retried.note.revision, ...report.logicalDraft };
     });
+    if (process.argv.includes("--attachment-fault")) {
+      await control("CG-04 injected second attachment failure rolls back entire batch", async () => {
+        await choose(page, target.id);
+        const before = await persisted();
+        await page.evaluate(id => {
+          const put = IDBObjectStore.prototype.put;
+          window.srl16AttachmentPuts = 0;
+          IDBObjectStore.prototype.put = function(row, ...args) {
+            if (this.name === "attachments" && row?.memoId === id &&
+                String(row.fileName).startsWith("srl16-fault-")) {
+              window.srl16AttachmentPuts++;
+              if (window.srl16AttachmentPuts === 2) throw new DOMException("Synthetic second attachment",
+                "QuotaExceededError");
+            }
+            return put.call(this, row, ...args);
+          };
+          window.srl16ResetAttachmentPuts = () => { IDBObjectStore.prototype.put = put; };
+        }, target.id);
+        const batch = ["a", "b"].map(letter => ({
+          name: "srl16-fault-" + letter + ".gif", mimeType: "image/gif", buffer: gif,
+        }));
+        let failure;
+        try {
+          await page.locator("#attachmentInput").setInputFiles(batch);
+          await page.waitForFunction(() => window.srl16AttachmentPuts === 2 &&
+            document.querySelector("#attachmentStatus").classList.contains("error"));
+          failure = await page.locator("#attachmentStatus").textContent();
+          assert.deepEqual(await persisted(), before);
+        } finally {
+          await page.evaluate(() => window.srl16ResetAttachmentPuts());
+        }
+        await page.locator("#attachmentInput").setInputFiles(batch);
+        const retried = await waitRecord(value => value.attachments.length === before.attachments.length + 2);
+        assert.deepEqual(retried.note, before.note);
+        return { failure, firstWriteQueued: true, partialAttachments: 0, retriedAttachments: 2,
+          firstVerifiedBytes: retried.attachments.find(a => a.fileName === batch[0].name)?.blob.sha256 };
+      });
+    }
     await control("CF-06 ordinary browser close/reopen and re-edit", async () => {
       const expected = await persisted();
       await context.close();
