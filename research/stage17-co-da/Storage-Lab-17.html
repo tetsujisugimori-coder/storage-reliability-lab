@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>移行の確定と差分救済 | Storage Reliability Lab</title>
+<style>
+:root{color-scheme:light;color:#1a302f;background:#f5f1e7;font:1rem/1.65 system-ui,sans-serif;--green:#1e5549;--rust:#8b412c;--line:#bdc9be}
+*{box-sizing:border-box}body{margin:0}main{width:min(100%,66rem);margin:auto;padding:clamp(1rem,4vw,3rem)}
+header{border-top:.65rem solid var(--green);padding:1.25rem 0}header p{max-width:40rem}
+h1,h2{font-family:Georgia,"Yu Mincho",serif;line-height:1.22}h1{font-size:clamp(2.6rem,7vw,5rem);margin:.1em 0}h2{margin:.25em 0 .7em}
+p{margin:.5em 0 1em}section{border:1px solid var(--line);background:#fffcf5;margin:1rem 0;padding:1.1rem}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin:1rem 0}
+.node{border:1px solid var(--line);background:#ecf0e5;padding:.6rem .8rem;min-height:6rem;overflow-wrap:anywhere}
+.node b{display:block}.label{color:#425d54}.target{border-color:var(--green);background:#dceadf}
+label{display:inline-block;margin:.3rem .45rem .3rem 0}button{border:1px solid var(--green);font:inherit;font-weight:650;background:var(--green);color:white;border-radius:.3rem;padding:.55rem .75rem;margin:.25rem .25rem .25rem 0;cursor:pointer}
+button.secondary{background:#fff;color:var(--green)}button:focus-visible,select:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+output{display:block;color:var(--rust);margin:.5em 0;min-height:1.7em;font-weight:650}
+summary{cursor:pointer;font-weight:700}dt{font-weight:650}dd{margin:0 0 .65rem 0}
+@media(max-width:45rem){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:27rem){.flow{grid-template-columns:1fr}}
+</style>
+<main>
+<header><p class="label">Storage Reliability Lab 第17次</p><h1>移行の確定と差分救済</h1><p>旧版の保存と移行を操作して、編集を始める前に何を照合するか確認できます。下図はメモリー内の教材模型です。</p></header>
+<section>
+<h2>保存先と権限</h2>
+<div class="flow" aria-label="保存への接続経路">
+<div class="node"><b>旧版 → 旧オリジン</b><span id="old"></span></div>
+<div class="node"><b>Service Worker → 配信元</b><span id="worker"></span></div>
+<div class="node target"><b>新版 → IndexedDB 正本</b><span id="master"></span></div>
+<div class="node"><b>外部フォルダー → OSの権限</b><span id="folder"></span></div>
+<div class="node"><b>IndexedDB → OS → 記憶媒体</b><span id="disk"></span></div>
+<div class="node"><b>独立台帳 → 世代の下限</b><span id="witnessState"></span></div>
+</div>
+<label>接続先
+<select id="route">
+<option value="separate">別オリジン</option><option value="shared">同一オリジン、同じDB</option>
+<option value="folder">旧版が同じ外部フォルダーへ書込める</option>
+</select></label>
+<button id="oldSave">旧版から保存</button><button id="cache" class="secondary">旧SWから起動</button>
+<button id="save" class="secondary">新版で更新</button>
+<output id="routeStatus" aria-live="polite"></output>
+</section>
+<section>
+<h2>第16次の再照合を試す</h2>
+<p class="label">移行受付 SRL16-DEMO-01 ・ 移行状態 <strong id="phase"></strong></p>
+<button id="copy">原本を保持して候補を作る</button><button id="verify" class="secondary">移行元を再読取りして照合</button>
+<button id="activate" class="secondary">承認して候補を採用</button><button id="interrupt" class="secondary">中断して再起動</button>
+<button id="rescue" class="secondary">救済候補を取り出す</button><button id="reset" class="secondary">模型を初期化</button>
+<output id="migrationStatus" aria-live="polite"></output>
+</section>
+<section>
+<h2>最新性を照合する</h2>
+<button id="validate">独立台帳と照合</button><button id="both" class="secondary">データと台帳を一緒に巻き戻す</button>
+<button id="noWitness" class="secondary">台帳を一時停止する</button>
+<output id="freshness" aria-live="polite"></output>
+<details><summary>保存の6層保証と実際の観測</summary><dl>
+<dt>完全性</dt><dd>本文・タイトル・添付原バイトの指紋を比較。</dd>
+<dt>整合性</dt><dd>原稿ID、階層、タグ、設定、削除履歴、添付の参照を検査。</dd>
+<dt>原子性</dt><dd>切替前後をIndexedDBの確定記録で識別。SQLiteの結果は別実験。</dd>
+<dt>永続性</dt><dd>プロセスを閉じ、起動後に読み戻す。OS電源断・媒体内部は別試験。</dd>
+<dt>最新性</dt><dd>署名の有効性に加え、別障害領域の世代を確認。</dd>
+<dt>復旧可能性</dt><dd>元データを保持し、候補を別出力へ救済。切替後の原稿を捨てる旧領域復帰は停止。</dd>
+</dl><p>実製品候補のEdge、実OSファイル、容量、SQLiteの観測は同梱の試験票と原票を参照してください。</p></details>
+</section>
+<section id="cutover17">
+<h2>最終採取から切替まで</h2>
+<p>この操作模型はページ内の合成データで動作します。配布ZIPの「合成移行ラボ」では実IndexedDBを使用します。</p>
+<div class="flow" aria-label="移行元・移行候補・移行先">
+  <div class="node"><b>旧領域</b><span id="co-source"></span></div>
+  <div class="node"><b>新領域の候補</b><span id="co-draft"></span></div>
+  <div class="node target"><b>新領域の正本</b><span id="co-active"></span></div>
+</div>
+<p>停止の状態 <strong id="co-fence"></strong>。差分 <strong id="co-difference"></strong>。</p>
+<div>
+  <button id="co-stage">事前移行</button>
+  <button id="co-stop">書込み停止</button>
+  <button id="co-final">最終採取</button>
+  <button id="co-approve">この候補を承認</button>
+  <button id="co-commit">確定移行</button>
+  <button class="secondary" id="co-append">旧版の追加書込み</button>
+  <button class="secondary" id="co-release">停止を解除</button>
+  <button class="secondary" id="co-interrupt">異常終了</button>
+  <button class="secondary" id="co-resume">再開</button>
+  <button class="secondary" id="co-diff">移行後差分を検出</button>
+  <button class="secondary" id="co-rescue">別IDで原稿救済</button>
+  <button class="secondary" id="co-reset">この模型を初期化</button>
+</div>
+<output id="co-result" aria-live="polite"></output>
+</section>
+</main>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const put = (id, value) => { el(id).textContent = value; };
+let original, canonical, witness, staging, active, phase;
+function view() {
+  put("old", "合成データ「草稿」・移行元世代 " + original.generation);
+  put("worker", el("route").value === "shared" ? "旧コードが同じ保存権限を持つ" : "旧キャッシュは旧オリジンに属する");
+  put("master", canonical.text + " / 世代 " + canonical.generation);
+  put("folder", el("route").value === "folder" ? "同じ実フォルダーへの書込み権限が残る" : "別フォルダー・確認用の限定権限");
+  put("disk", "DBの確定と媒体の状態は別に観測する");
+  put("witnessState", witness === null ? "取得不能" : "世代 " + witness + " を保持");
+  put("phase", phase);
+}
+function reset() {
+  original = { text: "校了稿", generation: 4 };
+  canonical = { ...original }; witness = 4; staging = null; active = false; phase = "未移行";
+  ["routeStatus", "migrationStatus", "freshness"].forEach(id => put(id, ""));
+  el("route").value = "separate"; view();
+}
+function legacySave(fromCache) {
+  const target = el("route").value;
+  original = { text: "草稿", generation: original.generation + 1 };
+  if (target === "shared") canonical = { ...original };
+  const source = fromCache ? "オフライン旧SWで起動した旧版" : "旧版";
+  put("routeStatus", target === "shared" ? source + "が同じDBを更新しました。" :
+    target === "folder" ? source + "には外部フォルダーへの書込み権限があります。権限分離が必要です。" :
+    source + "は旧領域に保存しました。新版の正本は同じです。");
+  view();
+}
+el("oldSave").onclick = () => legacySave(false);
+el("cache").onclick = () => legacySave(true);
+el("route").onchange = view;
+el("save").onclick = () => {
+  canonical = { text: "新しい追記", generation: canonical.generation + 1 };
+  phase = active ? "通常編集開始" : phase; view();
+};
+el("copy").onclick = () => {
+  if (active) return put("migrationStatus", "採用済みです。新領域の編集を保持します。");
+  staging = { ...original, verified: false }; phase = "候補領域生成";
+  put("migrationStatus", "移行元を保持し、別領域に候補を作りました。"); view();
+};
+const matches = () => staging && staging.generation === original.generation && staging.text === original.text;
+el("verify").onclick = () => {
+  if (active || !staging) return put("migrationStatus", "照合できる未採用の候補がありません。");
+  staging.verified = matches(); phase = staging.verified ? "切替準備完了" : "異常検出・保留";
+  put("migrationStatus", staging.verified ? "全件・添付・履歴の照合票を確認できます。" : "移行元が変化したため切替を保留しました。"); view();
+};
+el("activate").onclick = () => {
+  if (active || !staging?.verified || !matches()) return put("migrationStatus", "切替保留。再照合または既存正本の確認が必要です。");
+  active = true; phase = "切替確定"; canonical = { text: staging.text, generation: staging.generation };
+  put("migrationStatus", "採用を確定しました。旧領域は保持されています。"); view();
+};
+el("interrupt").onclick = () => {
+  phase = active ? "通常編集開始" : "異常検出・保留";
+  if (!active && staging) staging.verified = false;
+  put("migrationStatus", active ? "確定記録から新領域を再取得します。" : "採用を停止し、保存済み候補を再照合します。"); view();
+};
+el("rescue").onclick = () => {
+  const file = new Blob([JSON.stringify({ format: "srl16-demo", manuscript: canonical })], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = "srl16-synthetic-rescue.json"; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  put("migrationStatus", "合成の救済ファイルの出力を要求しました。正本は維持されています。");
+};
+el("validate").onclick = () => put("freshness", witness === null ? "編集内容を保持。外部最新性 UNKNOWN。" :
+  canonical.generation < witness ? "外部基準より古いため HOLD。" : "観測した台帳と比較できました。");
+el("both").onclick = () => {
+  canonical = { text: "草稿", generation: 2 }; witness = 2; view();
+  put("freshness", "台帳も戻ると正しい旧世代同士が一致し、巻き戻りを検出できません。");
+};
+el("noWitness").onclick = () => { witness = null; view(); put("freshness", "ローカル原稿を保持。外部最新性 UNKNOWN。"); };
+el("reset").onclick = reset;
+reset();
+</script>
+</html>
+
+<script>
+{
+const get = id => document.getElementById("co-" + id);
+const initial = () => ({
+  source: { generation: 1, notes: 2, attachments: 1 }, candidate: null, active: null,
+  baseline: null, stop: false, epoch: 0, final: false, approval: null,
+  running: true, delta: null, rescued: 0,
+});
+let state = initial();
+const describe = data => data ? `世代 ${data.generation} ・ 原稿 ${data.notes}件 ・ 添付 ${data.attachments}件` : "未作成";
+function display(message) {
+  get("source").textContent = `${describe(state.source)} ・ ${state.active ? "旧原本を保持" : "正本"}`;
+  get("draft").textContent = `${describe(state.candidate)}${state.final ? " ・ 最終採取済み" : ""}${state.approval ? " ・ 承認済み" : ""}`;
+  get("active").textContent = describe(state.active);
+  get("fence").textContent = !state.running ? "異常終了・再開待ち" : state.stop ? `停止中・記録 ${state.epoch}` : "解除中";
+  get("difference").textContent = state.delta === null ? "未照合" : `追加原稿 ${state.delta}件 ・ 救済済み ${state.rescued}件`;
+  get("result").textContent = message;
+}
+function release() {
+  state.stop = false;
+  state.epoch++;
+  state.final = false;
+  state.approval = null;
+}
+const actions = {
+  stage() {
+    if (state.active) return "保留。すでに切替済みです。";
+    state.candidate = { ...state.source };
+    state.final = false;
+    state.approval = null;
+    return "成功。原本を残して事前候補を作りました。";
+  },
+  stop() {
+    if (state.stop) return "停止は継続中です。";
+    state.stop = true;
+    state.epoch++;
+    return "成功。この模型の旧ライターを遮断しました。";
+  },
+  final() {
+    if (!state.candidate || !state.stop || state.active) return "保留。事前候補と有効な停止が必要です。";
+    const late = state.source.notes - state.candidate.notes;
+    state.candidate = { ...state.source };
+    state.final = true;
+    state.approval = null;
+    return `成功。停止下で最終採取。前回の候補から原稿 ${late}件を追加しました。`;
+  },
+  approve() {
+    if (!state.final || !state.stop) return "保留。現在の停止状態で最終採取してください。";
+    state.approval = { generation: state.candidate.generation, epoch: state.epoch };
+    return "成功。候補世代と停止記録を承認に固定しました。";
+  },
+  commit() {
+    const a = state.approval;
+    if (state.active) return "保留。採用済みの正本を保持します。";
+    if (!a || !state.stop || a.epoch !== state.epoch || a.generation !== state.source.generation) {
+      return "保留。現在の世代と停止に対応する承認が必要です。";
+    }
+    state.active = { ...state.candidate };
+    state.baseline = { ...state.candidate };
+    state.approval = null;
+    return "成功。候補を正本に採用し、旧原本を残しました。";
+  },
+  append() {
+    if (state.stop) return "拒否。書込み停止中のため旧領域に追加できません。";
+    state.source.generation++;
+    state.source.notes++;
+    state.source.attachments++;
+    state.delta = null;
+    return "成功。旧領域に原稿と添付を1件追加しました。";
+  },
+  release() {
+    release();
+    return "停止を解除し、最終採取と承認を失効させました。";
+  },
+  interrupt() {
+    release();
+    state.running = false;
+    return "異常終了。原本と確定済み正本を保持。再開後に停止から確認し直します。";
+  },
+  resume() {
+    state.running = true;
+    return state.active ? "再開。確定した正本を読み戻しました。" : "再開。切替は保留中です。";
+  },
+  diff() {
+    if (!state.baseline) return "UNKNOWN。移行済みの比較基準がありません。";
+    state.delta = state.source.notes - state.baseline.notes;
+    return state.delta ? `旧領域に追加 ${state.delta}件。採用済みの原稿は保持しています。` : "旧領域の追加は0件です。";
+  },
+  rescue() {
+    if (state.delta === null || state.delta <= state.rescued) return "保留。未救済の差分を先に検出してください。";
+    const count = state.delta - state.rescued;
+    state.active.notes += count;
+    state.active.attachments += count;
+    state.active.generation++;
+    state.rescued = state.delta;
+    return `成功。${count}件を別IDで救済し、既存正本を保持しました。`;
+  },
+  reset() {
+    state = initial();
+    return "この操作模型の状態を初期化しました。";
+  },
+};
+for (const [id, action] of Object.entries(actions)) {
+  get(id).addEventListener("click", () => {
+    if (!state.running && !["resume", "reset"].includes(id)) return display("保留。再開してください。");
+    display(action());
+  });
+}
+display("事前移行のあとに旧版から書き込み、最終採取で候補が更新される様子を確認できます。");
+}
+</script>
