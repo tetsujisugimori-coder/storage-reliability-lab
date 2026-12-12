@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import { RescueVerification } from './async.mjs';
+const v=new RescueVerification();
+let text=String.fromCharCode(0xd800);
+await v.select('synthetic',async()=>({id:'synthetic',name:'fixture',generation:1,text}));
+const shown=v.display;
+text=String.fromCharCode(0xd801);
+assert.equal((await v.commit(shown)).status,'changed');
+assert.equal(v.commitments.length,0);
+assert.equal(v.rescueCandidates.length,1);
+console.log('PASS exact code units are distinguished; candidate preserved');
