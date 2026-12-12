@@ -1,0 +1,143 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>原稿救済 11 — 隔離・読取専用</title><style>
+*{box-sizing:border-box}body{margin:auto;max-width:880px;padding:clamp(14px,4vw,40px);font:1rem/1.6 system-ui;color:#183b34;background:#f2faf6}h1,h2{line-height:1.2}section{margin:1rem 0;padding:1rem;background:white;border:1px solid #bdd4cb;border-radius:.5rem}button{min-height:44px;margin:.3rem 0;padding:.4rem .8rem}input{max-width:100%}label{display:block}pre,code{white-space:pre-wrap;overflow-wrap:anywhere}article{border-bottom:1px solid #bdd4cb;padding:.5rem 0;overflow-wrap:anywhere}#status{font-weight:700}
+</style><h1>原稿救済 11</h1><p>合成データまたは事前に作った隔離コピーのみ。製品を起動せず、既存領域に接続しません。選択した原稿の最新性は常に <strong>UNKNOWN</strong>。本文・付属物の完全復元や製品への取込ではありません。</p>
+<section><h2>1. 原稿候補</h2><button id="sample" type="button">合成候補を表示</button><label>隔離コピーを選択（最大8件、各256 KiB）<input type="file" id="files" multiple></label><p id="status" role="status">未読取</p><div id="rows"></div></section>
+<section><h2>2. 選択した候補</h2><button id="diff" type="button">2件の差分を確認</button><pre id="difference"></pre><button id="save" type="button">選択分の隔離JSONを出力</button><p>1件なら個別、2件以上は一括。名前は乱数と同一タブ内の衝突検査で決めます。既存名を上書きする確定機能はありませんが、ブラウザーや保存先の既存名の扱いは制御できません。既存名が提示されたら中止。厳格な新規保存は付属のローカル検査器を使います。</p></section>
+<section><h2>3. 出力した原物を照合</h2><label>出力先からJSONを選択 <input type="file" id="reopen" accept=".json,application/json"></label><p id="check" role="status">未照合。同じタブに残っている出力候補と比較します。</p></section>
+<section><h2>4. 救済履歴</h2><p>このタブ内のみ。原稿本文・ファイル名を含めない状態記録。閉じる前に履歴JSONを退避できます。出力要求と再読取の一致を区別します。</p><button type="button" id="save-log">履歴JSONを出力</button><pre id="history" aria-live="polite">履歴なし</pre></section>
+<script>(function(g) {
+'use strict';
+const MAX=262144, MAX_BATCH=8, decoder=new TextDecoder("utf-8",{fatal:true,ignoreBOM:true}), enc=new TextEncoder(), raw=new WeakMap();
+const hex=b=>Array.from(b,x=>x.toString(16).padStart(2,"0")).join("");
+function requireOk(x,name){if(!x)throw Error(name)}
+async function digest(b){return hex(new Uint8Array(await g.crypto.subtle.digest("SHA-256",b)))}
+async function candidate(input,source){
+ requireOk(input instanceof Uint8Array&&input.byteLength<=MAX,"SIZE_OR_BYTES");
+ const b=new Uint8Array(input), hash=await digest(b);
+ let body=null, memo=null,title=null,time=null,gen=null,kind="UNKNOWN_FORMAT",warning=null;
+ try {
+  const s=decoder.decode(b);
+  if(!s.length){kind="EMPTY_FILE";body=""}
+  else if(s.startsWith("---\n")||s.startsWith("---\r\n")){
+   const m=/^---(?:\r\n|\n)([\s\S]*?)\r?\n---\r?\n\r?\n/.exec(s);requireOk(m,"MALFORMED_HEADER");
+   const h=Object.create(null);
+   for(const row of m[1].split(/\r?\n/)){
+    const a=/^([A-Za-z][A-Za-z0-9]*):[ \t]*(.+)$/.exec(row);
+    requireOk(a&&!Object.hasOwn(h,a[1]),"DUPLICATE_OR_INVALID_HEADER");
+    h[a[1]]=JSON.parse(a[2]);
+   }
+   if(h.formatVersion!==1){kind="UNKNOWN_FORMAT";warning="UNKNOWN_VERSION"}
+   else {
+    requireOk(typeof h.memoNexusId==="string"&&/^[\w.-]{1,128}$/.test(h.memoNexusId)&&typeof h.title==="string"&&h.title.length<=1024&&Array.isArray(h.attachments),"MALFORMED_METADATA");
+    body=s.slice(m[0].length);memo=h.memoNexusId;title=h.title;time=typeof h.updatedAt==="string"?h.updatedAt:null;
+    gen=Number.isSafeInteger(h.generation)&&h.generation>=0?h.generation:null;
+    kind="MEMO_V1";if(h.attachments.length||/(?:attachment:\/\/|\.\.\/assets\/)/.test(body))warning="ATTACHMENTS_NOT_INCLUDED";
+   }
+  }
+ }catch(e){kind="DAMAGED_OR_INVALID";warning=e.message}
+ const item=Object.freeze({source:String(source??"UNKNOWN").slice(0,250),kind,warning,memo,title,time,generation:gen,bytes:b.length,rawSha256:hash,characters:body===null?null:[...body].length,body,bodySha256:body===null?null:await digest(enc.encode(body)),latestness:"UNKNOWN"});
+ raw.set(item,b); return item;
+}
+function compare(a,b){
+ requireOk(raw.has(a)&&raw.has(b),"UNBOUND");
+ if(a.body===null||b.body===null)return {comparable:false,rawIdentical:a.rawSha256===b.rawSha256,latestness:"UNKNOWN"};
+ const ac=a.body.split("\n"),bc=b.body.split("\n");let n=0;while(n<ac.length&&n<bc.length&&ac[n]===bc[n])n++;
+ return {comparable:true,identical:a.body===b.body,firstDifferentLine:a.body===b.body?null:n+1,a:ac[n]??null,b:bc[n]??null,latestness:"UNKNOWN"};
+}
+async function packageSelected(rows){
+ requireOk(Array.isArray(rows)&&rows.length>=1&&rows.length<=MAX_BATCH&&new Set(rows).size===rows.length,"SELECTION");
+ const entries=[];
+ for(const item of rows) {
+  const b=raw.get(item); requireOk(b instanceof Uint8Array&&await digest(b)===item.rawSha256,"SOURCE_BINDING");
+  const {body,...metadata}=item; entries.push({metadata,rawHex:hex(b)});
+ }
+ return JSON.stringify({type:"SRL11-RECOVERY-NOT-COMMIT",latestness:"UNKNOWN",entries});
+}
+async function verifyExport(serialized,rows){
+ requireOk(typeof serialized==="string"&&serialized.length<=2*MAX_BATCH*MAX+65536,"SIZE_OR_BYTES");
+ requireOk(Array.isArray(rows)&&rows.length,"EXPECTED_REQUIRED");
+ const obj=JSON.parse(serialized);requireOk(obj?.type==="SRL11-RECOVERY-NOT-COMMIT"&&obj.latestness==="UNKNOWN"&&Array.isArray(obj.entries)&&obj.entries.length===rows.length,"EXPORT_SHAPE");
+ for(let i=0;i<rows.length;i++){
+  const item=rows[i], b=raw.get(item), e=obj.entries[i];requireOk(b&&e?.rawHex===hex(b),"EXPORT_BYTES");
+  const {body,...expectedMetadata}=item; requireOk(JSON.stringify(e.metadata)===JSON.stringify(expectedMetadata),"EXPORT_METADATA");
+ }
+ return true;
+}
+function uniqueName(suffix,occupied=new Set()){
+ requireOk(typeof suffix==="string"&&/^[0-9a-f-]{8,64}$/.test(suffix),"TOKEN");
+ for(let i=0;i<100;i++){const name="SRL11-quarantine-"+suffix+(i?"-"+i:"")+".json";if(!occupied.has(name))return name}
+ throw Error("COLLISION_LIMIT");
+}
+const packetDigest=serialized=>digest(enc.encode(serialized));
+const api={candidate,compare,packageSelected,verifyExport,uniqueName,packetDigest,MAX,MAX_BATCH};g.SRL11Rescue=api;if(typeof module==="object")module.exports=api;
+})(globalThis);
+</script><script>
+"use strict";const $=s=>document.getElementById(s), api=SRL11Rescue, en=new TextEncoder();
+let rows=[],epoch=0, busy=false;
+const issued=new Set(), pending=new Map(), events=[];
+function log(action,detail=""){
+ events.push({sequence:events.length+1,time:new Date().toISOString(),action,detail});
+ $("history").textContent=events.map(e=>e.sequence+" · "+e.time+" · "+e.action+" "+e.detail).join("\n");
+}
+function offer(json,name){
+ const url=URL.createObjectURL(new Blob([json],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),4000);
+}
+function nameFor(){
+ const token=[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,"0")).join("");
+ const name=api.uniqueName(token,issued);issued.add(name);return name;
+}
+function selected(){return [...$("rows").querySelectorAll("input:checked")].map(x=>rows[Number(x.value)])}
+async function load(inputs){
+ const n=++epoch; rows=[];$("difference").textContent="";$("check").textContent="このタブの照合候補 "+pending.size+" 件";
+ $("rows").replaceChildren();$("status").textContent="読取り中";
+ if (!crypto?.subtle){$("status").textContent="利用不可：SHA-256には安全な閲覧環境が必要です";return;}
+ if(!inputs.length||inputs.length>api.MAX_BATCH){$("status").textContent="停止：1〜8件を選択してください";return;}
+ const outcomes=await Promise.all(inputs.map(async x=>{try{
+    if(x instanceof File&&x.size>api.MAX)throw Error("サイズ上限");
+    return await api.candidate(x instanceof File?new Uint8Array(await x.arrayBuffer()):x.bytes,x.name);
+ }catch(e){return {error:String(e.message),source:x.name}}}));
+ if(n!==epoch)return;
+ let failed=0;for(const o of outcomes){
+    const p=document.createElement("article");$("rows").append(p);
+    if(o.error){p.textContent=o.source+"："+o.error+"（読取り失敗／隔離出力不可）";failed++;continue}
+    const label=document.createElement("label"),box=document.createElement("input");box.type="checkbox";box.value=String(rows.length);label.append(box,document.createTextNode(" 選択："+o.source+" ｜ "+o.kind+" ｜ 最新性 UNKNOWN"));p.append(label);rows.push(o);
+    const d=document.createElement("details"),a=document.createElement("summary"),s=document.createElement("pre");a.textContent="来歴・ハッシュ・本文";
+    s.textContent=[o.source,o.title??"題名 UNKNOWN","世代: "+(o.generation??"UNKNOWN"),"表示時刻: "+(o.time??"UNKNOWN"),o.bytes+" B / "+(o.characters??"不明")+" 文字（Unicodeコードポイント）","原バイトSHA-256 "+o.rawSha256,"本文SHA-256 "+(o.bodySha256??"UNKNOWN"),o.warning??"",o.body??"解釈不可。原バイトだけを候補として保持。"].join("\n");
+    d.append(a,s);p.append(d);
+ }
+ $("status").textContent="読取 "+rows.length+" 件／停止 "+failed+" 件。最新性 UNKNOWN。";
+ log("候補読取", rows.length+" 件、読取失敗 "+failed+" 件");
+}
+function sample(n,s){return {name:n,bytes:en.encode('---\nformatVersion: 1\nmemoNexusId: "synthetic-s10"\ntitle: "合成メモ"\nupdatedAt: "2026-12-12T00:00:00Z"\ngeneration: 4\nattachments: []\n---\n\n'+s)}}
+$("sample").onclick=()=>load([sample("合成A", "朝の記録\n確認待ち\n"),sample("合成B","朝の記録\n照合済み\n"),{name:"空ファイル",bytes:new Uint8Array()}]);
+$("files").onchange=()=>load([...$("files").files]);
+$("diff").onclick=()=>{const r=selected();if(r.length!==2){$("difference").textContent="比較対象を2件選択してください";return}
+ const d=api.compare(...r);$("difference").textContent=(d.comparable?(d.identical?"本文は一致":"差分の最初の行 "+d.firstDifferentLine+"\nA: "+(d.a??"（なし）")+"\nB: "+(d.b??"（なし）")):"解釈可能な本文の組合せではありません")+"\n最新性 UNKNOWN";};
+$("save").onclick=async()=>{
+ if(busy)return;busy=true;$("save").disabled=true;
+ const n=epoch;try{
+ if(pending.size>=32)throw Error("このタブの出力上限32件。履歴を出力し、再読取済みか確認してから新しいタブを使用してください。");
+ const snapshot=selected(),json=await api.packageSelected(snapshot);if(n!==epoch)throw Error("候補変更");
+ await api.verifyExport(json,snapshot);
+ const packet=await api.packetDigest(json);if(n!==epoch)throw Error("候補変更");
+ const name=nameFor();
+ pending.set(packet,{snapshot, name});log("出力要求・未照合",packet);
+ offer(json,name);$("check").textContent="ダウンロード要求済み。保存後はまだ未照合。";
+ }catch(e){$("check").textContent="出力停止: "+e.message;log("出力停止")}finally{busy=false;$("save").disabled=false}
+};
+let readbackEpoch=0;
+$("reopen").onchange=async()=>{const n=++readbackEpoch;try{
+ const f=$("reopen").files[0];if(!f||f.size>4700000)throw Error("対象ファイルが必要");
+ const b=new Uint8Array(await f.arrayBuffer());
+ const s=new TextDecoder("utf-8",{fatal:true,ignoreBOM:true}).decode(b);
+ const packet=await api.packetDigest(s),r=pending.get(packet);
+ if(!r)throw Error("未照合：このタブの出力原バイトと不一致、別タブ出力または途中終了");
+ await api.verifyExport(s,r.snapshot);if(n!==readbackEpoch)return;
+ log("再読取一致",packet);
+ $("check").textContent="PASS: 全候補の原バイトとハッシュが一致。最新性 UNKNOWN。";
+ }catch(e){if(n===readbackEpoch){$("check").textContent="照合停止: "+e.message;log("照合停止")}}
+};
+$("save-log").onclick=()=>{try{
+ const name=nameFor().replace("quarantine","history");offer(JSON.stringify({type:"SRL11-SESSION-HISTORY",events,notice:"Not a latestness witness or proof of online persistence"},null,2),name);
+}catch(e){log("履歴出力停止",String(e.message))}};
+</script></html>
