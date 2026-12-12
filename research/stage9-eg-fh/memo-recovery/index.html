@@ -1,0 +1,32 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>Memo-Nexus 原稿救済・隔離候補</title>
+<style>body{font:1rem/1.6 system-ui;margin:auto;max-width:760px;padding:1.25rem;background:#eef6f3;color:#173c33}label{display:block;margin:.65rem 0}input{max-width:100%}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;background:white}button{padding:.75rem;margin:.3rem}.warn{border-left:4px solid #9b4600;padding-left:.75rem}li{margin:.3rem 0}</style>
+<h1>原稿救済の隔離入口</h1><p>Memo-Nexus Portable Backup の既存 notes/ にある2つの Markdown 候補を読み比べます。アプリの保存領域には接続しません。合成データ専用。</p>
+<p class="warn"><strong>最新性は常にUNKNOWN。</strong> 記録時刻や表示順で採用しません。本文のみの退避候補JSONを新たにダウンロードできます。製品原稿への復元・確定ではありません。添付・フォルダー・タグ等の完全復元には使えません。</p>
+<label>AのMarkdown <input id="a" type="file" accept=".md,text/markdown"></label><label>BのMarkdown <input id="b" type="file" accept=".md,text/markdown"></label>
+<button id="example">合成候補を比較</button><pre id="view" aria-live="polite">未読取</pre>
+<label>明示して採用候補を選ぶ <select id="pick"><option value="">未選択</option><option value="0">A</option><option value="1">B</option></select></label>
+<button id="save" disabled>隔離候補JSONを出力</button>
+<script src="adapter.js"></script><script>
+"use strict";
+const by=(x)=>document.getElementById(x), {candidate,compare,prepare}=MemoSrl9;
+let pair=[],seq=0;const message=(s)=>{by("view").textContent=s};
+function reset(){++seq;pair=[];by("pick").value="";by("save").disabled=true}
+async function read(files){reset();const token=seq;try{
+  if(!globalThis.crypto?.subtle)throw Error("SHA-256 API unavailable; use localhost or HTTPS");
+  const rows=await Promise.all(files.map(async f=>{
+    if(f instanceof Uint8Array)return [f,await candidate(f)];
+    if(!f||f.size>1048576)throw Error("候補なし／サイズ超過");
+    const b=new Uint8Array(await f.arrayBuffer());return [b,await candidate(b)];
+  }));const [a,b]=rows.map(x=>x[1]);const d=await compare(a,b);if(seq!==token)return;
+  pair=rows;message([a,b].map((c,i)=>["AB"[i]+" "+c.title,"記録時刻（参考のみ） "+c.updatedAt,"原バイトSHA-256 "+c.rawDigest,"本文SHA-256 "+c.bodyDigest,c.portableTextOnly?"本文退避可":"添付あり・本文単独退避不可",c.body].join("\n")).join("\n\n")+"\n\n"+(d.unchanged?"本文は一致":"最初の相違行: "+d.firstLine)+"／最新性 UNKNOWN");
+}catch(e){if(seq===token)message("比較停止: "+e.message)}}
+by("example").onclick=()=>{by("a").value="";by("b").value="";const e=new TextEncoder();
+ const m=b=>e.encode('---\nmemoNexusId: "synthetic-001"\ntitle: "合成候補"\nupdatedAt: "2026-12-12T00:00:00Z"\nattachments: []\nformatVersion: 1\n---\n\n'+b);
+ read([m("朝の記録\n確認待ち\n"),m("朝の記録\n照合済み\n")])};
+for(const k of ["a","b"])by(k).onchange=()=>read([by("a").files[0],by("b").files[0]]);
+by("pick").onchange=()=>{const i=by("pick").value;by("save").disabled=i===""||!pair[Number(i)]?.[1].portableTextOnly};
+by("save").onclick=async()=>{const i=by("pick").value,row=pair[Number(i)],token=seq;if(i===""||!row)return;try{const data=await prepare(row[0],row[1].rawDigest);if(seq!==token||by("pick").value!==i)return;
+ const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+"\n"],{type:"application/json"}));
+ const l=document.createElement("a");l.href=url;l.download="Memo-Nexus-quarantine-"+data.sourceArtifactSha256.slice(0,12)+".json";l.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+}catch(e){if(seq===token)message("出力停止: "+e.message)}};
+</script></html>

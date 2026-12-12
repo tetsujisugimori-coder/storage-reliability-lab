@@ -1,0 +1,17 @@
+{
+  "id": "SRL9-FB-PROCESS",
+  "subject": "Synthetic SQLite database and a file in temporary storage",
+  "environment": "Dot Cloud, Linux, tmpfs; see raw run evidence",
+  "procedure": "python3 fb_experiments.py",
+  "fixture": "One synthetic record, abrupt child exit before and after commit, backup and same-directory replace",
+  "model": {
+    "integrity": {"expect": "payload and sha match", "observed": "full-byte reread", "verdict":"PASS","scope":"synthetic file in this run"},
+    "consistency": {"expect": "SQLite quick_check ok", "observed": "ok in both abrupt-exit cases", "verdict":"PASS","scope":"synthetic database"},
+    "atomicity": {"expect": "old before commit, new after", "observed": "both achieved on reopen", "verdict":"PASS","scope":"tested process exits and transactions only"},
+    "durability": {"expect": "persistent medium and cold restart evidence", "observed": "fsync returned, temporary fs", "verdict":"NOT_TESTED","scope":"power loss and physical persistence not asserted"},
+    "freshness": {"expect": "trusted witness in independent domain", "observed": "outside this test", "verdict":"UNKNOWN","scope":"latestness not inferred"},
+    "recoverability": {"expect": "restore independent medium/account impossible to roll back together", "observed": "re-open and copy validated in same environment only", "verdict":"PARTIAL","scope":"no independent failure domain"}
+  },
+  "evidence": "file-process.json (owner kit), not CI",
+  "productScope": {"Memo-Nexus":"PARTIAL","Calculator Memo":"NOT_TESTED"}
+}
