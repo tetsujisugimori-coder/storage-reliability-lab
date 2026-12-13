@@ -1,0 +1,118 @@
+TAP version 13
+# Subtest: FX-01 refuses source stop and keeps original as current
+ok 1 - FX-01 refuses source stop and keeps original as current
+  ---
+  duration_ms: 14.2966
+  type: 'test'
+  ...
+# Subtest: FX-02 modeled participating writer is refused during the stop
+ok 2 - FX-02 modeled participating writer is refused during the stop
+  ---
+  duration_ms: 10.2864
+  type: 'test'
+  ...
+# Subtest: FX-03 late nonparticipant write invalidates the signed cutover
+ok 3 - FX-03 late nonparticipant write invalidates the signed cutover
+  ---
+  duration_ms: 16.625
+  type: 'test'
+  ...
+# Subtest: FX-04 same generation with altered body is detected
+ok 4 - FX-04 same generation with altered body is detected
+  ---
+  duration_ms: 13.1124
+  type: 'test'
+  ...
+# Subtest: FX-05 partial candidate and missing attachment remain unstaged
+ok 5 - FX-05 partial candidate and missing attachment remain unstaged
+  ---
+  duration_ms: 11.5298
+  type: 'test'
+  ...
+# Subtest: FX-06 same-size replacement with recomputed attachment SHA is detected
+ok 6 - FX-06 same-size replacement with recomputed attachment SHA is detected
+  ---
+  duration_ms: 7.8526
+  type: 'test'
+  ...
+# Subtest: FX-07 malformed attachment bytes are refused
+ok 7 - FX-07 malformed attachment bytes are refused
+  ---
+  duration_ms: 8.5853
+  type: 'test'
+  ...
+# Subtest: FX-08 app-confirmation refusal and signed identity tampering are refused
+ok 8 - FX-08 app-confirmation refusal and signed identity tampering are refused
+  ---
+  duration_ms: 12.2549
+  type: 'test'
+  ...
+# Subtest: FX-09 expired consent and superseded target are refused
+ok 9 - FX-09 expired consent and superseded target are refused
+  ---
+  duration_ms: 16.4708
+  type: 'test'
+  ...
+# Subtest: FX-10 approved candidate changes after readback
+ok 10 - FX-10 approved candidate changes after readback
+  ---
+  duration_ms: 13.6593
+  type: 'test'
+  ...
+# Subtest: FX-11 partial staged writes roll back and retry allocates verified bank
+ok 11 - FX-11 partial staged writes roll back and retry allocates verified bank
+  ---
+  duration_ms: 16.5377
+  type: 'test'
+  ...
+# Subtest: FX-12 real cutover pointer/receipt transaction rollback and retry
+ok 12 - FX-12 real cutover pointer/receipt transaction rollback and retry
+  ---
+  duration_ms: 17.398
+  type: 'test'
+  ...
+# Subtest: FX-13 lost success response is resolved by a persisted receipt
+ok 13 - FX-13 lost success response is resolved by a persisted receipt
+  ---
+  duration_ms: 14.2121
+  type: 'test'
+  ...
+# Subtest: FX-14 a separate SQLite writer cannot acquire the commit transaction
+ok 14 - FX-14 a separate SQLite writer cannot acquire the commit transaction
+  ---
+  duration_ms: 15.433
+  type: 'test'
+  ...
+# Subtest: FY-01 rejects original and stale editors, preserves current edits on forward return
+ok 15 - FY-01 rejects original and stale editors, preserves current edits on forward return
+  ---
+  duration_ms: 25.4784
+  type: 'test'
+  ...
+# Subtest: FY-02 late new edit defeats stale return; latest export survives reload
+ok 16 - FY-02 late new edit defeats stale return; latest export survives reload
+  ---
+  duration_ms: 25.8415
+  type: 'test'
+  ...
+# Subtest: FY-03 aborted return preserves the latest editor and allows retry
+ok 17 - FY-03 aborted return preserves the latest editor and allows retry
+  ---
+  duration_ms: 25.8284
+  type: 'test'
+  ...
+# Subtest: FY-04 late original changes stay separately exportable after cutover
+ok 18 - FY-04 late original changes stay separately exportable after cutover
+  ---
+  duration_ms: 29.9958
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 672.2552

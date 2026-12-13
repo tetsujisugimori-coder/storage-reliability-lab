@@ -1,0 +1,24 @@
+{
+  "spec": "SRL23-FV-FW-EDGE-RESTART/1",
+  "runId": "final-80ac372-restart-EdgeB.json",
+  "started": "2026-12-13T21:21:00.830Z",
+  "head": "80ac372cbdf94614fe192b6c5eccfa8fb8520e23",
+  "tree": "0b26ff86133fbb4b66e5d08b0a2ff4a4e2316a84",
+  "packageSha": "0b516ad862ae68a296625fd60627f1a333ab4bada78cc0d639511da18749825b",
+  "previousRun": "final-80ac372-EdgeA.json",
+  "origin": "http://127.0.0.1:48735",
+  "status": "PARTIAL",
+  "phases": {
+    "relaunch": {
+      "status": "FAIL",
+      "started": "2026-12-13T21:21:00.830Z",
+      "error": "new owned browser DevTools endpoint missing",
+      "launcherExit": {
+        "code": 2,
+        "signal": null
+      },
+      "finished": "2026-12-13T21:21:01.842Z"
+    }
+  },
+  "finished": "2026-12-13T21:21:01.843Z"
+}

@@ -1,0 +1,70 @@
+{
+  "spec": "SRL23-FV-FW-EDGE-INPUT/1",
+  "runId": "baseline-b902c99-A.json",
+  "started": "2026-12-13T21:09:03.739Z",
+  "head": "b902c990a8f5e5a826cfa475db6de7490ced4da7",
+  "tree": "f036e9111d5306086e582ad1d2943696a131451c",
+  "packageSha": "bf9a1a7209fe94c04e9efa5754afd4e2b21208c61a160b23893f8e607584c234",
+  "origin": "http://127.0.0.1:48732",
+  "node": "v24.20.0",
+  "playwrightVersion": "1.62.1",
+  "fixture": "new protected profile; synthetic editor only",
+  "status": "PARTIAL",
+  "tests": [
+    {
+      "name": "stage22-cdp-control",
+      "status": "FAIL",
+      "dom": {
+        "id": "05498469-258a-41dd-a144-c775a7c9123c",
+        "titleHash": "ff871da7302aae7c2a43b081374cc5b55282994327f8773f6227b8388f246ecf",
+        "bodyHash": "efda0f9e816d01f841402d5442d51295bfd6e44d6db2831e680821eaf500ccf0",
+        "titleLength": 15,
+        "bodyLength": 19,
+        "active": "",
+        "visibility": "visible"
+      },
+      "values": {
+        "title": false,
+        "body": false
+      },
+      "error": "Expected values to be strictly deep-equal:",
+      "trace": []
+    },
+    {
+      "name": "keyboard-autosave",
+      "status": "FAIL",
+      "error": "locator.click: Timeout 30000ms exceeded.",
+      "trace": []
+    },
+    {
+      "name": "keyboard-undo-autosave",
+      "status": "FAIL",
+      "error": "keyboard baseline unavailable",
+      "trace": []
+    },
+    {
+      "name": "trusted-long-text-input",
+      "status": "FAIL",
+      "error": "locator.click: Timeout 30000ms exceeded.",
+      "trace": []
+    },
+    {
+      "name": "composition-protocol-autosave",
+      "status": "FAIL",
+      "error": "locator.click: Timeout 30000ms exceeded.",
+      "trace": []
+    },
+    {
+      "name": "retarget-keeps-queued-edit-on-origin-note",
+      "status": "FAIL",
+      "error": "locator.click: Timeout 30000ms exceeded.",
+      "trace": []
+    }
+  ],
+  "browser": "Edg/159.0.4402.55",
+  "launcherExit": {
+    "code": 0,
+    "signal": null
+  },
+  "finished": "2026-12-13T21:11:11.542Z"
+}

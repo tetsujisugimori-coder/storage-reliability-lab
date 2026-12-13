@@ -1,0 +1,32 @@
+{
+  "spec": "SRL23-GB-ROOT-TESTS/1",
+  "runId": "GB-root-sd9f9h84",
+  "reviewer": "separate Codex Local reviewer",
+  "startedAt": "2026-12-13T21:27:01.716817+00:00",
+  "endedAt": "2026-12-13T21:27:58.297374+00:00",
+  "head": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+  "tree": "231f24456cdfcb8d87c6e0f456ec94dcaa196666",
+  "runnerExitCode": 0,
+  "topLevelTestFiles": 120,
+  "testCounts": {
+    "tests": 2010,
+    "pass": 2010,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "testsSha256": "5f1cc0fd1168f7877ad1ba07c1e4d9b068f1da53767f8363714b2d6b3f56acb8",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "packageLockSha256": "9a63651fd9e566514b934723f360bd9e6bf9873867434d4bdfc62d39bd146b0b",
+  "dependencyCacheLockSameJSON": true,
+  "dependencyCacheLockIdenticalBytes": true,
+  "testedDependencies": {
+    "@modelcontextprotocol/sdk": "1.32.1",
+    "jose": "6.2.12",
+    "playwright": "1.62.1",
+    "playwright-core": "1.62.1",
+    "playwright-offline": null
+  },
+  "node": "v24.20.0"
+}

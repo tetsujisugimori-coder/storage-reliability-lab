@@ -1,0 +1,77 @@
+{
+  "runId": "7825c8e3-9c1f-4d0a-9ca1-6e1781c1ba6d",
+  "mode": "source-refusal",
+  "specification": "SRL23-FX-FY-SQLITE/1",
+  "node": "v24.20.0",
+  "sqlite": "3.53.4",
+  "operatingSystem": "win32",
+  "synchronous": 2,
+  "publicKeyId": "4d0d6a0c80b98feb39b28bac7b7ec345c045fd662adbf66126ec38803f861adf",
+  "startedAt": "2026-12-13T21:11:21.187Z",
+  "finishedAt": "2026-12-13T21:11:21.195Z",
+  "entries": [
+    {
+      "at": "2026-12-13T21:11:21.187Z",
+      "action": "start",
+      "result": "synthetic fixture",
+      "state": {
+        "epoch": 0,
+        "pendingTicket": null,
+        "active": {
+          "bank": "original",
+          "generation": 1,
+          "snapshotSha256": "8adacac62e739a1816013fb768f3ae59f66ad2871af17377c88bd9adfd2d5304"
+        },
+        "original": {
+          "bank": "original",
+          "generation": 1,
+          "snapshotSha256": "8adacac62e739a1816013fb768f3ae59f66ad2871af17377c88bd9adfd2d5304"
+        },
+        "frozen": false,
+        "bankCount": 1
+      }
+    },
+    {
+      "at": "2026-12-13T21:11:21.190Z",
+      "action": "freeze",
+      "result": "SOURCE_STOP_REFUSED",
+      "state": {
+        "epoch": 0,
+        "pendingTicket": null,
+        "active": {
+          "bank": "original",
+          "generation": 1,
+          "snapshotSha256": "8adacac62e739a1816013fb768f3ae59f66ad2871af17377c88bd9adfd2d5304"
+        },
+        "original": {
+          "bank": "original",
+          "generation": 1,
+          "snapshotSha256": "8adacac62e739a1816013fb768f3ae59f66ad2871af17377c88bd9adfd2d5304"
+        },
+        "frozen": false,
+        "bankCount": 1
+      }
+    },
+    {
+      "at": "2026-12-13T21:11:21.193Z",
+      "action": "stage",
+      "result": "SOURCE_STOP_REQUIRED",
+      "state": {
+        "epoch": 0,
+        "pendingTicket": null,
+        "active": {
+          "bank": "original",
+          "generation": 1,
+          "snapshotSha256": "8adacac62e739a1816013fb768f3ae59f66ad2871af17377c88bd9adfd2d5304"
+        },
+        "original": {
+          "bank": "original",
+          "generation": 1,
+          "snapshotSha256": "8adacac62e739a1816013fb768f3ae59f66ad2871af17377c88bd9adfd2d5304"
+        },
+        "frozen": false,
+        "bankCount": 1
+      }
+    }
+  ]
+}

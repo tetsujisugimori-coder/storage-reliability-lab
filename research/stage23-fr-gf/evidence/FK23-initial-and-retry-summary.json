@@ -1,0 +1,14 @@
+{
+    "specification":  "SRL23-FK/1",
+    "exactProductHead":  "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+    "runId":  "FK-browser-P7xB7T",
+    "startedAt":  "2026-12-13T21:27:25.371Z",
+    "endedAt":  "2026-12-13T21:27:51.034Z",
+    "sourceEvidenceSha256":  "737bbe4fececaf813c937dd0b4b4dda1b62c9cdce615151e562ac1e43ec22a80",
+    "firstProduct":  "FAIL-startup-timeout-before-ready",
+    "crash":  "PASS",
+    "retryProduct":  "PASS",
+    "retryRunId":  "FK-browser-6OeC9M",
+    "timeoutCause":  "UNKNOWN",
+    "sourceContainsLocalTestPaths":  true
+}

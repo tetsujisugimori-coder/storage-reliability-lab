@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memo-Nexus Windows復旧確認室</title>
+<style>
+  :root{background:#f0f5f3;color:#142824;font:1rem/1.6 system-ui,sans-serif}
+  body{margin:0}main{max-width:64rem;margin:auto;padding:clamp(1rem,5vw,3rem)}
+  header{border-bottom:2px solid #397963;padding-bottom:.9rem}h1{font-size:clamp(1.8rem,6vw,3rem);line-height:1.18;margin:.4rem 0}
+  section{border:1px solid #bed3c9;background:white;border-radius:.7rem;margin:1rem 0;padding:1rem}
+  .states{display:flex;flex-wrap:wrap;gap:.45rem}button{font:inherit;padding:.42rem .65rem;background:#edf7f1;color:#153d30;border:1px solid #528069;border-radius:.4rem}
+  button:focus-visible{outline:3px solid #247957;outline-offset:2px} #state{font-weight:700;background:#e6f2ed;padding:.55rem .8rem;border-left:.3rem solid #398267}
+  dl{display:grid;grid-template-columns:minmax(6rem,1fr) 3fr;gap:.4rem 1rem}dt{font-weight:650}dd{margin:0} a{color:#12654d}
+</style>
+<main>
+<header><p>Storage Reliability Lab · 第23次</p><h1>Windows復旧確認室</h1><p>原稿の保全、保存処理、照合、切替の違いを合成模型で確認できます。</p></header>
+<section>
+<h2>現在の受入状況</h2>
+<dl>
+  <dt>隔離復元</dt><dd>既存の本人専用受領票を再照合。採取後の最新性は別判定。</dd>
+  <dt>別物理保全</dt><dd>HOLD。外付け媒体の複製と再接続後の確認が必要。</dd>
+  <dt>採取後差分</dt><dd>UNKNOWN。既存の現用タブに安全に接続できず保留。</dd>
+  <dt>通常入力</dt><dd>実Edgeで試験。物理日本語IME、CDPの変換試験、通常キー入力を別々に記録。</dd>
+  <dt>日常利用</dt><dd>HOLD。最終世代と移行元の停止、配布審査、所有者確認が必要。</dd>
+</dl>
+</section>
+<section>
+<h2>保存と照合を操作する</h2>
+<div class="states" id="actions">
+  <button data-key="edit">編集</button><button data-key="queue">保存待ち</button><button data-key="write">保存開始</button>
+  <button data-key="commit">確定</button><button data-key="readback">読戻し</button><button data-key="lost">応答の消失</button>
+  <button data-key="error">失敗注入</button><button data-key="compete">別編集が先に確定</button>
+  <button data-key="rescue">救済候補へ</button><button data-key="restore">新版から復旧</button><button data-key="reset">最初から</button>
+</div>
+<p id="state" role="status"></p>
+<dl id="values"></dl>
+</section>
+<section>
+<h2>観測範囲</h2>
+<p>このページはメモリー内の模型で、実原稿・ファイル・IndexedDBにアクセスしません。実Edge製品の試験、SQLiteのトランザクション対照、物理端末の操作は別の試験票です。携帯の画面からこのページを読むことと、iPhone SafariでMemo-Nexusを運用できることは別判定です。</p>
+</section>
+</main>
+<script>
+"use strict";
+let data;
+const routes = {
+  reset(){data={head:1, editBase:0, wait:false, writing:false, confirmation:0, candidate:false, verified:0};return "初期状態";},
+  edit(){data.editBase=data.head;return "未保存の変更あり";},
+  queue(){if (!data.editBase) return "編集を開始してください";data.wait=true;return "保存待ち";},
+  write(){if (!data.wait) return "保存対象を待っています";data.wait=false;data.writing=true;return "保存処理中";},
+  commit(){if (!data.writing) return "保存処理がありません";data.writing=false;
+    if (data.editBase!==data.head){data.candidate=true;return "世代競合 · 救済候補あり";}
+    data.confirmation=++data.head;data.editBase=0;return "トランザクション確定済み";},
+  readback(){data.verified=data.head;return "読戻し照合済み";},
+  lost(){if (!data.writing) return "保存処理がありません";data.writing=false;return "保存結果不明 · 独立した読戻しが必要";},
+  error(){if (!data.writing) return "保存処理がありません";data.writing=false;data.candidate=true;return "保存失敗 · 救済候補あり";},
+  compete(){data.head++;return "別編集が次世代に確定";},
+  rescue(){if (!data.editBase) return "保持中の編集がありません";data.candidate=true;return "救済候補として保持";},
+  restore(){if (data.verified!==data.head) return "現在の新版を読戻してください";data.head++;return "新版の変更を含む新しい復旧世代";},
+};
+const status = document.querySelector("#state");
+const values = document.querySelector("#values");
+function show(message){
+  status.textContent=message;
+  values.replaceChildren();
+  for (const [key,value] of Object.entries({"正本の世代":data.head,"保存確定の観測":data.confirmation||"未確認",
+    "読戻した世代":data.verified||"未確認","救済候補":data.candidate?"あり":"なし","外部バックアップ・最新性":"未確認"})){
+    const label=document.createElement("dt"), detail=document.createElement("dd");
+    label.textContent=key;detail.textContent=value;values.append(label,detail);
+  }
+}
+document.querySelector("#actions").addEventListener("click",event=>{
+  const action=event.target.dataset.key;
+  if (action) show(routes[action]());
+});
+show(routes.reset());
+</script>

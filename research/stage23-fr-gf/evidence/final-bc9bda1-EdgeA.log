@@ -1,0 +1,33 @@
+Protected synthetic trial: http://127.0.0.1:48735/__memo_daily_trial__/
+Git bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67
+Tree 231f24456cdfcb8d87c6e0f456ec94dcaa196666
+Release receipt SHA-256 c8cb58d1aaacca83823d1373079a8d1752ac9ae738e4dc9986f6aae5ddf59180
+Dedicated Edge process started. Confirm that the trial editor is ready in the window.
+127.0.0.1 - - [14/Dec/2026 06:26:32] code 421, message Misdirected Request
+127.0.0.1 - - [14/Dec/2026 06:26:32] code 421, message Misdirected Request
+127.0.0.1 - - [14/Dec/2026 06:26:32] code 501, message Unsupported method ('CONNECT')
+127.0.0.1 - - [14/Dec/2026 06:26:32] code 501, message Unsupported method ('CONNECT')
+127.0.0.1 - - [14/Dec/2026 06:26:32] code 501, message Unsupported method ('CONNECT')
+127.0.0.1 - - [14/Dec/2026 06:26:32] code 501, message Unsupported method ('CONNECT')
+127.0.0.1 - - [14/Dec/2026 06:26:33] code 501, message Unsupported method ('CONNECT')
+127.0.0.1 - - [14/Dec/2026 06:26:33] code 501, message Unsupported method ('CONNECT')
+127.0.0.1 - - [14/Dec/2026 06:26:33] code 501, message Unsupported method ('CONNECT')
+127.0.0.1 - - [14/Dec/2026 06:26:33] code 501, message Unsupported method ('CONNECT')
+127.0.0.1 - - [14/Dec/2026 06:26:33] code 501, message Unsupported method ('CONNECT')
+127.0.0.1 - - [14/Dec/2026 06:26:33] code 501, message Unsupported method ('CONNECT')
+127.0.0.1 - - [14/Dec/2026 06:26:33] code 501, message Unsupported method ('CONNECT')
+127.0.0.1 - - [14/Dec/2026 06:26:33] code 501, message Unsupported method ('CONNECT')
+127.0.0.1 - - [14/Dec/2026 06:26:33] code 404, message Not Found
+127.0.0.1 - - [14/Dec/2026 06:26:33] code 501, message Unsupported method ('CONNECT')
+127.0.0.1 - - [14/Dec/2026 06:26:33] code 501, message Unsupported method ('CONNECT')
+127.0.0.1 - - [14/Dec/2026 06:26:33] code 501, message Unsupported method ('CONNECT')
+127.0.0.1 - - [14/Dec/2026 06:26:33] code 501, message Unsupported method ('CONNECT')
+127.0.0.1 - - [14/Dec/2026 06:26:33] code 501, message Unsupported method ('CONNECT')
+127.0.0.1 - - [14/Dec/2026 06:26:35] code 501, message Unsupported method ('CONNECT')
+127.0.0.1 - - [14/Dec/2026 06:26:35] code 501, message Unsupported method ('CONNECT')
+127.0.0.1 - - [14/Dec/2026 06:26:35] code 501, message Unsupported method ('CONNECT')
+127.0.0.1 - - [14/Dec/2026 06:26:35] code 501, message Unsupported method ('CONNECT')
+127.0.0.1 - - [14/Dec/2026 06:26:35] code 501, message Unsupported method ('CONNECT')
+127.0.0.1 - - [14/Dec/2026 06:26:36] code 501, message Unsupported method ('CONNECT')
+127.0.0.1 - - [14/Dec/2026 06:26:42] code 501, message Unsupported method ('CONNECT')
+127.0.0.1 - - [14/Dec/2026 06:26:42] code 501, message Unsupported method ('CONNECT')

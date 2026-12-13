@@ -1,0 +1,54 @@
+{
+  "spec": "SRL23-FV-FW-EDGE-RESTART/1",
+  "runId": "final-80ac372-restart-EdgeC.json",
+  "started": "2026-12-13T21:21:16.642Z",
+  "head": "80ac372cbdf94614fe192b6c5eccfa8fb8520e23",
+  "tree": "0b26ff86133fbb4b66e5d08b0a2ff4a4e2316a84",
+  "packageSha": "0b516ad862ae68a296625fd60627f1a333ab4bada78cc0d639511da18749825b",
+  "previousRun": "final-80ac372-EdgeA.json",
+  "origin": "http://127.0.0.1:48735",
+  "status": "PASS",
+  "phases": {
+    "relaunch": {
+      "status": "PASS",
+      "started": "2026-12-13T21:21:16.642Z",
+      "browser": "Edg/159.0.4402.55",
+      "durable": {
+        "id": "c9808650-6fdf-4880-bdf9-e2a8f747ada0",
+        "revision": 113,
+        "titleHash": "5130a9e91dd6ffdc76732bfd4fa07e564a530bedbca4e00c9db7dfde2d401661",
+        "bodyHash": "e23ae09263529abac6f6d692a3e8fa06b6b679926b0109f0f69f2a550883cd14",
+        "titleLength": 27,
+        "bodyLength": 41
+      },
+      "dismissedBackdrop": true,
+      "controlledBy": "http://127.0.0.1:48735/__memo_daily_trial__/offline-worker.js",
+      "launcherExit": {
+        "code": 0,
+        "signal": null
+      },
+      "finished": "2026-12-13T21:21:19.636Z"
+    },
+    "offline": {
+      "status": "PASS",
+      "started": "2026-12-13T21:21:19.637Z",
+      "httpListenerAbsent": true,
+      "browser": "Edg/159.0.4402.55",
+      "durable": {
+        "id": "c9808650-6fdf-4880-bdf9-e2a8f747ada0",
+        "revision": 113,
+        "titleHash": "5130a9e91dd6ffdc76732bfd4fa07e564a530bedbca4e00c9db7dfde2d401661",
+        "bodyHash": "e23ae09263529abac6f6d692a3e8fa06b6b679926b0109f0f69f2a550883cd14",
+        "titleLength": 27,
+        "bodyLength": 41
+      },
+      "controlledBy": "http://127.0.0.1:48735/__memo_daily_trial__/offline-worker.js",
+      "launcherExit": {
+        "code": 0,
+        "signal": null
+      },
+      "finished": "2026-12-13T21:21:20.687Z"
+    }
+  },
+  "finished": "2026-12-13T21:21:20.687Z"
+}

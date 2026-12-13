@@ -1,0 +1,17 @@
+{
+  "spec": "SRL23-GB-RELEASE-REVIEW/1",
+  "runId": "GB-release-2rg826er",
+  "reviewer": "separate Codex Local reviewer",
+  "observedAtUTC": "2026-12-13T21:27:01.554823+00:00",
+  "head": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+  "tree": "231f24456cdfcb8d87c6e0f456ec94dcaa196666",
+  "zipBytes": 739620,
+  "zipSha256": "0a01a3e51ee050705541787458cd501ba4e199945b42b1515308a2fecbbf1883",
+  "passingZipCRC": 158,
+  "matchingGitWebAssets": 152,
+  "matchingGitLauncherFiles": 5,
+  "offlineAssets": 78,
+  "offlineRevision": "854bb5cad1511d8e303305376c1e40f854ee20c2cfdcc29d773ea03d05416b27",
+  "releaseManifestSha256": "c8cb58d1aaacca83823d1373079a8d1752ac9ae738e4dc9986f6aae5ddf59180",
+  "emptyScratchExtractionReadback": "PASS"
+}

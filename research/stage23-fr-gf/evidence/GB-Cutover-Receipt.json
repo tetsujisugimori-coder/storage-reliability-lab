@@ -1,0 +1,82 @@
+{
+  "spec": "SRL23-GB-INDEPENDENT-CUTOVER/1",
+  "runId": "GB-cutover-xp80hvfr",
+  "role": "separate Codex Local reviewer",
+  "executionEnvironment": "Windows Codex Local, same physical PC",
+  "startedAt": "2026-12-13T21:17:11.275061+00:00",
+  "endedAt": "2026-12-13T21:17:13.850425+00:00",
+  "manifestSha256": "b65acb0c889db70c628c43be7fdd8c17dfc4fd7503b6df3cdd885448dde29958",
+  "verifiedManifestFileCount": 17,
+  "verifiedSourceSha256": {
+    "cutover.cjs": "c664b5abd99b51c62d4f41d106258e565bc9ce8f3662bf4df256bc173b63ba05",
+    "cutover.test.cjs": "872b42ff2bfac14464e3ebd7d9561c440ca1bd30fca1abfd14188a30418767b6",
+    "demo.cjs": "6a40fe5df88de31a0284ad7212711d5d87450802e2d470efc361e1db674a3853",
+    "evidence/demo-commit-abort.json": "46d2a2e3360f9915a8f14394146f3e3b5e36b384483bee880e0ff312b57b27e5",
+    "evidence/demo-late-write.json": "9200a29bf5caef85240674173408c1826379075238e53eaedf3c1b15efffad56",
+    "evidence/demo-lost-response.json": "f78a6c14aca123755021575dd49de6311724fc063f11647bf9af957a67923564",
+    "evidence/demo-normal.json": "44dc9e146a48e8fb2c279c1cc519011ca8230cbc78599c5582daca68e3a68e7c",
+    "evidence/demo-source-refusal.json": "ec4e234dba85df6e16eb7db91b97a0a8dc19ad1c85cef8eea963a02d30c15a6c",
+    "evidence/final-commit-abort.json": "5c18dcf45ab8a1d5f8743e3c715224b6baf41a8c1c2a91cf425e912e2839488a",
+    "evidence/final-late-write.json": "e2866787ecde8dc00f43cb19e4450d754c48b52b2ff7e77f1173c060efe0cddd",
+    "evidence/final-lost-response.json": "a9f3daff7c2137166ec8443db86ce63ac69fd4e27d2269021ee6803a1c8a9377",
+    "evidence/final-normal.json": "b4f2247ee4c0ad2ca1d5243b6589b85e8e56959c63aa9b189a8dd3d5c77f3e14",
+    "evidence/final-source-refusal.json": "24c7c382722a6b781e8f1780719a3148991a53b4980f92ba0926ab3d258d6d38",
+    "evidence/tests.tap": "b963454cfe88a87854b9207a9b69c5f0f06eb4e0a8229aaa6a11e46a2a8d746f",
+    "evidence/tests-final.tap": "7eaa48194503e26cc0864b9c3bbe016fc31bb1379e8b65e16498ed48b0ead36f",
+    "README.md": "67407d3eef1c7445fe142c44aa4ab60e6b67a9ffca1fa2c36a0cd0bfde452898",
+    "RESULTS.md": "7397fc90959b7f3fd1a1bdc7fea8e47fa4adc4ab62519e605f32c1703da291b9"
+  },
+  "tools": {
+    "python": "Python 3.14.7",
+    "node": "v24.20.0",
+    "sqlite": "3.53.4"
+  },
+  "test": {
+    "status": "PASS",
+    "passed": 18,
+    "failed": 0,
+    "runnerExitCode": 0,
+    "rawSha256": "553591ba0002ac4abd991c58afd789fc6b3317f090b0162d7705b60e3cc9f2a2"
+  },
+  "demos": {
+    "normal": {
+      "runId": "581a0256-c01f-47a9-8c48-31c6793747b9",
+      "sha256": "f06e46adad80179a1f253d008df48d722a8efa5f05da2ec2f8fe69d6801705a0",
+      "exitCode": 0,
+      "finalEpoch": 2,
+      "copiedCurrentSnapshotSHA256": "27d406cc6d5b57c50c0d6515afa75bb13f9e24c68db52dd64b0f1de428dc59f3",
+      "returnedThroughNewBank": true,
+      "originalUnchanged": true
+    },
+    "source-refusal": {
+      "runId": "103ac121-c9d2-4468-a0a9-a069e81f4975",
+      "sha256": "28b002248c114e2dd201ecdef6b90a6eda15822738d750f53bbdfce208275f07",
+      "exitCode": 0,
+      "finalEpoch": 0
+    },
+    "late-write": {
+      "runId": "212bdc99-a9d6-411f-9821-fad89fc815b7",
+      "sha256": "ba3ab797393a3094abcc3bbd481343c4c46a05d68d958cda356d4ce66287b9d9",
+      "exitCode": 0,
+      "finalEpoch": 0
+    },
+    "commit-abort": {
+      "runId": "9cb1304b-1402-4799-88d5-7e4c2db5b2ee",
+      "sha256": "6fb1f604728704e8b688306bedd98c6fe671a445a31688270fc4d7ce51d0b842",
+      "exitCode": 0,
+      "finalEpoch": 2,
+      "copiedCurrentSnapshotSHA256": "27d406cc6d5b57c50c0d6515afa75bb13f9e24c68db52dd64b0f1de428dc59f3",
+      "returnedThroughNewBank": true,
+      "originalUnchanged": true
+    },
+    "lost-response": {
+      "runId": "0489b05f-98fb-4edf-b539-bdec8e1bf918",
+      "sha256": "710c479c86ed5111d373fe3af08c9e14ba75ff388e75a720f050f24f5c262eb6",
+      "exitCode": 0,
+      "finalEpoch": 2,
+      "copiedCurrentSnapshotSHA256": "27d406cc6d5b57c50c0d6515afa75bb13f9e24c68db52dd64b0f1de428dc59f3",
+      "returnedThroughNewBank": true,
+      "originalUnchanged": true
+    }
+  }
+}
