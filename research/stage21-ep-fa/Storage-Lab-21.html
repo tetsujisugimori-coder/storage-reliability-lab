@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Storage Reliability Lab 第21次 Windows保存経路</title>
+<style>
+:root { color-scheme: light; font-family: system-ui, sans-serif; color: #142529; background: #f4f6f2 }
+* { box-sizing: border-box }
+body { margin: 0 }
+main { max-width: 53rem; margin: auto; padding: clamp(1rem, 4vw, 3rem); }
+h1 { font-size: clamp(1.7rem, 6vw, 3rem); line-height: 1.2; margin: .45rem 0 .8rem }
+p, li { line-height: 1.65 }
+header small { color: #346261; letter-spacing: .03em }
+fieldset { min-width: 0; padding: 0; border: 0; margin: 1.8rem 0 .65rem; display: flex; flex-wrap: wrap; gap: .45rem }
+legend { margin-bottom: .6rem; font-weight: 700 }
+label { display: inline-flex; align-items: center; gap: .25rem; border: 1px solid #b4c9c3; padding: .45rem .7rem; border-radius: .5rem; cursor: pointer; }
+label:has(:checked) { background: #d4ebe2; border-color: #3b7a66 }
+input { accent-color: #14644b }
+input:focus-visible { outline: 3px solid #1c6ea2; outline-offset: 3px }
+article { background: white; padding: 1rem 1.35rem; border: 1px solid #b4c9c3; border-radius: .65rem }
+article h2 { margin: 0 0 .6rem; font-size: 1.25rem }
+dl { display: grid; grid-template-columns: minmax(5rem, 9rem) 1fr; gap: .45rem .8rem; margin: 0 }
+dt { font-weight: 670 }
+dd { margin: 0 }
+details { margin-top: 1.6rem; border-top: 1px solid #b4c9c3; padding: .85rem .2rem 0 }
+summary { cursor: pointer; font-weight: 670 }
+footer { margin-top: 1.6rem; color: #35494a; font-size: .9rem }
+kbd { font: inherit; font-weight: 650 }
+</style>
+</head>
+<body>
+<main>
+<header>
+<small>Storage Reliability Lab 第21次</small>
+<h1>Windowsの保存経路を比べる</h1>
+<p>ギャラリアのNTFSで実行した合成対照は14件PASS、1件NOT_TESTED。保存先の分離と、同時に届いた保存要求の扱いを切り替えて確認できます。</p>
+</header>
+<fieldset id="scenario">
+<legend>対照を選ぶ</legend>
+<label><input type="radio" name="scenario" value="shared" checked>共用フォルダー</label>
+<label><input type="radio" name="scenario" value="split">分けたフォルダー</label>
+<label><input type="radio" name="scenario" value="token">同じ実行主体</label>
+<label><input type="radio" name="scenario" value="stale">古い候補の流入</label>
+<label><input type="radio" name="scenario" value="concurrent">同時確定</label>
+</fieldset>
+<article aria-live="polite" aria-atomic="true">
+<h2 id="case-title">共用フォルダーでの遅延書込み</h2>
+<dl>
+<dt>入力</dt><dd id="case-input">新側が保存したファイルと同じパスに旧側が保存</dd>
+<dt>正本の結果</dt><dd id="case-result">旧側から届いたデータに置き換わった</dd>
+<dt>確認した証拠</dt><dd id="case-observation">同じパスから遅延書込み後のバイト列を読戻した</dd>
+</dl>
+</article>
+<details>
+<summary>異常終了と権限の試験範囲</summary>
+<ul>
+<li>確定前の異常終了後は旧世代、確定後の応答消失後は新世代をハッシュとともに読戻しました。</li>
+<li>旧版を指すジャンクションの作成はアクセス拒否でした。WindowsのACLによる別実行主体の書込み遮断は未確認です。</li>
+</ul>
+</details>
+<footer>2026年12月13日、Windows NTFS・Python 3.14.7・SQLite 3.50.4。現用原稿の救済と製品受入は別の確認項目です。</footer>
+</main>
+<script>
+const cases = {
+  shared: ['共用フォルダーでの遅延書込み', '新側が保存したファイルと同じパスに旧側が保存', '旧側から届いたデータに置き換わった', '同じパスから遅延書込み後のバイト列を読戻した'],
+  split: ['分けたフォルダーへの通常書込み', '旧側は旧版のフォルダーに保存', '新版のバイト列を維持', '新版ファイルのSHA-256が書込み前と一致'],
+  token: ['同じ実行主体で新版に直接書込み', '元のWindowsトークンを引き継いだ子プロセスが新版フォルダーへ試験ファイルを保存', '試験ファイルの書込みに成功', '旧・新の合成ディレクトリでACLを読取り、子プロセスの書込結果を読戻した'],
+  stale: ['古いバックアップと外部原稿の流入', '古い合成ZIPと外部原稿を候補として受け取る', '正本の世代とバイト列を維持', '候補のバイト列が格納され、独立して読戻せた'],
+  concurrent: ['同じ世代を照合した二つの確定要求', '2件が第1世代を確認し、SQLiteで同時確定を要求', '1件が第2世代として確定。もう1件は保留', '照合時、確定版、保留要求の本文と添付3組をハッシュで照合']
+};
+document.getElementById('scenario').addEventListener('change', (event) => {
+  const state = cases[event.target.value];
+  const outputs = ['title', 'input', 'result', 'observation'];
+  outputs.forEach((id, index) => {
+    document.getElementById('case-' + id).textContent = state[index];
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+{
+  "recorded_at": "2026-12-13T20:16:33+09:00",
+  "platform": "Windows",
+  "filesystem": "NTFS",
+  "python": "3.14.7",
+  "sqlite": "3.50.4",
+  "checks": [
+    {
+      "id": "separate",
+      "status": "PASS",
+      "observation": "旧側の保存後も別パスの新版ハッシュ一致"
+    },
+    {
+      "id": "shared",
+      "status": "PASS",
+      "observation": "同一パスの正常な遅延保存で新版データが上書きされる対照"
+    },
+    {
+      "id": "same-principal",
+      "status": "PASS",
+      "observation": "同じWindowsトークンで起動した子プロセスは新版フォルダーに書込めた"
+    },
+    {
+      "id": "acl-readout",
+      "status": "PASS",
+      "observation": "旧・新の合成ディレクトリでicacls読取り完了"
+    },
+    {
+      "id": "valid",
+      "status": "PASS",
+      "observation": "作成した新版領域の正常対照"
+    },
+    {
+      "id": "legacy-path",
+      "status": "PASS",
+      "observation": "旧版パスを新版と誤設定した場合の拒否"
+    },
+    {
+      "id": "junction",
+      "status": "NOT_TESTED",
+      "observation": "この実行でジャンクションを作成できなかった"
+    },
+    {
+      "id": "same-name-replaced",
+      "status": "PASS",
+      "observation": "同じパスに作り直したフォルダーを別実体と識別"
+    },
+    {
+      "id": "candidate-only",
+      "status": "PASS",
+      "observation": "古い合成ZIPと外部原稿を候補に格納し、正本バイトと世代は同一"
+    },
+    {
+      "id": "single-commit",
+      "status": "PASS",
+      "observation": "同じ世代を照合した2件から1件だけ確定"
+    },
+    {
+      "id": "conflict-bytes",
+      "status": "PASS",
+      "observation": "照合時、変化後、確定を保留した保存要求の本文・添付3組をハッシュ照合"
+    },
+    {
+      "id": "prior-generation",
+      "status": "PASS",
+      "observation": "履歴の第1世代を元の本文・添付と再照合"
+    },
+    {
+      "id": "before-commit",
+      "status": "PASS",
+      "observation": "確定前の子プロセス異常終了後に旧世代を読戻し"
+    },
+    {
+      "id": "after-commit",
+      "status": "PASS",
+      "observation": "確定後の子プロセスの応答消失後に新版の本文・添付を読戻し"
+    },
+    {
+      "id": "sqlite-integrity",
+      "status": "PASS",
+      "observation": "異常終了再起動後にSQLite integrity_checkがok"
+    }
+  ]
+}
