@@ -1,0 +1,18 @@
+{
+  "spec": "SRL22-FI-CMD/1",
+  "runId": "native-cmd22-final-20261213",
+  "started": "2026-12-13T13:21:16.071458+00:00",
+  "commit": "b902c990a8f5e5a826cfa475db6de7490ced4da7",
+  "tree": "f036e9111d5306086e582ad1d2943696a131451c",
+  "packageSha256": "bf9a1a7209fe94c04e9efa5754afd4e2b21208c61a160b23893f8e607584c234",
+  "entry": "editor",
+  "expectedPage": "index.html",
+  "expectedTitle": "Memo Nexus",
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.7",
+  "status": "PASS",
+  "visibleWindowTitle": "Memo Nexus",
+  "dedicatedProfile": true,
+  "launcherExit": 0,
+  "finished": "2026-12-13T13:21:22.018045+00:00"
+}

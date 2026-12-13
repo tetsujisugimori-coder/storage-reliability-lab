@@ -1,0 +1,15 @@
+:root { color-scheme: light; font-family: system-ui, sans-serif; background: #f1f4f2; color: #132822; }
+body { margin: 0; }
+main { max-width: 58rem; margin: auto; padding: clamp(1rem, 4vw, 3rem); }
+header { padding: 1rem 0 1.6rem; border-bottom: 2px solid #214d42; }
+h1 { font-size: clamp(1.9rem, 5vw, 3rem); margin: .35rem 0; }
+h2 { font-size: 1.2rem; }
+.scope { font-weight: 700; color: #285547; }
+section { margin: 1.4rem 0; padding: 1.1rem; border: 1px solid #bccfc6; border-radius: .65rem; background: white; }
+label { display: block; margin: .8rem 0; }
+input, select, textarea, button { font: inherit; color: inherit; }
+input, select, textarea { display: block; box-sizing: border-box; width: 100%; max-width: 100%; margin: .35rem 0; padding: .55rem; }
+button { border: 1px solid #285547; border-radius: .4rem; padding: .5rem .75rem; background: #ecf5ef; cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+textarea { resize: vertical; }
+[role="status"] { font-weight: 600; }

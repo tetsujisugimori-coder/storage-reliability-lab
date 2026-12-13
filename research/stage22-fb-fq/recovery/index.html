@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Memo-Nexus 隔離復元 | 第22次</title>
+<link rel="stylesheet" href="/recovery.css">
+<script type="module" src="/recovery.js"></script>
+<main>
+<header>
+  <p class="scope">第22次 · Windows確認環境</p>
+  <h1>Memo-Nexus 隔離復元</h1>
+  <p id="mode">起動確認中</p>
+</header>
+<section>
+  <h2>復元原本の照合</h2>
+  <label>検証済み退避JSON <input id="source" type="file" accept=".json,application/json" disabled></label>
+  <button id="import" disabled>取り込みと読戻し照合</button>
+  <p id="status" role="status">保存状態を取得中</p>
+</section>
+<section id="review" hidden>
+  <h2>隔離原稿と救済候補</h2>
+  <label>原稿を検索 <input id="query" type="search"></label>
+  <label>原稿を選ぶ <select id="notes" size="6"></select></label>
+  <p id="note-status"></p>
+  <label>題名 <input id="title"></label>
+  <label>本文 <textarea id="body" rows="8"></textarea></label>
+  <button id="candidate">救済候補として別保存</button>
+  <button id="draft" hidden>採取済み下書きを表示</button>
+  <p id="review-status" aria-live="polite"></p>
+  <ul id="candidates"></ul>
+</section>
+</main>
+</html>

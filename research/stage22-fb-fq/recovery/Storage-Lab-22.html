@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>保存技術実験室 · 第22次</title>
+<style>
+  :root{font-family:system-ui,sans-serif;line-height:1.55;background:#edf2f1;color:#152626}
+  body{margin:0}main{max-width:62rem;margin:auto;padding:clamp(1rem,5vw,3rem)}
+  header{border-bottom:2px solid #225c54;padding-bottom:1.2rem}h1{margin:.25rem 0;font-size:clamp(1.9rem,5vw,3.1rem)}
+  h2{font-size:1.25rem}section{background:#fff;border:1px solid #b8cac9;border-radius:.65rem;padding:1.1rem;margin:1.2rem 0}
+  .inset{background:#e8f2f0;border-left:.3rem solid #397c72;padding:.75rem 1rem}.controls{display:flex;gap:.55rem;flex-wrap:wrap}
+  button{font:inherit;color:#183a37;background:#f2faf8;border:1px solid #487e76;border-radius:.4rem;padding:.45rem .7rem;cursor:pointer}
+  button:hover,button:focus-visible{background:#d8ede7}dl{display:grid;grid-template-columns:minmax(8rem,1fr) 2fr;gap:.45rem 1rem}
+  dt{font-weight:650}dd{margin:0}small{color:#385950}a{color:#175c51}
+</style>
+<main>
+<header>
+  <small>Storage Reliability Lab · 第22次</small>
+  <h1>原稿の保全と隔離復元</h1>
+  <p>合成データの概念模型。すべての操作はページ内のメモリーで動きます。入力ファイルや保存領域へのアクセスはありません。</p>
+</header>
+<section>
+  <h2>原稿がたどる保存経路</h2>
+  <p class="inset">旧版のオリジン・IndexedDB → 退避原本 → 同一性を照合した複製 → 分離したオリジンの隔離IndexedDB → 救済候補</p>
+  <p>同じオリジンではService Workerを含む配信コードが同じ保存領域を使えます。専用プロファイルと固定配信はブラウザー内の境界です。外部フォルダーの権限と記憶媒体の障害は別に管理します。独立台帳は別障害領域にあるときに保存領域の同時巻き戻りを確認できます。</p>
+  <h2>保存状態を操作する</h2>
+  <div class="controls" id="actions">
+    <button data-act="edit">編集</button><button data-act="save">保存処理を開始</button>
+    <button data-act="commit">保存を完了</button><button data-act="compare">読戻し照合</button>
+    <button data-act="preserve">原本を保全</button><button data-act="verify">独立照合</button>
+    <button data-act="restore">隔離復元</button><button data-act="interrupt">処理を中断</button>
+    <button data-act="old">旧版が保存</button><button data-act="rollback">正本と同居台帳を戻す</button>
+    <button data-act="witness">独立台帳と照合</button><button data-act="rescue">救済候補を保存</button>
+    <button data-act="reset">初期状態</button>
+  </div>
+  <p><label><input id="separate" type="checkbox" checked> 旧版と新版のオリジンを分離する</label></p>
+  <p id="message" class="inset" role="status"></p>
+  <dl id="state"></dl>
+</section>
+<section>
+  <h2>6層の保存保証</h2>
+  <dl>
+    <dt>完全性</dt><dd>本文・タイトル・添付の実バイトを照合。</dd>
+    <dt>整合性</dt><dd>添付の所属、削除記録、原稿の世代が同じ保存時点に対応。</dd>
+    <dt>原子性</dt><dd>コミット前の中断で一部の項目だけを採用しない。</dd>
+    <dt>永続性</dt><dd>終了と再起動後の読戻し。別媒体での保全は別の確認。</dd>
+    <dt>最新性</dt><dd>正しいハッシュの旧版も再提示できる。独立した最新世代と照合。</dd>
+    <dt>復旧可能性</dt><dd>原本を保持して隔離復元し、変更を候補として別保存。</dd>
+  </dl>
+  <p>実Windows Edge・Chromiumの観測は第22次の試験票を参照してください。このページの操作はブラウザーや物理媒体の合格記録に含めません。</p>
+</section>
+</main>
+<script>
+'use strict';
+const nodes = {state: document.querySelector('#state'), message: document.querySelector('#message')};
+let s;
+const actions = {
+  reset() { s = {head: 2, local: 2, witness: 2, protectedCopy: 0, verified: 0, isolated: 0, draft: 0, pending: 0, readback: 0, candidate: 0, confidence: '未確認'}; return '初期状態。世代2を読戻してください。'; },
+  edit() { s.draft = Math.max(s.head, s.witness) + 1; return '編集内容を画面で保持しています。'; },
+  save() { if (!s.draft) return '最初に編集してください。'; s.pending = s.draft; return '保存処理中。読戻し未確認です。'; },
+  commit() { if (!s.pending) return '保存処理がありません。'; s.head = s.local = s.witness = s.pending; s.pending = 0; s.draft = 0; return '保存完了。読戻しを行ってください。'; },
+  compare() { s.readback = s.head; return '現在保存されている対象を読戻しました。'; },
+  preserve() { if (s.readback !== s.head) return '先に同じ世代を読戻してください。'; s.protectedCopy = s.head; s.verified = 0; return '保全しました。別処理の照合を待ちます。'; },
+  verify() { if (!s.protectedCopy) return '保全先に確認対象がありません。'; s.verified = s.protectedCopy; return '別処理による読戻し照合を模型で再現しました。'; },
+  restore() { if (!s.verified) return '保全と独立照合が必要です。'; s.isolated = s.verified; return '隔離領域に復元しました。'; },
+  interrupt() { if (!s.pending) return '中断できる処理がありません。'; s.pending = 0; return '保存を中断しました。編集内容と以前の正本を保持しています。'; },
+  old() { if (document.querySelector('#separate').checked) return '旧版は旧領域に保存しました。新版正本は変化していません。'; s.head = s.local = 1; s.confidence = '未確認'; return '共有する領域に旧世代が保存されました。'; },
+  rollback() { s.head = s.local = 1; s.confidence = '未確認'; return '同居台帳と正本は世代1で一致しています。'; },
+  witness() { s.confidence = s.head === s.witness ? '最新性確認済み（模型）' : '競合発生・受入保留'; return '正本と別障害領域の最新世代を比較しました。'; },
+  rescue() { s.candidate = s.draft || s.isolated; return s.candidate ? '救済候補を元の正本から独立して保持しました。' : '編集または隔離復元を行ってください。'; }
+};
+function render(message) {
+  nodes.message.textContent = message;
+  const vals = {'編集中': s.draft, '保存処理中': s.pending, '保存完了': s.head, '同居台帳': s.local,
+    '読戻し照合済み': s.readback, '永続保全済み': s.protectedCopy, '独立照合済み': s.verified,
+    '隔離復元済み': s.isolated, '独立台帳': s.witness, '最新性': s.confidence, '救済候補': s.candidate};
+  nodes.state.replaceChildren();
+  for (const [label, value] of Object.entries(vals)) {
+    const term = document.createElement('dt');
+    const description = document.createElement('dd');
+    term.textContent = label;
+    description.textContent = typeof value === 'number' ? (value ? '世代 ' + value : '—') : value;
+    nodes.state.append(term, description);
+  }
+}
+document.querySelector('#actions').addEventListener('click', event => {
+  const action = event.target.dataset.act;
+  if (action) render(actions[action]());
+});
+render(actions.reset());
+</script>

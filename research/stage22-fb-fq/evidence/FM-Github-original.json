@@ -1,0 +1,26 @@
+{
+  "spec": "SRL22-FM-PUBLIC-GITHUB-1.0",
+  "observedAtUTC": "2026-12-13T13:23:09.444545+00:00",
+  "operator": "separate Codex Local evidence-check task",
+  "source": "GitHub Actions REST direct ZIP retrieval",
+  "artifactId": 16534685289,
+  "runId": 48804195710,
+  "name": "srl-synthetic-evidence",
+  "sourceRunHead": "c2daa1c8b7fea04b6aac23e1e03d99225345b0aa",
+  "bytes": 3336,
+  "sha256": "9fc7cede34122a8b90ba9f14274fee870355e3259c57e5ce48588a916719bbaf",
+  "expired": false,
+  "expiresAtUTC": "2026-12-25T14:37:03Z",
+  "crc32": {
+    "core.tap": "5fd143eb",
+    "sqlite.json": "e4323f9b",
+    "checkout.txt": "dc9c8e2d",
+    "browser.json": "de4cc2af",
+    "stage2.txt": "0da0c955",
+    "stage3.txt": "c639b660",
+    "versions.txt": "4558fca8"
+  },
+  "passingZipMembers": 7,
+  "archiveRetrievedIntoMemoryOnly": true,
+  "comparedDirectlyWithDriveCopyThisRun": false
+}
