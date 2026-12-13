@@ -1,0 +1,390 @@
+{
+  "spec": "SRL22-FK-PUBLIC/1",
+  "builtAt": "2026-12-13T13:20:27.121Z",
+  "records": [
+    {
+      "source": {
+        "runId": "FK-browser-K4rEsJ",
+        "spec": "SRL22-FK-WINDOWS/1",
+        "startedAt": "2026-12-13T13:19:08.419Z",
+        "endedAt": "2026-12-13T13:19:28.415Z",
+        "originalSha256": "26bcf0ec513193127bdb1eeec6f44d2dc416ef99f0c67ec62db790224e3b2266",
+        "node": "v24.20.0",
+        "playwright": "1.62.1",
+        "target": {
+          "head": "2877fb0a055202f9827abe1fc7244814fcc1d217",
+          "tree": "716b96fa38063764cd8289e521eee33ae99584b6",
+          "files": {
+            "app.js": "e222ee000b6a2a6907004b25e6863b3771288ce760ad947d8f6e58a274d08936",
+            "index.html": "3c7917c3f59c2ae9e4e031f6fa40dc0c643b67cda25619d85add064281b7576d",
+            "daily-trial-context.js": "532cbeb3a96e6473ba19e6a56e92db011c8b88896fb55a89251f40505316b6b5",
+            "backup-workspace/trial-storage.js": "df075ac379439e5da94934ffba9c7a2bc7029ab0a0a08b0fb34a483343804449",
+            "backup-workspace/cycle17-migration.js": "649acc30d0207674dece990f73383c9bd2ea6e8562982aafbaaef2a2a30de51f",
+            "backup-workspace/storage.js": "4b87808a68ee4772eba6280b68c64bbe62da36b330ebe4091e5c3ce852cc1b78"
+          }
+        },
+        "omittedCaseCount": 0
+      },
+      "cases": [
+        {
+          "id": "FK-PRODUCT",
+          "status": "PASS",
+          "browser": "HeadlessChrome/151.0.7922.34",
+          "protectedOriginSeparate": true,
+          "legacyAndCandidateSameId": true,
+          "protectedReadback": {
+            "sha256": "0e1e112d8c786ed31ac2f0dab60f064b056bfa6ee89f99d10e92da3b19a89f79",
+            "revision": 1,
+            "attachmentHashes": [
+              "ef1955ae757c8b966c83248350331bd3a30f658ced11f387f8ebf05ab3368629"
+            ]
+          },
+          "legacyReadback": {
+            "sha256": "fb75cacbe3043538700443de2aae2357496f32d61a202a9e745b4068efc1f625",
+            "revision": 1,
+            "attachmentHashes": [
+              "ef1955ae757c8b966c83248350331bd3a30f658ced11f387f8ebf05ab3368629"
+            ]
+          },
+          "archiveDecisions": [
+            {
+              "sha256": "684598e1e0d0d94b39e6a806f1aeb1b7973f9d0fb1441b23b001ffe72b620d83",
+              "enabled": false,
+              "history": "unknown"
+            },
+            {
+              "sha256": "9b1e102f0e4c618d35a79264f89cfa5641d60de21763b1141bd6303607d593d1",
+              "enabled": false,
+              "history": "verified",
+              "decision": "keep"
+            }
+          ],
+          "conflict": {
+            "committed": {
+              "sha256": "905242f2bd25466861743ed399fd544efb9d4be288171df55bc575a51283ce12",
+              "revision": 2,
+              "attachmentHashes": [
+                "ef1955ae757c8b966c83248350331bd3a30f658ced11f387f8ebf05ab3368629"
+              ]
+            },
+            "losingDraftCount": 1
+          }
+        },
+        {
+          "id": "FK-CRASH",
+          "status": "PASS",
+          "browser": "HeadlessChrome/151.0.7922.34",
+          "disconnectedDuringLocalWrite": true,
+          "forcedPrivateBrowserBeforeAndAfterCommit": true,
+          "before": {
+            "sha256": "3b074111ebd9caaa4a5b57796786c8890ee6b21300d0f05de98c6abba3f695a9",
+            "revision": 1,
+            "attachmentHashes": [
+              "ef1955ae757c8b966c83248350331bd3a30f658ced11f387f8ebf05ab3368629"
+            ]
+          },
+          "beforeCommitRestart": {
+            "sha256": "3b074111ebd9caaa4a5b57796786c8890ee6b21300d0f05de98c6abba3f695a9",
+            "revision": 1,
+            "attachmentHashes": [
+              "ef1955ae757c8b966c83248350331bd3a30f658ced11f387f8ebf05ab3368629"
+            ]
+          },
+          "committed": {
+            "sha256": "d1a8738a4ef196d59bb70e812640574e29101ee29a1909e7810e849e44dfc116",
+            "revision": 2,
+            "attachmentHashes": [
+              "ef1955ae757c8b966c83248350331bd3a30f658ced11f387f8ebf05ab3368629"
+            ]
+          },
+          "afterCommitRestart": {
+            "sha256": "d1a8738a4ef196d59bb70e812640574e29101ee29a1909e7810e849e44dfc116",
+            "revision": 2,
+            "attachmentHashes": [
+              "ef1955ae757c8b966c83248350331bd3a30f658ced11f387f8ebf05ab3368629"
+            ]
+          },
+          "physicallyInterrupted": false
+        }
+      ]
+    },
+    {
+      "source": {
+        "runId": "FK-browser-t7WCWX",
+        "spec": "SRL22-FK-WINDOWS/1",
+        "startedAt": "2026-12-13T13:12:16.719Z",
+        "endedAt": "2026-12-13T13:12:48.199Z",
+        "originalSha256": "2cc01478126b8c113210a918d6fc5aa798817560ceee2dbae74c2bd075180c44",
+        "node": "v24.20.0",
+        "playwright": "1.62.1",
+        "target": {
+          "head": "df6ae9399ba2a0af7120d4224fdda5482a043faf",
+          "tree": "6f1560baff8dd37475e84a981f397ca2cbaad34d",
+          "files": {
+            "app.js": "e222ee000b6a2a6907004b25e6863b3771288ce760ad947d8f6e58a274d08936",
+            "index.html": "3c7917c3f59c2ae9e4e031f6fa40dc0c643b67cda25619d85add064281b7576d",
+            "daily-trial-context.js": "532cbeb3a96e6473ba19e6a56e92db011c8b88896fb55a89251f40505316b6b5",
+            "backup-workspace/trial-storage.js": "df075ac379439e5da94934ffba9c7a2bc7029ab0a0a08b0fb34a483343804449",
+            "backup-workspace/cycle17-migration.js": "649acc30d0207674dece990f73383c9bd2ea6e8562982aafbaaef2a2a30de51f"
+          }
+        },
+        "omittedCaseCount": 0
+      },
+      "cases": [
+        {
+          "id": "FK-PRODUCT",
+          "status": "PASS",
+          "browser": "HeadlessChrome/151.0.7922.34",
+          "protectedOriginSeparate": true,
+          "legacyAndCandidateSameId": true,
+          "protectedReadback": {
+            "sha256": "85f58efb118011b73a83d5417ccaf83a7497a8fd69867e37ce2e23be29a8e2b0",
+            "revision": 1,
+            "attachmentHashes": [
+              "ef1955ae757c8b966c83248350331bd3a30f658ced11f387f8ebf05ab3368629"
+            ]
+          },
+          "legacyReadback": {
+            "sha256": "f3300c056258e9edb6f011d96092ed41d0a94fc8c84ec2ab1fbd92b337c4934f",
+            "revision": 1,
+            "attachmentHashes": [
+              "ef1955ae757c8b966c83248350331bd3a30f658ced11f387f8ebf05ab3368629"
+            ]
+          },
+          "archiveDecisions": [
+            {
+              "sha256": "d940c43121163ffb74e1e0bfcb173727020e5a499234ab1c00f4e1ea2c5ddab5",
+              "enabled": false,
+              "history": "unknown"
+            },
+            {
+              "sha256": "5b625e9e76b89df1ca4e9b79d11e0003bc6f063f518924ed94cafe717ff48375",
+              "enabled": false,
+              "history": "verified",
+              "decision": "keep"
+            }
+          ],
+          "conflict": {
+            "committed": {
+              "sha256": "2b050496e7be4cab4b11701f5c7d1efd48fb2ad519dd5b168cafa1d3ceb53785",
+              "revision": 2,
+              "attachmentHashes": [
+                "ef1955ae757c8b966c83248350331bd3a30f658ced11f387f8ebf05ab3368629"
+              ]
+            },
+            "losingDraftCount": 1
+          }
+        },
+        {
+          "id": "FK-CRASH",
+          "status": "PASS",
+          "browser": "HeadlessChrome/151.0.7922.34",
+          "disconnectedDuringLocalWrite": true,
+          "forcedPrivateBrowserBeforeAndAfterCommit": true,
+          "before": {
+            "sha256": "837d30303911087b26edbc9b04a81ded3b5eaafb3411d9c79c791ea34a0e76e0",
+            "revision": 1,
+            "attachmentHashes": [
+              "ef1955ae757c8b966c83248350331bd3a30f658ced11f387f8ebf05ab3368629"
+            ]
+          },
+          "beforeCommitRestart": {
+            "sha256": "837d30303911087b26edbc9b04a81ded3b5eaafb3411d9c79c791ea34a0e76e0",
+            "revision": 1,
+            "attachmentHashes": [
+              "ef1955ae757c8b966c83248350331bd3a30f658ced11f387f8ebf05ab3368629"
+            ]
+          },
+          "committed": {
+            "sha256": "6989446061fc26c4499a742ece50043e6bbef586dcbb7961e7e95d8ef5709f5c",
+            "revision": 2,
+            "attachmentHashes": [
+              "ef1955ae757c8b966c83248350331bd3a30f658ced11f387f8ebf05ab3368629"
+            ]
+          },
+          "afterCommitRestart": {
+            "sha256": "6989446061fc26c4499a742ece50043e6bbef586dcbb7961e7e95d8ef5709f5c",
+            "revision": 2,
+            "attachmentHashes": [
+              "ef1955ae757c8b966c83248350331bd3a30f658ced11f387f8ebf05ab3368629"
+            ]
+          },
+          "physicallyInterrupted": false
+        }
+      ]
+    },
+    {
+      "source": {
+        "runId": "FK-browser-s1QLf2",
+        "spec": "SRL22-FK-WINDOWS/1",
+        "startedAt": "2026-12-13T13:09:58.280Z",
+        "endedAt": "2026-12-13T13:10:09.556Z",
+        "originalSha256": "f0d63eed2401ab31b613039f30c7343d6a7ffb7e6bec7a6d6430ac9d86b1b83d",
+        "node": "v24.20.0",
+        "playwright": "1.62.1",
+        "target": {
+          "head": "df6ae9399ba2a0af7120d4224fdda5482a043faf",
+          "tree": "6f1560baff8dd37475e84a981f397ca2cbaad34d",
+          "files": {
+            "app.js": "e222ee000b6a2a6907004b25e6863b3771288ce760ad947d8f6e58a274d08936",
+            "index.html": "3c7917c3f59c2ae9e4e031f6fa40dc0c643b67cda25619d85add064281b7576d",
+            "daily-trial-context.js": "532cbeb3a96e6473ba19e6a56e92db011c8b88896fb55a89251f40505316b6b5",
+            "backup-workspace/trial-storage.js": "df075ac379439e5da94934ffba9c7a2bc7029ab0a0a08b0fb34a483343804449",
+            "backup-workspace/cycle17-migration.js": "649acc30d0207674dece990f73383c9bd2ea6e8562982aafbaaef2a2a30de51f"
+          }
+        },
+        "omittedCaseCount": 1
+      },
+      "retainedFailure": {
+        "id": "FK-PRODUCT",
+        "category": "harness expected absent legacy property to be false; corrected in subsequent run"
+      },
+      "cases": [
+        {
+          "id": "FK-READBACK",
+          "status": "PASS",
+          "browser": "HeadlessChrome/151.0.7922.34",
+          "ui": {
+            "before": "今回の読戻し 本文・タイトル 一致（revision 0）。添付 1件一致。",
+            "bodyStatus": "今回の読戻し 本文・タイトル 不一致。添付 1件一致。",
+            "attachmentStatus": "今回の読戻し 本文・タイトル 一致（revision 0）。添付 不一致または欠損。",
+            "sameSizeStatus": "今回の読戻し 本文・タイトル 一致（revision 0）。添付 不一致または欠損。",
+            "stale": "本文・添付の読戻し未確認。",
+            "confirmed": "今回の読戻し 本文・タイトル 一致（revision 1）。添付 1件一致。"
+          },
+          "expected": {
+            "sha256": "30096c8fdb7f1c9e3326bb70470de578b087e7e571393edfa1f6a8bfa433de05",
+            "revision": 0,
+            "attachmentHashes": [
+              "ef1955ae757c8b966c83248350331bd3a30f658ced11f387f8ebf05ab3368629"
+            ]
+          },
+          "bodyOnly": {
+            "sha256": "9b5d40c765cb5abb1467c468db990854d1a44781a49f3915bf236489588db780",
+            "revision": 0,
+            "attachmentHashes": [
+              "ef1955ae757c8b966c83248350331bd3a30f658ced11f387f8ebf05ab3368629"
+            ]
+          },
+          "attachmentOnlySameSizeDifferentSha": {
+            "sha256": "0c4cf73fca1e6c6cb2765add09de9eb97f5a4a96ddd64dbbf8c9fb7a5275d592",
+            "revision": 0,
+            "attachmentHashes": [
+              "eb1fc94a356bd44e76734739ac4eca1e2debb0ce9b6d6ed41209215f066593bd"
+            ]
+          },
+          "newEditorCommit": {
+            "sha256": "95b57f84d107e346fce106ed7fc6789067957463712d7e076a31cbfdb04e75c5",
+            "revision": 1,
+            "attachmentHashes": [
+              "ef1955ae757c8b966c83248350331bd3a30f658ced11f387f8ebf05ab3368629"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "source": {
+        "runId": "FK-browser-30ZUgh",
+        "spec": "SRL22-FK-WINDOWS/1",
+        "startedAt": "2026-12-13T13:17:59.435Z",
+        "endedAt": "2026-12-13T13:18:10.692Z",
+        "originalSha256": "9a1293daf9fbe32cde41e801147e8de7452bc2979f6b462e7fff814ddd76aef5",
+        "node": "v24.20.0",
+        "playwright": "1.62.1",
+        "target": {
+          "head": "df6ae9399ba2a0af7120d4224fdda5482a043faf",
+          "tree": "6f1560baff8dd37475e84a981f397ca2cbaad34d",
+          "files": {
+            "app.js": "e222ee000b6a2a6907004b25e6863b3771288ce760ad947d8f6e58a274d08936",
+            "index.html": "3c7917c3f59c2ae9e4e031f6fa40dc0c643b67cda25619d85add064281b7576d",
+            "daily-trial-context.js": "532cbeb3a96e6473ba19e6a56e92db011c8b88896fb55a89251f40505316b6b5",
+            "backup-workspace/trial-storage.js": "df075ac379439e5da94934ffba9c7a2bc7029ab0a0a08b0fb34a483343804449",
+            "backup-workspace/cycle17-migration.js": "649acc30d0207674dece990f73383c9bd2ea6e8562982aafbaaef2a2a30de51f",
+            "backup-workspace/storage.js": "4b87808a68ee4772eba6280b68c64bbe62da36b330ebe4091e5c3ce852cc1b78"
+          }
+        },
+        "omittedCaseCount": 0
+      },
+      "cases": [
+        {
+          "id": "FK-TRANSFER",
+          "status": "PASS",
+          "browser": "HeadlessChrome/151.0.7922.34",
+          "phase": "prepared",
+          "originalSha256": "5146bcfb552eb0cf710c9df8b45c68857867282e425844fa715d9c174ba579ab",
+          "recheckSha256": "0598d0ac73f8a91a2fc526f9bade3ff91831fe39ff497f4992bcb644bf131f21",
+          "validCapture": {
+            "success": false,
+            "message": "HOLD: 移行元への書込みを確定完了まで遮断する証明がありません。旧領域と候補を保持してください。"
+          },
+          "staleCandidateProof": {
+            "success": false,
+            "message": "通常編集候補の全件照合が一致しません。"
+          },
+          "candidateBefore": "47582ad83eccdb1eaeed55ee14232edc1c20c27de851ddb47e270f42999194cc",
+          "candidateChanged": "d50fb9e9a03a3054daa415ceee9d9d68d0b5c39ca39b39dc04bf776f5c51ebbc",
+          "editorBlocked": true,
+          "sourceUnchanged": "47582ad83eccdb1eaeed55ee14232edc1c20c27de851ddb47e270f42999194cc"
+        }
+      ]
+    },
+    {
+      "source": {
+        "runId": "FK-cutover-jOzmCQ",
+        "spec": "SRL22-FK-CUTOVER/1",
+        "startedAt": "2026-12-13T13:12:15.570Z",
+        "endedAt": "2026-12-13T13:12:20.401Z",
+        "originalSha256": "d1f0c30ca2e21def8bfc20496b53b64fc9fe7067b81ba56da8cf753e28bbacec",
+        "node": "v24.20.0",
+        "target": {
+          "head": "df6ae9399ba2a0af7120d4224fdda5482a043faf",
+          "tree": "6f1560baff8dd37475e84a981f397ca2cbaad34d",
+          "backup-workspace/cycle17-migration.js": "649acc30d0207674dece990f73383c9bd2ea6e8562982aafbaaef2a2a30de51f",
+          "backup-workspace/cycle17-migration-fixture.js": "bddb98332e98ffdd0959c936d5ed50998d63dac92444cf96a65ae0526519a82d",
+          "backup-workspace/cycle17-migration.html": "b8fc3261004793c2d29120721b52e12bd9816142fc9a04652bafd0ca0881e1c8",
+          "backup-workspace/archive.js": "0bed409f4ffb01650a16f331098086d5ddb20f839d868364349599ee19611cf9"
+        },
+        "omittedCaseCount": 0
+      },
+      "cases": [
+        {
+          "id": "FK-STALE-TOKEN",
+          "status": "PASS",
+          "rejection": "HOLD: 受付・移行元・候補・承認期限の組が変わりました。",
+          "generation": 1,
+          "elapsedAfterApprovalExpiryMs": 1000
+        },
+        {
+          "id": "FK-DISCONNECTED",
+          "status": "PASS",
+          "browserNetworkDisconnected": true,
+          "phaseBefore": "approved",
+          "phaseAfter": "active",
+          "afterFingerprint": "5fdea2aa8a162e1dfd227ade9ae4829ed382488d87a93cc4a8eb2b56733e5bbb",
+          "physicallyInterrupted": false
+        },
+        {
+          "id": "FK-DOUBLE-ROLLBACK",
+          "status": "PASS",
+          "locallyLatest": "UNKNOWN",
+          "outOfBandWitnessMismatch": true,
+          "localComparison": "MATCH",
+          "first": "5fdea2aa8a162e1dfd227ade9ae4829ed382488d87a93cc4a8eb2b56733e5bbb",
+          "witness": "bd8b478f28876a6c892eb55e262e9ff789af6078a5e40b544446fc897b3e4d07",
+          "replay": "5fdea2aa8a162e1dfd227ade9ae4829ed382488d87a93cc4a8eb2b56733e5bbb",
+          "activeRevision": [
+            1,
+            2,
+            1
+          ],
+          "monitorHighWater": [
+            1,
+            2,
+            1
+          ]
+        }
+      ]
+    }
+  ]
+}

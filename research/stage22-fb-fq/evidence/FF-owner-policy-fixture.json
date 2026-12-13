@@ -1,0 +1,64 @@
+{
+  "specification": "SRL22-FF-BROWSER/1",
+  "runId": "srl22-ff-synthetic-GAxEaB",
+  "startedAt": "2026-12-13T13:26:09.534Z",
+  "actor": "/root/recovery",
+  "environment": "Codex Local",
+  "platform": "Windows_NT 10.0.26300 x64",
+  "node": "v24.20.0",
+  "playwright": "1.62.1",
+  "origin": "http://127.0.0.1:48733",
+  "python": "Python 3.14.7",
+  "scope": "Synthetic archive, synthetic approval manifest and fresh dedicated profiles only",
+  "cases": [
+    {
+      "name": "HTTP guard refuses alias Host and cross-site requests",
+      "status": "PASS"
+    },
+    {
+      "name": "missing synthetic capability receives HTTP 403 without policy fields",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong synthetic capability receives HTTP 403 without policy fields",
+      "status": "PASS"
+    },
+    {
+      "name": "correct synthetic capability receives policy without the capability",
+      "status": "PASS"
+    },
+    {
+      "name": "isolated proxy refuses an off-origin request without forwarding it",
+      "status": "PASS"
+    },
+    {
+      "name": "missing and wrong synthetic capabilities keep browser recovery disabled before database creation",
+      "status": "PASS"
+    },
+    {
+      "name": "approved synthetic session rejects a same-size wrong SHA-256 before any writes",
+      "status": "PASS"
+    },
+    {
+      "name": "approved synthetic archive restores and independently verifies the six stores and attachment",
+      "status": "PASS",
+      "stores": 6,
+      "attachmentBytes": 6,
+      "attachmentSha256": "ac29f2a4f96d8142b841139330a43298c33e23ee10c9b93fe0b84762277b51d3"
+    },
+    {
+      "name": "restarted browser requires the synthetic token and reads back the identical snapshot",
+      "status": "PASS"
+    }
+  ],
+  "sourceFiles": {
+    "index.html": "56dc48fadda69c0f449bb531ffff4c396cedd6d60146385e03d98f0e43b65fc1",
+    "recovery.css": "e77e56c475a1f199e480085eef41791216846e671aec3531884b86d536a33e11",
+    "recovery.js": "42a1b4e1004ad601c4df21bfdd48e927c9bef18fd74cd2e6be0b99e3e3c75f8d",
+    "recovery.py": "496be76e3d385e826e0578ba946a73b3a59a1c37ea4b4bc11fe52a5434968a66",
+    "recovery.test.cjs": "961b1ff6b266eb421b9e8de51c09ca702a38dde879ee09c00d61538a77fdb7fc"
+  },
+  "browser": "Edg/159.0.4402.55",
+  "status": "PASS",
+  "finishedAt": "2026-12-13T13:26:18.340Z"
+}

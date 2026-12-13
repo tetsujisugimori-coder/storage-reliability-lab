@@ -1,0 +1,27 @@
+{
+  "spec": "SRL22-FI-EDGE-SAVE/1",
+  "runId": "final-save-lifecycle-b902c99.json",
+  "started": "2026-12-13T13:28:36.838Z",
+  "head": "b902c990a8f5e5a826cfa475db6de7490ced4da7",
+  "tree": "f036e9111d5306086e582ad1d2943696a131451c",
+  "zipSha256": "bf9a1a7209fe94c04e9efa5754afd4e2b21208c61a160b23893f8e607584c234",
+  "origin": "http://127.0.0.1:48732",
+  "fixtureSha256": "0d2a77baaff353b2d84ffa09b837012a691b7885b3953a4b3f8b3665e7ab54be",
+  "node": "v24.20.0",
+  "status": "FAIL",
+  "phases": {
+    "save": {
+      "status": "FAIL",
+      "started": "2026-12-13T13:28:36.842Z",
+      "edge": "Edg/159.0.4402.55",
+      "error": "synthetic editor content did not commit",
+      "launcherExit": {
+        "code": 2,
+        "signal": null
+      },
+      "finished": "2026-12-13T13:29:15.779Z"
+    }
+  },
+  "error": "synthetic editor content did not commit",
+  "finished": "2026-12-13T13:29:15.781Z"
+}
