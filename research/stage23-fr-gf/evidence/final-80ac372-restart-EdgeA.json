@@ -1,0 +1,33 @@
+{
+  "spec": "SRL23-FV-FW-EDGE-RESTART/1",
+  "runId": "final-80ac372-restart-EdgeA.json",
+  "started": "2026-12-13T21:20:38.922Z",
+  "head": "80ac372cbdf94614fe192b6c5eccfa8fb8520e23",
+  "tree": "0b26ff86133fbb4b66e5d08b0a2ff4a4e2316a84",
+  "packageSha": "0b516ad862ae68a296625fd60627f1a333ab4bada78cc0d639511da18749825b",
+  "previousRun": "final-80ac372-EdgeA.json",
+  "origin": "http://127.0.0.1:48735",
+  "status": "PARTIAL",
+  "phases": {
+    "relaunch": {
+      "status": "FAIL",
+      "started": "2026-12-13T21:20:38.923Z",
+      "browser": "Edg/159.0.4402.55",
+      "durable": {
+        "id": "c9808650-6fdf-4880-bdf9-e2a8f747ada0",
+        "revision": 113,
+        "titleHash": "5130a9e91dd6ffdc76732bfd4fa07e564a530bedbca4e00c9db7dfde2d401661",
+        "bodyHash": "e23ae09263529abac6f6d692a3e8fa06b6b679926b0109f0f69f2a550883cd14",
+        "titleLength": 27,
+        "bodyLength": 41
+      },
+      "error": "locator.click: Timeout 4000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#settingsBtn')\u001b[22m\n\u001b[2m    - locator resolved to <button title=\"設定\" id=\"settingsBtn\">設定</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <button type=\"button\" tabindex=\"-1\" id=\"layoutBackdrop\" class=\"layout-backdrop\" aria-label=\"開いているパネルを閉じる\"></button> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <button type=\"button\" tabindex=\"-1\" id=\"layoutBackdrop\" class=\"layout-backdrop\" aria-label=\"開いているパネルを閉じる\"></button> intercepts pointer events\u001b[22m\n\u001b[2m  2 × retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <button role=\"tab\" type=\"button\" aria-selected=\"true\" id=\"contextCollectionTab\" class=\"context-panel-tab active\" aria-controls=\"collectionExplorer\">コレクション</button> from <aside id=\"contextPanel\" aria-hidden=\"false\" class=\"context-panel\" aria-label=\"右側コンテキストパネル\">…</aside> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <div role=\"tablist\" aria-label=\"右側パネル切り替え\" class=\"context-panel-tabs\">…</div> from <aside id=\"contextPanel\" aria-hidden=\"false\" class=\"context-panel\" aria-label=\"右側コンテキストパネル\">…</aside> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <button role=\"tab\" type=\"button\" id=\"contextAiTab\" aria-selected=\"false\" aria-controls=\"aiPanel\" class=\"context-panel-tab\">AI</button> from <aside id=\"contextPanel\" aria-hidden=\"false\" class=\"context-panel\" aria-label=\"右側コンテキストパネル\">…</aside> subtree intercepts pointer events\u001b[22m\n\u001b[2m  2 × retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <button role=\"tab\" type=\"button\" aria-selected=\"true\" id=\"contextCollectionTab\" class=\"context-panel-tab active\" aria-controls=\"collectionExplorer\">コレクション</button> from <aside id=\"contextPanel\" aria-hidden=\"false\" class=\"context-panel\" aria-label=\"右側コンテキストパネル\">…</aside> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <div role=\"tablist\" aria-label=\"右側パネル切り替え\" class=\"context-panel-tabs\">…</div> from <aside id=\"contextPanel\" aria-hidden=\"false\" class=\"context-panel\" aria-label=\"右側コンテキストパネル\">…</aside> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <button role=\"tab\" type=\"button\" id=\"contextAiTab\" aria-selected=\"false\" aria-controls=\"aiPanel\" class=\"context-panel-tab\">AI</button> from <aside id=\"contextPanel\" aria-hidden=\"false\" class=\"context-panel\" aria-label=\"右側コンテキストパネル\">…</aside> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n",
+      "launcherExit": {
+        "code": 2,
+        "signal": null
+      },
+      "finished": "2026-12-13T21:20:44.508Z"
+    }
+  },
+  "finished": "2026-12-13T21:20:44.509Z"
+}

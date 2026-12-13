@@ -1,0 +1,89 @@
+{
+  "runId": "de299b67-523d-44de-9ff1-b4066f1b8219",
+  "mode": "late-write",
+  "specification": "SRL23-FX-FY-SQLITE/1",
+  "node": "v24.20.0",
+  "sqlite": "3.53.4",
+  "operatingSystem": "win32",
+  "synchronous": 2,
+  "publicKeyId": "d11951d4f601a1af4fd22241f8872b3a223df5eb3babd892687c95505381e85d",
+  "startedAt": "2026-12-13T21:11:21.461Z",
+  "finishedAt": "2026-12-13T21:11:21.477Z",
+  "entries": [
+    {
+      "at": "2026-12-13T21:11:21.461Z",
+      "action": "start",
+      "result": "synthetic fixture",
+      "state": {
+        "epoch": 0,
+        "pendingTicket": null,
+        "active": {
+          "bank": "original",
+          "generation": 1,
+          "snapshotSha256": "8adacac62e739a1816013fb768f3ae59f66ad2871af17377c88bd9adfd2d5304"
+        },
+        "original": {
+          "bank": "original",
+          "generation": 1,
+          "snapshotSha256": "8adacac62e739a1816013fb768f3ae59f66ad2871af17377c88bd9adfd2d5304"
+        },
+        "frozen": false,
+        "bankCount": 1
+      }
+    },
+    {
+      "at": "2026-12-13T21:11:21.471Z",
+      "action": "stage and approve",
+      "result": {
+        "ticket": "03727688-f01d-45bb-a990-949c8abce9b1",
+        "source": {
+          "bank": "original",
+          "generation": 1,
+          "snapshotSha256": "8adacac62e739a1816013fb768f3ae59f66ad2871af17377c88bd9adfd2d5304"
+        },
+        "candidate": {
+          "bank": "114be393-d483-4a2d-b726-475f0ec10e92",
+          "generation": 1,
+          "snapshotSha256": "8adacac62e739a1816013fb768f3ae59f66ad2871af17377c88bd9adfd2d5304"
+        }
+      },
+      "state": {
+        "epoch": 0,
+        "pendingTicket": "03727688-f01d-45bb-a990-949c8abce9b1",
+        "active": {
+          "bank": "original",
+          "generation": 1,
+          "snapshotSha256": "8adacac62e739a1816013fb768f3ae59f66ad2871af17377c88bd9adfd2d5304"
+        },
+        "original": {
+          "bank": "original",
+          "generation": 1,
+          "snapshotSha256": "8adacac62e739a1816013fb768f3ae59f66ad2871af17377c88bd9adfd2d5304"
+        },
+        "frozen": true,
+        "bankCount": 2
+      }
+    },
+    {
+      "at": "2026-12-13T21:11:21.476Z",
+      "action": "activate",
+      "result": "SOURCE_CHANGED_AFTER_APPROVAL",
+      "state": {
+        "epoch": 0,
+        "pendingTicket": "03727688-f01d-45bb-a990-949c8abce9b1",
+        "active": {
+          "bank": "original",
+          "generation": 2,
+          "snapshotSha256": "d20d5c11e93bae70490b1323a4dc134abde49b8645fe02074a71a23361d8624e"
+        },
+        "original": {
+          "bank": "original",
+          "generation": 2,
+          "snapshotSha256": "d20d5c11e93bae70490b1323a4dc134abde49b8645fe02074a71a23361d8624e"
+        },
+        "frozen": true,
+        "bankCount": 2
+      }
+    }
+  ]
+}

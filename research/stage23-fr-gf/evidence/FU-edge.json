@@ -1,0 +1,14 @@
+{
+  "specification": "SRL23-FU/1",
+  "runId": "FG-FU-draft-review-edge",
+  "start": "2026-12-13T21:09:55.924Z",
+  "node": "v24.20.0",
+  "status": "PASS",
+  "cases": [
+    "comparison-and-verified-separate-adoption",
+    "stale-tab-rejected",
+    "defer-reject-history-and-no-deletion-after-reload"
+  ],
+  "browser": "159.0.4402.55",
+  "finish": "2026-12-13T21:10:09.007Z"
+}

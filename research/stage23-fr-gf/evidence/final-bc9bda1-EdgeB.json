@@ -1,0 +1,6335 @@
+{
+  "spec": "SRL23-FV-FW-EDGE-INPUT/5",
+  "runId": "final-bc9bda1-EdgeB.json",
+  "started": "2026-12-13T21:29:39.357Z",
+  "head": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+  "tree": "231f24456cdfcb8d87c6e0f456ec94dcaa196666",
+  "packageSha": "0a01a3e51ee050705541787458cd501ba4e199945b42b1515308a2fecbbf1883",
+  "origin": "http://127.0.0.1:48735",
+  "node": "v24.20.0",
+  "playwrightVersion": "1.62.1",
+  "fixture": "new protected profile; synthetic editor only",
+  "status": "PARTIAL",
+  "tests": [
+    {
+      "name": "stage22-cdp-control",
+      "status": "FAIL",
+      "beforeInput": {
+        "layoutOverlayOpen": true,
+        "viewport": [
+          824,
+          855
+        ],
+        "focused": true,
+        "visibility": "visible",
+        "active": "",
+        "hits": [
+          {
+            "field": "titleInput",
+            "hit": "layoutBackdrop",
+            "point": {
+              "x": 211.0000057220459,
+              "y": 316.8333339691162
+            },
+            "readOnly": false,
+            "disabled": false
+          },
+          {
+            "field": "editor",
+            "hit": "layoutBackdrop",
+            "point": {
+              "x": 238.00001049041748,
+              "y": 601.5052337646484
+            },
+            "readOnly": false,
+            "disabled": false
+          }
+        ]
+      },
+      "dom": {
+        "id": "584155d6-372c-470c-94cc-fff0d8482162",
+        "titleHash": "ff871da7302aae7c2a43b081374cc5b55282994327f8773f6227b8388f246ecf",
+        "bodyHash": "efda0f9e816d01f841402d5442d51295bfd6e44d6db2831e680821eaf500ccf0",
+        "titleLength": 15,
+        "bodyLength": 19,
+        "active": "",
+        "visibility": "visible"
+      },
+      "values": {
+        "title": false,
+        "body": false
+      },
+      "error": "Expected values to be strictly deep-equal:",
+      "trace": []
+    },
+    {
+      "name": "normal-editor-actionability",
+      "status": "PASS",
+      "before": {
+        "layoutOverlayOpen": true,
+        "viewport": [
+          824,
+          855
+        ],
+        "focused": true,
+        "visibility": "visible",
+        "active": "",
+        "hits": [
+          {
+            "field": "titleInput",
+            "hit": "layoutBackdrop",
+            "point": {
+              "x": 211.0000057220459,
+              "y": 316.8333339691162
+            },
+            "readOnly": false,
+            "disabled": false
+          },
+          {
+            "field": "editor",
+            "hit": "layoutBackdrop",
+            "point": {
+              "x": 238.00001049041748,
+              "y": 601.5052337646484
+            },
+            "readOnly": false,
+            "disabled": false
+          }
+        ]
+      },
+      "after": {
+        "layoutOverlayOpen": false,
+        "viewport": [
+          824,
+          855
+        ],
+        "focused": true,
+        "visibility": "visible",
+        "active": "collectionsBtn",
+        "hits": [
+          {
+            "field": "titleInput",
+            "hit": "titleInput",
+            "point": {
+              "x": 211.0000057220459,
+              "y": 316.8333339691162
+            },
+            "readOnly": false,
+            "disabled": false
+          },
+          {
+            "field": "editor",
+            "hit": "editor",
+            "point": {
+              "x": 238.00001049041748,
+              "y": 601.5052337646484
+            },
+            "readOnly": false,
+            "disabled": false
+          }
+        ]
+      },
+      "dismissed": true,
+      "trace": []
+    },
+    {
+      "name": "keyboard-autosave",
+      "status": "PASS",
+      "dom": {
+        "id": "584155d6-372c-470c-94cc-fff0d8482162",
+        "titleHash": "5130a9e91dd6ffdc76732bfd4fa07e564a530bedbca4e00c9db7dfde2d401661",
+        "bodyHash": "89de6b5c35aa7bfbb6ba2239ecdeb2b495ef0f85b37be6aa6f2472c3df988519",
+        "titleLength": 27,
+        "bodyLength": 29
+      },
+      "record": {
+        "id": "584155d6-372c-470c-94cc-fff0d8482162",
+        "revision": 56,
+        "titleHash": "5130a9e91dd6ffdc76732bfd4fa07e564a530bedbca4e00c9db7dfde2d401661",
+        "bodyHash": "89de6b5c35aa7bfbb6ba2239ecdeb2b495ef0f85b37be6aa6f2472c3df988519",
+        "titleLength": 27,
+        "bodyLength": 29
+      },
+      "trace": [
+        {
+          "ms": 902.6999999880791,
+          "type": "beforeinput",
+          "id": "titleInput",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 13,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 903.0999999940395,
+          "type": "input",
+          "id": "titleInput",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 14,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 905.2999999821186,
+          "type": "keyup",
+          "id": "titleInput",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 14,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 908.2999999821186,
+          "type": "keydown",
+          "id": "titleInput",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 14,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 908.6999999880791,
+          "type": "beforeinput",
+          "id": "titleInput",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 14,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 909,
+          "type": "input",
+          "id": "titleInput",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 15,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 912,
+          "type": "keyup",
+          "id": "titleInput",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 15,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 914.8999999761581,
+          "type": "keydown",
+          "id": "titleInput",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 15,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 915.2999999821186,
+          "type": "beforeinput",
+          "id": "titleInput",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 15,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 915.7999999821186,
+          "type": "input",
+          "id": "titleInput",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 16,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 920.1999999880791,
+          "type": "keyup",
+          "id": "titleInput",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 16,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 921.5,
+          "type": "keydown",
+          "id": "titleInput",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 16,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 921.7999999821186,
+          "type": "beforeinput",
+          "id": "titleInput",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 16,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 922,
+          "type": "input",
+          "id": "titleInput",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 17,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 924.5999999940395,
+          "type": "keyup",
+          "id": "titleInput",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 17,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 926.2999999821186,
+          "type": "keydown",
+          "id": "titleInput",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 17,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 926.6999999880791,
+          "type": "beforeinput",
+          "id": "titleInput",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 17,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 926.8999999761581,
+          "type": "input",
+          "id": "titleInput",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 18,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 929.3999999761581,
+          "type": "keyup",
+          "id": "titleInput",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 18,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 930.8999999761581,
+          "type": "keydown",
+          "id": "titleInput",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 18,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 931.1999999880791,
+          "type": "beforeinput",
+          "id": "titleInput",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 18,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 931.5,
+          "type": "input",
+          "id": "titleInput",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 19,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 933.0999999940395,
+          "type": "keyup",
+          "id": "titleInput",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 19,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 935,
+          "type": "keydown",
+          "id": "titleInput",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 19,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 935.1999999880791,
+          "type": "beforeinput",
+          "id": "titleInput",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 19,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 935.6999999880791,
+          "type": "input",
+          "id": "titleInput",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 20,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 938.5,
+          "type": "keyup",
+          "id": "titleInput",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 20,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 939.7999999821186,
+          "type": "keydown",
+          "id": "titleInput",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 20,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 940.0999999940395,
+          "type": "beforeinput",
+          "id": "titleInput",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 20,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 940.3999999761581,
+          "type": "input",
+          "id": "titleInput",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 21,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 942.6999999880791,
+          "type": "keyup",
+          "id": "titleInput",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 21,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 944.3999999761581,
+          "type": "keydown",
+          "id": "titleInput",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 21,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 944.8999999761581,
+          "type": "beforeinput",
+          "id": "titleInput",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 21,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 945.1999999880791,
+          "type": "input",
+          "id": "titleInput",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 22,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 947,
+          "type": "keyup",
+          "id": "titleInput",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 22,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 948.5999999940395,
+          "type": "keydown",
+          "id": "titleInput",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 22,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 948.8999999761581,
+          "type": "beforeinput",
+          "id": "titleInput",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 22,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 949.1999999880791,
+          "type": "input",
+          "id": "titleInput",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 23,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 951.7999999821186,
+          "type": "keyup",
+          "id": "titleInput",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 23,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 952.7999999821186,
+          "type": "keydown",
+          "id": "titleInput",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 23,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 953.2999999821186,
+          "type": "beforeinput",
+          "id": "titleInput",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 23,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 953.6999999880791,
+          "type": "input",
+          "id": "titleInput",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 24,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 956.5999999940395,
+          "type": "keyup",
+          "id": "titleInput",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 24,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 957.5999999940395,
+          "type": "keydown",
+          "id": "titleInput",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 24,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 957.8999999761581,
+          "type": "beforeinput",
+          "id": "titleInput",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 24,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 958.2999999821186,
+          "type": "input",
+          "id": "titleInput",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 25,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 960.3999999761581,
+          "type": "keyup",
+          "id": "titleInput",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 25,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 962.7999999821186,
+          "type": "keydown",
+          "id": "titleInput",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 25,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 963.0999999940395,
+          "type": "beforeinput",
+          "id": "titleInput",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 25,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 963.5,
+          "type": "input",
+          "id": "titleInput",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 26,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 966.0999999940395,
+          "type": "keyup",
+          "id": "titleInput",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 26,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 967.1999999880791,
+          "type": "keydown",
+          "id": "titleInput",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 26,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 967.5,
+          "type": "beforeinput",
+          "id": "titleInput",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 26,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 967.6999999880791,
+          "type": "input",
+          "id": "titleInput",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 27,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 969.3999999761581,
+          "type": "keyup",
+          "id": "titleInput",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 27,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 991.3999999761581,
+          "type": "focusout",
+          "id": "titleInput",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 27,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 991.6999999880791,
+          "type": "focusin",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 19,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1002.6999999880791,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 19,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1004.0999999940395,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 19,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1006.0999999940395,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 19,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1007.5,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 19,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1009,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 19,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1009.0999999940395,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 19,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1009.7999999821186,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 1,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1012.5,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 1,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1013.5,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 1,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1013.5999999940395,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 1,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1014,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 2,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1016.7999999821186,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 2,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1019.0999999940395,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 2,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1019.1999999880791,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 2,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1019.5999999940395,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 3,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1021.5999999940395,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 3,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1023.6999999880791,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 3,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1023.7999999821186,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 3,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1024.199999988079,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 4,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1026.199999988079,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 4,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1027.2999999821186,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 4,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1027.3999999761581,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 4,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1027.7999999821186,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 5,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1030,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 5,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1031,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 5,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1031.199999988079,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 5,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1031.5999999940395,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 6,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1033.699999988079,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 6,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1035.5999999940395,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 6,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1035.699999988079,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 6,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1036,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 7,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1038.5999999940395,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 7,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1040.0999999940395,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 7,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1040.3999999761581,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 7,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1040.8999999761581,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 8,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1043.699999988079,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 8,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1045.3999999761581,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 8,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1045.3999999761581,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 8,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1045.7999999821186,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1048.5999999940395,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 9,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1050,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 9,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1050.0999999940395,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1050.3999999761581,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 10,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1054.0999999940395,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 10,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1055.5,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 10,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1055.699999988079,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 10,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1056,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 11,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1058,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 11,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1060,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 11,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1060.0999999940395,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 11,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1060.5,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 12,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1062.3999999761581,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 12,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1064.699999988079,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 12,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1065,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 12,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1065.5999999940395,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 13,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1068.0999999940395,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 13,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1069,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 13,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1069.199999988079,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 13,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1069.5,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 14,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1072.199999988079,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 14,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1073.2999999821186,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 14,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1073.5,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 14,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1073.8999999761581,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 15,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1075.5999999940395,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 15,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1076.3999999761581,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 15,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1076.3999999761581,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 15,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1076.699999988079,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 16,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1078.7999999821186,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 16,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1080.3999999761581,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 16,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1080.5,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 16,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1080.699999988079,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 17,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1082.8999999761581,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 17,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1084.5999999940395,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 17,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1084.699999988079,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 17,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1085.0999999940395,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 18,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1087.199999988079,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 18,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1088.3999999761581,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 18,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1088.5999999940395,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 18,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1089.0999999940395,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 19,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1091.2999999821186,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 19,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1092.699999988079,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 19,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1092.7999999821186,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 19,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1093.0999999940395,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 20,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1094.8999999761581,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 20,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1096.699999988079,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 20,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1096.8999999761581,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 20,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1097.199999988079,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 21,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1099.5,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 21,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1100.5,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 21,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1100.5999999940395,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 21,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1101,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 22,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1103.2999999821186,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 22,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1104.699999988079,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 22,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1104.8999999761581,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 22,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1105.0999999940395,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 23,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1108.5,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 23,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1109.699999988079,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 23,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1109.8999999761581,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 23,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1110.3999999761581,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 24,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1112.5,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 24,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1114.5999999940395,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 24,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1114.699999988079,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 24,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1115.199999988079,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 25,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1117.5,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 25,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1118.3999999761581,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 25,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1118.5999999940395,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 25,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1118.699999988079,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 26,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1121.3999999761581,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 26,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1122.5,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 26,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1122.5999999940395,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 26,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1122.8999999761581,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 27,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1126.8999999761581,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 27,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1128,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 27,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1128.199999988079,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 27,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1128.3999999761581,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 28,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1130.699999988079,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 28,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1132.7999999821186,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 28,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1132.8999999761581,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 28,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1133.3999999761581,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 29,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1135.699999988079,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 29,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1417.699999988079,
+          "type": "tx-start",
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 1418.2999999821186,
+          "type": "note-put",
+          "selectedNoteId": "584155d6-372c-470c-94cc-fff0d8482162",
+          "writtenNoteId": "584155d6-372c-470c-94cc-fff0d8482162",
+          "revision": 56,
+          "bodyLength": 29
+        },
+        {
+          "ms": 1418.699999988079,
+          "type": "tx-complete",
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        }
+      ]
+    },
+    {
+      "name": "keyboard-undo-autosave",
+      "status": "PASS",
+      "beforeUndo": {
+        "id": "584155d6-372c-470c-94cc-fff0d8482162",
+        "revision": 68,
+        "titleHash": "5130a9e91dd6ffdc76732bfd4fa07e564a530bedbca4e00c9db7dfde2d401661",
+        "bodyHash": "7b9cf91019521c0b50b71988810c1d7d7fc65bf4db6c82785b0df82f016fc7d2",
+        "titleLength": 27,
+        "bodyLength": 41
+      },
+      "charactersUndone": 1,
+      "record": {
+        "id": "584155d6-372c-470c-94cc-fff0d8482162",
+        "revision": 69,
+        "titleHash": "5130a9e91dd6ffdc76732bfd4fa07e564a530bedbca4e00c9db7dfde2d401661",
+        "bodyHash": "f9857b95ad350242a18e95344ad9f2e2eae7a6efc07b09ed8042269ec1f7d821",
+        "titleLength": 27,
+        "bodyLength": 40
+      },
+      "trace": [
+        {
+          "ms": 2478.199999988079,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 29,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2484,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 29,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2490.2999999821186,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 29,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2490.399999976158,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 29,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2490.699999988079,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 30,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2494,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 30,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2496,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 30,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2496.199999988079,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 30,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2496.5,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 31,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2498.399999976158,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 31,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2500.0999999940395,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 31,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2500.199999988079,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 31,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2500.399999976158,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 32,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2503.2999999821186,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 32,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2504.2999999821186,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 32,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2504.399999976158,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 32,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2504.5999999940395,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 33,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2506.699999988079,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 33,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2507.899999976158,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 33,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2508,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 33,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2508.2999999821186,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 34,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2510,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 34,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2511.5,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 34,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2511.5999999940395,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 34,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2511.7999999821186,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 35,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2513.899999976158,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 35,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2515.0999999940395,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 35,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2515.199999988079,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 35,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2515.399999976158,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 36,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2517.399999976158,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 36,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2518.399999976158,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 36,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2518.5999999940395,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 36,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2518.7999999821186,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 37,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2520.899999976158,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 37,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2522,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 37,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2522.0999999940395,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 37,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2522.5,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 38,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2524.399999976158,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 38,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2526,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 38,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2526.0999999940395,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 38,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2526.399999976158,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 39,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2528.399999976158,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 39,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2529.399999976158,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 39,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2529.5,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 39,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2529.699999988079,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 40,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2532.2999999821186,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 40,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2533.5,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 40,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2533.699999988079,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 40,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2533.899999976158,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 41,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2536,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 41,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2815.7999999821186,
+          "type": "tx-start",
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2817.699999988079,
+          "type": "note-put",
+          "selectedNoteId": "584155d6-372c-470c-94cc-fff0d8482162",
+          "writtenNoteId": "584155d6-372c-470c-94cc-fff0d8482162",
+          "revision": 68,
+          "bodyLength": 41
+        },
+        {
+          "ms": 2818.399999976158,
+          "type": "tx-complete",
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2938.2999999821186,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 41,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2941.899999976158,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 41,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2942,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "historyUndo",
+          "trusted": true,
+          "composing": false,
+          "size": 41,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2942.2999999821186,
+          "type": "input",
+          "id": "editor",
+          "inputType": "historyUndo",
+          "trusted": true,
+          "composing": false,
+          "size": 40,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2944.699999988079,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 40,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 2947.399999976158,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 40,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3223.399999976158,
+          "type": "tx-start",
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3223.699999988079,
+          "type": "note-put",
+          "selectedNoteId": "584155d6-372c-470c-94cc-fff0d8482162",
+          "writtenNoteId": "584155d6-372c-470c-94cc-fff0d8482162",
+          "revision": 69,
+          "bodyLength": 40
+        },
+        {
+          "ms": 3224.199999988079,
+          "type": "tx-complete",
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        }
+      ]
+    },
+    {
+      "name": "trusted-long-text-input",
+      "status": "PASS",
+      "dom": {
+        "id": "584155d6-372c-470c-94cc-fff0d8482162",
+        "titleHash": "5130a9e91dd6ffdc76732bfd4fa07e564a530bedbca4e00c9db7dfde2d401661",
+        "bodyHash": "3888c104621433d7d00d080b3b410e1bd38e14a177ea8072b2ad47e879e9a171",
+        "titleLength": 27,
+        "bodyLength": 9999
+      },
+      "record": {
+        "id": "584155d6-372c-470c-94cc-fff0d8482162",
+        "revision": 70,
+        "titleHash": "5130a9e91dd6ffdc76732bfd4fa07e564a530bedbca4e00c9db7dfde2d401661",
+        "bodyHash": "3888c104621433d7d00d080b3b410e1bd38e14a177ea8072b2ad47e879e9a171",
+        "titleLength": 27,
+        "bodyLength": 9999
+      },
+      "method": "Playwright keyboard.insertText, separate from native paste and physical keys",
+      "trace": [
+        {
+          "ms": 3367.2999999821186,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 40,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3368.699999988079,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 40,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3370.399999976158,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 40,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3371.5999999940395,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 40,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3373,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 40,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3390.5,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3390.899999976158,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3391.199999988079,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3391.2999999821186,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3391.2999999821186,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3391.399999976158,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3391.399999976158,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3391.399999976158,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3391.5,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3391.5,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3391.5,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3391.5,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3391.5999999940395,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3391.5999999940395,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3391.5999999940395,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3391.5999999940395,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3391.5999999940395,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3391.5999999940395,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3391.5999999940395,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3391.5999999940395,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3391.699999988079,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3391.7999999821186,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3391.7999999821186,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3391.7999999821186,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3391.7999999821186,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3391.899999976158,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3391.899999976158,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3391.899999976158,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3392,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3392,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3392,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3392,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3392.0999999940395,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3392.0999999940395,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3392.0999999940395,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3392.199999988079,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3392.199999988079,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3392.199999988079,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3392.199999988079,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3392.199999988079,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3392.199999988079,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3392.2999999821186,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3392.2999999821186,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3392.399999976158,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3392.399999976158,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3392.399999976158,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3392.399999976158,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3392.399999976158,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3392.399999976158,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3392.5,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3392.5,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3392.5999999940395,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3392.5999999940395,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3392.5999999940395,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3392.5999999940395,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3392.699999988079,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3392.699999988079,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3392.699999988079,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3392.7999999821186,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3392.7999999821186,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3392.7999999821186,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3392.899999976158,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3392.899999976158,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3392.899999976158,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3392.899999976158,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3392.899999976158,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3392.899999976158,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3392.899999976158,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3393,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3393,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3393.0999999940395,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3393.0999999940395,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3393.0999999940395,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3393.199999988079,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3393.199999988079,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3393.199999988079,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3393.199999988079,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3393.199999988079,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3393.2999999821186,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3393.2999999821186,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3393.2999999821186,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3393.2999999821186,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3393.2999999821186,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3393.2999999821186,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3393.399999976158,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3393.399999976158,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3393.399999976158,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3393.5,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3393.5,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3393.5,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3393.5,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3393.5,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3393.5,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3393.5999999940395,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3393.5999999940395,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3393.5999999940395,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3393.5999999940395,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3393.5999999940395,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3393.699999988079,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3393.699999988079,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3393.699999988079,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3393.7999999821186,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3393.7999999821186,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3393.899999976158,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3393.899999976158,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3393.899999976158,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3393.899999976158,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3394,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3394,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3394,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3394,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3394.0999999940395,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3394.0999999940395,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3394.0999999940395,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3394.0999999940395,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3394.199999988079,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3394.199999988079,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3394.199999988079,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3394.199999988079,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3394.199999988079,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3394.199999988079,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3394.2999999821186,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3394.2999999821186,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3394.2999999821186,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3394.399999976158,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3394.399999976158,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3394.399999976158,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3394.399999976158,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3394.399999976158,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3677.5,
+          "type": "tx-start",
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3677.7999999821186,
+          "type": "note-put",
+          "selectedNoteId": "584155d6-372c-470c-94cc-fff0d8482162",
+          "writtenNoteId": "584155d6-372c-470c-94cc-fff0d8482162",
+          "revision": 70,
+          "bodyLength": 9999
+        },
+        {
+          "ms": 3678.2999999821186,
+          "type": "tx-complete",
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        }
+      ]
+    },
+    {
+      "name": "synthetic-table-paste-handler",
+      "status": "PASS",
+      "record": {
+        "id": "584155d6-372c-470c-94cc-fff0d8482162",
+        "revision": 71,
+        "titleHash": "5130a9e91dd6ffdc76732bfd4fa07e564a530bedbca4e00c9db7dfde2d401661",
+        "bodyHash": "116d472e6e04f8fbb3eeec00c00f811ec3c3739d4bb489defca919f8df1106b4",
+        "titleLength": 27,
+        "bodyLength": 10441
+      },
+      "method": "browser DOM ClipboardEvent fixture; shared Windows clipboard was untouched",
+      "trace": [
+        {
+          "ms": 3824.899999976158,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3826.2999999821186,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3828,
+          "type": "paste",
+          "id": "editor",
+          "inputType": null,
+          "trusted": false,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3833.199999988079,
+          "type": "focusout",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 9999,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3862.699999988079,
+          "type": "focusin",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 10441,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 3868.2999999821186,
+          "type": "focusout",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 10441,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 4145.299999982119,
+          "type": "tx-start",
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 4145.799999982119,
+          "type": "note-put",
+          "selectedNoteId": "584155d6-372c-470c-94cc-fff0d8482162",
+          "writtenNoteId": "584155d6-372c-470c-94cc-fff0d8482162",
+          "revision": 71,
+          "bodyLength": 10441
+        },
+        {
+          "ms": 4146.5,
+          "type": "tx-complete",
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        }
+      ]
+    },
+    {
+      "name": "composition-protocol-autosave",
+      "status": "PASS",
+      "savedBeforeCompositionCommit": false,
+      "dom": {
+        "id": "584155d6-372c-470c-94cc-fff0d8482162",
+        "titleHash": "5130a9e91dd6ffdc76732bfd4fa07e564a530bedbca4e00c9db7dfde2d401661",
+        "bodyHash": "82c434bdf2ec70b80af9cf9c55ce8e2cdace5c8f8598548853a094d54dab038c",
+        "titleLength": 27,
+        "bodyLength": 2
+      },
+      "record": {
+        "id": "584155d6-372c-470c-94cc-fff0d8482162",
+        "revision": 72,
+        "titleHash": "5130a9e91dd6ffdc76732bfd4fa07e564a530bedbca4e00c9db7dfde2d401661",
+        "bodyHash": "82c434bdf2ec70b80af9cf9c55ce8e2cdace5c8f8598548853a094d54dab038c",
+        "titleLength": 27,
+        "bodyLength": 2
+      },
+      "method": "Chromium composition protocol; physical Windows IME is untested",
+      "trace": [
+        {
+          "ms": 4312.5,
+          "type": "focusin",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 10441,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 4318.399999976158,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 10441,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 4319.899999976158,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 10441,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 4321.799999982119,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 10441,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 4323.299999982119,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 10441,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 4330.199999988079,
+          "type": "compositionstart",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 10441,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 4330.299999982119,
+          "type": "compositionupdate",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 10441,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 4331.399999976158,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertCompositionText",
+          "trusted": true,
+          "composing": true,
+          "size": 10441,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 4332.199999988079,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertCompositionText",
+          "trusted": true,
+          "composing": true,
+          "size": 2,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 5056.199999988079,
+          "type": "compositionupdate",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 2,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 5056.199999988079,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertCompositionText",
+          "trusted": true,
+          "composing": true,
+          "size": 2,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 5056.5,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertCompositionText",
+          "trusted": true,
+          "composing": true,
+          "size": 2,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 5056.5,
+          "type": "compositionend",
+          "id": "editor",
+          "inputType": null,
+          "trusted": false,
+          "composing": false,
+          "size": 2,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 5339,
+          "type": "tx-start",
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 5339.5999999940395,
+          "type": "note-put",
+          "selectedNoteId": "584155d6-372c-470c-94cc-fff0d8482162",
+          "writtenNoteId": "584155d6-372c-470c-94cc-fff0d8482162",
+          "revision": 72,
+          "bodyLength": 2
+        },
+        {
+          "ms": 5340.0999999940395,
+          "type": "tx-complete",
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        }
+      ]
+    },
+    {
+      "name": "composition-protocol-cancel",
+      "status": "PASS",
+      "savedBeforeCompositionCancel": false,
+      "dom": {
+        "id": "584155d6-372c-470c-94cc-fff0d8482162",
+        "titleHash": "5130a9e91dd6ffdc76732bfd4fa07e564a530bedbca4e00c9db7dfde2d401661",
+        "bodyHash": "82c434bdf2ec70b80af9cf9c55ce8e2cdace5c8f8598548853a094d54dab038c",
+        "titleLength": 27,
+        "bodyLength": 2
+      },
+      "record": {
+        "id": "584155d6-372c-470c-94cc-fff0d8482162",
+        "revision": 72,
+        "titleHash": "5130a9e91dd6ffdc76732bfd4fa07e564a530bedbca4e00c9db7dfde2d401661",
+        "bodyHash": "82c434bdf2ec70b80af9cf9c55ce8e2cdace5c8f8598548853a094d54dab038c",
+        "titleLength": 27,
+        "bodyLength": 2
+      },
+      "method": "Chromium composition protocol cancellation; physical Windows IME is untested",
+      "trace": [
+        {
+          "ms": 5487.5,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 2,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 5488.199999988079,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 2,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 5489.199999988079,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 2,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 5490.199999988079,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 2,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 5491.399999976158,
+          "type": "compositionstart",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 2,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 5491.5,
+          "type": "compositionupdate",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 2,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 5491.699999988079,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertCompositionText",
+          "trusted": true,
+          "composing": true,
+          "size": 2,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 5492.299999982119,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertCompositionText",
+          "trusted": true,
+          "composing": true,
+          "size": 6,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 6211,
+          "type": "compositionupdate",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 6,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 6211,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertCompositionText",
+          "trusted": true,
+          "composing": true,
+          "size": 6,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 6211.5,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertCompositionText",
+          "trusted": true,
+          "composing": true,
+          "size": 2,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 6211.5,
+          "type": "compositionend",
+          "id": "editor",
+          "inputType": null,
+          "trusted": false,
+          "composing": false,
+          "size": 2,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        }
+      ]
+    },
+    {
+      "name": "retarget-keeps-queued-edit-on-origin-note",
+      "status": "PASS",
+      "original": {
+        "id": "584155d6-372c-470c-94cc-fff0d8482162",
+        "revision": 113,
+        "titleHash": "5130a9e91dd6ffdc76732bfd4fa07e564a530bedbca4e00c9db7dfde2d401661",
+        "bodyHash": "e23ae09263529abac6f6d692a3e8fa06b6b679926b0109f0f69f2a550883cd14",
+        "titleLength": 27,
+        "bodyLength": 41
+      },
+      "destination": {
+        "id": "8b33011e-fa43-4668-8100-ebfac7dc7dc8",
+        "revision": 0,
+        "titleHash": "ca419029ddd90190022b56e0424cbeaec4cb5557e10280a8ba40463733515c79",
+        "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "titleLength": 5,
+        "bodyLength": 0
+      },
+      "trace": [
+        {
+          "ms": 6960,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 2,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 6960.699999988079,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 2,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 6962.799999982119,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 2,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 6963.899999976158,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 2,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 6964.899999976158,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 2,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 6965,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 2,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 6965.399999976158,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 1,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 6966.899999976158,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 1,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 6968.299999982119,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 1,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 6968.399999976158,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 1,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 6968.5999999940395,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 2,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 6970.399999976158,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 2,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 6971.399999976158,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 2,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 6971.5,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 2,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 6971.699999988079,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 3,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 6974.199999988079,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 3,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 6975.199999988079,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 3,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 6975.299999982119,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 3,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 6975.5999999940395,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 4,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 6977.399999976158,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 4,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 6978.699999988079,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 4,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 6978.699999988079,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 4,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 6979,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 5,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 6981,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 5,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 6982.199999988079,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 5,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 6982.299999982119,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 5,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 6982.5999999940395,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 6,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 6984.5999999940395,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 6,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 6985.399999976158,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 6,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 6985.5,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 6,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 6985.799999982119,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 7,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 6988.5,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 7,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 6989.5,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 7,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 6989.5999999940395,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 7,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 6989.899999976158,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 8,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 6992.5,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 8,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 6993.899999976158,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 8,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 6994,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 8,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 6994.299999982119,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 6996.299999982119,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 9,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 6997.399999976158,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 9,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 6997.5,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 9,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 6997.799999982119,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 10,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7000.5,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 10,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7001.799999982119,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 10,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7001.799999982119,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 10,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7002.0999999940395,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 11,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7004.699999988079,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 11,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7005.899999976158,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 11,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7006,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 11,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7006.299999982119,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 12,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7008.399999976158,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 12,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7009.399999976158,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 12,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7009.5,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 12,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7009.799999982119,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 13,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7012.5,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 13,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7013.5999999940395,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 13,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7013.699999988079,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 13,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7014.0999999940395,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 14,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7016.799999982119,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 14,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7017.899999976158,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 14,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7018.0999999940395,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 14,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7018.299999982119,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 15,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7020.299999982119,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 15,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7021.5,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 15,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7021.5,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 15,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7021.799999982119,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 16,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7023.899999976158,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 16,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7025,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 16,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7025.0999999940395,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 16,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7025.399999976158,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 17,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7027.199999988079,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 17,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7029,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 17,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7029,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 17,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7029.399999976158,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 18,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7031.399999976158,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 18,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7033.199999988079,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 18,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7033.299999982119,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 18,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7033.5,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 19,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7035.299999982119,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 19,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7037,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 19,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7037.0999999940395,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 19,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7037.399999976158,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 20,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7039.199999988079,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 20,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7041,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 20,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7041.199999988079,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 20,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7041.699999988079,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 21,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7044.299999982119,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 21,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7045.5,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 21,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7045.5999999940395,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 21,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7045.799999982119,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 22,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7047.799999982119,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 22,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7049.299999982119,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 22,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7049.399999976158,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 22,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7049.699999988079,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 23,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7053.0999999940395,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 23,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7054.5,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 23,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7054.5999999940395,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 23,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7054.799999982119,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 24,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7056.899999976158,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 24,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7058.299999982119,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 24,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7058.299999982119,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 24,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7058.5999999940395,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 25,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7060.5,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 25,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7062.299999982119,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 25,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7062.299999982119,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 25,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7062.5999999940395,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 26,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7065.0999999940395,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 26,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7066.5,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 26,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7066.5999999940395,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 26,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7066.899999976158,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 27,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7069.399999976158,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 27,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7071.299999982119,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 27,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7071.399999976158,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 27,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7071.699999988079,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 28,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7074.0999999940395,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 28,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7075.199999988079,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 28,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7075.299999982119,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 28,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7075.5999999940395,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 29,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7078.0999999940395,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 29,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7079.5,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 29,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7079.5999999940395,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 29,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7079.899999976158,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 30,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7081.699999988079,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 30,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7083.699999988079,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 30,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7083.699999988079,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 30,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7084,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 31,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7086,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 31,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7087.5,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 31,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7087.5999999940395,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 31,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7087.899999976158,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 32,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7090,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 32,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7091.0999999940395,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 32,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7091.199999988079,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 32,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7091.399999976158,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 33,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7093.299999982119,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 33,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7094.5,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 33,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7094.5,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 33,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7094.799999982119,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 34,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7097.5,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 34,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7098.699999988079,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 34,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7098.799999982119,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 34,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7099,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 35,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7102.0999999940395,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 35,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7103.699999988079,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 35,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7103.699999988079,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 35,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7104,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 36,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7107.5,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 36,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7110.199999988079,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 36,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7110.399999976158,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 36,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7110.5999999940395,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 37,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7112.799999982119,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 37,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7114.199999988079,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 37,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7114.199999988079,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 37,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7114.5999999940395,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 38,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7116.799999982119,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 38,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7117.899999976158,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 38,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7118,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 38,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7118.299999982119,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 39,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7121,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 39,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7122,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 39,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7122.0999999940395,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 39,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7122.399999976158,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 40,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7124.0999999940395,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 40,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7125.799999982119,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 40,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7125.899999976158,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 40,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7126.0999999940395,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 41,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7128.199999988079,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 41,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7148.199999988079,
+          "type": "focusout",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 41,
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7148.5999999940395,
+          "type": "tx-start",
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7150.199999988079,
+          "type": "note-put",
+          "selectedNoteId": "584155d6-372c-470c-94cc-fff0d8482162",
+          "writtenNoteId": "8b33011e-fa43-4668-8100-ebfac7dc7dc8",
+          "revision": 0,
+          "bodyLength": 0
+        },
+        {
+          "ms": 7150.5,
+          "type": "tx-complete",
+          "noteId": "584155d6-372c-470c-94cc-fff0d8482162"
+        },
+        {
+          "ms": 7155.799999982119,
+          "type": "focusin",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 0,
+          "noteId": "8b33011e-fa43-4668-8100-ebfac7dc7dc8"
+        },
+        {
+          "ms": 7156.5999999940395,
+          "type": "tx-start",
+          "noteId": "8b33011e-fa43-4668-8100-ebfac7dc7dc8"
+        },
+        {
+          "ms": 7158.799999982119,
+          "type": "note-put",
+          "selectedNoteId": "8b33011e-fa43-4668-8100-ebfac7dc7dc8",
+          "writtenNoteId": "584155d6-372c-470c-94cc-fff0d8482162",
+          "revision": 113,
+          "bodyLength": 41
+        },
+        {
+          "ms": 7159.0999999940395,
+          "type": "tx-complete",
+          "noteId": "8b33011e-fa43-4668-8100-ebfac7dc7dc8"
+        }
+      ]
+    },
+    {
+      "name": "browser-quota-override-rejects-real-transaction",
+      "status": "FAIL",
+      "before": {
+        "id": "8b33011e-fa43-4668-8100-ebfac7dc7dc8",
+        "revision": 0,
+        "titleHash": "ca419029ddd90190022b56e0424cbeaec4cb5557e10280a8ba40463733515c79",
+        "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "titleLength": 5,
+        "bodyLength": 0
+      },
+      "quota": {
+        "usage": 114055,
+        "quota": 4096,
+        "overrideActive": true,
+        "usageBreakdown": [
+          {
+            "storageType": "file_systems",
+            "usage": 0
+          },
+          {
+            "storageType": "indexeddb",
+            "usage": 114055
+          },
+          {
+            "storageType": "cache_storage",
+            "usage": 0
+          },
+          {
+            "storageType": "service_workers",
+            "usage": 0
+          }
+        ]
+      },
+      "statusDuringFault": "saved",
+      "quotaEvents": [],
+      "error": "browser quota override did not yield a real IndexedDB QuotaExceededError",
+      "trace": [
+        {
+          "ms": 7222.899999976158,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 0,
+          "noteId": "8b33011e-fa43-4668-8100-ebfac7dc7dc8"
+        },
+        {
+          "ms": 7223.799999982119,
+          "type": "keydown",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 0,
+          "noteId": "8b33011e-fa43-4668-8100-ebfac7dc7dc8"
+        },
+        {
+          "ms": 7224.5999999940395,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 0,
+          "noteId": "8b33011e-fa43-4668-8100-ebfac7dc7dc8"
+        },
+        {
+          "ms": 7225.5999999940395,
+          "type": "keyup",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 0,
+          "noteId": "8b33011e-fa43-4668-8100-ebfac7dc7dc8"
+        },
+        {
+          "ms": 7231.899999976158,
+          "type": "beforeinput",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 0,
+          "noteId": "8b33011e-fa43-4668-8100-ebfac7dc7dc8"
+        },
+        {
+          "ms": 7254.299999982119,
+          "type": "input",
+          "id": "editor",
+          "inputType": "insertText",
+          "trusted": true,
+          "composing": false,
+          "size": 163840,
+          "noteId": "8b33011e-fa43-4668-8100-ebfac7dc7dc8"
+        },
+        {
+          "ms": 7540,
+          "type": "tx-start",
+          "noteId": "8b33011e-fa43-4668-8100-ebfac7dc7dc8"
+        },
+        {
+          "ms": 7540.5,
+          "type": "note-put",
+          "selectedNoteId": "8b33011e-fa43-4668-8100-ebfac7dc7dc8",
+          "writtenNoteId": "8b33011e-fa43-4668-8100-ebfac7dc7dc8",
+          "revision": 1,
+          "bodyLength": 163840
+        },
+        {
+          "ms": 7545.399999976158,
+          "type": "tx-complete",
+          "noteId": "8b33011e-fa43-4668-8100-ebfac7dc7dc8"
+        }
+      ]
+    },
+    {
+      "name": "registered-tag-assign-and-remove-ui",
+      "status": "PASS",
+      "before": {
+        "revision": 1,
+        "assigned": [],
+        "registeredTag": null,
+        "attachments": []
+      },
+      "added": {
+        "revision": 2,
+        "assigned": [
+          "stage 23 synthetic tag"
+        ],
+        "registeredTag": "stage 23 synthetic tag",
+        "attachments": []
+      },
+      "removed": {
+        "revision": 3,
+        "assigned": [],
+        "registeredTag": "stage 23 synthetic tag",
+        "attachments": []
+      },
+      "trace": [
+        {
+          "ms": 13526.699999988079,
+          "type": "focusout",
+          "id": "editor",
+          "inputType": null,
+          "trusted": true,
+          "composing": false,
+          "size": 163840,
+          "noteId": "8b33011e-fa43-4668-8100-ebfac7dc7dc8"
+        },
+        {
+          "ms": 13945.5,
+          "type": "tx-start",
+          "noteId": "8b33011e-fa43-4668-8100-ebfac7dc7dc8"
+        },
+        {
+          "ms": 13946.699999988079,
+          "type": "note-put",
+          "selectedNoteId": "8b33011e-fa43-4668-8100-ebfac7dc7dc8",
+          "writtenNoteId": "8b33011e-fa43-4668-8100-ebfac7dc7dc8",
+          "revision": 2,
+          "bodyLength": 163840
+        },
+        {
+          "ms": 13951.399999976158,
+          "type": "tx-complete",
+          "noteId": "8b33011e-fa43-4668-8100-ebfac7dc7dc8"
+        },
+        {
+          "ms": 14018.699999988079,
+          "type": "tx-start",
+          "noteId": "8b33011e-fa43-4668-8100-ebfac7dc7dc8"
+        },
+        {
+          "ms": 14020.399999976158,
+          "type": "note-put",
+          "selectedNoteId": "8b33011e-fa43-4668-8100-ebfac7dc7dc8",
+          "writtenNoteId": "8b33011e-fa43-4668-8100-ebfac7dc7dc8",
+          "revision": 3,
+          "bodyLength": 163840
+        },
+        {
+          "ms": 14023.5,
+          "type": "tx-complete",
+          "noteId": "8b33011e-fa43-4668-8100-ebfac7dc7dc8"
+        }
+      ]
+    },
+    {
+      "name": "attachment-add-and-delete-ui",
+      "status": "PASS",
+      "before": {
+        "revision": 3,
+        "assigned": [],
+        "registeredTag": "stage 23 synthetic tag",
+        "attachments": []
+      },
+      "added": {
+        "revision": 3,
+        "assigned": [],
+        "registeredTag": "stage 23 synthetic tag",
+        "attachments": [
+          {
+            "id": "f3662b82-921f-4e28-be09-56b408efdac0",
+            "bytes": 327,
+            "mimeType": "application/pdf",
+            "sha256": "601c3f264e8f0aadddc14157a704bbeaaa5fd4db55467ea9cd0a07e14eb622c6"
+          }
+        ]
+      },
+      "removed": {
+        "revision": 3,
+        "assigned": [],
+        "registeredTag": "stage 23 synthetic tag",
+        "attachments": []
+      },
+      "trace": []
+    }
+  ],
+  "browser": "Edg/159.0.4402.55",
+  "launcherExit": {
+    "code": 0,
+    "signal": null
+  },
+  "finished": "2026-12-13T21:29:54.910Z"
+}

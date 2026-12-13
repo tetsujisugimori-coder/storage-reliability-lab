@@ -1,0 +1,209 @@
+{
+  "runId": "2a9bc82e-c024-4b76-b192-175200fd78b2",
+  "mode": "commit-abort",
+  "specification": "SRL23-FX-FY-SQLITE/1",
+  "node": "v24.20.0",
+  "sqlite": "3.53.4",
+  "operatingSystem": "win32",
+  "synchronous": 2,
+  "publicKeyId": "57b32f6c60ed89694a4101b2bcd3c46257938e915e324f072115bcca32e83f12",
+  "startedAt": "2026-12-13T21:11:21.762Z",
+  "finishedAt": "2026-12-13T21:11:21.796Z",
+  "entries": [
+    {
+      "at": "2026-12-13T21:11:21.762Z",
+      "action": "start",
+      "result": "synthetic fixture",
+      "state": {
+        "epoch": 0,
+        "pendingTicket": null,
+        "active": {
+          "bank": "original",
+          "generation": 1,
+          "snapshotSha256": "8adacac62e739a1816013fb768f3ae59f66ad2871af17377c88bd9adfd2d5304"
+        },
+        "original": {
+          "bank": "original",
+          "generation": 1,
+          "snapshotSha256": "8adacac62e739a1816013fb768f3ae59f66ad2871af17377c88bd9adfd2d5304"
+        },
+        "frozen": false,
+        "bankCount": 1
+      }
+    },
+    {
+      "at": "2026-12-13T21:11:21.771Z",
+      "action": "stage and approve",
+      "result": {
+        "ticket": "65b203d9-8998-42c4-a94a-d8b320a2db0c",
+        "source": {
+          "bank": "original",
+          "generation": 1,
+          "snapshotSha256": "8adacac62e739a1816013fb768f3ae59f66ad2871af17377c88bd9adfd2d5304"
+        },
+        "candidate": {
+          "bank": "ecdbef67-af9b-425e-b82b-67993edcba35",
+          "generation": 1,
+          "snapshotSha256": "8adacac62e739a1816013fb768f3ae59f66ad2871af17377c88bd9adfd2d5304"
+        }
+      },
+      "state": {
+        "epoch": 0,
+        "pendingTicket": "65b203d9-8998-42c4-a94a-d8b320a2db0c",
+        "active": {
+          "bank": "original",
+          "generation": 1,
+          "snapshotSha256": "8adacac62e739a1816013fb768f3ae59f66ad2871af17377c88bd9adfd2d5304"
+        },
+        "original": {
+          "bank": "original",
+          "generation": 1,
+          "snapshotSha256": "8adacac62e739a1816013fb768f3ae59f66ad2871af17377c88bd9adfd2d5304"
+        },
+        "frozen": true,
+        "bankCount": 2
+      }
+    },
+    {
+      "at": "2026-12-13T21:11:21.774Z",
+      "action": "activate with abort",
+      "result": "COMMIT_ABORTED",
+      "state": {
+        "epoch": 0,
+        "pendingTicket": "65b203d9-8998-42c4-a94a-d8b320a2db0c",
+        "active": {
+          "bank": "original",
+          "generation": 1,
+          "snapshotSha256": "8adacac62e739a1816013fb768f3ae59f66ad2871af17377c88bd9adfd2d5304"
+        },
+        "original": {
+          "bank": "original",
+          "generation": 1,
+          "snapshotSha256": "8adacac62e739a1816013fb768f3ae59f66ad2871af17377c88bd9adfd2d5304"
+        },
+        "frozen": true,
+        "bankCount": 2
+      }
+    },
+    {
+      "at": "2026-12-13T21:11:21.778Z",
+      "action": "reopen and inspect",
+      "result": null,
+      "state": {
+        "epoch": 0,
+        "pendingTicket": "65b203d9-8998-42c4-a94a-d8b320a2db0c",
+        "active": {
+          "bank": "original",
+          "generation": 1,
+          "snapshotSha256": "8adacac62e739a1816013fb768f3ae59f66ad2871af17377c88bd9adfd2d5304"
+        },
+        "original": {
+          "bank": "original",
+          "generation": 1,
+          "snapshotSha256": "8adacac62e739a1816013fb768f3ae59f66ad2871af17377c88bd9adfd2d5304"
+        },
+        "frozen": true,
+        "bankCount": 2
+      }
+    },
+    {
+      "at": "2026-12-13T21:11:21.781Z",
+      "action": "read committed receipt",
+      "result": {
+        "ticket": "65b203d9-8998-42c4-a94a-d8b320a2db0c",
+        "kind": "cutover",
+        "prior": {
+          "bank": "original",
+          "generation": 1,
+          "snapshotSha256": "8adacac62e739a1816013fb768f3ae59f66ad2871af17377c88bd9adfd2d5304"
+        },
+        "destination": {
+          "bank": "ecdbef67-af9b-425e-b82b-67993edcba35",
+          "generation": 1,
+          "snapshotSha256": "8adacac62e739a1816013fb768f3ae59f66ad2871af17377c88bd9adfd2d5304"
+        },
+        "epoch": 1,
+        "approvalSha256": "271cfa5a886699e5dbfd15038252450b5920bfa58d994093c38c9419954791a1",
+        "committedAt": 1797196281778
+      },
+      "state": {
+        "epoch": 1,
+        "pendingTicket": null,
+        "active": {
+          "bank": "ecdbef67-af9b-425e-b82b-67993edcba35",
+          "generation": 1,
+          "snapshotSha256": "8adacac62e739a1816013fb768f3ae59f66ad2871af17377c88bd9adfd2d5304"
+        },
+        "original": {
+          "bank": "original",
+          "generation": 1,
+          "snapshotSha256": "8adacac62e739a1816013fb768f3ae59f66ad2871af17377c88bd9adfd2d5304"
+        },
+        "frozen": true,
+        "bankCount": 2
+      }
+    },
+    {
+      "at": "2026-12-13T21:11:21.787Z",
+      "action": "edit and export from protected bank",
+      "result": {
+        "bank": "ecdbef67-af9b-425e-b82b-67993edcba35",
+        "generation": 2,
+        "snapshotSha256": "27d406cc6d5b57c50c0d6515afa75bb13f9e24c68db52dd64b0f1de428dc59f3"
+      },
+      "state": {
+        "epoch": 1,
+        "pendingTicket": null,
+        "active": {
+          "bank": "ecdbef67-af9b-425e-b82b-67993edcba35",
+          "generation": 2,
+          "snapshotSha256": "27d406cc6d5b57c50c0d6515afa75bb13f9e24c68db52dd64b0f1de428dc59f3"
+        },
+        "original": {
+          "bank": "original",
+          "generation": 1,
+          "snapshotSha256": "8adacac62e739a1816013fb768f3ae59f66ad2871af17377c88bd9adfd2d5304"
+        },
+        "frozen": true,
+        "bankCount": 2
+      }
+    },
+    {
+      "at": "2026-12-13T21:11:21.795Z",
+      "action": "return through a new bank and verify identical export bytes",
+      "result": {
+        "ticket": "e2009645-6a10-4cce-94e7-8d56fcc3d9c9",
+        "kind": "return",
+        "prior": {
+          "bank": "ecdbef67-af9b-425e-b82b-67993edcba35",
+          "generation": 2,
+          "snapshotSha256": "27d406cc6d5b57c50c0d6515afa75bb13f9e24c68db52dd64b0f1de428dc59f3"
+        },
+        "destination": {
+          "bank": "f56241f9-dc8c-4823-b0fb-62a3bf5109f2",
+          "generation": 2,
+          "snapshotSha256": "27d406cc6d5b57c50c0d6515afa75bb13f9e24c68db52dd64b0f1de428dc59f3"
+        },
+        "epoch": 2,
+        "approvalSha256": "7b3612f1b456c3ccd4183675c14108f78385932fff36140983922ce694f49b1b",
+        "committedAt": 1797196281792
+      },
+      "state": {
+        "epoch": 2,
+        "pendingTicket": null,
+        "active": {
+          "bank": "f56241f9-dc8c-4823-b0fb-62a3bf5109f2",
+          "generation": 2,
+          "snapshotSha256": "27d406cc6d5b57c50c0d6515afa75bb13f9e24c68db52dd64b0f1de428dc59f3"
+        },
+        "original": {
+          "bank": "original",
+          "generation": 1,
+          "snapshotSha256": "8adacac62e739a1816013fb768f3ae59f66ad2871af17377c88bd9adfd2d5304"
+        },
+        "frozen": true,
+        "bankCount": 3
+      }
+    }
+  ]
+}
