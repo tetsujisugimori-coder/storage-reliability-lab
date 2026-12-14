@@ -1,0 +1,45 @@
+{
+  "runId": "GR24-artifacts-p7gk01vd",
+  "startedAt": "2026-12-14T15:01:18.894873+00:00",
+  "endedAt": "2026-12-14T15:01:18.976327+00:00",
+  "status": "PASS",
+  "reproducedHtmlFiles": 2,
+  "files": {
+    "build-lab.py": {
+      "bytes": 768,
+      "sha256": "783800ea339ee3cbc2b20bc562acadf92f2cc72152029172c66164d4ebc59566"
+    },
+    "adapters.js": {
+      "bytes": 1388,
+      "sha256": "f156ced7354a66ea0eb211f3fb8569da52f294664b72db258a2824c12e01c9ae"
+    },
+    "cutover.js": {
+      "bytes": 9747,
+      "sha256": "864c0e2c882322fc2771111c1586670d8d5b8407dc40002300c97240a739c106"
+    },
+    "lab.css": {
+      "bytes": 4049,
+      "sha256": "4c8214bc269e6d780f4310c6fb7de174c1bf00b93cffbc06428a25bbcd831a20"
+    },
+    "lab.html": {
+      "bytes": 9703,
+      "sha256": "6efb2b9324ef95aaa758cb904b71f64fba0ac4c49c16b604ca9da27202a96a37"
+    },
+    "lab.js": {
+      "bytes": 8696,
+      "sha256": "ac81b6f55636b5272d259868f9170aee40fb13e346cc265f4369b771356fdfd2"
+    },
+    "ssi.js": {
+      "bytes": 5766,
+      "sha256": "74fe7fbf41da0ebb4b9bd1b2618b39b8726937a049192c8a8685962d409e0ddf"
+    },
+    "Storage-Lab-24.html": {
+      "bytes": 40133,
+      "sha256": "ceaad5a90f1e0f8650062c7339c31d33384cba937a7b3b94b56fb87a0997459f"
+    },
+    "Storage-Lab-24-static.html": {
+      "bytes": 13931,
+      "sha256": "50b9c9aabd583b8cc531181bdd3f55dc417690a7ce3d4c1b426847d9f1ccd8cf"
+    }
+  }
+}

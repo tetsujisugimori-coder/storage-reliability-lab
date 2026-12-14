@@ -1,0 +1,92 @@
+{
+  "runId": "GR24-Edge-UOu6C2",
+  "startedAt": "2026-12-14T15:02:12.656Z",
+  "permission": "new synthetic browser profile and independent artifact copy",
+  "environment": "Windows Codex Local, same host, Edge headless",
+  "files": {
+    "Storage-Lab-24.html": {
+      "sha256": "ceaad5a90f1e0f8650062c7339c31d33384cba937a7b3b94b56fb87a0997459f",
+      "bytes": 40133
+    },
+    "Storage-Lab-24-static.html": {
+      "sha256": "50b9c9aabd583b8cc531181bdd3f55dc417690a7ce3d4c1b426847d9f1ccd8cf",
+      "bytes": 13931
+    }
+  },
+  "cases": [
+    {
+      "name": "display starts with 10 rooms and independent unknown evidence",
+      "status": "PASS"
+    },
+    {
+      "name": "DevTools IME composition and pure cancellation",
+      "status": "PASS"
+    },
+    {
+      "name": "normal input, commit and distinct readback",
+      "status": "PASS"
+    },
+    {
+      "name": "abort and rescue preserve an edit and allow the next confirmed edit",
+      "status": "PASS"
+    },
+    {
+      "name": "generation conflict remains visible and DB commit does not advance",
+      "status": "PASS"
+    },
+    {
+      "name": "IndexedDB cutover normal",
+      "status": "PASS",
+      "passingSteps": 2
+    },
+    {
+      "name": "IndexedDB cutover late",
+      "status": "PASS",
+      "passingSteps": 4
+    },
+    {
+      "name": "IndexedDB cutover concurrent",
+      "status": "PASS",
+      "passingSteps": 2
+    },
+    {
+      "name": "IndexedDB cutover abort",
+      "status": "PASS",
+      "passingSteps": 4
+    },
+    {
+      "name": "IndexedDB cutover lost",
+      "status": "PASS",
+      "passingSteps": 3
+    },
+    {
+      "name": "IndexedDB cutover receipt",
+      "status": "PASS",
+      "passingSteps": 2
+    },
+    {
+      "name": "IndexedDB cutover recovery",
+      "status": "PASS",
+      "passingSteps": 7
+    },
+    {
+      "name": "IndexedDB cutover rollback",
+      "status": "PASS",
+      "passingSteps": 3
+    },
+    {
+      "name": "same-length attachment, missing tombstone and draft decision history",
+      "status": "PASS"
+    },
+    {
+      "name": "no uncaught browser exception in the interactive run",
+      "status": "PASS"
+    },
+    {
+      "name": "static room list remains readable with JavaScript disabled",
+      "status": "PASS"
+    }
+  ],
+  "browser": "Edg/159.0.4402.55",
+  "endedAt": "2026-12-14T15:02:19.408Z"
+}

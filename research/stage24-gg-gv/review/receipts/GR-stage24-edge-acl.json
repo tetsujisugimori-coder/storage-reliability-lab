@@ -1,0 +1,13 @@
+{
+  "runId": "GR24-Edge-bl1DN8",
+  "startedAt": "2026-12-14T15:01:37.272Z",
+  "permission": "new synthetic browser profile and independent artifact copy",
+  "environment": "Windows Codex Local, same host, Edge headless",
+  "files": {},
+  "cases": [],
+  "setup": {
+    "status": "BLOCKED",
+    "error": "Error"
+  },
+  "endedAt": "2026-12-14T15:01:37.288Z"
+}

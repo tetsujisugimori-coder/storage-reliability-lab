@@ -1,0 +1,118 @@
+{
+  "runId": "SRL24-GG-97s_7tc5",
+  "startedAt": "2026-12-14T14:54:51.175999+00:00",
+  "artifacts": {
+    "FU-edge.json": {
+      "bytes": 374,
+      "sha256": "9b05b3e19b26afb327c0537c3ab47d0ba5ca92e0c6f9d0ac9b41c8f5c0009aac"
+    },
+    "GitHub-Drafts-readback.json": {
+      "bytes": 807,
+      "sha256": "efa7294a0f858c2ec5f276c2b57211d72d930f873f10e55995775d9a5004ce71"
+    },
+    "GitHub-Stage23-verified-readbacks.jsonl": {
+      "bytes": 1720,
+      "sha256": "6d2ea41bf9179bcebe52897188e4c8d92b728d20d5d29992a2c2f3dc715ae521"
+    },
+    "Memo-Nexus-Stage23-final.bundle": {
+      "bytes": 8573,
+      "sha256": "a92542041913936183385cc95ad2721b813e84b8ac5740920feae0278ed5e59c"
+    },
+    "Memo-Nexus-Windows-23-final.zip": {
+      "bytes": 739620,
+      "sha256": "0a01a3e51ee050705541787458cd501ba4e199945b42b1515308a2fecbbf1883",
+      "spec": "SRL23-GB-RELEASE-REVIEW/1",
+      "runId": "GB-release-7vp6o3vx",
+      "reviewer": "separate Codex Local reviewer",
+      "observedAtUTC": "2026-12-14T14:55:11.557689+00:00",
+      "head": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+      "tree": "231f24456cdfcb8d87c6e0f456ec94dcaa196666",
+      "zipBytes": 739620,
+      "zipSha256": "0a01a3e51ee050705541787458cd501ba4e199945b42b1515308a2fecbbf1883",
+      "passingZipCRC": 158,
+      "matchingGitWebAssets": 152,
+      "matchingGitLauncherFiles": 5,
+      "offlineAssets": 78,
+      "offlineRevision": "854bb5cad1511d8e303305376c1e40f854ee20c2cfdcc29d773ea03d05416b27",
+      "releaseManifestSha256": "c8cb58d1aaacca83823d1373079a8d1752ac9ae738e4dc9986f6aae5ddf59180",
+      "emptyScratchExtractionReadback": "PASS",
+      "auditReceiptSha256": "9e2ddbdc390f6bdb15211df19a38b4f9d0048cec1551665b82c7b1c12eee8fbc"
+    },
+    "Release-23.md": {
+      "bytes": 1890,
+      "sha256": "1ba12e1ff0b8e9fb4820671d618a59bb56eb6dc1310e58464daa25330887c057"
+    },
+    "Stage23-Synthetic-Original-Logs.zip": {
+      "bytes": 95802,
+      "sha256": "ab652546b7380d2aa9ea5c63b21881d20e32e1a2b11fba223aa18d4ea29bbe9f",
+      "passingZipCRC": 31,
+      "manifestMembers": 30,
+      "sharedReceiptsEqual": 23,
+      "priorRootReceipt": {
+        "spec": "SRL23-GB-ROOT-TESTS/1",
+        "runId": "GB-root-sd9f9h84",
+        "reviewer": "separate Codex Local reviewer",
+        "startedAt": "2026-12-13T21:27:01.716817+00:00",
+        "endedAt": "2026-12-13T21:27:58.297374+00:00",
+        "head": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+        "tree": "231f24456cdfcb8d87c6e0f456ec94dcaa196666",
+        "runnerExitCode": 0,
+        "topLevelTestFiles": 120,
+        "testCounts": {
+          "tests": 2010,
+          "pass": 2010,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "testsSha256": "5f1cc0fd1168f7877ad1ba07c1e4d9b068f1da53767f8363714b2d6b3f56acb8",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "packageLockSha256": "9a63651fd9e566514b934723f360bd9e6bf9873867434d4bdfc62d39bd146b0b",
+        "dependencyCacheLockSameJSON": true,
+        "dependencyCacheLockIdenticalBytes": true,
+        "testedDependencies": {
+          "@modelcontextprotocol/sdk": "1.32.1",
+          "jose": "6.2.12",
+          "playwright": "1.62.1",
+          "playwright-core": "1.62.1",
+          "playwright-offline": null
+        },
+        "node": "v24.20.0"
+      }
+    },
+    "Storage-Lab-23-and-Recovery.zip": {
+      "bytes": 165602,
+      "sha256": "2cb3118fbeeaa57c78d76262fe63eac53fbca31c6d2c8880c0c442c1b8b5db4c",
+      "passingZipCRC": 77,
+      "manifestMembers": 76,
+      "matchingGitBlobs": 76,
+      "independentReviewSha256": "b864274cb72f70e209607293c7f94c32e654be6d70f18f958f0e1119a58758d2"
+    },
+    "Storage-Reliability-Lab-Stage23.bundle": {
+      "bytes": 141966,
+      "sha256": "e0c4bca662e678d2050017bcfed3e34dbfb6625a569faab0668d1752532abcb4"
+    }
+  },
+  "git": {
+    "memo": {
+      "head": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+      "tree": "231f24456cdfcb8d87c6e0f456ec94dcaa196666",
+      "base": "b902c990a8f5e5a826cfa475db6de7490ced4da7",
+      "bundleVerify": "PASS"
+    },
+    "srl": {
+      "head": "706c264912de604bc7e59a00831a5f8837e6a5b3",
+      "tree": "fef8196eaadf497e81f38da241e3044b2cc18f2d",
+      "base": "b65a99446f860763903c815ede4b9c62c676b9a7",
+      "bundleVerify": "PASS"
+    }
+  },
+  "embeddedStage3Copy": {
+    "bytes": 3336,
+    "sha256": "9fc7cede34122a8b90ba9f14274fee870355e3259c57e5ce48588a916719bbaf",
+    "passingZipCRC": 7,
+    "source": "prior public synthetic evidence delivery ZIP"
+  },
+  "endedAt": "2026-12-14T14:55:11.926543+00:00"
+}

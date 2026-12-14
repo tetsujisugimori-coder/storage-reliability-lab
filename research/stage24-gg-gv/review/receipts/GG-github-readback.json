@@ -1,0 +1,31 @@
+{
+  "runId": "SRL24-GG-GITHUB-01",
+  "source": "GitHub connector via Codex Local",
+  "permission": "read-only GET",
+  "startUTC": "2026-12-14 14:55:12 UTC",
+  "endUTC": "2026-12-14 14:55:13 UTC",
+  "rows": [
+    {
+      "repo": "memo",
+      "url": "https://github.com/tetsujisugimori-coder/memo/pull/491",
+      "commitURL": "https://github.com/tetsujisugimori-coder/memo/commit/bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+      "state": "open",
+      "draft": true,
+      "prHead": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+      "commit": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+      "tree": "231f24456cdfcb8d87c6e0f456ec94dcaa196666",
+      "status": "PASS"
+    },
+    {
+      "repo": "storage-reliability-lab",
+      "url": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/35",
+      "commitURL": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/commit/706c264912de604bc7e59a00831a5f8837e6a5b3",
+      "state": "open",
+      "draft": true,
+      "prHead": "706c264912de604bc7e59a00831a5f8837e6a5b3",
+      "commit": "706c264912de604bc7e59a00831a5f8837e6a5b3",
+      "tree": "fef8196eaadf497e81f38da241e3044b2cc18f2d",
+      "status": "PASS"
+    }
+  ]
+}

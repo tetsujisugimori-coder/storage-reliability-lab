@@ -1,0 +1,57 @@
+:root { color-scheme: light; font-family: 'Yu Gothic UI', system-ui, sans-serif; color: #172824; background: #eff3ee; --ink: #172824; --forest: #174f41; --line: #d1dcd4; --paper: #fffef9; }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 5rem; }
+body { margin: 0; line-height: 1.65; }
+a { color: #194d3f; text-underline-offset: .2em; }
+button, textarea, select { font: inherit; }
+button, select { min-height: 2.7em; }
+button { padding: .42rem .88rem; border: 1px solid var(--forest); border-radius: .3rem; background: var(--forest); color: white; cursor: pointer; }
+button.secondary { background: var(--paper); color: var(--forest); }
+button:disabled { opacity: .6; cursor: wait; }
+:focus-visible { outline: 3px solid #926028; outline-offset: 3px; }
+.mast { position: sticky; top: 0; z-index: 1; background: var(--paper); border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 2rem; padding: .8rem max(1rem, calc((100vw - 77rem)/2)); }
+.mast a { text-decoration: none; }
+.brand { font-weight: 750; letter-spacing: .01em; }
+.mark { display: inline-block; height: .67em; width: .67em; background: #2b6a56; border-radius: 50%; margin-right: .26em; }
+.status { color: #69360e; background: #f3e6ca; font-size: .85em; padding: .12rem .45rem; border-radius: .15rem; }
+.layout { max-width: 77rem; margin: 0 auto; display: grid; grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr); gap: 1.6rem; padding: 1.7rem 1rem 4rem; }
+.contents { position: sticky; top: 5rem; align-self: start; border-left: 2px solid #9fb7aa; padding-left: .65rem; display: grid; gap: .08rem; }
+.contents a { padding: .36rem .48rem; text-decoration: none; font-size: .95rem; }
+.contents a:hover { background: #dfeae2; }
+.hero { padding: clamp(1.1rem, 3.2vw, 2.5rem); color: #f5f7ed; background: #193d33; border-radius: .55rem; }
+.hero p { margin: .6rem 0 0; max-width: 42rem; }
+.hero .series { font-weight: 700; color: #b9d9c7; margin: 0; }
+h1 { font-size: clamp(1.75rem, 4.4vw, 3.25rem); line-height: 1.25; margin: .2em 0; }
+h2 { font-size: clamp(1.15rem, 2.6vw, 1.55rem); line-height: 1.35; margin: 0; }
+h3 { font-size: 1rem; margin: 0; }
+section, .notice { margin-top: 1rem; padding: clamp(.92rem, 2.4vw, 1.55rem); border: 1px solid var(--line); border-radius: .55rem; background: var(--paper); }
+.notice { background: #f9f0dd; }
+label { display: block; font-weight: 650; }
+textarea { display: block; width: 100%; padding: .5rem .6rem; resize: vertical; }
+textarea, select { color: var(--ink); background: white; border: 1px solid #859b92; border-radius: .27rem; }
+select { max-width: 100%; margin: .25rem .26rem .25rem 0; }
+.actions { display: flex; flex-wrap: wrap; gap: .48rem; margin-top: .72rem; }
+.helper, small { color: #405b50; }
+.state-panel, .compare { display: grid; gap: .68rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
+.state-panel span, .compare div { background: #edf3eb; border: 1px solid var(--line); border-radius: .35rem; padding: .6rem; }
+.state-panel output, .state-panel small { display: block; }
+.state-panel output { font-weight: 710; }
+details, pre { margin-top: .75rem; }
+summary { cursor: pointer; color: var(--forest); font-weight: 650; }
+dl { display: grid; grid-template-columns: minmax(7rem, min(35%, 15rem)) 1fr; gap: .35rem .7rem; }
+dt { font-weight: 650; }
+dd { margin: 0; }
+blockquote { margin: .45rem 0 0; }
+ins { background: #d5e7d7; text-decoration: none; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #edf3eb; padding: .65rem; }
+pre:empty { display: none; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { padding: .48rem .55rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+thead { background: #edf3eb; }
+.links { padding-inline-start: 1.25rem; }
+@media (max-width: 780px) {
+  .layout { grid-template-columns: 1fr; gap: .8rem; }
+  .contents { position: static; display: flex; flex-wrap: wrap; }
+  html { scroll-padding-top: 6rem; }
+}

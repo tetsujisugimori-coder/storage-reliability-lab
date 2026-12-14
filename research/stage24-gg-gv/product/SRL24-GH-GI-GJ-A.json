@@ -1,0 +1,538 @@
+{
+  "specification": "SRL24-GH-GI-GJ/1",
+  "runId": "SRL24-GH-GI-GJ-A",
+  "started": "2026-12-14T14:56:23.539Z",
+  "runner": "Codex Local /root/product, Windows Galleria",
+  "instrumentation": "Unchanged verified distribution assets at separate loopback origin. Headless Edge, fresh synthetic profile, Playwright and independent same-origin IndexedDB readonly reader. No result is a protected-launcher or physical IME observation.",
+  "head": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+  "tree": "231f24456cdfcb8d87c6e0f456ec94dcaa196666",
+  "releaseReceiptSha256": "c8cb58d1aaacca83823d1373079a8d1752ac9ae738e4dc9986f6aae5ddf59180",
+  "node": "v24.20.0",
+  "origin": "http://127.0.0.1:48746",
+  "verifiedAssets": 152,
+  "browser": "Edg/159.0.0.0",
+  "tests": [
+    {
+      "name": "overlay-focus-width-824-and-1366",
+      "status": "PASS",
+      "started": "2026-12-14T14:56:40.252Z",
+      "samples": [
+        {
+          "before": {
+            "viewport": [
+              824,
+              855
+            ],
+            "active": "",
+            "focus": true,
+            "panel": false,
+            "targets": [
+              {
+                "id": "titleInput",
+                "x": 24,
+                "y": 357,
+                "hit": "titleInput"
+              },
+              {
+                "id": "editor",
+                "x": 46.640625,
+                "y": 678.28125,
+                "hit": "editor"
+              }
+            ]
+          },
+          "usable": {
+            "viewport": [
+              824,
+              855
+            ],
+            "active": "",
+            "focus": true,
+            "panel": false,
+            "targets": [
+              {
+                "id": "titleInput",
+                "x": 24,
+                "y": 357,
+                "hit": "titleInput"
+              },
+              {
+                "id": "editor",
+                "x": 46.640625,
+                "y": 678.28125,
+                "hit": "editor"
+              }
+            ]
+          },
+          "afterTab": "noteFlagBtn"
+        },
+        {
+          "before": {
+            "viewport": [
+              1366,
+              855
+            ],
+            "active": "noteFlagBtn",
+            "focus": true,
+            "panel": false,
+            "targets": [
+              {
+                "id": "titleInput",
+                "x": 260.6640625,
+                "y": 302,
+                "hit": "titleInput"
+              },
+              {
+                "id": "editor",
+                "x": 287.6640625,
+                "y": 592.171875,
+                "hit": "editor"
+              }
+            ]
+          },
+          "usable": {
+            "viewport": [
+              1366,
+              855
+            ],
+            "active": "noteFlagBtn",
+            "focus": true,
+            "panel": false,
+            "targets": [
+              {
+                "id": "titleInput",
+                "x": 260.6640625,
+                "y": 302,
+                "hit": "titleInput"
+              },
+              {
+                "id": "editor",
+                "x": 287.6640625,
+                "y": 592.171875,
+                "hit": "editor"
+              }
+            ]
+          },
+          "afterTab": "noteFlagBtn"
+        }
+      ],
+      "ended": "2026-12-14T14:56:40.558Z"
+    },
+    {
+      "name": "title-body-newline-delete-continuous",
+      "status": "PASS",
+      "started": "2026-12-14T14:56:40.559Z",
+      "db": {
+        "id": "02ee55dd-ea5e-4623-b845-9f9aa3627b20",
+        "revision": 59,
+        "titleHash": "ad8b98b62b39e5f8af6b907a158159abab29cbcee213b898bd5f6cdaa19cc434",
+        "bodyHash": "6b86b84402ffcfa088ade80c12f968f0a4a8732c1b849a17300364ff84dd91ad",
+        "titleLength": 19,
+        "bodyLength": 38,
+        "collectionId": "system-unclassified"
+      },
+      "mirror": {
+        "id": "02ee55dd-ea5e-4623-b845-9f9aa3627b20",
+        "revision": null,
+        "titleHash": "ad8b98b62b39e5f8af6b907a158159abab29cbcee213b898bd5f6cdaa19cc434",
+        "bodyHash": "6b86b84402ffcfa088ade80c12f968f0a4a8732c1b849a17300364ff84dd91ad",
+        "titleLength": 19,
+        "bodyLength": 38,
+        "collectionId": "system-unclassified"
+      },
+      "ended": "2026-12-14T14:56:42.301Z"
+    },
+    {
+      "name": "undo-redo-ui",
+      "status": "PASS",
+      "started": "2026-12-14T14:56:42.305Z",
+      "edited": {
+        "id": "02ee55dd-ea5e-4623-b845-9f9aa3627b20",
+        "revision": 64,
+        "titleHash": "ad8b98b62b39e5f8af6b907a158159abab29cbcee213b898bd5f6cdaa19cc434",
+        "bodyHash": "43d5256adc87044195a115a367131d56aed5923431a9ec8846d1115de41079ca",
+        "titleLength": 19,
+        "bodyLength": 43,
+        "collectionId": "system-unclassified"
+      },
+      "undone": {
+        "id": "02ee55dd-ea5e-4623-b845-9f9aa3627b20",
+        "revision": 65,
+        "titleHash": "ad8b98b62b39e5f8af6b907a158159abab29cbcee213b898bd5f6cdaa19cc434",
+        "bodyHash": "6b86b84402ffcfa088ade80c12f968f0a4a8732c1b849a17300364ff84dd91ad",
+        "titleLength": 19,
+        "bodyLength": 38,
+        "collectionId": "system-unclassified"
+      },
+      "redone": {
+        "id": "02ee55dd-ea5e-4623-b845-9f9aa3627b20",
+        "revision": 66,
+        "titleHash": "ad8b98b62b39e5f8af6b907a158159abab29cbcee213b898bd5f6cdaa19cc434",
+        "bodyHash": "43d5256adc87044195a115a367131d56aed5923431a9ec8846d1115de41079ca",
+        "titleLength": 19,
+        "bodyLength": 43,
+        "collectionId": "system-unclassified"
+      },
+      "ended": "2026-12-14T14:56:44.971Z"
+    },
+    {
+      "name": "body-cdp-composition-long-hold-and-pure-cancel",
+      "status": "FAIL",
+      "started": "2026-12-14T14:56:44.971Z",
+      "holdMilliseconds": 3200,
+      "during": {
+        "composing": true,
+        "saveStatus": "composing",
+        "dom": {
+          "id": "02ee55dd-ea5e-4623-b845-9f9aa3627b20",
+          "revision": null,
+          "titleHash": "ad8b98b62b39e5f8af6b907a158159abab29cbcee213b898bd5f6cdaa19cc434",
+          "bodyHash": "1bfdb23dc193c5e4f955b97d317ba50c0d0505f55550355cdb9b0818985c4746",
+          "titleLength": 19,
+          "bodyLength": 48
+        }
+      },
+      "db": {
+        "before": {
+          "id": "02ee55dd-ea5e-4623-b845-9f9aa3627b20",
+          "revision": 66,
+          "titleHash": "ad8b98b62b39e5f8af6b907a158159abab29cbcee213b898bd5f6cdaa19cc434",
+          "bodyHash": "43d5256adc87044195a115a367131d56aed5923431a9ec8846d1115de41079ca",
+          "titleLength": 19,
+          "bodyLength": 43,
+          "collectionId": "system-unclassified"
+        },
+        "during": {
+          "id": "02ee55dd-ea5e-4623-b845-9f9aa3627b20",
+          "revision": 66,
+          "titleHash": "ad8b98b62b39e5f8af6b907a158159abab29cbcee213b898bd5f6cdaa19cc434",
+          "bodyHash": "43d5256adc87044195a115a367131d56aed5923431a9ec8846d1115de41079ca",
+          "titleLength": 19,
+          "bodyLength": 43,
+          "collectionId": "system-unclassified"
+        }
+      },
+      "mirror": {
+        "before": {
+          "id": "02ee55dd-ea5e-4623-b845-9f9aa3627b20",
+          "revision": null,
+          "titleHash": "ad8b98b62b39e5f8af6b907a158159abab29cbcee213b898bd5f6cdaa19cc434",
+          "bodyHash": "43d5256adc87044195a115a367131d56aed5923431a9ec8846d1115de41079ca",
+          "titleLength": 19,
+          "bodyLength": 43,
+          "collectionId": "system-unclassified"
+        },
+        "during": {
+          "id": "02ee55dd-ea5e-4623-b845-9f9aa3627b20",
+          "revision": null,
+          "titleHash": "ad8b98b62b39e5f8af6b907a158159abab29cbcee213b898bd5f6cdaa19cc434",
+          "bodyHash": "43d5256adc87044195a115a367131d56aed5923431a9ec8846d1115de41079ca",
+          "titleLength": 19,
+          "bodyLength": 43,
+          "collectionId": "system-unclassified"
+        }
+      },
+      "cancel": {
+        "dom": {
+          "id": "02ee55dd-ea5e-4623-b845-9f9aa3627b20",
+          "revision": null,
+          "titleHash": "ad8b98b62b39e5f8af6b907a158159abab29cbcee213b898bd5f6cdaa19cc434",
+          "bodyHash": "43d5256adc87044195a115a367131d56aed5923431a9ec8846d1115de41079ca",
+          "titleLength": 19,
+          "bodyLength": 43
+        },
+        "db": {
+          "id": "02ee55dd-ea5e-4623-b845-9f9aa3627b20",
+          "revision": 66,
+          "titleHash": "ad8b98b62b39e5f8af6b907a158159abab29cbcee213b898bd5f6cdaa19cc434",
+          "bodyHash": "43d5256adc87044195a115a367131d56aed5923431a9ec8846d1115de41079ca",
+          "titleLength": 19,
+          "bodyLength": 43,
+          "collectionId": "system-unclassified"
+        },
+        "mirror": {
+          "id": "02ee55dd-ea5e-4623-b845-9f9aa3627b20",
+          "revision": null,
+          "titleHash": "ad8b98b62b39e5f8af6b907a158159abab29cbcee213b898bd5f6cdaa19cc434",
+          "bodyHash": "43d5256adc87044195a115a367131d56aed5923431a9ec8846d1115de41079ca",
+          "titleLength": 19,
+          "bodyLength": 43,
+          "collectionId": "system-unclassified"
+        }
+      },
+      "error": "Expected values to be strictly deep-equal:",
+      "ended": "2026-12-14T14:56:49.112Z"
+    },
+    {
+      "name": "title-cdp-composition-hold-and-confirm",
+      "status": "PASS",
+      "started": "2026-12-14T14:56:49.113Z",
+      "during": {
+        "composing": true,
+        "saveStatus": "composing",
+        "db": {
+          "id": "02ee55dd-ea5e-4623-b845-9f9aa3627b20",
+          "revision": 66,
+          "titleHash": "ad8b98b62b39e5f8af6b907a158159abab29cbcee213b898bd5f6cdaa19cc434",
+          "bodyHash": "43d5256adc87044195a115a367131d56aed5923431a9ec8846d1115de41079ca",
+          "titleLength": 19,
+          "bodyLength": 43,
+          "collectionId": "system-unclassified"
+        },
+        "mirror": {
+          "id": "02ee55dd-ea5e-4623-b845-9f9aa3627b20",
+          "revision": null,
+          "titleHash": "ad8b98b62b39e5f8af6b907a158159abab29cbcee213b898bd5f6cdaa19cc434",
+          "bodyHash": "43d5256adc87044195a115a367131d56aed5923431a9ec8846d1115de41079ca",
+          "titleLength": 19,
+          "bodyLength": 43,
+          "collectionId": "system-unclassified"
+        }
+      },
+      "after": {
+        "db": {
+          "id": "02ee55dd-ea5e-4623-b845-9f9aa3627b20",
+          "revision": 67,
+          "titleHash": "16ff47deec525a5413c3218664370e7a2b0db039012dcab8bc48d1c694b3101b",
+          "bodyHash": "43d5256adc87044195a115a367131d56aed5923431a9ec8846d1115de41079ca",
+          "titleLength": 9,
+          "bodyLength": 43,
+          "collectionId": "system-unclassified"
+        },
+        "mirror": {
+          "id": "02ee55dd-ea5e-4623-b845-9f9aa3627b20",
+          "revision": null,
+          "titleHash": "16ff47deec525a5413c3218664370e7a2b0db039012dcab8bc48d1c694b3101b",
+          "bodyHash": "43d5256adc87044195a115a367131d56aed5923431a9ec8846d1115de41079ca",
+          "titleLength": 9,
+          "bodyLength": 43,
+          "collectionId": "system-unclassified"
+        }
+      },
+      "ended": "2026-12-14T14:56:50.632Z"
+    },
+    {
+      "name": "composition-switch-does-not-contaminate-target",
+      "status": "PASS",
+      "started": "2026-12-14T14:56:50.632Z",
+      "source": {
+        "before": {
+          "id": "02ee55dd-ea5e-4623-b845-9f9aa3627b20",
+          "revision": 67,
+          "titleHash": "16ff47deec525a5413c3218664370e7a2b0db039012dcab8bc48d1c694b3101b",
+          "bodyHash": "43d5256adc87044195a115a367131d56aed5923431a9ec8846d1115de41079ca",
+          "titleLength": 9,
+          "bodyLength": 43,
+          "collectionId": "system-unclassified"
+        },
+        "after": {
+          "id": "02ee55dd-ea5e-4623-b845-9f9aa3627b20",
+          "revision": 68,
+          "titleHash": "16ff47deec525a5413c3218664370e7a2b0db039012dcab8bc48d1c694b3101b",
+          "bodyHash": "dd732e8154dd4b91e3d4f7d4861b86e928e53087bb182756c35129b2f6dae460",
+          "titleLength": 9,
+          "bodyLength": 47,
+          "collectionId": "system-unclassified"
+        },
+        "observedCommit": true
+      },
+      "destination": {
+        "id": "f7e58430-1df8-4b0a-a658-2b4db5de75fe",
+        "revision": 0,
+        "titleHash": "ca419029ddd90190022b56e0424cbeaec4cb5557e10280a8ba40463733515c79",
+        "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "titleLength": 5,
+        "bodyLength": 0,
+        "collectionId": "system-unclassified"
+      },
+      "ended": "2026-12-14T14:56:50.855Z"
+    },
+    {
+      "name": "registered-tag-assign-and-remove-ui",
+      "status": "PASS",
+      "started": "2026-12-14T14:56:50.860Z",
+      "before": {
+        "revision": 0,
+        "assigned": [],
+        "registeredTag": null,
+        "attachments": []
+      },
+      "added": {
+        "revision": 1,
+        "assigned": [
+          "stage 23 synthetic tag"
+        ],
+        "registeredTag": "stage 23 synthetic tag",
+        "attachments": []
+      },
+      "removed": {
+        "revision": 2,
+        "assigned": [],
+        "registeredTag": "stage 23 synthetic tag",
+        "attachments": []
+      },
+      "ended": "2026-12-14T14:56:51.530Z"
+    },
+    {
+      "name": "attachment-add-and-delete-ui",
+      "status": "PASS",
+      "started": "2026-12-14T14:56:51.532Z",
+      "before": {
+        "revision": 2,
+        "assigned": [],
+        "registeredTag": "stage 23 synthetic tag",
+        "attachments": []
+      },
+      "added": {
+        "revision": 2,
+        "assigned": [],
+        "registeredTag": "stage 23 synthetic tag",
+        "attachments": [
+          {
+            "id": "3d2d1f07-43ed-48ce-904f-2d1750e287bb",
+            "bytes": 327,
+            "mimeType": "application/pdf",
+            "sha256": "601c3f264e8f0aadddc14157a704bbeaaa5fd4db55467ea9cd0a07e14eb622c6"
+          }
+        ]
+      },
+      "removed": {
+        "revision": 2,
+        "assigned": [],
+        "registeredTag": "stage 23 synthetic tag",
+        "attachments": []
+      },
+      "ended": "2026-12-14T14:56:51.989Z"
+    },
+    {
+      "name": "collection-ui-and-independent-readback",
+      "status": "FAIL",
+      "started": "2026-12-14T14:56:51.989Z",
+      "error": "locator.fill: Timeout 3600ms exceeded.",
+      "ended": "2026-12-14T14:56:55.718Z"
+    },
+    {
+      "name": "search-and-switch",
+      "status": "PASS",
+      "started": "2026-12-14T14:56:55.718Z",
+      "db": {
+        "id": "02ee55dd-ea5e-4623-b845-9f9aa3627b20",
+        "revision": 68,
+        "titleHash": "16ff47deec525a5413c3218664370e7a2b0db039012dcab8bc48d1c694b3101b",
+        "bodyHash": "dd732e8154dd4b91e3d4f7d4861b86e928e53087bb182756c35129b2f6dae460",
+        "titleLength": 9,
+        "bodyLength": 47,
+        "collectionId": "system-unclassified"
+      },
+      "ended": "2026-12-14T14:56:55.973Z"
+    },
+    {
+      "name": "normal-backup-zip-writes-restore-receipt",
+      "status": "PASS",
+      "started": "2026-12-14T14:56:55.974Z",
+      "zip": {
+        "bytes": 5678,
+        "sha256": "3e25f480cc5467cb8678988ba657a6ed73c05d8dc03485fa76141e9e4cde8ba9"
+      },
+      "newKeys": 2,
+      "ended": "2026-12-14T14:56:57.092Z"
+    },
+    {
+      "name": "prepare-offline-and-freeze-restart-witness",
+      "status": "PASS",
+      "started": "2026-12-14T14:56:57.093Z",
+      "db": {
+        "id": "02ee55dd-ea5e-4623-b845-9f9aa3627b20",
+        "revision": 68,
+        "titleHash": "16ff47deec525a5413c3218664370e7a2b0db039012dcab8bc48d1c694b3101b",
+        "bodyHash": "dd732e8154dd4b91e3d4f7d4861b86e928e53087bb182756c35129b2f6dae460",
+        "titleLength": 9,
+        "bodyLength": 47,
+        "collectionId": "system-unclassified"
+      },
+      "ended": "2026-12-14T14:57:01.133Z"
+    },
+    {
+      "name": "edit-normal-close",
+      "status": "PASS",
+      "started": "2026-12-14T14:57:01.133Z",
+      "opened": "2026-12-14T14:56:23.540Z",
+      "ended": "2026-12-14T14:57:01.655Z"
+    },
+    {
+      "name": "normal-restart-readback",
+      "status": "PASS",
+      "started": "2026-12-14T14:57:08.145Z",
+      "db": {
+        "id": "02ee55dd-ea5e-4623-b845-9f9aa3627b20",
+        "revision": 68,
+        "titleHash": "16ff47deec525a5413c3218664370e7a2b0db039012dcab8bc48d1c694b3101b",
+        "bodyHash": "dd732e8154dd4b91e3d4f7d4861b86e928e53087bb182756c35129b2f6dae460",
+        "titleLength": 9,
+        "bodyLength": 47,
+        "collectionId": "system-unclassified"
+      },
+      "worker": "http://127.0.0.1:48746/__memo_daily_trial__/offline-worker.js",
+      "ended": "2026-12-14T14:57:08.169Z"
+    },
+    {
+      "name": "normal-restart-normal-close",
+      "status": "PASS",
+      "started": "2026-12-14T14:57:08.169Z",
+      "opened": "2026-12-14T14:57:01.659Z",
+      "ended": "2026-12-14T14:57:09.454Z"
+    },
+    {
+      "name": "offline-restart-readback",
+      "status": "PASS",
+      "started": "2026-12-14T14:57:13.966Z",
+      "db": {
+        "id": "02ee55dd-ea5e-4623-b845-9f9aa3627b20",
+        "revision": 68,
+        "titleHash": "16ff47deec525a5413c3218664370e7a2b0db039012dcab8bc48d1c694b3101b",
+        "bodyHash": "dd732e8154dd4b91e3d4f7d4861b86e928e53087bb182756c35129b2f6dae460",
+        "titleLength": 9,
+        "bodyLength": 47,
+        "collectionId": "system-unclassified"
+      },
+      "worker": "http://127.0.0.1:48746/__memo_daily_trial__/offline-worker.js",
+      "ended": "2026-12-14T14:57:13.986Z"
+    },
+    {
+      "name": "offline-restart-normal-close",
+      "status": "PASS",
+      "started": "2026-12-14T14:57:13.987Z",
+      "opened": "2026-12-14T14:57:09.457Z",
+      "ended": "2026-12-14T14:57:14.878Z"
+    },
+    {
+      "name": "reconnect-readback",
+      "status": "PASS",
+      "started": "2026-12-14T14:57:19.708Z",
+      "db": {
+        "id": "02ee55dd-ea5e-4623-b845-9f9aa3627b20",
+        "revision": 68,
+        "titleHash": "16ff47deec525a5413c3218664370e7a2b0db039012dcab8bc48d1c694b3101b",
+        "bodyHash": "dd732e8154dd4b91e3d4f7d4861b86e928e53087bb182756c35129b2f6dae460",
+        "titleLength": 9,
+        "bodyLength": 47,
+        "collectionId": "system-unclassified"
+      },
+      "worker": "http://127.0.0.1:48746/__memo_daily_trial__/offline-worker.js",
+      "ended": "2026-12-14T14:57:19.734Z"
+    },
+    {
+      "name": "reconnect-normal-close",
+      "status": "PASS",
+      "started": "2026-12-14T14:57:19.734Z",
+      "opened": "2026-12-14T14:57:14.878Z",
+      "ended": "2026-12-14T14:57:20.249Z"
+    }
+  ],
+  "physicalIme": "NOT_TESTED",
+  "ended": "2026-12-14T14:57:20.252Z",
+  "resultCounts": {
+    "PASS": 17,
+    "FAIL": 2
+  }
+}
