@@ -1,0 +1,637 @@
+{
+  "specification": "SRL24-GH-GI-GJ/1",
+  "runId": "SRL24-GH-GI-GJ-C",
+  "started": "2026-12-14T15:00:16.722Z",
+  "runner": "Codex Local /root/product, Windows Galleria",
+  "instrumentation": "Unchanged verified distribution assets at separate loopback origin. Headless Edge, fresh synthetic profile, Playwright and independent same-origin IndexedDB readonly reader. No result is a protected-launcher or physical IME observation.",
+  "head": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+  "tree": "231f24456cdfcb8d87c6e0f456ec94dcaa196666",
+  "releaseReceiptSha256": "c8cb58d1aaacca83823d1373079a8d1752ac9ae738e4dc9986f6aae5ddf59180",
+  "node": "v24.20.0",
+  "origin": "http://127.0.0.1:48746",
+  "verifiedAssets": 152,
+  "browser": "Edg/159.0.0.0",
+  "tests": [
+    {
+      "name": "overlay-focus-width-824-and-1366",
+      "status": "PASS",
+      "started": "2026-12-14T15:00:32.013Z",
+      "samples": [
+        {
+          "open": {
+            "viewport": [
+              824,
+              855
+            ],
+            "mode": "compact",
+            "active": "",
+            "focus": true,
+            "panel": true,
+            "editorInert": true,
+            "targets": [
+              {
+                "id": "titleInput",
+                "x": 211,
+                "y": 288,
+                "hit": "layoutBackdrop"
+              },
+              {
+                "id": "editor",
+                "x": 238,
+                "y": 587.171875,
+                "hit": "layoutBackdrop"
+              }
+            ]
+          },
+          "usable": {
+            "viewport": [
+              824,
+              855
+            ],
+            "mode": "compact",
+            "active": "collectionsBtn",
+            "focus": true,
+            "panel": false,
+            "editorInert": false,
+            "targets": [
+              {
+                "id": "titleInput",
+                "x": 211,
+                "y": 288,
+                "hit": "titleInput"
+              },
+              {
+                "id": "editor",
+                "x": 238,
+                "y": 587.171875,
+                "hit": "editor"
+              }
+            ]
+          },
+          "afterTab": "noteFlagBtn"
+        },
+        {
+          "open": {
+            "viewport": [
+              1366,
+              855
+            ],
+            "mode": "wide",
+            "active": "noteFlagBtn",
+            "focus": true,
+            "panel": false,
+            "editorInert": false,
+            "targets": [
+              {
+                "id": "titleInput",
+                "x": 355.109375,
+                "y": 302,
+                "hit": "titleInput"
+              },
+              {
+                "id": "editor",
+                "x": 382.109375,
+                "y": 592.171875,
+                "hit": "editor"
+              }
+            ]
+          },
+          "usable": {
+            "viewport": [
+              1366,
+              855
+            ],
+            "mode": "wide",
+            "active": "noteFlagBtn",
+            "focus": true,
+            "panel": false,
+            "editorInert": false,
+            "targets": [
+              {
+                "id": "titleInput",
+                "x": 355.109375,
+                "y": 302,
+                "hit": "titleInput"
+              },
+              {
+                "id": "editor",
+                "x": 382.109375,
+                "y": 592.171875,
+                "hit": "editor"
+              }
+            ]
+          },
+          "afterTab": "noteFlagBtn"
+        }
+      ],
+      "narrowOpen": {
+        "viewport": [
+          824,
+          855
+        ],
+        "mode": "compact",
+        "active": "",
+        "focus": true,
+        "panel": true,
+        "editorInert": true,
+        "targets": [
+          {
+            "id": "titleInput",
+            "x": 211,
+            "y": 288,
+            "hit": "layoutBackdrop"
+          },
+          {
+            "id": "editor",
+            "x": 238,
+            "y": 587.171875,
+            "hit": "layoutBackdrop"
+          }
+        ]
+      },
+      "ended": "2026-12-14T15:00:32.596Z"
+    },
+    {
+      "name": "title-body-newline-delete-continuous",
+      "status": "PASS",
+      "started": "2026-12-14T15:00:32.596Z",
+      "db": {
+        "id": "8a3a3e1d-5bcd-4f6f-91b1-3ab1f3447550",
+        "revision": 59,
+        "titleHash": "ad8b98b62b39e5f8af6b907a158159abab29cbcee213b898bd5f6cdaa19cc434",
+        "bodyHash": "6b86b84402ffcfa088ade80c12f968f0a4a8732c1b849a17300364ff84dd91ad",
+        "titleLength": 19,
+        "bodyLength": 38,
+        "collectionId": "system-unclassified"
+      },
+      "mirror": {
+        "id": "8a3a3e1d-5bcd-4f6f-91b1-3ab1f3447550",
+        "revision": null,
+        "titleHash": "ad8b98b62b39e5f8af6b907a158159abab29cbcee213b898bd5f6cdaa19cc434",
+        "bodyHash": "6b86b84402ffcfa088ade80c12f968f0a4a8732c1b849a17300364ff84dd91ad",
+        "titleLength": 19,
+        "bodyLength": 38,
+        "collectionId": "system-unclassified"
+      },
+      "ended": "2026-12-14T15:00:34.237Z"
+    },
+    {
+      "name": "undo-redo-ui",
+      "status": "PASS",
+      "started": "2026-12-14T15:00:34.237Z",
+      "edited": {
+        "id": "8a3a3e1d-5bcd-4f6f-91b1-3ab1f3447550",
+        "revision": 64,
+        "titleHash": "ad8b98b62b39e5f8af6b907a158159abab29cbcee213b898bd5f6cdaa19cc434",
+        "bodyHash": "43d5256adc87044195a115a367131d56aed5923431a9ec8846d1115de41079ca",
+        "titleLength": 19,
+        "bodyLength": 43,
+        "collectionId": "system-unclassified"
+      },
+      "undone": {
+        "id": "8a3a3e1d-5bcd-4f6f-91b1-3ab1f3447550",
+        "revision": 65,
+        "titleHash": "ad8b98b62b39e5f8af6b907a158159abab29cbcee213b898bd5f6cdaa19cc434",
+        "bodyHash": "6b86b84402ffcfa088ade80c12f968f0a4a8732c1b849a17300364ff84dd91ad",
+        "titleLength": 19,
+        "bodyLength": 38,
+        "collectionId": "system-unclassified"
+      },
+      "redone": {
+        "id": "8a3a3e1d-5bcd-4f6f-91b1-3ab1f3447550",
+        "revision": 66,
+        "titleHash": "ad8b98b62b39e5f8af6b907a158159abab29cbcee213b898bd5f6cdaa19cc434",
+        "bodyHash": "43d5256adc87044195a115a367131d56aed5923431a9ec8846d1115de41079ca",
+        "titleLength": 19,
+        "bodyLength": 43,
+        "collectionId": "system-unclassified"
+      },
+      "ended": "2026-12-14T15:00:36.556Z"
+    },
+    {
+      "name": "paste-product-handler-with-synthetic-table",
+      "status": "PASS",
+      "started": "2026-12-14T15:00:36.558Z",
+      "db": {
+        "id": "8a3a3e1d-5bcd-4f6f-91b1-3ab1f3447550",
+        "revision": 67,
+        "titleHash": "ad8b98b62b39e5f8af6b907a158159abab29cbcee213b898bd5f6cdaa19cc434",
+        "bodyHash": "6f803fd87e5bb58adc67b2ffffaf46e7d3167eb79e0598e2b28871766a79c525",
+        "titleLength": 19,
+        "bodyLength": 438,
+        "collectionId": "system-unclassified"
+      },
+      "method": "DOM ClipboardEvent. The Windows clipboard and native Ctrl+C/Ctrl+V were not used.",
+      "ended": "2026-12-14T15:00:37.253Z"
+    },
+    {
+      "name": "body-cdp-composition-long-hold-and-pure-cancel",
+      "status": "PASS",
+      "started": "2026-12-14T15:00:37.253Z",
+      "holdMilliseconds": 3200,
+      "during": {
+        "composing": true,
+        "saveStatus": "composing",
+        "dom": {
+          "id": "8a3a3e1d-5bcd-4f6f-91b1-3ab1f3447550",
+          "revision": null,
+          "titleHash": "ad8b98b62b39e5f8af6b907a158159abab29cbcee213b898bd5f6cdaa19cc434",
+          "bodyHash": "36767f473fcb62d2c0ecff803d8a12570404e11085e1e06d5358f92cb934d267",
+          "titleLength": 19,
+          "bodyLength": 443
+        }
+      },
+      "db": {
+        "before": {
+          "id": "8a3a3e1d-5bcd-4f6f-91b1-3ab1f3447550",
+          "revision": 67,
+          "titleHash": "ad8b98b62b39e5f8af6b907a158159abab29cbcee213b898bd5f6cdaa19cc434",
+          "bodyHash": "6f803fd87e5bb58adc67b2ffffaf46e7d3167eb79e0598e2b28871766a79c525",
+          "titleLength": 19,
+          "bodyLength": 438,
+          "collectionId": "system-unclassified"
+        },
+        "during": {
+          "id": "8a3a3e1d-5bcd-4f6f-91b1-3ab1f3447550",
+          "revision": 67,
+          "titleHash": "ad8b98b62b39e5f8af6b907a158159abab29cbcee213b898bd5f6cdaa19cc434",
+          "bodyHash": "6f803fd87e5bb58adc67b2ffffaf46e7d3167eb79e0598e2b28871766a79c525",
+          "titleLength": 19,
+          "bodyLength": 438,
+          "collectionId": "system-unclassified"
+        }
+      },
+      "mirror": {
+        "before": {
+          "id": "8a3a3e1d-5bcd-4f6f-91b1-3ab1f3447550",
+          "revision": null,
+          "titleHash": "ad8b98b62b39e5f8af6b907a158159abab29cbcee213b898bd5f6cdaa19cc434",
+          "bodyHash": "6f803fd87e5bb58adc67b2ffffaf46e7d3167eb79e0598e2b28871766a79c525",
+          "titleLength": 19,
+          "bodyLength": 438,
+          "collectionId": "system-unclassified"
+        },
+        "during": {
+          "id": "8a3a3e1d-5bcd-4f6f-91b1-3ab1f3447550",
+          "revision": null,
+          "titleHash": "ad8b98b62b39e5f8af6b907a158159abab29cbcee213b898bd5f6cdaa19cc434",
+          "bodyHash": "6f803fd87e5bb58adc67b2ffffaf46e7d3167eb79e0598e2b28871766a79c525",
+          "titleLength": 19,
+          "bodyLength": 438,
+          "collectionId": "system-unclassified"
+        }
+      },
+      "cancel": {
+        "dom": {
+          "id": "8a3a3e1d-5bcd-4f6f-91b1-3ab1f3447550",
+          "revision": null,
+          "titleHash": "ad8b98b62b39e5f8af6b907a158159abab29cbcee213b898bd5f6cdaa19cc434",
+          "bodyHash": "6f803fd87e5bb58adc67b2ffffaf46e7d3167eb79e0598e2b28871766a79c525",
+          "titleLength": 19,
+          "bodyLength": 438
+        },
+        "db": {
+          "id": "8a3a3e1d-5bcd-4f6f-91b1-3ab1f3447550",
+          "revision": 67,
+          "titleHash": "ad8b98b62b39e5f8af6b907a158159abab29cbcee213b898bd5f6cdaa19cc434",
+          "bodyHash": "6f803fd87e5bb58adc67b2ffffaf46e7d3167eb79e0598e2b28871766a79c525",
+          "titleLength": 19,
+          "bodyLength": 438,
+          "collectionId": "system-unclassified"
+        },
+        "mirror": {
+          "id": "8a3a3e1d-5bcd-4f6f-91b1-3ab1f3447550",
+          "revision": null,
+          "titleHash": "ad8b98b62b39e5f8af6b907a158159abab29cbcee213b898bd5f6cdaa19cc434",
+          "bodyHash": "6f803fd87e5bb58adc67b2ffffaf46e7d3167eb79e0598e2b28871766a79c525",
+          "titleLength": 19,
+          "bodyLength": 438,
+          "collectionId": "system-unclassified"
+        },
+        "dbChangedFields": [],
+        "mirrorChangedFields": [
+          "bodyUpdatedAt",
+          "conflictBase",
+          "draftSavedAt",
+          "updatedAt"
+        ],
+        "rawMirrorChanged": true,
+        "conflictBase": {
+          "before": {
+            "id": "8a3a3e1d-5bcd-4f6f-91b1-3ab1f3447550",
+            "revision": 66,
+            "titleHash": "ad8b98b62b39e5f8af6b907a158159abab29cbcee213b898bd5f6cdaa19cc434",
+            "bodyHash": "43d5256adc87044195a115a367131d56aed5923431a9ec8846d1115de41079ca",
+            "titleLength": 19,
+            "bodyLength": 43,
+            "collectionId": "system-unclassified"
+          },
+          "after": {
+            "id": "8a3a3e1d-5bcd-4f6f-91b1-3ab1f3447550",
+            "revision": 67,
+            "titleHash": "ad8b98b62b39e5f8af6b907a158159abab29cbcee213b898bd5f6cdaa19cc434",
+            "bodyHash": "6f803fd87e5bb58adc67b2ffffaf46e7d3167eb79e0598e2b28871766a79c525",
+            "titleLength": 19,
+            "bodyLength": 438,
+            "collectionId": "system-unclassified"
+          }
+        }
+      },
+      "ended": "2026-12-14T15:00:41.408Z"
+    },
+    {
+      "name": "title-cdp-composition-hold-and-confirm",
+      "status": "PASS",
+      "started": "2026-12-14T15:00:41.408Z",
+      "during": {
+        "composing": true,
+        "saveStatus": "composing",
+        "db": {
+          "id": "8a3a3e1d-5bcd-4f6f-91b1-3ab1f3447550",
+          "revision": 67,
+          "titleHash": "ad8b98b62b39e5f8af6b907a158159abab29cbcee213b898bd5f6cdaa19cc434",
+          "bodyHash": "6f803fd87e5bb58adc67b2ffffaf46e7d3167eb79e0598e2b28871766a79c525",
+          "titleLength": 19,
+          "bodyLength": 438,
+          "collectionId": "system-unclassified"
+        },
+        "mirror": {
+          "id": "8a3a3e1d-5bcd-4f6f-91b1-3ab1f3447550",
+          "revision": null,
+          "titleHash": "ad8b98b62b39e5f8af6b907a158159abab29cbcee213b898bd5f6cdaa19cc434",
+          "bodyHash": "6f803fd87e5bb58adc67b2ffffaf46e7d3167eb79e0598e2b28871766a79c525",
+          "titleLength": 19,
+          "bodyLength": 438,
+          "collectionId": "system-unclassified"
+        }
+      },
+      "after": {
+        "db": {
+          "id": "8a3a3e1d-5bcd-4f6f-91b1-3ab1f3447550",
+          "revision": 68,
+          "titleHash": "16ff47deec525a5413c3218664370e7a2b0db039012dcab8bc48d1c694b3101b",
+          "bodyHash": "6f803fd87e5bb58adc67b2ffffaf46e7d3167eb79e0598e2b28871766a79c525",
+          "titleLength": 9,
+          "bodyLength": 438,
+          "collectionId": "system-unclassified"
+        },
+        "mirror": {
+          "id": "8a3a3e1d-5bcd-4f6f-91b1-3ab1f3447550",
+          "revision": null,
+          "titleHash": "16ff47deec525a5413c3218664370e7a2b0db039012dcab8bc48d1c694b3101b",
+          "bodyHash": "6f803fd87e5bb58adc67b2ffffaf46e7d3167eb79e0598e2b28871766a79c525",
+          "titleLength": 9,
+          "bodyLength": 438,
+          "collectionId": "system-unclassified"
+        }
+      },
+      "ended": "2026-12-14T15:00:42.879Z"
+    },
+    {
+      "name": "composition-switch-does-not-contaminate-target",
+      "status": "PASS",
+      "started": "2026-12-14T15:00:42.879Z",
+      "source": {
+        "before": {
+          "id": "8a3a3e1d-5bcd-4f6f-91b1-3ab1f3447550",
+          "revision": 68,
+          "titleHash": "16ff47deec525a5413c3218664370e7a2b0db039012dcab8bc48d1c694b3101b",
+          "bodyHash": "6f803fd87e5bb58adc67b2ffffaf46e7d3167eb79e0598e2b28871766a79c525",
+          "titleLength": 9,
+          "bodyLength": 438,
+          "collectionId": "system-unclassified"
+        },
+        "after": {
+          "id": "8a3a3e1d-5bcd-4f6f-91b1-3ab1f3447550",
+          "revision": 69,
+          "titleHash": "16ff47deec525a5413c3218664370e7a2b0db039012dcab8bc48d1c694b3101b",
+          "bodyHash": "62aa886dd63926955dcfb44391dcf75432ee62954b94762ec11100c657839532",
+          "titleLength": 9,
+          "bodyLength": 442,
+          "collectionId": "system-unclassified"
+        },
+        "observedCommit": true
+      },
+      "destination": {
+        "id": "27b86a0a-59d6-4b74-a2a0-f1410e797929",
+        "revision": 0,
+        "titleHash": "ca419029ddd90190022b56e0424cbeaec4cb5557e10280a8ba40463733515c79",
+        "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "titleLength": 5,
+        "bodyLength": 0,
+        "collectionId": "system-unclassified"
+      },
+      "ended": "2026-12-14T15:00:43.158Z"
+    },
+    {
+      "name": "registered-tag-assign-and-remove-ui",
+      "status": "PASS",
+      "started": "2026-12-14T15:00:43.164Z",
+      "before": {
+        "revision": 0,
+        "assigned": [],
+        "registeredTag": null,
+        "attachments": []
+      },
+      "added": {
+        "revision": 1,
+        "assigned": [
+          "stage 23 synthetic tag"
+        ],
+        "registeredTag": "stage 23 synthetic tag",
+        "attachments": []
+      },
+      "removed": {
+        "revision": 2,
+        "assigned": [],
+        "registeredTag": "stage 23 synthetic tag",
+        "attachments": []
+      },
+      "ended": "2026-12-14T15:00:44.033Z"
+    },
+    {
+      "name": "attachment-add-and-delete-ui",
+      "status": "PASS",
+      "started": "2026-12-14T15:00:44.033Z",
+      "before": {
+        "revision": 2,
+        "assigned": [],
+        "registeredTag": "stage 23 synthetic tag",
+        "attachments": []
+      },
+      "added": {
+        "revision": 2,
+        "assigned": [],
+        "registeredTag": "stage 23 synthetic tag",
+        "attachments": [
+          {
+            "id": "4d0592a8-b4ab-4bfc-b425-8cf041e93d34",
+            "bytes": 327,
+            "mimeType": "application/pdf",
+            "sha256": "601c3f264e8f0aadddc14157a704bbeaaa5fd4db55467ea9cd0a07e14eb622c6"
+          }
+        ]
+      },
+      "removed": {
+        "revision": 2,
+        "assigned": [],
+        "registeredTag": "stage 23 synthetic tag",
+        "attachments": []
+      },
+      "ended": "2026-12-14T15:00:44.551Z"
+    },
+    {
+      "name": "collection-ui-and-independent-readback",
+      "status": "PASS",
+      "started": "2026-12-14T15:00:44.552Z",
+      "collection": {
+        "id": "b56e2ba4-a1a5-4b88-affa-74c69b90b0fe",
+        "nameHash": "940e5c9dc042a8fb9682860f3002bb1506c0be8bf5e36975a5895828a17da010",
+        "parentId": null
+      },
+      "ended": "2026-12-14T15:00:44.838Z"
+    },
+    {
+      "name": "search-and-switch",
+      "status": "PASS",
+      "started": "2026-12-14T15:00:44.838Z",
+      "db": {
+        "id": "8a3a3e1d-5bcd-4f6f-91b1-3ab1f3447550",
+        "revision": 69,
+        "titleHash": "16ff47deec525a5413c3218664370e7a2b0db039012dcab8bc48d1c694b3101b",
+        "bodyHash": "62aa886dd63926955dcfb44391dcf75432ee62954b94762ec11100c657839532",
+        "titleLength": 9,
+        "bodyLength": 442,
+        "collectionId": "system-unclassified"
+      },
+      "ended": "2026-12-14T15:00:45.118Z"
+    },
+    {
+      "name": "normal-backup-zip-writes-restore-receipt",
+      "status": "PASS",
+      "started": "2026-12-14T15:00:45.118Z",
+      "stateAtClick": "pending",
+      "zip": {
+        "bytes": 6103,
+        "sha256": "66b6443835ae600a175fc3c63bc6165b34f824eb50c407834387cd6ff9a65cd6"
+      },
+      "dbBeforeClick": {
+        "id": "8a3a3e1d-5bcd-4f6f-91b1-3ab1f3447550",
+        "revision": 69,
+        "titleHash": "16ff47deec525a5413c3218664370e7a2b0db039012dcab8bc48d1c694b3101b",
+        "bodyHash": "62aa886dd63926955dcfb44391dcf75432ee62954b94762ec11100c657839532",
+        "titleLength": 9,
+        "bodyLength": 442,
+        "collectionId": "system-unclassified"
+      },
+      "dbAfterClick": {
+        "id": "8a3a3e1d-5bcd-4f6f-91b1-3ab1f3447550",
+        "revision": 70,
+        "titleHash": "16ff47deec525a5413c3218664370e7a2b0db039012dcab8bc48d1c694b3101b",
+        "bodyHash": "daebb3cd034390d7af3cdb4842bb8185251f12b869c56c7bd5265c2e83fe638f",
+        "titleLength": 9,
+        "bodyLength": 473,
+        "collectionId": "system-unclassified"
+      },
+      "newKeys": 2,
+      "ended": "2026-12-14T15:00:46.939Z"
+    },
+    {
+      "name": "prepare-offline-and-freeze-restart-witness",
+      "status": "PASS",
+      "started": "2026-12-14T15:00:46.941Z",
+      "db": {
+        "id": "8a3a3e1d-5bcd-4f6f-91b1-3ab1f3447550",
+        "revision": 70,
+        "titleHash": "16ff47deec525a5413c3218664370e7a2b0db039012dcab8bc48d1c694b3101b",
+        "bodyHash": "daebb3cd034390d7af3cdb4842bb8185251f12b869c56c7bd5265c2e83fe638f",
+        "titleLength": 9,
+        "bodyLength": 473,
+        "collectionId": "system-unclassified"
+      },
+      "ended": "2026-12-14T15:00:56.151Z"
+    },
+    {
+      "name": "edit-normal-close",
+      "status": "PASS",
+      "started": "2026-12-14T15:00:56.151Z",
+      "opened": "2026-12-14T15:00:16.724Z",
+      "ended": "2026-12-14T15:01:06.282Z"
+    },
+    {
+      "name": "normal-restart-readback",
+      "status": "PASS",
+      "started": "2026-12-14T15:01:07.343Z",
+      "db": {
+        "id": "8a3a3e1d-5bcd-4f6f-91b1-3ab1f3447550",
+        "revision": 70,
+        "titleHash": "16ff47deec525a5413c3218664370e7a2b0db039012dcab8bc48d1c694b3101b",
+        "bodyHash": "daebb3cd034390d7af3cdb4842bb8185251f12b869c56c7bd5265c2e83fe638f",
+        "titleLength": 9,
+        "bodyLength": 473,
+        "collectionId": "system-unclassified"
+      },
+      "worker": "http://127.0.0.1:48746/__memo_daily_trial__/offline-worker.js",
+      "ended": "2026-12-14T15:01:07.346Z"
+    },
+    {
+      "name": "normal-restart-normal-close",
+      "status": "PASS",
+      "started": "2026-12-14T15:01:07.346Z",
+      "opened": "2026-12-14T15:01:06.283Z",
+      "ended": "2026-12-14T15:01:07.744Z"
+    },
+    {
+      "name": "offline-restart-readback",
+      "status": "PASS",
+      "started": "2026-12-14T15:01:08.550Z",
+      "db": {
+        "id": "8a3a3e1d-5bcd-4f6f-91b1-3ab1f3447550",
+        "revision": 70,
+        "titleHash": "16ff47deec525a5413c3218664370e7a2b0db039012dcab8bc48d1c694b3101b",
+        "bodyHash": "daebb3cd034390d7af3cdb4842bb8185251f12b869c56c7bd5265c2e83fe638f",
+        "titleLength": 9,
+        "bodyLength": 473,
+        "collectionId": "system-unclassified"
+      },
+      "worker": "http://127.0.0.1:48746/__memo_daily_trial__/offline-worker.js",
+      "ended": "2026-12-14T15:01:08.557Z"
+    },
+    {
+      "name": "offline-restart-normal-close",
+      "status": "PASS",
+      "started": "2026-12-14T15:01:08.557Z",
+      "opened": "2026-12-14T15:01:07.744Z",
+      "ended": "2026-12-14T15:01:08.846Z"
+    },
+    {
+      "name": "reconnect-readback",
+      "status": "PASS",
+      "started": "2026-12-14T15:01:09.705Z",
+      "db": {
+        "id": "8a3a3e1d-5bcd-4f6f-91b1-3ab1f3447550",
+        "revision": 70,
+        "titleHash": "16ff47deec525a5413c3218664370e7a2b0db039012dcab8bc48d1c694b3101b",
+        "bodyHash": "daebb3cd034390d7af3cdb4842bb8185251f12b869c56c7bd5265c2e83fe638f",
+        "titleLength": 9,
+        "bodyLength": 473,
+        "collectionId": "system-unclassified"
+      },
+      "worker": "http://127.0.0.1:48746/__memo_daily_trial__/offline-worker.js",
+      "ended": "2026-12-14T15:01:09.711Z"
+    },
+    {
+      "name": "reconnect-normal-close",
+      "status": "PASS",
+      "started": "2026-12-14T15:01:09.711Z",
+      "opened": "2026-12-14T15:01:08.846Z",
+      "ended": "2026-12-14T15:01:10.257Z"
+    }
+  ],
+  "physicalIme": "NOT_TESTED",
+  "ended": "2026-12-14T15:01:10.257Z",
+  "resultCounts": {
+    "PASS": 20,
+    "FAIL": 0
+  }
+}

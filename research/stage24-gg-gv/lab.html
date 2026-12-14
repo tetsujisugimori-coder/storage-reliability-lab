@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第24次研究室｜Storage Reliability Lab</title>
+  <!-- LAB_STYLE -->
+</head>
+<body>
+<header class="mast" id="top">
+  <a href="#top" class="brand"><span class="mark" aria-hidden="true"></span> Storage Reliability Lab</a>
+  <a href="#acceptance">Windows限定受入A <strong class="status">HOLD</strong></a>
+</header>
+<div class="layout">
+<nav class="contents" aria-label="研究室一覧">
+  <a href="#input">物理IME・入力確定</a>
+  <a href="#inspector">保存状態UI工房</a>
+  <a href="#generations">原稿世代・差分比較</a>
+  <a href="#drafts">下書き救済</a>
+  <a href="#media">物理Cloud統合保全</a>
+  <a href="#switch">切替・復旧</a>
+  <a href="#rollback">旧版巻き戻り</a>
+  <a href="#acceptance">Windows限定受入審査</a>
+  <a href="#custody">原証拠・EAM</a>
+  <a href="#collaboration">共同研究</a>
+</nav>
+<main>
+<div class="hero">
+  <p class="series">第24次研究開発　GG〜GV</p>
+  <h1>保存と復旧の研究室</h1>
+  <p>入力を確定した時点、DBに保存した時点、別の経路から確認できた時点を見比べます。操作欄では合成データを使用してください。</p>
+</div>
+<aside class="notice" id="static-notice">閲覧用の判定と試験手順はこのページで読めます。操作欄はWindows確認ZIPの専用CMDから利用できます。</aside>
+<section id="input">
+  <h2>物理IME・入力確定研究室</h2>
+  <p>第23次の所有者画面観測では日本語変換、変換途中の保持、確定後の表示を確認。録画と当時のDBを結び付ける証拠は未確認です。</p>
+  <div class="interactive" hidden>
+    <label for="draft-input">合成原稿の入力欄</label>
+    <textarea id="draft-input" rows="3" placeholder="例　保存試験"></textarea>
+    <p class="helper">日本語IMEで入力し、途中の状態表示を確認してください。変換を取り消して元の入力値に戻った場合は、保存待ちへの遷移を抑えます。</p>
+    <p id="input-feedback" role="status"></p>
+  </div>
+</section>
+<section id="inspector">
+  <h2>保存状態UI工房</h2>
+  <p>保存確定は研究室用IndexedDBのトランザクション完了で表示します。読戻しは別接続で照合します。外部の保全と世代確認には、それぞれの証拠が必要です。</p>
+  <div class="interactive" hidden>
+    <div class="state-panel" role="status" aria-label="保存状態">
+      <span><small>入力</small><output id="input-state">入力未観測</output></span>
+      <span><small>保存</small><output id="save-state">保存状態未観測</output></span>
+      <span><small>DBの確定世代</small><output id="db-generation">未確認</output></span>
+    </div>
+    <div class="actions">
+      <button type="button" data-save="normal">保存</button>
+      <button type="button" data-save="abort" class="secondary">保存失敗を注入</button>
+      <button type="button" data-save="conflict" class="secondary">世代競合を注入</button>
+      <button type="button" id="verify-db" class="secondary">DBを別接続で照合</button>
+      <button type="button" id="rescue-edit" class="secondary">編集内容を別保存</button>
+    </div>
+    <details open><summary>保存の確定範囲</summary>
+      <dl id="evidence-list"></dl>
+      <p id="rescue-state"></p>
+    </details>
+  </div>
+</section>
+<section id="generations">
+  <h2>原稿世代・差分比較室</h2>
+  <p>原稿ID、revision、削除記録、添付実バイトを照合します。採取後の現用差分と独立した最新世代は未確認です。</p>
+  <div class="interactive" hidden>
+    <label for="delta-choice">比較する合成候補</label>
+    <select id="delta-choice"><option value="same">サイズが同じ添付を差し替え</option><option value="conflict">同じrevisionで異なる本文</option><option value="missing">削除記録がなくIDが不在</option><option value="deleted">削除記録がありIDが不在</option></select>
+    <button type="button" id="delta-run">候補を比較</button>
+    <p id="delta-result" role="status"></p>
+  </div>
+</section>
+<section id="drafts">
+  <h2>下書き救済室</h2>
+  <p>元原稿IDが未確定の実下書きは独立候補として判断保留です。以下は合成例です。</p>
+  <div class="interactive" hidden>
+    <div class="compare"><div><h3>照合先の本文</h3><blockquote>試験記録<br>記録を確認する</blockquote></div><div><h3>独立下書き</h3><blockquote>試験記録<br><ins>明日の確認事項を追記する</ins></blockquote></div></div>
+    <div class="actions" id="draft-choices">
+      <button type="button" data-draft="separate">新しいIDで救済</button>
+      <button type="button" data-draft="proposed" class="secondary">反映候補にする</button>
+      <button type="button" data-draft="hold" class="secondary">保留</button>
+      <button type="button" data-draft="rejected" class="secondary">却下</button>
+    </div>
+    <ol id="draft-history" aria-label="今回の判断履歴" aria-live="polite"></ol>
+    <p class="helper">この展示の履歴はページを開いている間だけ保持します。永続化する合成判断は同梱の第23次キットで確認できます。</p>
+  </div>
+</section>
+<section id="media">
+  <h2>物理Cloud統合保全研究室</h2>
+  <p>現用データ、独立物理媒体、遠隔Cloudを別の保全経路として審査します。コピーの読戻し、復元、最新世代は個別に判定します。</p>
+  <div class="table-wrap"><table><thead><tr><th scope="col">保存先</th><th scope="col">確認する事項</th><th scope="col">今回の初期判定</th></tr></thead><tbody>
+    <tr><th scope="row">内蔵SSD</th><td>既存隔離復元。最終世代との対応</td><td>第23次記録あり</td></tr>
+    <tr><th scope="row">外付けSSD・新Linux PC</th><td>独立物理ディスク、取り外し後の再取得と全件照合</td><td>未実施</td></tr>
+    <tr><th scope="row">本人専用Drive・OneDrive</th><td>暗号化、鍵復旧、アクセス、容量、保持、別環境復元</td><td>実原稿は承認待ち</td></tr>
+  </tbody></table></div>
+</section>
+<section id="switch">
+  <h2>切替・復旧シミュレーター</h2>
+  <p>研究室専用の単一IndexedDBで、切替・確定票のトランザクション、別接続読戻し、障害の注入を観測します。実製品の旧領域・新領域をまたぐ確定は未実証です。</p>
+  <div class="interactive" hidden>
+    <label for="switch-case">試験条件</label>
+    <select id="switch-case"><option value="normal">正常切替</option><option value="late">照合後の書込み</option><option value="concurrent">同時確定</option><option value="abort">切替途中で中止</option><option value="lost">保存成功応答を喪失</option><option value="receipt">確定票が不一致</option><option value="recovery">新版の追記を保持して復旧</option></select>
+    <button type="button" id="switch-run">合成試験を実行</button>
+    <pre id="switch-result" role="status" tabindex="0"></pre>
+  </div>
+</section>
+<section id="rollback">
+  <h2>旧版巻き戻り対照</h2>
+  <p>古いZIPで作られた復旧候補を試験し、正本と確定票が同時に戻った場合は別の世代下限が必要になることを確認します。</p>
+  <div class="interactive" hidden>
+    <button type="button" id="rollback-run">正本と確定票を巻き戻す</button>
+    <pre id="rollback-result" role="status" tabindex="0"></pre>
+  </div>
+</section>
+<section id="acceptance">
+  <h2>Windows限定受入審査室</h2>
+  <dl><dt>Windows限定受入A</dt><dd>HOLD</dd><dt>日常利用再開・現用版切替</dt><dd>HOLD</dd><dt>残条件</dt><dd>物理IMEと実DBの対応、所有者再起動、現用差分と最新世代、独立媒体の保全、移行元の実効停止、確定と復旧の製品試験、正式CIと保全の審査。</dd></dl>
+</section>
+<section id="custody">
+  <h2>原証拠・EAM管理状況</h2>
+  <p>第3次 Actions Run 48804195710 / Artifact 16534685289。原ZIPは3,336バイト、CRC 7/7、失効予定は2026年12月25日23:37:03 JST。受領票で保存先、直接再取得、EAM正本への反映を確認してください。</p>
+</section>
+<section id="collaboration">
+  <h2>共同研究成果一覧</h2>
+  <ul class="links">
+    <li><a href="https://github.com/tetsujisugimori-coder/intelligence-ui-museum/issues/137">Intelligent UI Museum #137</a> · 共通保存状態と展示</li>
+    <li><a href="https://github.com/tetsujisugimori-coder/webKit-compatibility-lab/issues/36">WebKit Compatibility Lab #36</a> · 入力確定と取消</li>
+    <li><a href="https://github.com/tetsujisugimori-coder/calculator-memo/issues/146">Calculator Memo #146</a> · 数式と履歴</li>
+    <li><a href="https://github.com/tetsujisugimori-coder/Loading-museum/issues/107">Loading Museum #107</a> · 入力待ちと確定表示</li>
+    <li><a href="https://github.com/tetsujisugimori-coder/execution-trust-lab/issues/22">Execution Trust Lab #22</a> · 承認と確定対象の照合</li>
+    <li><a href="https://github.com/tetsujisugimori-coder/git-preservation-gate/issues/69">git-preservation-gate #69</a> · 独立世代管理と保全</li>
+    <li><a href="https://github.com/tetsujisugimori-coder/storage-reliability-lab/issues/33">Storage Reliability Lab #33</a> · 製品への適用</li>
+  </ul>
+</section>
+</main>
+</div>
+<!-- LAB_SCRIPT -->
+</body>
+</html>

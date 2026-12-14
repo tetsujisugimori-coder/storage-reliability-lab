@@ -1,0 +1,22 @@
+{
+  "runId": "GR24-Edge-4tc03r",
+  "startedAt": "2026-12-14T15:00:56.554Z",
+  "permission": "new synthetic browser profile and independent artifact copy",
+  "environment": "Windows Codex Local, same host, Edge headless",
+  "files": {
+    "Storage-Lab-24.html": {
+      "sha256": "ceaad5a90f1e0f8650062c7339c31d33384cba937a7b3b94b56fb87a0997459f",
+      "bytes": 40133
+    },
+    "Storage-Lab-24-static.html": {
+      "sha256": "50b9c9aabd583b8cc531181bdd3f55dc417690a7ce3d4c1b426847d9f1ccd8cf",
+      "bytes": 13931
+    }
+  },
+  "cases": [],
+  "setup": {
+    "status": "BLOCKED",
+    "error": "Error"
+  },
+  "endedAt": "2026-12-14T15:01:09.947Z"
+}

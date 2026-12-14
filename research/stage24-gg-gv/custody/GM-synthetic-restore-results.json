@@ -1,0 +1,55 @@
+﻿{
+  "runId": "SRL24-GM-SYNTHETIC-01",
+  "scope": "synthetic process memory only",
+  "node": "v24.20.0",
+  "startedAt": "2026-12-14T14:55:24.178Z",
+  "finishedAt": "2026-12-14T14:55:24.207Z",
+  "passed": 10,
+  "failed": 0,
+  "simultaneousRollbackLatest": "UNKNOWN",
+  "actualIndependentHost": "NOT_TESTED",
+  "physicalStorage": "NOT_TESTED",
+  "cloudProviderStorage": "NOT_TESTED",
+  "suite": [
+    {
+      "name": "全原稿2件・全添付2件・削除記録の隔離読戻し",
+      "status": "PASS"
+    },
+    {
+      "name": "同じ保全IDの上書き拒否と元バイト維持",
+      "status": "PASS"
+    },
+    {
+      "name": "削除・未取得の検出",
+      "status": "PASS"
+    },
+    {
+      "name": "切断相当の途中ファイル拒否",
+      "status": "PASS"
+    },
+    {
+      "name": "破損と改ざんされた暗号文の拒否",
+      "status": "PASS"
+    },
+    {
+      "name": "誤った復旧鍵の拒否",
+      "status": "PASS"
+    },
+    {
+      "name": "独立基準による整合した旧世代の拒否",
+      "status": "PASS"
+    },
+    {
+      "name": "独立基準が見えない場合も復号と最新性を分離",
+      "status": "PASS"
+    },
+    {
+      "name": "暗号文・受領票・独立基準の同時巻き戻りは現行観測だけで識別不能",
+      "status": "PASS"
+    },
+    {
+      "name": "同一世代の異内容は独立指紋と一致しない",
+      "status": "PASS"
+    }
+  ]
+}

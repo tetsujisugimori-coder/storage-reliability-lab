@@ -1,0 +1,16 @@
+﻿{
+    "runId":  "GR24-SSI-final",
+    "start":  "2026-12-15T00:02:42.9627852+09:00",
+    "end":  "2026-12-15T00:02:43.6138402+09:00",
+    "sourceRun":  "GR24-artifacts-p7gk01vd",
+    "exit":  0,
+    "counts":  {
+                   "pass":  5,
+                   "cancelled":  0,
+                   "skipped":  0,
+                   "tests":  5,
+                   "fail":  0,
+                   "todo":  0
+               },
+    "testsSha256":  "227b0c430b2217161ac14be40e0505ccbd837448fb2d6e583f683c80d9509141"
+}

@@ -1,0 +1,91 @@
+{
+  "schema": "srl24-stage3-source-retrieval/1",
+  "runId": "SRL24-GS-SOURCE-01",
+  "status": "PASS",
+  "operator": "Codex Local storage/custody sub-agent",
+  "environment": "Windows NT 10.0.26300, physical host ギャラリア, CodexSandboxOffline",
+  "tools": "gh 2.96.0 / Python 3.14.7",
+  "route": "Authenticated GitHub REST artifact archive; retrieval to process memory",
+  "expectedCRCMatches": true,
+  "localExistingCopy": {
+    "bytes": 3336,
+    "sha256": "9fc7cede34122a8b90ba9f14274fee870355e3259c57e5ce48588a916719bbaf",
+    "allBytesEqual": true
+  },
+  "existingTemporaryDriveCopy": {
+    "checkedAtJST": "2026-12-15T00:00:06+09:00",
+    "createdAtJST": "2026-12-12T09:53:39.041+09:00",
+    "sharedFlag": false,
+    "effectiveACL": "UNKNOWN",
+    "route": "Google Drive connector file reference and HTTPS",
+    "initialRoute": "UNABLE_TO_VERIFY_LEAF_SIGNATURE",
+    "recoveryRoute": "HTTPS with Windows system trust and normal certificate validation",
+    "http": 200,
+    "bytes": 3336,
+    "sha256": "9fc7cede34122a8b90ba9f14274fee870355e3259c57e5ce48588a916719bbaf",
+    "equalsExistingLocalCopy": true,
+    "equalsCurrentGitHubOriginalTransitively": true,
+    "status": "PASS"
+  },
+  "formalDriveCurrentDirectRetrieval": "NOT_TESTED",
+  "formalDrivePastReceipt": "PASS_REPORTED_BY_STAGE19",
+  "formalEamRegistration": "HOLD",
+  "started": "2026-12-14T23:52:23.603285+09:00",
+  "finished": "2026-12-14T23:52:27.055428+09:00",
+  "artifact": {
+    "id": 16534685289,
+    "name": "srl-synthetic-evidence",
+    "expired": false,
+    "expires_at": "2026-12-25T14:37:03Z",
+    "size_in_bytes": 3336,
+    "digest": "sha256:9fc7cede34122a8b90ba9f14274fee870355e3259c57e5ce48588a916719bbaf"
+  },
+  "run": {
+    "id": 48804195710,
+    "head_sha": "c2daa1c8b7fea04b6aac23e1e03d99225345b0aa",
+    "run_attempt": 1,
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "tree": "721df9b0bf74a12f4829a7cedb4efb0a8d3cbad9",
+  "bytes": 3336,
+  "sha256": "9fc7cede34122a8b90ba9f14274fee870355e3259c57e5ce48588a916719bbaf",
+  "crc_failure": null,
+  "members": {
+    "core.tap": {
+      "bytes": 5561,
+      "crc32": "5fd143eb",
+      "sha256": "24d0a5b9b8b70ba5f7a5ddcf5a24a67eb376764fe8abcec6e423bb6bd995d7b7"
+    },
+    "sqlite.json": {
+      "bytes": 813,
+      "crc32": "e4323f9b",
+      "sha256": "4f9137d12bcb54fca37a797c8288e007b2ad0c0e23db977759c714faaaea8e7c"
+    },
+    "checkout.txt": {
+      "bytes": 82,
+      "crc32": "dc9c8e2d",
+      "sha256": "d25f097e6ddebb82788d2b6c82083c335d52d0dee156226ef2f5bcfe6b90149a"
+    },
+    "browser.json": {
+      "bytes": 1340,
+      "crc32": "de4cc2af",
+      "sha256": "0fa039146abe1be9d5bd1d25041e2298779f50a103e5bdd613e7fab2d2bd3d03"
+    },
+    "stage2.txt": {
+      "bytes": 2287,
+      "crc32": "0da0c955",
+      "sha256": "af00abc3b6a04ae53b91410815cd022540970ef7672f42f4f417ad9b07b3e782"
+    },
+    "stage3.txt": {
+      "bytes": 523,
+      "crc32": "c639b660",
+      "sha256": "39aee454b7825223a7d01e0b34de964bb0fdf006004ab0fb3d85273c33f9feae"
+    },
+    "versions.txt": {
+      "bytes": 23,
+      "crc32": "4558fca8",
+      "sha256": "aa9c89fc44cd98b36ae6feeacba03286703dff49a8fa284931f23dd87ae48e82"
+    }
+  }
+}
