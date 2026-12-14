@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SSI 保存技術研究室・第25次</title>
+<style>
+:root{color-scheme:light;--ink:#182a32;--muted:#52656e;--surface:#fff;--bg:#f0f5f5;--line:#c5d5d8;--accent:#005b61;--accent-light:#e0f6f3;--warn:#844a00;--warn-light:#fff1d9;--danger:#9b303c;--danger-light:#ffedef}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}main{max-width:1120px;margin:auto;padding:clamp(14px,4vw,36px)}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.5rem,4vw,2.3rem);line-height:1.2}h2{font-size:1.25rem;margin-bottom:.6rem}h3{font-size:1rem}.intro{margin:12px 0 20px;color:var(--muted)}section{padding:clamp(14px,3vw,24px);border:1px solid var(--line);border-radius:14px;background:var(--surface);margin-bottom:16px}.notice{padding:12px 15px;border-left:4px solid var(--warn);background:var(--warn-light);margin:16px 0;color:#663e0b}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:12px}.sub{border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}.value{font-size:1.45rem;font-weight:700;letter-spacing:-.03em}.hint{font-size:.9rem;color:var(--muted)}.buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}button,select{font:inherit;border:1px solid var(--accent);border-radius:7px;padding:8px 11px;background:#fff;color:var(--accent);min-height:44px;cursor:pointer}button.primary{background:var(--accent);color:white}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,select:focus-visible{outline:3px solid #e5a341;outline-offset:2px}.state{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.pill{font-size:.9rem;border-radius:8px;padding:3px 8px;border:1px solid var(--line);color:var(--muted)}.yes{background:var(--accent-light);color:var(--accent);border-color:#92c8c6}.hold{background:var(--warn-light);color:var(--warn);border-color:#e4c592}.error{background:var(--danger-light);color:var(--danger);border-color:#edbfcb}.mono{font-family:ui-monospace,monospace;overflow-wrap:anywhere}.rlog{margin:10px 0 0;padding-left:1.4rem;max-height:250px;overflow:auto}.rlog li{padding:3px 0}.topline{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:10px}.doc-preview{white-space:pre-wrap;background:#f6f9f9;border-radius:8px;padding:12px;min-height:68px;overflow-wrap:anywhere}.card-heading{display:flex;justify-content:space-between;gap:10px;align-items:center}.path{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.path>div{padding:10px;border-radius:7px;background:#eff4f4}.path strong{font-size:.85rem;display:block}.path .value{font-size:1.15rem}.section-note{margin:10px 0;color:var(--muted)}@media(max-width:460px){.path{grid-template-columns:1fr}.buttons button{flex:1 1 45%}}
+</style></head>
+<body><main><div class="topline"><div><h1>SSI 保存技術研究室</h1><p class="hint">第25次・HG／HH／HI 合成モデル</p></div><button id="reset">初期状態へ</button></div>
+<p class="intro">編集世代と保存世代がずれるとき、どの段階まで確認できたかを原稿単位で観察します。次に、独立した世代下限を使い、古い保全物への巻き戻りを検出します。</p>
+<aside class="notice"><strong>合成実験専用</strong>：原稿・外付けSSD・Cloud・実DBには接続しません。暗号化・実際の耐電源断性・別環境復元は未実証です。ここでの読戻し／保全は論理モデルの判定です。画面を閉じると実験状態は消えます。</aside>
+<noscript><p class="notice">こちらの操作型展示は JavaScript を必要とします。</p></noscript>
+<section><h2>1. 入力と非同期保存</h2><div class="grid"><div class="sub"><h3>現在の編集</h3><p id="editorGen" class="value">—</p><p class="hint" id="docId">—</p><p id="editorText" class="doc-preview"></p><p id="imeText" class="hint"></p><div class="buttons"><button data-action="edit">次の合成編集</button><button data-action="ime-start">IME変換開始</button><button data-action="ime-cancel">ESC相当・取消</button><button data-action="ime-commit">Enter相当・確定</button></div></div><div class="sub"><h3>保存処理</h3><p id="pending" class="hint">—</p><div class="path"><div><strong>DB書込み</strong><p id="dbGen" class="value">—</p></div><div><strong>読戻し</strong><p id="readGen" class="value">—</p></div><div><strong>原稿ミラー</strong><p id="mirrorGen" class="value">—</p></div></div><div class="buttons"><button class="primary" data-action="start">保存を開始</button><button data-action="finish-old">古い処理を完了</button><button data-action="finish-new">新しい処理を完了</button><button data-action="fail">中断・失敗</button><button data-action="verify">DB独立読戻し相当</button><button data-action="mirror">ミラー書込みと照合</button></div></div></div>
+<p class="section-note">試し方：保存を開始 → 次の合成編集 → 古い処理を完了します。現在の編集世代は保存待ちのままで、旧世代だけがDBに保存されます。新しい処理を先に完了すれば古い書込みは拒否されます。</p>
+<h3>原稿・世代別状態</h3><div id="states" class="grid" aria-live="polite"></div></section>
+<section><h2>2. 媒体別保全・復元（合成）</h2><p class="section-note">保全元はDB読戻し・ミラー照合まで一致した合成世代です。保全する世代と現在の編集世代は別に表示します。媒体の内容だけでなく局所世代下限も古く戻したとき、別の証人下限が残れば検出できます。</p>
+<div class="buttons"><button data-action="savepoint">現在の媒体の旧世代コピーを記憶</button><button data-action="rollback">媒体と局所下限を旧世代へ戻す</button><button data-action="witness">証人の利用可否切替</button></div><p id="pointInfo" class="hint" aria-live="polite"></p>
+<div class="grid" id="media"></div><p class="section-note">すべての証人まで同時に巻き戻る場合、独立した正しい基準なしには判定できません。復元には別途、要求する最低世代が必要です。</p></section>
+<section><h2>3. 観測ログ</h2><p id="result" role="status" aria-live="polite" class="notice">開始できます。</p><ol id="log" class="rlog" aria-live="polite"></ol></section>
+</main><script>
+/* SRL25 synthetic model. No browser DB, real manuscripts, media or cloud access. */
+const clone = (x) => structuredClone(x);
+const key = (docId, gen) => JSON.stringify([docId, gen]);
+const serialized = (docId, gen, text) => JSON.stringify({docId, gen, text});
+async function sha256(bytes) {
+  const buf = await globalThis.crypto.subtle.digest("SHA-256", new TextEncoder().encode(bytes));
+  return Array.from(new Uint8Array(buf), x => x.toString(16).padStart(2,"0")).join("");
+}
+async function record(docId, gen, bytes) {
+  return {docId, gen, bytes, sha256: await sha256(bytes)};
+}
+async function intact(r) {
+  if (!r || !Number.isSafeInteger(r.gen) || r.gen < 0 || typeof r.bytes !== "string") return false;
+  try {
+    const p = JSON.parse(r.bytes);
+    return p.docId === r.docId && p.gen === r.gen && typeof p.text === "string"
+      && serialized(p.docId,p.gen,p.text) === r.bytes && await sha256(r.bytes) === r.sha256;
+  } catch { return false; }
+}
+const same = (a,b) => !!a && !!b && a.docId === b.docId && a.gen === b.gen && a.sha256 === b.sha256 && a.bytes === b.bytes;
+const floorOf = r => ({docId:r.docId, gen:r.gen, sha256:r.sha256});
+const sameFloor = (a,b) => !!a && !!b && a.docId === b.docId && a.gen === b.gen && a.sha256 === b.sha256;
+const equalFloor = (a,b) => (a===null&&b===null)||sameFloor(a,b);
+class SaveStateInspector {
+  constructor(docId="synthetic-01", text="保存の試験") {
+    this.docId=docId; this.gen=0; this.text=text; this.composition=null;
+    this.history=new Map([[0,serialized(docId,0,text)]]);
+    this.pending=new Map(); this.outcomes=new Map(); this.nextToken=0;
+    this.db=null; this.mirror=null; this.dbVerified=null; this.mirrorVerified=null;
+    this.events=[];
+  }
+  log(action,gen=this.gen,detail="") { this.events.push({action,docId:this.docId,gen,detail}); }
+  edit(text) {
+    if(typeof text!=="string") throw Error("text must be string");
+    if(this.composition!==null) throw Error("commit or cancel composition first");
+    if(text!==this.text) {
+      this.gen++; this.text=text; this.history.set(this.gen,serialized(this.docId,this.gen,text));
+      this.log("INPUT_CONFIRMED");
+    }
+    return this.gen;
+  }
+  beginComposition(text="") { if(this.composition!==null) throw Error("composition active"); this.composition=text; this.log("IME_STARTED"); }
+  updateComposition(text) { if(this.composition===null) throw Error("composition not active"); this.composition=text; this.log("IME_UPDATE"); }
+  cancelComposition() { if(this.composition===null) throw Error("composition not active"); this.composition=null; this.log("IME_CANCELLED"); }
+  commitComposition(text=this.composition) { if(this.composition===null) throw Error("composition not active"); this.composition=null; return this.edit(text); }
+  startSave() {
+    const token=++this.nextToken;
+    const snap=Object.freeze({token,docId:this.docId,gen:this.gen,bytes:this.history.get(this.gen)});
+    this.pending.set(token,snap); this.outcomes.set(snap.gen,"DB_WRITING"); this.log("DB_WRITING",snap.gen,String(token));
+    return token;
+  }
+  async finishSave(token, fault=null) {
+    const snap=this.pending.get(token); if(!snap) return "UNKNOWN_TOKEN";
+    if(fault) { this.pending.delete(token); this.outcomes.set(snap.gen,"SAVE_FAILED"); this.log("SAVE_FAILED",snap.gen,fault); return "SAVE_FAILED"; }
+    const r=await record(snap.docId,snap.gen,snap.bytes);
+    // Another completion may have resolved this token during hashing.
+    if(this.pending.get(token)!==snap) return "STALE_TOKEN";
+    this.pending.delete(token);
+    if(this.db && this.db.gen>r.gen) { this.outcomes.set(r.gen,"STALE_REJECTED"); this.log("STALE_REJECTED",r.gen); return "STALE_REJECTED"; }
+    if(this.db && this.db.gen===r.gen) {
+      if(!same(this.db,r)) { this.outcomes.set(r.gen,"CONFLICT"); this.log("CONFLICT",r.gen); return "CONFLICT"; }
+      this.outcomes.set(r.gen,"DB_SAVED"); this.log("IDEMPOTENT",r.gen); return "DB_SAVED";
+    }
+    this.db=r; this.dbVerified=null;
+    this.outcomes.set(r.gen,"DB_SAVED"); this.log("DB_SAVED",r.gen); return "DB_SAVED";
+  }
+  async verifyDb() {
+    const r=this.db && clone(this.db);
+    if(!r || !await intact(r) || this.history.get(r.gen)!==r.bytes || !same(this.db,r)) {
+      this.dbVerified=null; this.log("DB_VERIFY_FAILED",r?.gen??this.gen); return false;
+    }
+    this.dbVerified=clone(r); this.log("DB_READBACK_VERIFIED",r.gen); return true;
+  }
+  copyMirror() {
+    if(!same(this.db,this.dbVerified)) return false;
+    this.mirror=clone(this.db); this.mirrorVerified=null; this.log("MIRROR_WRITTEN",this.mirror.gen); return true;
+  }
+  async verifyMirror() {
+    const r=this.mirror && clone(this.mirror);
+    if(!await intact(r) || !same(this.mirror,r) || !same(this.dbVerified,r) || !same(this.db,r)) {
+      this.mirrorVerified=null; this.log("MIRROR_VERIFY_FAILED",r?.gen??this.gen); return false;
+    }
+    this.mirrorVerified=clone(r); this.log("MIRROR_VERIFIED",r.gen); return true;
+  }
+  source() { return same(this.db,this.dbVerified)&&same(this.db,this.mirrorVerified)&&same(this.mirror,this.db)? clone(this.db):null; }
+  status(gen=this.gen) {
+    const editing=gen===this.gen;
+    const writing=[...this.pending.values()].some(x=>x.gen===gen);
+    const saved=this.db?.gen===gen && this.history.get(gen)===this.db.bytes;
+    const verified=saved && same(this.db,this.dbVerified);
+    return {
+      docId:this.docId,gen,
+      editing,ime: editing && this.composition!==null,
+      inputConfirmed:this.history.has(gen), waiting:editing && !writing && !saved,
+      writing,dbSaved:saved,readbackVerified:verified,
+      mirrorVerified:verified && same(this.db,this.mirror) && same(this.db,this.mirrorVerified),
+      failure:this.outcomes.get(gen)==="SAVE_FAILED",
+      conflict:["CONFLICT","STALE_REJECTED"].includes(this.outcomes.get(gen)),
+      unknown:!this.history.has(gen)
+    };
+  }
+}
+class MediaLedger {
+  constructor(docId="synthetic-01"){
+    this.docId=docId; this.media={}; this.witness={}; this.restorations={}; this.events=[];
+  }
+  add(name,{capacity=8192,expiresAt=null,encrypted=false}={}){
+    if(Object.hasOwn(this.media,name)) throw Error("already exists");
+    this.media[name]={connected:true, capacity, expiresAt, encryptionClaim:encrypted, records:{}, latest:null, localFloor:null};
+    this.witness[name]={available:true, floor:null};
+  }
+  log(name,result,gen=null){this.events.push({name,result,docId:this.docId,gen});return result;}
+  connected(name,value){this.media[name].connected=!!value;}
+  witnessAvailable(name,value){this.witness[name].available=!!value;}
+  getRecord(name){const m=this.media[name];return m?.latest===null?null:m?.records[m?.latest]??null;}
+  async audit(name, now=Date.now()){
+    const m=this.media[name],w=this.witness[name];
+    if(!m||!w||!w.available) return "UNKNOWN_WITNESS";
+    if(!m.connected)return "HOLD_DISCONNECTED";
+    if(m.expiresAt!==null&&now>=m.expiresAt)return "HOLD_EXPIRED";
+    const r=clone(this.getRecord(name)), external=clone(w.floor), local=clone(m.localFloor), expiry=m.expiresAt;
+    if(!r) return external||m.localFloor?"HOLD_ROLLBACK":"EMPTY";
+    if(!await intact(r)||r.docId!==this.docId)return "HOLD_CORRUPT";
+    if(this.media[name]!==m || this.witness[name]!==w || !m.connected || !w.available || !same(r,this.getRecord(name)) || !equalFloor(w.floor,external) || !equalFloor(m.localFloor,local) || m.expiresAt!==expiry)return "HOLD_CHANGED";
+    if(!external) return "HOLD_UNANCHORED";
+    if(r.gen<external.gen || (m.localFloor && m.localFloor.gen<external.gen))return "HOLD_ROLLBACK";
+    if(r.gen>external.gen)return "HOLD_UNANCHORED";
+    if(!sameFloor(external,floorOf(r)) || !sameFloor(m.localFloor,external))return "HOLD_CONFLICT";
+    return "VERIFIED_SIMULATED";
+  }
+  async backup(name,r,{fault=null,now=Date.now()}={}){
+    r=clone(r);
+    const m=this.media[name],w=this.witness[name];
+    if(!m||!w||!w.available)return this.log(name,"UNKNOWN_WITNESS");
+    if(!m.connected)return this.log(name,"HOLD_DISCONNECTED");
+    if(m.expiresAt!==null&&now>=m.expiresAt)return this.log(name,"HOLD_EXPIRED");
+    if(!await intact(r)||r.docId!==this.docId)return this.log(name,"HOLD_INVALID_SOURCE");
+    const audit=await this.audit(name,now);
+    if(!["EMPTY","VERIFIED_SIMULATED","HOLD_UNANCHORED"].includes(audit))return this.log(name,audit,r.gen);
+    if(this.media[name]!==m || this.witness[name]!==w || !m.connected || !w.available || (m.expiresAt!==null&&now>=m.expiresAt))return this.log(name,"HOLD_CHANGED",r.gen);
+    const old=this.getRecord(name), f=w.floor;
+    if((f&&r.gen<f.gen)||(old&&r.gen<old.gen))return this.log(name,"HOLD_ROLLBACK",r.gen);
+    if((f&&r.gen===f.gen&&!sameFloor(f,floorOf(r))) || (old&&r.gen===old.gen&&!same(old,r)))return this.log(name,"HOLD_CONFLICT",r.gen);
+    const size=Object.values(m.records).reduce((s,x)=>s+new TextEncoder().encode(x.bytes).length,0);
+    if(!m.records[r.gen]&&size+new TextEncoder().encode(r.bytes).length>m.capacity)return this.log(name,"HOLD_CAPACITY",r.gen);
+    if(fault==="write"||fault==="interrupted")return this.log(name,"HOLD_WRITE_FAILED",r.gen);
+    // Independent generation: keep existing generations and write the new generation before moving the floor.
+    m.records[r.gen]=clone(r);m.latest=r.gen;m.localFloor=floorOf(r);
+    if(fault==="after-write")return this.log(name,"HOLD_UNANCHORED",r.gen);
+    const actual=clone(this.getRecord(name));
+    if(!await intact(actual)||!same(actual,r)||!same(actual,this.getRecord(name)))return this.log(name,"HOLD_READBACK",r.gen);
+    if(this.media[name]!==m || this.witness[name]!==w || !m.connected || !w.available || (m.expiresAt!==null&&now>=m.expiresAt))return this.log(name,"HOLD_CHANGED",r.gen);
+    // External anchor is a separate logical object; only advance after readback.
+    if(w.floor&&(w.floor.gen>r.gen || (w.floor.gen===r.gen&&!sameFloor(w.floor,floorOf(r)))))return this.log(name,"HOLD_CONFLICT",r.gen);
+    w.floor=floorOf(r); return this.log(name,await this.audit(name,now),r.gen);
+  }
+  async restore(name,{requiredGeneration,expectedSha256=null,environment="synthetic-linux",now=Date.now()}={}){
+    if(!Number.isSafeInteger(requiredGeneration)||requiredGeneration<0)return this.log(name,"UNKNOWN_REQUIRED_GENERATION");
+    const a=await this.audit(name,now);if(a!=="VERIFIED_SIMULATED")return this.log(name,a);
+    const r=clone(this.getRecord(name));
+    if(r.gen<requiredGeneration)return this.log(name,"HOLD_NOT_LATEST",r.gen);
+    if(r.gen===requiredGeneration&&expectedSha256&&r.sha256!==expectedSha256)return this.log(name,"HOLD_CONFLICT",r.gen);
+    // A distinct map is only a simulated destination, not a separate machine.
+    const isolated=JSON.parse(JSON.stringify(r));
+    if(!await intact(isolated)||!same(r,isolated)||!same(r,this.getRecord(name)))return this.log(name,"HOLD_READBACK",r.gen);
+    if(await this.audit(name,now)!=="VERIFIED_SIMULATED" || !same(r,this.getRecord(name)))return this.log(name,"HOLD_CHANGED",r.gen);
+    this.restorations[name]={environment,docId:r.docId,gen:r.gen,sha256:r.sha256};
+    return this.log(name,"RESTORED_SIMULATED",r.gen);
+  }
+  exportMedia(){return clone(this.media);}
+  exportWitness(){return clone(this.witness);}
+  // Fault simulation and reload, never a legitimate rollback path.
+  loadMedia(m){this.media=clone(m);this.restorations={};}
+  loadWitness(w){this.witness=clone(w);}
+}
+
+</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const names=["ギャラリア（合成）","外付けSSD（合成）","Cloud（合成）","Linux（合成）"];
+let s,l,savepoint=null,edits=0,busy=false;
+const stateDefs=[["editing","入力中"],["ime","IME変換中"],["inputConfirmed","入力確定"],["waiting","保存待ち"],["writing","DB保存中"],["dbSaved","DB保存済み"],["readbackVerified","独立読戻し確認済み"],["mirrorVerified","原稿ミラー照合済み"],["conflict","競合／旧書込み拒否"],["failure","保存失敗"],["unknown","状態不明"]];
+const labels={VERIFIED_SIMULATED:"保全照合済み（合成）",EMPTY:"未保全",HOLD_DISCONNECTED:"未接続",HOLD_EXPIRED:"保持期限切れ",HOLD_ROLLBACK:"巻き戻り検出",HOLD_UNANCHORED:"独立下限未確定",HOLD_CORRUPT:"内容破損",HOLD_CONFLICT:"世代競合",HOLD_CHANGED:"検証中に変化",UNKNOWN_WITNESS:"証人不明"};
+function init(){s=new SaveStateInspector();l=new MediaLedger(s.docId);for(const name of names)l.add(name);savepoint=null;edits=0;$("result").textContent="開始できます。";}
+const generation=x=>x===null||x===undefined?"—":"G"+x;
+function pill(label,kind){const e=document.createElement("span");e.className="pill "+kind;e.textContent=label;return e;}
+function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
+function mediaButton(text,action,i){let b=el("button",text);b.dataset.mediaAction=action;b.dataset.medium=String(i);return b;}
+async function render(){
+ $("editorGen").textContent=generation(s.gen);$("docId").textContent=s.docId;$("editorText").textContent=s.text;$("imeText").textContent=s.composition===null?"未確定文字なし":"未確定（保存対象外）："+s.composition;
+ $("pending").textContent=s.pending.size?[...s.pending.values()].map(x=>"処理"+x.token+" / G"+x.gen).join("、"):"保存処理なし";
+ $("dbGen").textContent=generation(s.db?.gen);$("readGen").textContent=generation(s.dbVerified?.gen);$("mirrorGen").textContent=generation(s.mirrorVerified?.gen);
+ const gs=[...new Set([s.gen,s.db?.gen,s.dbVerified?.gen,...[...s.pending.values()].map(x=>x.gen),...s.outcomes.keys()])].filter(x=>x!==undefined).sort((a,b)=>b-a);
+ $("states").replaceChildren();
+ for(const g of gs){const st=s.status(g),c=el("div",undefined,"sub"),head=el("h3",generation(g)+(g===s.gen?"（編集中の世代）":"")),row=el("div",undefined,"state");c.append(head,el("p",s.docId,"hint"),row);
+ for(const [key,label] of stateDefs)row.append(pill(label,st[key]?(key==="failure"||key==="conflict"||key==="unknown"?"error":key==="waiting"||key==="writing"||key==="ime"?"hold":"yes"):""));
+ const physical=l.witness[names[1]].floor?.gen===g&&await l.audit(names[1])==="VERIFIED_SIMULATED"; const cloud=l.witness[names[2]].floor?.gen===g&&await l.audit(names[2])==="VERIFIED_SIMULATED";const restored=Object.values(l.restorations).some(r=>r.gen===g);
+ row.append(pill("物理媒体保全（合成）",physical?"yes":""),pill("Cloud保全（合成）",cloud?"yes":""),pill("別環境復元（合成）",restored?"yes":""));$("states").append(c);}
+ $("pointInfo").textContent=savepoint?"旧世代コピー：記憶済み（独立証人は戻しません）":"旧世代コピーは未記憶。まず1世代を保全してください。";
+ $("media").replaceChildren();for(let i=0;i<names.length;i++){const n=names[i],m=l.media[n],w=l.witness[n],r=l.getRecord(n),audit=await l.audit(n);
+ const c=el("article",undefined,"sub");c.append(el("h3",n),pill(labels[audit]??audit,audit==="VERIFIED_SIMULATED"?"yes":audit==="EMPTY"?"":"hold"),el("p","保全世代: "+generation(r?.gen)),el("p","媒体局所下限: "+generation(m.localFloor?.gen)),el("p","独立証人下限: "+(w.available?generation(w.floor?.gen):"不明")),el("p","SHA-256: "+(r?r.sha256.slice(0,16)+"…":"—"),"mono hint"),el("p","暗号化：未実装／保持期限： "+(m.expiresAt===null?"未設定":"失効模擬"),"hint"));
+ if(l.restorations[n])c.append(el("p","隔離復元履歴: G"+l.restorations[n].gen+"（合成）","hint"));
+ const controls=el("div",undefined,"buttons");controls.append(mediaButton("保全", "backup",i),mediaButton("復元照合", "restore",i),mediaButton(m.connected?"切断":"再接続","connect",i),mediaButton("書込み後中断","interrupt",i),mediaButton(m.expiresAt===null?"失効模擬":"失効解除","expire",i));c.append(controls);$("media").append(c);}
+ $("log").replaceChildren(...[...s.events.map(x=>x.action+" / G"+x.gen+(x.detail?" / "+x.detail:"")),...l.events.map(x=>x.name+" / "+x.result+(x.gen===null?"":" / G"+x.gen))].slice(-30).reverse().map(x=>el("li",x)));
+ for(const b of document.querySelectorAll("button"))b.disabled=busy;
+}
+async function handle(b){if(busy)return;busy=true;for(const x of document.querySelectorAll("button"))x.disabled=true;
+ try{let result="操作しました",a=b.dataset.action,tokens=[...s.pending.keys()];if(b.id==="reset"){init();result="初期状態へ戻しました";}
+ else if(a==="edit"){s.edit("保存の試験／連続編集 "+(++edits));result="合成編集を確定しました";}
+ else if(a==="ime-start"){s.beginComposition("未確定の保存試験");result="IME相当・未確定文字を開始しました";}
+ else if(a==="ime-cancel"){s.cancelComposition();result="未確定文字を取り消しました";}
+ else if(a==="ime-commit"){s.commitComposition();result="未確定文字を編集世代に確定しました";}
+ else if(a==="start"){result="保存処理 "+s.startSave()+" を開始しました";}
+ else if(a==="finish-old"||a==="finish-new"||a==="fail"){const token=a==="finish-new"?tokens.at(-1):tokens[0];result=token?await s.finishSave(token,a==="fail"?"中断模擬":null):"保留中の処理がありません";}
+ else if(a==="verify"){result=await s.verifyDb()?"DB読戻し照合済み（合成）":"DB読戻し不成立";}
+ else if(a==="mirror"){result=s.copyMirror()&&await s.verifyMirror()?"ミラー照合済み（合成）":"DB読戻し照合が必要";}
+ else if(a==="savepoint"){savepoint=l.exportMedia();result="旧世代媒体コピーを記憶しました";}
+ else if(a==="rollback"){if(!savepoint)result="先に媒体コピーを記憶してください";else{l.loadMedia(savepoint);result="媒体と局所下限を戻しました。証人は保持しています。";}}
+ else if(a==="witness"){const target=!l.witness[names[0]].available;for(const n of names)l.witnessAvailable(n,target);result=target?"独立証人を再利用":"独立証人の利用不能を模擬";}
+ else if(b.dataset.mediaAction){const n=names[+b.dataset.medium],m=l.media[n],a2=b.dataset.mediaAction;
+ if(a2==="backup"||a2==="interrupt"){const r=s.source();result=r?await l.backup(n,r,{fault:a2==="interrupt"?"after-write":null}):"DB・ミラー照合済みの保全元がありません";}
+ else if(a2==="restore")result=await l.restore(n,{requiredGeneration:s.gen,expectedSha256:s.source()?.gen===s.gen?s.source().sha256:null});
+ else if(a2==="connect"){l.connected(n,!m.connected);result=m.connected?"再接続を模擬":"切断を模擬";}
+ else if(a2==="expire"){m.expiresAt=m.expiresAt===null?0:null;result="保持期限の失効状態を切替";}}
+ $("result").textContent=result;
+ }catch(e){$("result").textContent="保留： "+e.message;}finally{await render();busy=false;for(const x of document.querySelectorAll("button"))x.disabled=false;}
+}
+document.addEventListener("click",event=>{const b=event.target.closest("button");if(b)void handle(b);});
+init();if(!globalThis.crypto?.subtle){$("result").textContent="Web Cryptoを利用できません。対応ブラウザーで開いてください。"}void render();
+</script></body></html>

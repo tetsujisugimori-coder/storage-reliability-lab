@@ -1,0 +1,89 @@
+{
+  "schema": "SRL25-HI-Coordination-v1",
+  "dateJST": "2026-12-15",
+  "delegate": {
+    "origin": "/root",
+    "agent": "/root/coordination",
+    "scope": "HI cross-repository coordination"
+  },
+  "environment": "Cloud Linux workspace; GitHub MCP connector; exact service/tool version unavailable",
+  "approval": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/37#issuecomment-7714790204",
+  "verifiedApprovalId": 7714790204,
+  "mode": "existing Issue comments only; no product mutation or CI",
+  "results": [
+    {
+      "repo": "calculator-memo",
+      "n": 156,
+      "id": 7715920082,
+      "url": "https://github.com/tetsujisugimori-coder/calculator-memo/issues/156#issuecomment-7715920082",
+      "readback": true,
+      "exactBody": true,
+      "created_at": "2026-12-14T22:24:12Z",
+      "body": "<!-- SRL25-HI-20261215-CALC -->\n## SRL第25次共同研究｜無副作用採取・下書き救済・SSI\n既存のStage 3B-9/#140、原子的更新/#144、物理保存/#146と重複を避け、保存経路を「読取り専用スナップショット」「未確定入力の別救済」「通常バックアップ」「移行用バックアップ」「復元」に分ける仕様を共通候補とします。採取中に数式・結果・履歴・下書き・保存待ち状態が変わらないことを前後比較し、別タブ書込みや本文/結果/履歴の世代違いは確定せず別候補に留めます。数学再計算の一致は保存・永続性・最新性の証明と分離します。SSIは保存中revision Nと編集中N+1を同時表示し、Nの遅着通知でN+1を保存済みにしない故障対照を優先します。\n\n所有者承認：[SRL第24次レビュー・第25次移行](https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/37#issuecomment-7714790204)（読戻し済み）。第25次GW〜HJの横断研究契約の追補であり、以下は追加設計・試験の候補です。この投稿時点では当該リポジトリへの実装・実機試験・正式受入を主張しません。Memo-Nexus実用復旧をA系列、基礎研究をB系列として分離し、安全条件は緩和しません。合成データのみで検証し、実原稿の閲覧・転送・切替・CI開始・マージ・公開を伴いません。",
+      "postedBody": "<!-- SRL25-HI-20261215-CALC -->\n## SRL第25次共同研究｜無副作用採取・下書き救済・SSI\n既存のStage 3B-9/#140、原子的更新/#144、物理保存/#146と重複を避け、保存経路を「読取り専用スナップショット」「未確定入力の別救済」「通常バックアップ」「移行用バックアップ」「復元」に分ける仕様を共通候補とします。採取中に数式・結果・履歴・下書き・保存待ち状態が変わらないことを前後比較し、別タブ書込みや本文/結果/履歴の世代違いは確定せず別候補に留めます。数学再計算の一致は保存・永続性・最新性の証明と分離します。SSIは保存中revision Nと編集中N+1を同時表示し、Nの遅着通知でN+1を保存済みにしない故障対照を優先します。\n\n所有者承認：[SRL第24次レビュー・第25次移行](https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/37#issuecomment-7714790204)（読戻し済み）。第25次GW〜HJの横断研究契約の追補であり、以下は追加設計・試験の候補です。この投稿時点では当該リポジトリへの実装・実機試験・正式受入を主張しません。Memo-Nexus実用復旧をA系列、基礎研究をB系列として分離し、安全条件は緩和しません。合成データのみで検証し、実原稿の閲覧・転送・切替・CI開始・マージ・公開を伴いません。"
+    },
+    {
+      "repo": "intelligence-ui-museum",
+      "n": 137,
+      "id": 7715920418,
+      "url": "https://github.com/tetsujisugimori-coder/intelligence-ui-museum/issues/137#issuecomment-7715920418",
+      "readback": true,
+      "exactBody": true,
+      "created_at": "2026-12-14T22:24:13Z",
+      "body": "<!-- SRL25-HI-20261215-SSI -->\n## SRL第25次 SSI共通UI・非同期保存連携\n第24次のSSI-Specと合成展示（同Issue既報）を起点に、状態・原稿ID・revision・証拠の組を共通契約として候補化します。入力中/IME変換中/入力確定/待ち/DB書込み中/DB確定/独立読戻し/原稿ミラー/物理媒体/Cloud/別環境復元/競合/失敗/不明の14状態を別々の根拠で表示し、すべてを単一の「保存済み」に潰さない。保存中世代Nと次編集N+1を分け、Nの遅着成功通知・失敗通知・重複通知でN+1の表示やデータを更新しない対照を作る。第24次のV10/V11/SDK分類と照合して、Memo-Nexus、Calculator Memo、EAM用の隔離アダプターで同じ状態語彙を比較する。実機・媒体保全・Cloudの未確認状態は明示し、UI自身は保存完了の証明にしない。\n\n所有者承認：[SRL第24次レビュー・第25次移行](https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/37#issuecomment-7714790204)（読戻し済み）。第25次GW〜HJの横断研究契約の追補であり、以下は追加設計・試験の候補です。この投稿時点では当該リポジトリへの実装・実機試験・正式受入を主張しません。Memo-Nexus実用復旧をA系列、基礎研究をB系列として分離し、安全条件は緩和しません。合成データのみで検証し、実原稿の閲覧・転送・切替・CI開始・マージ・公開を伴いません。",
+      "postedBody": "<!-- SRL25-HI-20261215-SSI -->\n## SRL第25次 SSI共通UI・非同期保存連携\n第24次のSSI-Specと合成展示（同Issue既報）を起点に、状態・原稿ID・revision・証拠の組を共通契約として候補化します。入力中/IME変換中/入力確定/待ち/DB書込み中/DB確定/独立読戻し/原稿ミラー/物理媒体/Cloud/別環境復元/競合/失敗/不明の14状態を別々の根拠で表示し、すべてを単一の「保存済み」に潰さない。保存中世代Nと次編集N+1を分け、Nの遅着成功通知・失敗通知・重複通知でN+1の表示やデータを更新しない対照を作る。第24次のV10/V11/SDK分類と照合して、Memo-Nexus、Calculator Memo、EAM用の隔離アダプターで同じ状態語彙を比較する。実機・媒体保全・Cloudの未確認状態は明示し、UI自身は保存完了の証明にしない。\n\n所有者承認：[SRL第24次レビュー・第25次移行](https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/37#issuecomment-7714790204)（読戻し済み）。第25次GW〜HJの横断研究契約の追補であり、以下は追加設計・試験の候補です。この投稿時点では当該リポジトリへの実装・実機試験・正式受入を主張しません。Memo-Nexus実用復旧をA系列、基礎研究をB系列として分離し、安全条件は緩和しません。合成データのみで検証し、実原稿の閲覧・転送・切替・CI開始・マージ・公開を伴いません。"
+    },
+    {
+      "repo": "git-preservation-gate",
+      "n": 54,
+      "id": 7715920727,
+      "url": "https://github.com/tetsujisugimori-coder/git-preservation-gate/issues/54#issuecomment-7715920727",
+      "readback": true,
+      "exactBody": true,
+      "created_at": "2026-12-14T22:24:14Z",
+      "body": "<!-- SRL25-HI-20261215-EAM -->\n## SRL第25次 物理媒体・Cloud統合保全とEAM連携\n既存[#48](https://github.com/tetsujisugimori-coder/git-preservation-gate/issues/48)の外部世代台帳・同時巻戻り対照を再利用。EAMには保存先別世代、親世代、対象ハッシュ、取得経路、保持期限、暗号化状態、独立読戻し、別環境復元、アクセス主体・障害境界を区別して記録する。単純同期や同一物理ディスクの複製を独立保全に算入しない。対象と世代下限が同時に巻き戻る／独立下限が失われる場合は、外部証拠がなければUNKNOWNとして確定停止する対照を追加候補とする。原証拠の案件別正式保全と実原稿の本人専用保全は別受入。第3次原ZIPの失効前再取得・正式保全は現行規約の条件成立時に行い、この投稿は認定・原物照合の完了を証明しない。\n\n所有者承認：[SRL第24次レビュー・第25次移行](https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/37#issuecomment-7714790204)（読戻し済み）。第25次GW〜HJの横断研究契約の追補であり、以下は追加設計・試験の候補です。この投稿時点では当該リポジトリへの実装・実機試験・正式受入を主張しません。Memo-Nexus実用復旧をA系列、基礎研究をB系列として分離し、安全条件は緩和しません。合成データのみで検証し、実原稿の閲覧・転送・切替・CI開始・マージ・公開を伴いません。",
+      "postedBody": "<!-- SRL25-HI-20261215-EAM -->\n## SRL第25次 物理媒体・Cloud統合保全とEAM連携\n既存[#48](https://github.com/tetsujisugimori-coder/git-preservation-gate/issues/48)の外部世代台帳・同時巻戻り対照を再利用。EAMには保存先別世代、親世代、対象ハッシュ、取得経路、保持期限、暗号化状態、独立読戻し、別環境復元、アクセス主体・障害境界を区別して記録する。単純同期や同一物理ディスクの複製を独立保全に算入しない。対象と世代下限が同時に巻き戻る／独立下限が失われる場合は、外部証拠がなければUNKNOWNとして確定停止する対照を追加候補とする。原証拠の案件別正式保全と実原稿の本人専用保全は別受入。第3次原ZIPの失効前再取得・正式保全は現行規約の条件成立時に行い、この投稿は認定・原物照合の完了を証明しない。\n\n所有者承認：[SRL第24次レビュー・第25次移行](https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/37#issuecomment-7714790204)（読戻し済み）。第25次GW〜HJの横断研究契約の追補であり、以下は追加設計・試験の候補です。この投稿時点では当該リポジトリへの実装・実機試験・正式受入を主張しません。Memo-Nexus実用復旧をA系列、基礎研究をB系列として分離し、安全条件は緩和しません。合成データのみで検証し、実原稿の閲覧・転送・切替・CI開始・マージ・公開を伴いません。"
+    },
+    {
+      "repo": "execution-trust-lab",
+      "n": 17,
+      "id": 7715921597,
+      "url": "https://github.com/tetsujisugimori-coder/execution-trust-lab/issues/17#issuecomment-7715921597",
+      "readback": true,
+      "exactBody": true,
+      "created_at": "2026-12-14T22:24:16Z",
+      "body": "<!-- SRL25-HI-20261215-ETL -->\n## SRL第25次 証明強度・無副作用採取の共通契約\n第23次の条件付き確定対照とIIE研究を発展させ、採取開始/採取バイト/採取後再照合を対象ID・世代・実行主体・操作ID・ハッシュで結び、読取り操作が暗黙flush・移行・revision更新を誘発しないことを前後比較と書込みAPI観測の両方で評価する。前後一致だけでは一時書込み→復元の副作用を除外できない。正常保存、独立読戻し、復元成功、最新性は別証明とし、原票が無い画面成功は低い証明強度に留める。別タブでの変化、採取中断、添付世代不一致、遅着完了通知に対する停止と候補救済を同一性の故障対照へ追加する。\n\n所有者承認：[SRL第24次レビュー・第25次移行](https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/37#issuecomment-7714790204)（読戻し済み）。第25次GW〜HJの横断研究契約の追補であり、以下は追加設計・試験の候補です。この投稿時点では当該リポジトリへの実装・実機試験・正式受入を主張しません。Memo-Nexus実用復旧をA系列、基礎研究をB系列として分離し、安全条件は緩和しません。合成データのみで検証し、実原稿の閲覧・転送・切替・CI開始・マージ・公開を伴いません。",
+      "postedBody": "<!-- SRL25-HI-20261215-ETL -->\n## SRL第25次 証明強度・無副作用採取の共通契約\n第23次の条件付き確定対照とIIE研究を発展させ、採取開始/採取バイト/採取後再照合を対象ID・世代・実行主体・操作ID・ハッシュで結び、読取り操作が暗黙flush・移行・revision更新を誘発しないことを前後比較と書込みAPI観測の両方で評価する。前後一致だけでは一時書込み→復元の副作用を除外できない。正常保存、独立読戻し、復元成功、最新性は別証明とし、原票が無い画面成功は低い証明強度に留める。別タブでの変化、採取中断、添付世代不一致、遅着完了通知に対する停止と候補救済を同一性の故障対照へ追加する。\n\n所有者承認：[SRL第24次レビュー・第25次移行](https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/37#issuecomment-7714790204)（読戻し済み）。第25次GW〜HJの横断研究契約の追補であり、以下は追加設計・試験の候補です。この投稿時点では当該リポジトリへの実装・実機試験・正式受入を主張しません。Memo-Nexus実用復旧をA系列、基礎研究をB系列として分離し、安全条件は緩和しません。合成データのみで検証し、実原稿の閲覧・転送・切替・CI開始・マージ・公開を伴いません。"
+    },
+    {
+      "repo": "Codex-Orchestration-Lab",
+      "n": 29,
+      "id": 7715921968,
+      "url": "https://github.com/tetsujisugimori-coder/Codex-Orchestration-Lab/issues/29#issuecomment-7715921968",
+      "readback": true,
+      "exactBody": true,
+      "created_at": "2026-12-14T22:24:17Z",
+      "body": "<!-- SRL25-HI-20261215-ORCH -->\n## SRL第25次 並行処理・引継ぎ・成果物来歴\n既存[#27](https://github.com/tetsujisugimori-coder/Codex-Orchestration-Lab/issues/27)の世代照合と第23次のSQLite確定対照を再利用。採取タスクと編集タスクを独立させ、実行ID・委任元/先・対象ID・候補世代・ハッシュ・環境を引継ぎ票で拘束する。保存中Nと編集中N+1を別に保持し、Nの遅着完了をN+1の確定とみなさない。環境/主体/世代が採取後に変化した場合、確定停止し両候補を別保全する。確定済み応答の喪失時は操作IDで受領票を再取得する。A系列（緊急復旧）とB系列（発展研究）の依存関係は明示し、Bの未完了だけでAを止めない一方、Aの安全ゲートはスキップしない。\n\n所有者承認：[SRL第24次レビュー・第25次移行](https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/37#issuecomment-7714790204)（読戻し済み）。第25次GW〜HJの横断研究契約の追補であり、以下は追加設計・試験の候補です。この投稿時点では当該リポジトリへの実装・実機試験・正式受入を主張しません。Memo-Nexus実用復旧をA系列、基礎研究をB系列として分離し、安全条件は緩和しません。合成データのみで検証し、実原稿の閲覧・転送・切替・CI開始・マージ・公開を伴いません。",
+      "postedBody": "<!-- SRL25-HI-20261215-ORCH -->\n## SRL第25次 並行処理・引継ぎ・成果物来歴\n既存[#27](https://github.com/tetsujisugimori-coder/Codex-Orchestration-Lab/issues/27)の世代照合と第23次のSQLite確定対照を再利用。採取タスクと編集タスクを独立させ、実行ID・委任元/先・対象ID・候補世代・ハッシュ・環境を引継ぎ票で拘束する。保存中Nと編集中N+1を別に保持し、Nの遅着完了をN+1の確定とみなさない。環境/主体/世代が採取後に変化した場合、確定停止し両候補を別保全する。確定済み応答の喪失時は操作IDで受領票を再取得する。A系列（緊急復旧）とB系列（発展研究）の依存関係は明示し、Bの未完了だけでAを止めない一方、Aの安全ゲートはスキップしない。\n\n所有者承認：[SRL第24次レビュー・第25次移行](https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/37#issuecomment-7714790204)（読戻し済み）。第25次GW〜HJの横断研究契約の追補であり、以下は追加設計・試験の候補です。この投稿時点では当該リポジトリへの実装・実機試験・正式受入を主張しません。Memo-Nexus実用復旧をA系列、基礎研究をB系列として分離し、安全条件は緩和しません。合成データのみで検証し、実原稿の閲覧・転送・切替・CI開始・マージ・公開を伴いません。"
+    },
+    {
+      "repo": "memo",
+      "n": 465,
+      "id": 7715922412,
+      "url": "https://github.com/tetsujisugimori-coder/memo/issues/465#issuecomment-7715922412",
+      "readback": true,
+      "exactBody": true,
+      "created_at": "2026-12-14T22:24:18Z",
+      "body": "<!-- SRL25-HI-20261215-MEMO -->\n## SRL第25次 GZ/HA｜H7を再利用した無副作用採取の仕様追補\n第24次の[固定候補#491](https://github.com/tetsujisugimori-coder/memo/pull/491#issuecomment-7703684556)では合成環境で通常ZIPの未確定編集・復元受領票書込みが報告され、H7の独立診断と通常ZIPを別責務とする。既存のreadonly・upgrade禁止・匿名診断・書込みAPI監視を再利用して「確定済みスナップショット」「編集中救済」「通常バックアップ」「移行用バックアップ」「復元」を分ける。スナップショットは同一読取りトランザクションで本文/添付/revision/削除履歴を取り、ミラーや下書き等の別ストア整合を証明できなければUNKNOWNまたは競合候補。未確定IMEの自動保存/flushを禁止し、読取り前後の状態比較に加え、採取中の書込みAPI・イベント監視で一時的な副作用も検出する。採取後には取得物を別に読戻して整合を確認し、旧版と新版の保存領域分離を保持する。Windows物理IME同時DB照合と最終世代の現用確認は別条件。通常版適用や現用データへのアクセスは行わない。\n\n所有者承認：[SRL第24次レビュー・第25次移行](https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/37#issuecomment-7714790204)（読戻し済み）。第25次GW〜HJの横断研究契約の追補であり、以下は追加設計・試験の候補です。この投稿時点では当該リポジトリへの実装・実機試験・正式受入を主張しません。Memo-Nexus実用復旧をA系列、基礎研究をB系列として分離し、安全条件は緩和しません。合成データのみで検証し、実原稿の閲覧・転送・切替・CI開始・マージ・公開を伴いません。",
+      "postedBody": "<!-- SRL25-HI-20261215-MEMO -->\n## SRL第25次 GZ/HA｜H7を再利用した無副作用採取の仕様追補\n第24次の[固定候補#491](https://github.com/tetsujisugimori-coder/memo/pull/491#issuecomment-7703684556)では合成環境で通常ZIPの未確定編集・復元受領票書込みが報告され、H7の独立診断と通常ZIPを別責務とする。既存のreadonly・upgrade禁止・匿名診断・書込みAPI監視を再利用して「確定済みスナップショット」「編集中救済」「通常バックアップ」「移行用バックアップ」「復元」を分ける。スナップショットは同一読取りトランザクションで本文/添付/revision/削除履歴を取り、ミラーや下書き等の別ストア整合を証明できなければUNKNOWNまたは競合候補。未確定IMEの自動保存/flushを禁止し、読取り前後の状態比較に加え、採取中の書込みAPI・イベント監視で一時的な副作用も検出する。採取後には取得物を別に読戻して整合を確認し、旧版と新版の保存領域分離を保持する。Windows物理IME同時DB照合と最終世代の現用確認は別条件。通常版適用や現用データへのアクセスは行わない。\n\n所有者承認：[SRL第24次レビュー・第25次移行](https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/37#issuecomment-7714790204)（読戻し済み）。第25次GW〜HJの横断研究契約の追補であり、以下は追加設計・試験の候補です。この投稿時点では当該リポジトリへの実装・実機試験・正式受入を主張しません。Memo-Nexus実用復旧をA系列、基礎研究をB系列として分離し、安全条件は緩和しません。合成データのみで検証し、実原稿の閲覧・転送・切替・CI開始・マージ・公開を伴いません。"
+    }
+  ],
+  "limitations": [
+    "Design and fault-test proposals, not product implementation or tested results.",
+    "No real manuscript access or publication. No CI, branch change, merge, or deployment."
+  ],
+  "totals": {
+    "posted": 6,
+    "exactReadback": 6
+  }
+}
