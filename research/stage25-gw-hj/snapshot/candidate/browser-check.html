@@ -1,0 +1,38 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SRL25 無副作用採取・合成 IndexedDB</title>
+<style>body{font:16px system-ui;max-width:56rem;margin:2rem auto;padding:0 1rem}button{padding:.7rem 1rem}pre{white-space:pre-wrap;overflow-wrap:anywhere}small{display:block}</style>
+<h1>無副作用採取：合成 IndexedDB 実機確認</h1><p>現用 Memo-Nexus の保存先には接続しません。毎回新しい合成データベースを作成し、試験後はその DB だけを削除します。Windows Edge の通常プロファイルではなく、専用試験プロファイルで実行してください。</p><button id="run">合成試験を実行</button><pre id="result" aria-live="polite">未実行</pre>
+<script src="reference/note-tombstone.js"></script><script src="reference/note-conflict-store.js"></script><script src="reference/memo-db-schema.js"></script><script src="reference/markdown-fence-utils.js"></script><script src="reference/export-utils.js"></script><script src="reference/source-utils.js"></script><script src="reference/figure-metadata-utils.js"></script><script src="reference/attachment-utils.js"></script><script src="readonly-snapshot.js"></script>
+<script>
+'use strict';const output=document.querySelector('#result'), run=document.querySelector('#run');
+const S=MemoNexusSrlReadonlySnapshot;const assert=(b,msg)=>{if(!b)throw new Error(msg);};
+function openSynthetic(name){return new Promise((resolve,reject)=>{const r=indexedDB.open(name,8);r.onupgradeneeded=()=>MemoNexusInstallDatabaseStores(r.result);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
+function write(db,records){return new Promise((resolve,reject)=>{const tx=db.transaction(Object.keys(records),'readwrite');tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error);for(const [store,rows] of Object.entries(records)){const s=tx.objectStore(store);for(const row of rows)s.put(row);}});}
+function readAll(db){return new Promise((resolve,reject)=>{const names=Array.from(db.objectStoreNames),out={};const tx=db.transaction(names,'readonly');for(const n of names){const r=tx.objectStore(n).getAll();r.onsuccess=()=>out[n]=r.result;}tx.oncomplete=()=>resolve(out);tx.onabort=()=>reject(tx.error);});}
+function remove(name){return new Promise((res,rej)=>{const r=indexedDB.deleteDatabase(name);r.onsuccess=res;r.onerror=()=>rej(r.error);r.onblocked=()=>rej(new Error('cleanup blocked'));});}
+run.onclick=async()=>{
+ output.textContent='実行中';run.disabled=true;let db,writerDb,name;const log=[];const record=s=>{log.push(s);output.textContent=log.join('\n');};
+ try{
+   assert(location.origin==='http://127.0.0.1:48876','専用URL http://127.0.0.1:48876 が必要です');
+   name='srl25-synthetic-' +crypto.randomUUID();db=await openSynthetic(name);
+   const initial={id:'synthetic-n1',title:'試験',body:'![試験](attachment://synthetic-a1)',revision:2,updatedAt:123,deletedAt:null,collectionId:'synthetic-c1',tags:[]};
+   await write(db,{notes:[initial],collections:[{id:'synthetic-c1'}],attachments:[{id:'synthetic-a1',memoId:'synthetic-n1',blob:new Blob(['AB']),size:2}], 'note-tombstones':[{noteId:'deleted-synthetic',deletedAt:55}], 'note-conflicts':[{id:'synthetic-conflict',body:'保留候補'}], 'local-config':[{key:'synthetic-private-setting',value:'unchanged'}]});
+   const volatile={coverage:'local-tab-and-mirror',mirror:'synthetic mirror',editor:{id:initial.id,composing:true,body:'未確定',title:'試験',revision:3},saveState:'pending',liveDrafts:[],pendingSave:['synthetic-n1'],pendingAttachments:[]};
+   const realOpts={db,observe:()=>volatile,attachmentReferences:MemoNexusAttachmentUtils.extractAttachmentReferenceIds};
+   const before=JSON.stringify(await S.encode(await readAll(db))),beforeVol=JSON.stringify(await S.encode(volatile));
+   const stable=await S.acquire(realOpts);
+   assert(stable.artifact.kind==='STABLE_SAMPLES_ONLY','stable samples');
+   assert(JSON.stringify(await S.encode(await readAll(db)))===before,'all DB stores unchanged');
+   assert(JSON.stringify(await S.encode(volatile))===beforeVol,'volatile state unchanged');
+   assert((await S.verify(stable.bytes,stable.receipt)).matchesReceipt,'readback');
+   record('PASS 1: 実IndexedDBの6ストアをreadonly採取、local-configを含む事前事後比較＋候補照合');
+   // Interpose deterministic independent DB write after tx #1 completion, before tx #2 is created.
+   writerDb=await openSynthetic(name);
+   let observed=0, writePromise=null;
+   const wrapped={objectStoreNames:db.objectStoreNames,transaction(stores,mode){const tx=db.transaction(stores,mode);if(++observed===1)tx.addEventListener('complete',()=>{writePromise=write(writerDb,{notes:[{...initial,revision:3,body:'競合相手の新世代'}]});});return tx;}};
+   const race=await S.acquire({...realOpts,db:wrapped});await writePromise;
+   assert(race.artifact.kind==='HOLD_CHANGED'&&race.artifact.committedSamples.length===2,'race must retain both samples');
+   record('PASS 2: 別DB接続の書込みで世代変化を検出し2候補を保持、確定HOLD');
+   record('PASS (合成実ブラウザー2対照のみ、物理IME・実原稿・製品接続未試験)');
+ }catch(e){record('FAIL: '+e.message);}finally{writerDb?.close();db?.close();if(name)try{await remove(name);record('合成DBのみ削除済み');}catch(e){record('HOLD cleanup: '+e.message);}run.disabled=false;}
+};
+</script></html>

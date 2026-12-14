@@ -1,0 +1,19 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),{spawnSync}=require('node:child_process');
+const {acquire,verify,stores}=require('./readonly-snapshot.js');
+const {extractAttachmentReferenceIds}=require('./reference/attachment-utils.js');
+function fixture(){
+ const state=Object.fromEntries(stores.map(n=>[n,[]]));state.notes=[{id:'N',title:'合成',body:'![a](attachment://A)',revision:1,tags:[],deletedAt:null,updatedAt:9}];state.attachments=[{id:'A',memoId:'N',blob:new Blob([Buffer.from([255,1])]),size:2}];state['local-config']=[{key:'synthetic-secret',value:'excluded'}];
+ const observed={coverage:'local-tab-and-mirror',mirror:null,editor:{id:'N',title:'合成',body:'編集中',composing:true,revision:1},liveDrafts:[],pendingSave:[],pendingAttachments:[],saveState:'unknown'};
+ const calls=[];const db={objectStoreNames:Object.keys(state),transaction(names,mode){calls.push({names,mode});assert.equal(mode,'readonly');assert.deepEqual(names,stores);const saved=structuredClone(state),requests=[];let tx={mode,abort(){queueMicrotask(()=>tx.onabort?.());},objectStore(n){return {getAll(){let request={};requests.push([n,request]);return request;}}}};queueMicrotask(()=>{for(const [n,r] of requests){r.result=saved[n];r.onsuccess();}tx.oncomplete();});return tx;}};
+ return {state,observed,calls,opts:{db,observe:()=>observed,attachmentReferences:extractAttachmentReferenceIds}};
+}
+test('independent minimal callback label rejected; no transaction',async()=>{const f=fixture();f.opts.observe=()=>({coverage:'local-tab-and-mirror'});await assert.rejects(acquire(f.opts),/OBSERVATION_INCOMPLETE/);assert.equal(f.calls.length,0)});
+test('inconsistent missing revision and malformed tag do not silently classify stable',async()=>{const f=fixture();delete f.state.notes[0].revision;f.state.notes[0].tags=[3];const a=await acquire(f.opts);assert.equal(a.artifact.kind,'HOLD_INVALID');assert.ok(a.artifact.issues.includes('NOTE_REVISION_LEGACY_UNDECLARED'));assert.ok(a.artifact.issues.includes('TAG_LIST_INVALID_OR_UNDECLARED'));assert.equal(a.artifact.scope.migrationReady,false)});
+test('two explicit persistence samples with one deduped byte representation',async()=>{const f=fixture();const a=await acquire(f.opts);assert.equal(f.calls.length,2);assert.equal(a.artifact.persistedObservations.length,2);assert.equal(a.artifact.persistedObservations[0].sha256,a.artifact.persistedObservations[1].sha256);assert.equal(a.artifact.committedSamples.length,1);assert.equal(a.artifact.scope.atomicTogether,false);assert.equal(a.artifact.kind,'STABLE_SAMPLES_ONLY')});
+test('actual ZIP pack and separately readback then JS verifies retained full capture bytes',async()=>{const f=fixture(),a=await acquire(f.opts),d=fs.mkdtempSync(path.join(os.tmpdir(),'srl25-independent-zip-'));try{
+ const file=path.join(d,'s.json'),receipt=path.join(d,'r.json'),zip=path.join(d,'s.zip'),outer=path.join(d,'outer.json'),extract=path.join(d,'extract.json');fs.writeFileSync(file,a.bytes);fs.writeFileSync(receipt,JSON.stringify(a.receipt));
+ const py=(args)=>{const r=spawnSync('python3',args,{encoding:'utf8'});assert.equal(r.status,0,r.stderr);return r.stdout};
+ py([path.join(__dirname,'snapshot_zip.py'),'pack',file,receipt,zip,outer]);assert.equal(JSON.parse(py([path.join(__dirname,'snapshot_zip.py'),'verify',zip,outer])).restoreVerified,false);
+ py(['-c','import sys,zipfile; open(sys.argv[2],"xb").write(zipfile.ZipFile(sys.argv[1]).read("snapshot.json"))',zip,extract]);
+ assert.deepEqual(new Uint8Array(fs.readFileSync(extract)),a.bytes);const v=await verify(new Uint8Array(fs.readFileSync(extract)),a.receipt);assert.equal(v.matchesReceipt,true);assert.equal(v.latest,false);assert.equal(v.restoreVerified,false);assert.ok(!fs.readFileSync(extract,'utf8').includes('synthetic-secret'));
+ }finally{fs.rmSync(d,{recursive:true,force:true})}});

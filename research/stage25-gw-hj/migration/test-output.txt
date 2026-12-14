@@ -1,0 +1,23 @@
+test_ack_lost (__main__.TestMigration.test_ack_lost) ... ok
+test_before_commit (__main__.TestMigration.test_before_commit) ... ok
+test_bool_generation (__main__.TestMigration.test_bool_generation) ... ok
+test_capture_nonmutation (__main__.TestMigration.test_capture_nonmutation) ... ok
+test_deleted (__main__.TestMigration.test_deleted) ... ok
+test_empty_target_high_generation (__main__.TestMigration.test_empty_target_high_generation) ... ok
+test_existing_rescue (__main__.TestMigration.test_existing_rescue) ... ok
+test_interrupt_then_retry (__main__.TestMigration.test_interrupt_then_retry) ... ok
+test_late_source_write (__main__.TestMigration.test_late_source_write) ... ok
+test_mixed (__main__.TestMigration.test_mixed) ... ok
+test_nonempty_target (__main__.TestMigration.test_nonempty_target) ... ok
+test_normal_attachment_and_note (__main__.TestMigration.test_normal_attachment_and_note) ... ok
+test_old_zip_floor (__main__.TestMigration.test_old_zip_floor) ... ok
+test_rescue_separate (__main__.TestMigration.test_rescue_separate) ... ok
+test_same_path (__main__.TestMigration.test_same_path) ... ok
+test_shared_hardlink (__main__.TestMigration.test_shared_hardlink) ... ok
+test_stale_after_capture (__main__.TestMigration.test_stale_after_capture) ... ok
+test_tamper (__main__.TestMigration.test_tamper) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.053s
+
+OK
