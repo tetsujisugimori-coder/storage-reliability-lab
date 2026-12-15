@@ -1,0 +1,140 @@
+{
+  "specification": "SRL28-IU-PRODUCT/1",
+  "trial": "d284b86d-cd8e-4ae0-a08c-80a12d790284",
+  "started": "2026-12-15T20:19:52.542Z",
+  "environment": "Galleria Windows Codex Local /root/product26, dedicated headless Edge profiles",
+  "host": "ギャラリア",
+  "node": "v24.20.0",
+  "playwright": "1.62.1",
+  "checks": [
+    {
+      "name": "ordinary-editor-creates-note-and-two-durable-backup-generations",
+      "started": "2026-12-15T20:19:57.260Z",
+      "status": "PASS",
+      "evidence": {
+        "old": {
+          "revision": 2,
+          "archiveSha256": "a9e6ffe6291d75171fb65b04752aa60ed04715d3b4f2995ebaa0fa38c5057d4c",
+          "files": [
+            {
+              "id": "d638f48a-7b70-4e91-b16b-0ddd5c612cfc",
+              "owner": "01d66fd9-d21e-4909-a19c-dd5256b95bf6",
+              "bytes": 327,
+              "sha256": "a544cb37d565f8a1c9d919cad3e24f487918a1cd32522a527279d2419d7f8882"
+            }
+          ]
+        },
+        "new": {
+          "revision": 3,
+          "archiveSha256": "f86e3a8fa633d845a046b06feeec8c503439de0708d25d935aff945c48d30597",
+          "files": [
+            {
+              "id": "5940743c-c566-48fb-a739-9057ffc7edd5",
+              "owner": "01d66fd9-d21e-4909-a19c-dd5256b95bf6",
+              "bytes": 327,
+              "sha256": "4e248b4dd772dca5830922393cdf9cd2977242157f16e2b3717100ec2bbd8d7e"
+            },
+            {
+              "id": "d638f48a-7b70-4e91-b16b-0ddd5c612cfc",
+              "owner": "01d66fd9-d21e-4909-a19c-dd5256b95bf6",
+              "bytes": 327,
+              "sha256": "a544cb37d565f8a1c9d919cad3e24f487918a1cd32522a527279d2419d7f8882"
+            }
+          ]
+        },
+        "productUi": true
+      },
+      "finished": "2026-12-15T20:20:04.975Z"
+    },
+    {
+      "name": "product-isolated-recovery-ui-loads-the-old-bank",
+      "started": "2026-12-15T20:20:04.975Z",
+      "status": "PASS",
+      "evidence": {
+        "oldBank": "c4af532c-dcd0-444e-9383-a2deecf0b360",
+        "oldRevision": 2,
+        "checkpointSha256": "9f4fc436b95eb5595e29e16e5e1a24df10daaa58c3b8923127aead30138d3434"
+      },
+      "finished": "2026-12-15T20:20:07.983Z"
+    },
+    {
+      "name": "same-id-conflict-preserves-old-bank-and-both-inputs",
+      "started": "2026-12-15T20:20:07.985Z",
+      "status": "PASS",
+      "evidence": {
+        "code": "メモ本文・revisionの同一IDに異なる履歴があります。両方の原物を保持してください",
+        "oldBankUnchanged": true,
+        "oldInputSha256": "a9e6ffe6291d75171fb65b04752aa60ed04715d3b4f2995ebaa0fa38c5057d4c",
+        "newInputSha256": "f86e3a8fa633d845a046b06feeec8c503439de0708d25d935aff945c48d30597"
+      },
+      "finished": "2026-12-15T20:20:08.184Z"
+    },
+    {
+      "name": "product-recovery-refuses-an-older-than-required-receipt",
+      "started": "2026-12-15T20:20:08.865Z",
+      "status": "PASS",
+      "evidence": {
+        "policyMinimum": 2,
+        "inputSequence": 1,
+        "activeUnchanged": true
+      },
+      "finished": "2026-12-15T20:20:09.140Z"
+    },
+    {
+      "name": "product-activation-transaction-abort-does-not-change-active-bank",
+      "started": "2026-12-15T20:20:09.141Z",
+      "status": "PASS",
+      "evidence": {
+        "realIdbAbort": true,
+        "activeUnchanged": true,
+        "receiptAbsent": true,
+        "stoppedExport": true
+      },
+      "finished": "2026-12-15T20:20:09.445Z"
+    },
+    {
+      "name": "lost-final-readback-keeps-newest-bank-with-export-held",
+      "started": "2026-12-15T20:20:09.445Z",
+      "status": "PASS",
+      "evidence": {
+        "unknownBeforeIndependentReadback": true,
+        "exportHeldBeforeReadback": true,
+        "exportAfterReadback": true,
+        "heldAfterEdgeRestart": true,
+        "exportedInventoryMatches": true,
+        "newBank": "221ad137-9093-4d1f-8f02-086b768f0665",
+        "retainedRevision": 3,
+        "retainedFiles": [
+          {
+            "id": "5940743c-c566-48fb-a739-9057ffc7edd5",
+            "owner": "01d66fd9-d21e-4909-a19c-dd5256b95bf6",
+            "bytes": 327,
+            "sha256": "4e248b4dd772dca5830922393cdf9cd2977242157f16e2b3717100ec2bbd8d7e"
+          },
+          {
+            "id": "d638f48a-7b70-4e91-b16b-0ddd5c612cfc",
+            "owner": "01d66fd9-d21e-4909-a19c-dd5256b95bf6",
+            "bytes": 327,
+            "sha256": "a544cb37d565f8a1c9d919cad3e24f487918a1cd32522a527279d2419d7f8882"
+          }
+        ],
+        "oldBankUnchanged": true
+      },
+      "finished": "2026-12-15T20:20:15.932Z"
+    }
+  ],
+  "head": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+  "tree": "231f24456cdfcb8d87c6e0f456ec94dcaa196666",
+  "fixedAssets": 152,
+  "manifestSha256": "c8cb58d1aaacca83823d1373079a8d1752ac9ae738e4dc9986f6aae5ddf59180",
+  "runnerSha256": "bf0fbbb1717075ebf26a87df2078507c303af979a52b77a8d3687cbe0bacba1c",
+  "browser": "Edg/159.0.4402.55",
+  "syntheticInputs": {
+    "old.mnbackup": "a9e6ffe6291d75171fb65b04752aa60ed04715d3b4f2995ebaa0fa38c5057d4c",
+    "new.mnbackup": "f86e3a8fa633d845a046b06feeec8c503439de0708d25d935aff945c48d30597",
+    "old-receipt.json": "f62f3165a69cd80453e47e42145c48a43d09764967af71d37a31f18ce563e160",
+    "new-receipt.json": "7c02fc388a99b18e2e5037fd05bf527add647d21c8745a2e617a197adb686cfc"
+  },
+  "finished": "2026-12-15T20:20:31.066Z",
+  "status": "PASS"
+}

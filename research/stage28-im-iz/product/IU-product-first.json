@@ -1,0 +1,121 @@
+{
+  "specification": "SRL28-IU-PRODUCT/1",
+  "trial": "cb16b052-f61f-4188-8b49-f7f47357968b",
+  "started": "2026-12-15T20:15:46.236Z",
+  "environment": "Galleria Windows Codex Local /root/product26, dedicated headless Edge profiles",
+  "host": "ギャラリア",
+  "node": "v24.20.0",
+  "playwright": "1.62.1",
+  "checks": [
+    {
+      "name": "ordinary-editor-creates-note-and-two-durable-backup-generations",
+      "started": "2026-12-15T20:15:50.937Z",
+      "status": "PASS",
+      "evidence": {
+        "old": {
+          "revision": 2,
+          "archiveSha256": "958d8e193cd89a555275eb9660d177a88b32f0780e4ea77537864c4ea8e1ea59",
+          "files": [
+            {
+              "id": "a4ec09bd-63a1-4573-8368-c996fbb1c3db",
+              "owner": "f63ce0b0-d1f1-41ec-b110-c25af946be86",
+              "bytes": 327,
+              "sha256": "a544cb37d565f8a1c9d919cad3e24f487918a1cd32522a527279d2419d7f8882"
+            }
+          ]
+        },
+        "new": {
+          "revision": 3,
+          "archiveSha256": "f9e9e93db0f540c627031f8917ad6f49a7b63aecd5bd16f5d80dbbc46be3e6f0",
+          "files": [
+            {
+              "id": "30decbd3-65c2-4213-8822-4dd15b6bab19",
+              "owner": "f63ce0b0-d1f1-41ec-b110-c25af946be86",
+              "bytes": 327,
+              "sha256": "4e248b4dd772dca5830922393cdf9cd2977242157f16e2b3717100ec2bbd8d7e"
+            },
+            {
+              "id": "a4ec09bd-63a1-4573-8368-c996fbb1c3db",
+              "owner": "f63ce0b0-d1f1-41ec-b110-c25af946be86",
+              "bytes": 327,
+              "sha256": "a544cb37d565f8a1c9d919cad3e24f487918a1cd32522a527279d2419d7f8882"
+            }
+          ]
+        },
+        "productUi": true
+      },
+      "finished": "2026-12-15T20:15:57.444Z"
+    },
+    {
+      "name": "product-isolated-recovery-ui-loads-the-old-bank",
+      "started": "2026-12-15T20:15:57.445Z",
+      "status": "PASS",
+      "evidence": {
+        "oldBank": "70cb37c5-6d17-49ee-8edd-34b8eabb3050",
+        "oldRevision": 2,
+        "checkpointSha256": "9f4fc436b95eb5595e29e16e5e1a24df10daaa58c3b8923127aead30138d3434"
+      },
+      "finished": "2026-12-15T20:15:59.493Z"
+    },
+    {
+      "name": "same-id-conflict-preserves-old-bank-and-both-inputs",
+      "started": "2026-12-15T20:15:59.494Z",
+      "status": "PASS",
+      "evidence": {
+        "code": "メモ本文・revisionの同一IDに異なる履歴があります。両方の原物を保持してください",
+        "oldBankUnchanged": true,
+        "oldInputSha256": "958d8e193cd89a555275eb9660d177a88b32f0780e4ea77537864c4ea8e1ea59",
+        "newInputSha256": "f9e9e93db0f540c627031f8917ad6f49a7b63aecd5bd16f5d80dbbc46be3e6f0"
+      },
+      "finished": "2026-12-15T20:15:59.677Z"
+    },
+    {
+      "name": "product-activation-transaction-abort-does-not-change-active-bank",
+      "started": "2026-12-15T20:16:00.269Z",
+      "status": "PASS",
+      "evidence": {
+        "realIdbAbort": true,
+        "activeUnchanged": true,
+        "receiptAbsent": true,
+        "stoppedExport": true
+      },
+      "finished": "2026-12-15T20:16:00.630Z"
+    },
+    {
+      "name": "lost-final-readback-keeps-newest-bank-with-export-held",
+      "started": "2026-12-15T20:16:00.630Z",
+      "status": "PASS",
+      "evidence": {
+        "unknownBeforeIndependentReadback": true,
+        "exportHeldBeforeReadback": true,
+        "exportAfterReadback": true,
+        "newBank": "7c806fea-9988-4292-9873-d7d6dae403e2",
+        "retainedRevision": 3,
+        "retainedFiles": [
+          {
+            "id": "30decbd3-65c2-4213-8822-4dd15b6bab19",
+            "owner": "f63ce0b0-d1f1-41ec-b110-c25af946be86",
+            "bytes": 327,
+            "sha256": "4e248b4dd772dca5830922393cdf9cd2977242157f16e2b3717100ec2bbd8d7e"
+          },
+          {
+            "id": "a4ec09bd-63a1-4573-8368-c996fbb1c3db",
+            "owner": "f63ce0b0-d1f1-41ec-b110-c25af946be86",
+            "bytes": 327,
+            "sha256": "a544cb37d565f8a1c9d919cad3e24f487918a1cd32522a527279d2419d7f8882"
+          }
+        ],
+        "oldBankUnchanged": true
+      },
+      "finished": "2026-12-15T20:16:01.399Z"
+    }
+  ],
+  "head": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+  "tree": "231f24456cdfcb8d87c6e0f456ec94dcaa196666",
+  "fixedAssets": 152,
+  "manifestSha256": "c8cb58d1aaacca83823d1373079a8d1752ac9ae738e4dc9986f6aae5ddf59180",
+  "runnerSha256": "099543cdde93bac531d1793a11a5e91fb62e57c5c7c58570d38016db1fa97697",
+  "browser": "Edg/159.0.4402.55",
+  "finished": "2026-12-15T20:16:02.820Z",
+  "status": "PASS"
+}

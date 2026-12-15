@@ -1,0 +1,109 @@
+{
+  "schema": "SRL28-HX-BROWSER/1",
+  "started": "2026-12-15T20:19:19.991Z",
+  "sha256": [
+    "66f88f4d6801677738b50bf6bd68368e76e6a4915763d3e410a4311211730a66",
+    "d5c19ef4e65413424dcc336f50e9120763dce94821c71b851dea06de56005627"
+  ],
+  "cases": [
+    {
+      "action": "retry",
+      "status": "PASS"
+    },
+    {
+      "action": "readback",
+      "status": "PASS"
+    },
+    {
+      "action": "conflict",
+      "status": "PASS"
+    },
+    {
+      "action": "unknown",
+      "status": "PASS"
+    },
+    {
+      "action": "media-new",
+      "status": "PASS"
+    },
+    {
+      "action": "media-restore",
+      "status": "PASS"
+    },
+    {
+      "action": "media-old",
+      "status": "PASS"
+    },
+    {
+      "action": "media-witness",
+      "status": "PASS"
+    },
+    {
+      "action": "ssi-step",
+      "status": "PASS"
+    },
+    {
+      "action": "ssi-step",
+      "status": "PASS"
+    },
+    {
+      "action": "ssi-step",
+      "status": "PASS"
+    },
+    {
+      "action": "ssi-step",
+      "status": "PASS"
+    },
+    {
+      "action": "aba-run",
+      "status": "PASS"
+    },
+    {
+      "action": "aba-rollback",
+      "status": "PASS"
+    },
+    {
+      "action": "aba-missing",
+      "status": "PASS"
+    },
+    {
+      "action": "recover-late",
+      "status": "PASS"
+    },
+    {
+      "action": "layers-confirm",
+      "status": "PASS"
+    },
+    {
+      "action": "layers-restore",
+      "status": "PASS"
+    },
+    {
+      "action": "layers-rollback",
+      "status": "PASS"
+    },
+    {
+      "action": "layers-witness",
+      "status": "PASS"
+    },
+    {
+      "action": "layers-key",
+      "status": "PASS"
+    },
+    {
+      "action": "layers-restore",
+      "status": "PASS"
+    },
+    {
+      "action": "narrow viewport",
+      "status": "PASS"
+    },
+    {
+      "action": "script-free narrow viewport",
+      "status": "PASS"
+    }
+  ],
+  "edge": "159.0.4402.55",
+  "status": "PASS",
+  "finished": "2026-12-15T20:19:24.882Z"
+}

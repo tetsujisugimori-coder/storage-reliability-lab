@@ -1,0 +1,95 @@
+{
+  "specification": "SRL28-IX-QUALIFICATION/1",
+  "started": "2026-12-15T20:15:42.892Z",
+  "finished": "2026-12-15T20:15:42.992Z",
+  "node": "v24.20.0",
+  "environment": "Node filesystem and NTFS fixture, single Windows host",
+  "independentWitness": "separate directory on the same visible NTFS volume, test-only",
+  "faultModes": "synthetic missing copy, quota, lost key, changed test bytes and interrupted checkpoint",
+  "results": [
+    {
+      "name": "generation 1 exclusive write",
+      "observed": "WRITTEN",
+      "expected": "WRITTEN",
+      "status": "PASS"
+    },
+    {
+      "name": "generation 2 exclusive write",
+      "observed": "WRITTEN",
+      "expected": "WRITTEN",
+      "status": "PASS"
+    },
+    {
+      "name": "readback matches authenticated test floor",
+      "observed": "MATCHED_TEST_FLOOR",
+      "expected": "MATCHED_TEST_FLOOR",
+      "status": "PASS"
+    },
+    {
+      "name": "unchanged older generation and valid ciphertext rejected by floor",
+      "observed": "HOLD_ROLLBACK",
+      "expected": "HOLD_ROLLBACK",
+      "status": "PASS"
+    },
+    {
+      "name": "witness inaccessible",
+      "observed": "UNKNOWN_FRESHNESS",
+      "expected": "UNKNOWN_FRESHNESS",
+      "status": "PASS"
+    },
+    {
+      "name": "copy unavailable after simulated device or deletion loss",
+      "observed": "HOLD_MISSING",
+      "expected": "HOLD_MISSING",
+      "status": "PASS"
+    },
+    {
+      "name": "recovery key inaccessible",
+      "observed": "HOLD_KEY_UNAVAILABLE",
+      "expected": "HOLD_KEY_UNAVAILABLE",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong recovery key refused",
+      "observed": "HOLD_INTEGRITY",
+      "expected": "HOLD_INTEGRITY",
+      "status": "PASS"
+    },
+    {
+      "name": "changed byte fails authenticated readback",
+      "observed": "HOLD_INTEGRITY",
+      "expected": "HOLD_INTEGRITY",
+      "status": "PASS"
+    },
+    {
+      "name": "same generation different valid envelope held by external receipt",
+      "observed": "HOLD_CONFLICT",
+      "expected": "HOLD_CONFLICT",
+      "status": "PASS"
+    },
+    {
+      "name": "candidate persisted without external receipt",
+      "observed": "HOLD_UNANCHORED",
+      "expected": "HOLD_UNANCHORED",
+      "status": "PASS"
+    },
+    {
+      "name": "safe quota injection",
+      "observed": "HOLD_CAPACITY",
+      "expected": "HOLD_CAPACITY",
+      "status": "PASS"
+    },
+    {
+      "name": "older generation bytes not overwritten",
+      "observed": "64fb21b245a0a63f3bcd693bb4fa76eeb172d554779a48ce56262b14c1ec7396",
+      "expected": "64fb21b245a0a63f3bcd693bb4fa76eeb172d554779a48ce56262b14c1ec7396",
+      "status": "PASS"
+    },
+    {
+      "name": "isolated restoration preserves exact note, attachment bytes and references",
+      "observed": "994ce7623a2d1583907928411971ee551e9842e71f11571941d007ac4725c99b",
+      "expected": "994ce7623a2d1583907928411971ee551e9842e71f11571941d007ac4725c99b",
+      "status": "PASS"
+    }
+  ]
+}

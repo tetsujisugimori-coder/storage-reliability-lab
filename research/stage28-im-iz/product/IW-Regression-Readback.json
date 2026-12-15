@@ -1,0 +1,78 @@
+{
+  "specification": "SRL28-IW-IA-READBACK/1",
+  "head": "238edf8fbab0ea3d59dc89ed38eb3f72cce11115",
+  "tree": "d9cdbf4285697f4083b69ba73b9d346089a3b4ad",
+  "priorEvidence": {
+    "implementationReceiptSha256": "1c8dd3c0cfc27b2476a39e33d276bdadd889610103845fdbb67a1f720f3213c9",
+    "independentReceiptSha256": "016de27653c23f8a7740593b3744b5b91a17ffd8fa9767531844e528f42b0192",
+    "fullRegression": {
+      "name": "regression",
+      "started": "2026-12-15T15:07:59.932613+00:00",
+      "finished": "2026-12-15T15:10:01.588388+00:00",
+      "exit": 0,
+      "sha256": "792ccd63770c678052ee0d1a1732e592ea986799867e32eeb299e4afdee233e3",
+      "counts": {
+        "tests": 2115,
+        "pass": 2115,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failureLabels": []
+    },
+    "independentConfigPathControl": {
+      "started": "2026-12-15T15:11:02.028584+00:00",
+      "finished": "2026-12-15T15:11:03.530908+00:00",
+      "cases": [
+        {
+          "case": "base outside checkout",
+          "observed": "accepted",
+          "expected": "accepted",
+          "fixtureSha256": "abec9ecb9a337525e7402487c6009b80848b613f84c9eb3b2034856cb7c9ff52"
+        },
+        {
+          "case": "base inside checkout",
+          "observed": "rejected-invalid_configuration",
+          "expected": "rejected-invalid_configuration",
+          "fixtureSha256": "abec9ecb9a337525e7402487c6009b80848b613f84c9eb3b2034856cb7c9ff52"
+        },
+        {
+          "case": "fixed outside checkout renamed",
+          "observed": "rejected-invalid_configuration",
+          "expected": "rejected-invalid_configuration",
+          "fixtureSha256": "e1f6c6993c9100fcd5aad8431721f42729e59b98d6c4ba4365288eb6c954694e"
+        }
+      ],
+      "standaloneSynthetic": true,
+      "allMatched": true
+    }
+  },
+  "newConfigurationChecks": {
+    "receiptSha256": "a050b3e3e95b483236a21202170f000a61baada87eebc220398b46cf8c6a6a86",
+    "status": "PASS",
+    "checks": 4,
+    "rawGitBlobRenamedControl": "PASS",
+    "fixedBlobComparisons": {
+      "mcp-http-oauth.config.example.json": {
+        "gitSha256": "e1f6c6993c9100fcd5aad8431721f42729e59b98d6c4ba4365288eb6c954694e",
+        "archiveSha256": "4b223bb16a5272bfd6873bb4ff69bcabb2ded640b86f5a2efb775dd1c6ba9795",
+        "comparison": "same after CRLF normalization; raw Git blob independently rejected"
+      },
+      "mcp-http-auth.js": {
+        "gitSha256": "c96cbbbf98a93f09748c587dc69d7bc327e20fe4709a72a53322faf35b051125",
+        "archiveSha256": "c96cbbbf98a93f09748c587dc69d7bc327e20fe4709a72a53322faf35b051125",
+        "comparison": "byte-identical"
+      },
+      "memo-nexus-launcher-check.js": {
+        "gitSha256": "258ad827eb1fe53960fc7326c3f4061470fa9ebc5d4859f6b640ccb3007ea656",
+        "archiveSha256": "258ad827eb1fe53960fc7326c3f4061470fa9ebc5d4859f6b640ccb3007ea656",
+        "comparison": "byte-identical"
+      }
+    }
+  },
+  "initialReadback": {
+    "status": "FAIL",
+    "reason": "Raw Git example is LF; Windows Git archive example uses CRLF. Executable JS matches Git exactly. Follow-up verified JSON data and independently exercised raw Git example."
+  }
+}

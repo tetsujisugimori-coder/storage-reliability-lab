@@ -1,0 +1,111 @@
+{
+  "schema": "SRL28-IN-OWNER-INDEPENDENT/1",
+  "reviewer": "/root/review26",
+  "host": "Galleria / Windows Codex Local",
+  "source": "One dedicated synthetic owner trial",
+  "privateRawFilesInspected": 2,
+  "sameTrialAndSelectedSyntheticRecordMatchedInternally": true,
+  "auditStarted": "2026-12-15T20:32:05.460322+00:00",
+  "auditFinished": "2026-12-15T20:32:05.628559+00:00",
+  "recordedRunStatus": "OBSERVED_NOT_JUDGED",
+  "ownerOperationDetected": true,
+  "status": "PARTIAL",
+  "samples": {
+    "all": 1722,
+    "composition": 81,
+    "states": {
+      "saved": 1634,
+      "pending": 6,
+      "saving": 1,
+      "composing": 81
+    },
+    "maxSampleStartGapMs": 220,
+    "maxReadWindowMs": 24,
+    "browserAppTimesOutsideNodeReadWindow": 277,
+    "maxBrowserAppTimeOffsetMs": 10,
+    "overflow": false
+  },
+  "input": {
+    "compositionSegments": [
+      {
+        "segment": 1,
+        "trustedStart": true,
+        "trustedEnd": false,
+        "emptyEndData": true,
+        "trustedEscapeKeyDownInside": 2,
+        "trustedEscapeKeyUpInside": 2,
+        "trustedEnterKeyDownInside": 0,
+        "compositionSamples": 59,
+        "distinctCommittedBodiesInWindow": 1,
+        "distinctCommittedRevisionsInWindow": 1,
+        "editorDiffersFromDbSamples": 59,
+        "mirrorBodyMatchesDbSamples": 59,
+        "samplesMatchingPreCompositionBodyAfterEnd": 9
+      },
+      {
+        "segment": 2,
+        "trustedStart": true,
+        "trustedEnd": false,
+        "emptyEndData": false,
+        "trustedEscapeKeyDownInside": 0,
+        "trustedEscapeKeyUpInside": 0,
+        "trustedEnterKeyDownInside": 1,
+        "compositionSamples": 22,
+        "distinctCommittedBodiesInWindow": 1,
+        "distinctCommittedRevisionsInWindow": 1,
+        "editorDiffersFromDbSamples": 22,
+        "mirrorBodyMatchesDbSamples": 22,
+        "samplesMatchingPreCompositionBodyAfterEnd": 0
+      }
+    ],
+    "recordedEvents": {
+      "beforeinput": 27,
+      "input": 27,
+      "status": 16,
+      "tx-start": 4,
+      "tx-complete": 4,
+      "keydown": 23,
+      "compositionstart": 2,
+      "compositionupdate": 23,
+      "keyup": 25,
+      "compositionend": 2
+    },
+    "trustedEscapeKeyDown": 2,
+    "trustedEscapeKeyUp": 4,
+    "trustedEnterKeyDown": 1,
+    "trustedEnterKeyUp": 1,
+    "lineBreakInputEvents": 0,
+    "editorInputEventsWithLineBreak": 0
+  },
+  "database": {
+    "queueAtSamples": {
+      "active": 1,
+      "pending": 0
+    },
+    "queueAtEvents": {
+      "active": 12,
+      "pending": 0
+    },
+    "notesTransactionsStart": 4,
+    "notesTransactionsComplete": 4,
+    "notesTransactionsAbort": 0,
+    "pairedTransactionStartsAndCompletes": 4,
+    "pairedTransactionsWithSameActiveRevisionAtStartAndComplete": 4,
+    "activeRevisionMatchedAConsoleCompletion": 4,
+    "consoleSaveCompletionCount": 5,
+    "betweenReadSamplesChanges": "UNKNOWN"
+  },
+  "restart": {
+    "ownerCloseObserved": true,
+    "reopenObserved": true,
+    "screenAndDbReadbackMatched": true,
+    "revisionBeforeRestart": 7,
+    "revisionAfterRestart": 7,
+    "status": "PASS"
+  },
+  "plannedBody": {
+    "exactMatch": true,
+    "matchesWithOneInterveningLineBreak": false,
+    "status": "PASS"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "schema": "SRL28-IM-IME-INDEPENDENT/1",
+  "source": "05:03 JST owner synthetic IME addendum",
+  "reviewer": "/root/review26",
+  "host": "Galleria / Windows Codex Local",
+  "scope": "Local-only evidence comparison",
+  "started": "2026-12-15T20:14:36.943579+00:00",
+  "finished": "2026-12-15T20:14:36.991032+00:00",
+  "rawReceiptAndTraceMatchedRecordedHashes": true,
+  "identityAndTimingMatchedInternally": true,
+  "sampleCount": 881,
+  "statusCounts": {
+    "saved": 784,
+    "pending": 3,
+    "composing": 94
+  },
+  "compositionSegments": [
+    {
+      "samples": 63,
+      "editorValuesDifferentFromCommitted": 63,
+      "stableDbBody": true,
+      "mirrorMatchesDb": 63
+    },
+    {
+      "samples": 31,
+      "editorValuesDifferentFromCommitted": 31,
+      "stableDbBody": true,
+      "mirrorMatchesDb": 31
+    }
+  ],
+  "recordedInputTrust": {
+    "trustedCompositionStartCount": 2,
+    "trustedCompositionEndCount": 0,
+    "compositionEndCount": 2,
+    "physicalEndAttribution": "UNKNOWN"
+  },
+  "cancellation": {
+    "emptyCompositionEndObserved": true,
+    "returnedToPreviouslyCommittedBody": true,
+    "sameBodyReadbackSamples": 36,
+    "physicalEscapeEventObserved": false
+  },
+  "queues": {
+    "activeSamples": 0,
+    "pendingSamples": 0,
+    "inProgressTransitionObserved": false,
+    "productSaveCompletionsRecorded": 3
+  },
+  "restart": {
+    "sameDedicatedProfileAndOriginReported": true,
+    "databaseAndScreenReadbackMatched": true,
+    "trialBaselineRevision": 2,
+    "revisionBeforeRestart": 4,
+    "revisionAfterRestart": 4,
+    "status": "PASS"
+  },
+  "expectedBody": {
+    "exactPlannedBodyMatched": false,
+    "onlyAdditionalLineBreakVerified": true,
+    "lineBreakPresentBeforeComposition": true,
+    "faultAttribution": "UNKNOWN",
+    "status": "FAIL"
+  },
+  "observation": {
+    "maxReadWindowMs": 126,
+    "maxSampleStartGapMs": 220,
+    "betweenSamplesChanges": "UNKNOWN"
+  },
+  "status": "PARTIAL"
+}

@@ -1,0 +1,298 @@
+{
+  "schema": "SRL28-PHYSICAL-IME/1",
+  "physicalTrialStage28": "PARTIAL",
+  "reason": "Observed physical cancellation and commit, exact planned text and restart match. Native composition end provenance and the pending queue transition remain UNKNOWN.",
+  "priorTrialIndependent": {
+    "schema": "SRL28-IM-IME-INDEPENDENT/1",
+    "source": "05:03 JST owner synthetic IME addendum",
+    "reviewer": "/root/review26",
+    "host": "Galleria / Windows Codex Local",
+    "scope": "Local-only evidence comparison",
+    "started": "2026-12-15T20:14:36.943579+00:00",
+    "finished": "2026-12-15T20:14:36.991032+00:00",
+    "rawReceiptAndTraceMatchedRecordedHashes": true,
+    "identityAndTimingMatchedInternally": true,
+    "sampleCount": 881,
+    "statusCounts": {
+      "saved": 784,
+      "pending": 3,
+      "composing": 94
+    },
+    "compositionSegments": [
+      {
+        "samples": 63,
+        "editorValuesDifferentFromCommitted": 63,
+        "stableDbBody": true,
+        "mirrorMatchesDb": 63
+      },
+      {
+        "samples": 31,
+        "editorValuesDifferentFromCommitted": 31,
+        "stableDbBody": true,
+        "mirrorMatchesDb": 31
+      }
+    ],
+    "recordedInputTrust": {
+      "trustedCompositionStartCount": 2,
+      "trustedCompositionEndCount": 0,
+      "compositionEndCount": 2,
+      "physicalEndAttribution": "UNKNOWN"
+    },
+    "cancellation": {
+      "emptyCompositionEndObserved": true,
+      "returnedToPreviouslyCommittedBody": true,
+      "sameBodyReadbackSamples": 36,
+      "physicalEscapeEventObserved": false
+    },
+    "queues": {
+      "activeSamples": 0,
+      "pendingSamples": 0,
+      "inProgressTransitionObserved": false,
+      "productSaveCompletionsRecorded": 3
+    },
+    "restart": {
+      "sameDedicatedProfileAndOriginReported": true,
+      "databaseAndScreenReadbackMatched": true,
+      "trialBaselineRevision": 2,
+      "revisionBeforeRestart": 4,
+      "revisionAfterRestart": 4,
+      "status": "PASS"
+    },
+    "expectedBody": {
+      "exactPlannedBodyMatched": false,
+      "onlyAdditionalLineBreakVerified": true,
+      "lineBreakPresentBeforeComposition": true,
+      "faultAttribution": "UNKNOWN",
+      "status": "FAIL"
+    },
+    "observation": {
+      "maxReadWindowMs": 126,
+      "maxSampleStartGapMs": 220,
+      "betweenSamplesChanges": "UNKNOWN"
+    },
+    "status": "PARTIAL"
+  },
+  "stage28AutomatedControls": [
+    {
+      "mode": "control-observed",
+      "runId": "e9a3b1fb-9e46-420b-94e3-5dcbcac938f2",
+      "started": "2026-12-15T20:13:25.961Z",
+      "finished": "2026-12-15T20:13:31.240Z",
+      "latencyMs": 365,
+      "bodyMatched": true,
+      "enterObserved": true,
+      "lineBreakObserved": true,
+      "completedNotesTransaction": true,
+      "eventTypes": [
+        "beforeinput",
+        "input",
+        "keydown",
+        "keyup",
+        "status",
+        "tx-complete",
+        "tx-start"
+      ],
+      "rawReceiptSha256": "349da3120b116554e0e5f96e17d0334187b33a50b395c2261d7d713537744b4d",
+      "status": "PASS"
+    },
+    {
+      "mode": "control-reference",
+      "runId": "33996e00-c975-42e5-9dc8-db54e615863a",
+      "started": "2026-12-15T20:13:19.150Z",
+      "finished": "2026-12-15T20:13:24.341Z",
+      "latencyMs": 361,
+      "bodyMatched": true,
+      "enterObserved": false,
+      "lineBreakObserved": false,
+      "completedNotesTransaction": false,
+      "eventTypes": [],
+      "rawReceiptSha256": "5763ecda669dc33daf67796e962973a0cf19811139a704dcd27ad43827fe16d4",
+      "status": "PASS"
+    }
+  ],
+  "measurementBoundary": "Programmatic Enter control. Paired single runs under local conditions; not an overhead estimate.",
+  "githubAddendum": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/40#issuecomment-7748560672",
+  "ownerTrialStage28": {
+    "trialId": "503103cb-6e77-49f2-b807-4573f60a2e61",
+    "productHead": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+    "productTree": "231f24456cdfcb8d87c6e0f456ec94dcaa196666",
+    "browser": "Edg/159.0.0.0",
+    "started": "2026-12-15T20:25:44.292Z",
+    "windowReady": "2026-12-15T20:25:45.999Z",
+    "windowClosed": "2026-12-15T20:31:36.290Z",
+    "reopened": "2026-12-15T20:31:37.145Z",
+    "finished": "2026-12-15T20:31:37.841Z",
+    "rawReceiptSha256": "b9892cffc177135eb3c1099f0bd01f95eb1a19ebed0cd6219afafee66dacc1e6",
+    "rawTraceSha256": "a780fc5daf355836f0f67da640d95e27aea260c23c14ac5a328f6137c05c598d",
+    "runRecorderStatus": "OBSERVED_NOT_JUDGED",
+    "samples": 1722,
+    "maxSampleStartGapMs": 220,
+    "maxReadWindowMs": 24,
+    "truncatedEventsObserved": false,
+    "eventCounts": {
+      "beforeinput": 27,
+      "input": 27,
+      "status": 16,
+      "tx-start": 4,
+      "tx-complete": 4,
+      "keydown": 23,
+      "compositionstart": 2,
+      "compositionupdate": 23,
+      "keyup": 25,
+      "compositionend": 2
+    },
+    "endEvents": [
+      {
+        "order": 83,
+        "trusted": false,
+        "dataLength": 0
+      },
+      {
+        "order": 163,
+        "trusted": false,
+        "dataLength": 4
+      }
+    ],
+    "trustedCompositionStarts": 2,
+    "keys": [
+      {
+        "order": 73,
+        "type": "keydown",
+        "key": "Process",
+        "code": "Escape",
+        "trusted": true,
+        "composing": true
+      },
+      {
+        "order": 77,
+        "type": "keyup",
+        "key": "Process",
+        "code": "Escape",
+        "trusted": true,
+        "composing": true
+      },
+      {
+        "order": 78,
+        "type": "keyup",
+        "key": "Escape",
+        "code": "Escape",
+        "trusted": true,
+        "composing": true
+      },
+      {
+        "order": 79,
+        "type": "keydown",
+        "key": "Process",
+        "code": "Escape",
+        "trusted": true,
+        "composing": true
+      },
+      {
+        "order": 85,
+        "type": "keyup",
+        "key": "Process",
+        "code": "Escape",
+        "trusted": true,
+        "composing": false
+      },
+      {
+        "order": 86,
+        "type": "keyup",
+        "key": "Escape",
+        "code": "Escape",
+        "trusted": true,
+        "composing": false
+      },
+      {
+        "order": 159,
+        "type": "keydown",
+        "key": "Process",
+        "code": "Enter",
+        "trusted": true,
+        "composing": true
+      },
+      {
+        "order": 165,
+        "type": "keyup",
+        "key": "Process",
+        "code": "Enter",
+        "trusted": true,
+        "composing": false
+      }
+    ],
+    "lineBreakInputEvents": [],
+    "compositionGroups": [
+      {
+        "samples": 59,
+        "dbBodyStableInGroup": true,
+        "dbRevisionStableInGroup": true,
+        "mirrorMatchedDbSamples": 59,
+        "editorDifferedFromDbSamples": 59
+      },
+      {
+        "samples": 22,
+        "dbBodyStableInGroup": true,
+        "dbRevisionStableInGroup": true,
+        "mirrorMatchedDbSamples": 22,
+        "editorDifferedFromDbSamples": 22
+      }
+    ],
+    "composingSampleCount": 81,
+    "cancelReturnSamples": 9,
+    "timerScheduledSamples": 8,
+    "queueActiveSamples": 1,
+    "queuePendingSamples": 0,
+    "queueActiveEventSamples": 12,
+    "queuePendingEventSamples": 0,
+    "notesTransactions": [
+      {
+        "order": 20,
+        "type": "tx-start",
+        "transactionId": 4
+      },
+      {
+        "order": 22,
+        "type": "tx-complete",
+        "transactionId": 4
+      },
+      {
+        "order": 27,
+        "type": "tx-start",
+        "transactionId": 5
+      },
+      {
+        "order": 29,
+        "type": "tx-complete",
+        "transactionId": 5
+      },
+      {
+        "order": 37,
+        "type": "tx-start",
+        "transactionId": 6
+      },
+      {
+        "order": 39,
+        "type": "tx-complete",
+        "transactionId": 6
+      },
+      {
+        "order": 166,
+        "type": "tx-start",
+        "transactionId": 7
+      },
+      {
+        "order": 168,
+        "type": "tx-complete",
+        "transactionId": 7
+      }
+    ],
+    "productSaveCompletions": 5,
+    "startRevision": 2,
+    "beforeCloseRevision": 7,
+    "restartRevision": 7,
+    "restartStatus": "PASS",
+    "plannedBodyStatus": "PASS",
+    "verificationBoundary": "Event capture and sampled database/mirror reads use separate execution steps. Between-sample DB states and browser/OS boundaries not visible to the renderer are UNKNOWN."
+  },
+  "independentStage28": "review/IN-Owner-Independent.json"
+}

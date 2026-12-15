@@ -1,0 +1,94 @@
+{
+  "schema": "SRL28-IZ-INDEPENDENT/1",
+  "reviewer": "/root/review26",
+  "status": "PASS_SYNTHETIC",
+  "host": "Galleria / Windows Codex Local",
+  "scope": "Same host, separate reviewer, sources copied independently, fresh synthetic profiles",
+  "IN": {
+    "controls": [
+      {
+        "mode": "control-reference",
+        "sourceSha256": "e1314ce957165ee356d7bfd8ca87dcae78258a8da64752881be740cdccd56098",
+        "receiptSha256": "012ea34856cf1a6cb0c377fdd82d5235bd8129138951bada5c05ac0806040474",
+        "started": "2026-12-15T20:18:24.393Z",
+        "finished": "2026-12-15T20:18:49.553Z",
+        "observations": {
+          "latencyMs": 356,
+          "sameExpectedBody": true,
+          "enterObserved": false,
+          "lineBreakObserved": false,
+          "completedNotesTransaction": false
+        }
+      },
+      {
+        "mode": "control-observed",
+        "sourceSha256": "e1314ce957165ee356d7bfd8ca87dcae78258a8da64752881be740cdccd56098",
+        "receiptSha256": "3035fe03c4378f7a0851117246403e4ab73e10625648f4d3e8b568365a518b4f",
+        "started": "2026-12-15T20:18:18.649Z",
+        "finished": "2026-12-15T20:18:45.693Z",
+        "observations": {
+          "latencyMs": 355,
+          "sameExpectedBody": true,
+          "enterObserved": true,
+          "lineBreakObserved": true,
+          "completedNotesTransaction": true
+        }
+      }
+    ],
+    "note": "One repetition per arm; no physical IME and no latency-overhead estimate"
+  },
+  "IU": {
+    "versions": [
+      {
+        "checks": 5,
+        "status": "PASS",
+        "receiptSha256": "a72d2b6f409f0c9f443401978cd2aa2d206649a242b40224f94085a06896cfcc",
+        "sourceSha256": "099543cdde93bac531d1793a11a5e91fb62e57c5c7c58570d38016db1fa97697",
+        "head": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+        "tree": "231f24456cdfcb8d87c6e0f456ec94dcaa196666",
+        "started": "2026-12-15T20:18:23.433Z",
+        "finished": "2026-12-15T20:18:50.712Z"
+      },
+      {
+        "checks": 6,
+        "status": "PASS",
+        "receiptSha256": "dfe0aed0e2e56480304bfc55bf11ecfaf2d942114d04489d57fe5fc6839b8f38",
+        "sourceSha256": "bf0fbbb1717075ebf26a87df2078507c303af979a52b77a8d3687cbe0bacba1c",
+        "head": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+        "tree": "231f24456cdfcb8d87c6e0f456ec94dcaa196666",
+        "started": "2026-12-15T20:20:12.733Z",
+        "finished": "2026-12-15T20:20:35.394Z"
+      }
+    ],
+    "note": "Product normal editor and isolated recovery only; old 5/5 and new 6/6 are distinct"
+  },
+  "IX": {
+    "sourceSha256": "47cde683b5e250c06f9aa55727fa97009f9b5f6db4e4c2e386d247937634bd82",
+    "receiptSha256": "cf88870f0a18fbc2307680f9547ac1504c77c091c9231f05484373036ab34ffc",
+    "tests": 14,
+    "pass": 14,
+    "started": "2026-12-15T20:18:09.260Z",
+    "finished": "2026-12-15T20:18:09.431Z",
+    "independentWitness": "separate directory on the same visible NTFS volume, test-only",
+    "faultModes": "synthetic missing copy, quota, lost key, changed test bytes and interrupted checkpoint"
+  },
+  "HTML": {
+    "sourcesSha256": {
+      "check_lab.cjs": "25051222085cb4cc0010fa32f166e5a031224130af4335c92f79183bef64d534",
+      "build_lab.py": "73df8f2c868291d04e95c17ebdab1bde8b62ce367e5523eb1ff20180218f94e7",
+      "assurance.html": "f2a9d9198fe4c03e8db387e77632f3715a5f59c10f2e4c2222a4d0e05c93eea5",
+      "assurance-ui.js": "bc5bd1cd971e4e2878c79b252ec4b07dca732dbe121a4d8fff682acfbd5fceef"
+    },
+    "rebuiltHtmlSha256": {
+      "Storage-Lab-28.html": "66f88f4d6801677738b50bf6bd68368e76e6a4915763d3e410a4311211730a66",
+      "SRL28-Owner-Static.html": "d5c19ef4e65413424dcc336f50e9120763dce94821c71b851dea06de56005627"
+    },
+    "receiptSha256": "e317254e8a20fb3063ff19d0f210ea51b7f7cbab87d5cae9a9d61db8206cc959",
+    "checks": 24,
+    "pass": 24,
+    "started": "2026-12-15T20:20:37.677Z",
+    "finished": "2026-12-15T20:20:42.900Z",
+    "edge": "159.0.4402.55",
+    "sameDeliveryBytes": true
+  }
+}
