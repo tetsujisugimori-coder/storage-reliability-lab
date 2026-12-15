@@ -1,0 +1,21 @@
+{
+  "runId": "a171a379-d837-466c-be8c-9cc2dc131c69",
+  "started": "2026-12-15T15:04:14.570Z",
+  "ownerWindowReady": "2026-12-15T15:04:22.846Z",
+  "finished": "2026-12-15T15:10:29.995Z",
+  "head": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+  "tree": "231f24456cdfcb8d87c6e0f456ec94dcaa196666",
+  "verifiedAssets": 152,
+  "maxSampleStartGapMs": 235,
+  "targetSampleDelayMs": 200,
+  "status": "HOLD",
+  "samples": 1744,
+  "physicalEvents": {},
+  "baselineDbMatch": true,
+  "maximumSampleWindowMs": 159,
+  "ownerCloseObserved": false,
+  "reopenedObserved": false,
+  "traceSha256": "6bdf342e771f6d8e8cbdfc52d804294a70b8cd455aacac48488a3a75c90d0cf6",
+  "rawReceiptSha256": "b24551342790a87573d4634289e2e4812af2deeb96a23f3775bf38c98596bb9c",
+  "baselineScreenSha256": "8d67d27f28f3c63042b7bcc9b3bac28f6be47cda863ff5605229f67cb3db29cb"
+}

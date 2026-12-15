@@ -1,0 +1,7 @@
+<section id="aba"><h2>ABAと独立した世代下限</h2><p>本文Aが戻ったとき、内容指紋、世代、連鎖、独立した下限がそれぞれ何を示すかを確認します。</p>
+<!-- SRL27-ACTIVE -->
+<div class="interactive" hidden><div class="controls"><button id="aba-run">A→B→A</button><button id="aba-rollback" class="secondary">保存と台帳を巻き戻す</button><button id="aba-missing" class="secondary">独立台帳を失う</button><button id="aba-stop" class="secondary">停止境界を照合</button></div><output id="aba-result" aria-live="polite"></output>
+<h3>新版の追加編集を保持した合成復旧</h3><div class="controls"><button id="recover-abort">中断→再試行</button><button id="recover-late" class="secondary">照合後の追加編集</button><button id="recover-lost" class="secondary">確定応答の喪失</button></div><output id="recovery-result" aria-live="polite"></output></div>
+<!-- SRL27-END -->
+<div class="static"><p>内容一致だけでは、途中のBや最後の観測後の書込みは分かりません。連鎖を独立した媒体などで保持した下限と比較して、同時巻き戻りを検出します。独立台帳を確認できないとき、最新性はUNKNOWNです。</p><p>新しい復旧バンクに新版追記・添付・競合候補を移し、受領票と別接続で照合します。</p></div>
+</section>

@@ -1,0 +1,46 @@
+{
+  "specification": "SRL27-IK-READBACK/1",
+  "started": "2026-12-15T15:05:10.774587+00:00",
+  "run": 48804195710,
+  "artifact": 16534685289,
+  "attempt": 1,
+  "head": "c2daa1c8b7fea04b6aac23e1e03d99225345b0aa",
+  "tree": "721df9b0bf74a12f4829a7cedb4efb0a8d3cbad9",
+  "operator": "/root/custody26",
+  "delegateOrigin": "/root",
+  "host": "Galleria Windows Codex Local",
+  "certification": "GPG-DRIVE-LONG-RETENTION-002",
+  "previousRunOwnerReceiptIdentityMatches": true,
+  "materialization": "Drive connector, in-memory readback through HTTPS; zero archive writes",
+  "retrieval": [
+    {
+      "kind": "original-artifact-zip",
+      "started": "2026-12-15T15:05:10.774606+00:00",
+      "status": "PASS",
+      "http": 200,
+      "bytes": 3336,
+      "sha256": "9fc7cede34122a8b90ba9f14274fee870355e3259c57e5ce48588a916719bbaf",
+      "matchesPreviousGitHubOriginal": true,
+      "crcPassed": 7,
+      "checkoutMatches": true,
+      "finished": "2026-12-15T15:05:11.531921+00:00"
+    },
+    {
+      "kind": "original-run-attempt-log-zip",
+      "started": "2026-12-15T15:05:11.531975+00:00",
+      "status": "PASS",
+      "http": 200,
+      "bytes": 10510,
+      "sha256": "235f2e584963623e7380c9208369ce9f428f707e524dd29f37fc8c686264aa08",
+      "matchesPreviousGitHubOriginal": true,
+      "crcPassed": 2,
+      "checkoutMatches": true,
+      "checkoutLines": [
+        169,
+        170
+      ],
+      "finished": "2026-12-15T15:05:11.757122+00:00"
+    }
+  ],
+  "finished": "2026-12-15T15:05:11.757142+00:00"
+}

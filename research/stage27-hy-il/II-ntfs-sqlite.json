@@ -1,0 +1,96 @@
+{
+  "schema": "SRL26-HU/1",
+  "start": "2026-12-15T15:05:34.618144+00:00",
+  "end": "2026-12-15T15:05:38.310167+00:00",
+  "os": "win32",
+  "python": "3.14.7",
+  "sqlite": "3.50.4",
+  "scope": "actual local storage and process exit; same physical fault domain; no power loss",
+  "capacityFault": "injected before write",
+  "witnessKey": "ephemeral test-only HMAC key",
+  "cloudSync": "older bytes and local receipt simulated on disk",
+  "results": [
+    {
+      "name": "buffered write before abrupt exit",
+      "observed": 0,
+      "expected": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "file flush and fsync before abrupt exit",
+      "observed": 96,
+      "expected": 96,
+      "status": "PASS"
+    },
+    {
+      "name": "SQLite exit before commit",
+      "observed": {
+        "generation": 1,
+        "match": true,
+        "quickCheck": true
+      },
+      "expected": {
+        "generation": 1,
+        "match": true,
+        "quickCheck": true
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "SQLite exit after commit",
+      "observed": {
+        "generation": 2,
+        "match": true,
+        "quickCheck": true
+      },
+      "expected": {
+        "generation": 2,
+        "match": true,
+        "quickCheck": true
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "known generation authenticated readback",
+      "observed": "MATCH",
+      "expected": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "name": "old synchronized data and local receipt",
+      "observed": "HOLD_ROLLBACK",
+      "expected": "HOLD_ROLLBACK",
+      "status": "PASS"
+    },
+    {
+      "name": "independent witness unavailable",
+      "observed": "UNKNOWN_WITNESS",
+      "expected": "UNKNOWN_WITNESS",
+      "status": "PASS"
+    },
+    {
+      "name": "same-generation data substitution",
+      "observed": "HOLD_CONFLICT",
+      "expected": "HOLD_CONFLICT",
+      "status": "PASS"
+    },
+    {
+      "name": "capacity injection retains prior bytes",
+      "observed": true,
+      "expected": true,
+      "status": "PASS"
+    },
+    {
+      "name": "same-host isolated destination restores bytes",
+      "observed": true,
+      "expected": true,
+      "status": "PASS"
+    },
+    {
+      "name": "previous generation remains auditable",
+      "observed": true,
+      "expected": true,
+      "status": "PASS"
+    }
+  ]
+}

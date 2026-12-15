@@ -1,0 +1,85 @@
+{
+  "specification": "SRL27-IF-FOLDER/1",
+  "start": "2026-12-15T15:05:37.645421+00:00",
+  "end": "2026-12-15T15:05:44.752318+00:00",
+  "scope": "Windows NTFS, synthetic fixture, second OS process, same Windows principal",
+  "limitations": [
+    "No native browser folder handle was registered",
+    "No whole-client or remote stop",
+    "No privilege escalation or owner changing ACL during the measured interval"
+  ],
+  "results": [
+    {
+      "name": "separate folder observer unaffected by old writer",
+      "observed": true,
+      "expected": true,
+      "status": "PASS"
+    },
+    {
+      "name": "same external path lets an old process alter the new reader's bytes",
+      "observed": true,
+      "expected": true,
+      "status": "PASS"
+    },
+    {
+      "name": "open file share mode blocks second process write",
+      "observed": "DENIED:None",
+      "expected": "DENIED:32",
+      "status": "FAIL"
+    },
+    {
+      "name": "open file share mode blocks second process removal",
+      "observed": "DENIED:32",
+      "expected": "DENIED:32",
+      "status": "PASS"
+    },
+    {
+      "name": "sibling path remains writable under file-specific share mode",
+      "observed": "WRITTEN",
+      "expected": "WRITTEN",
+      "status": "PASS"
+    },
+    {
+      "name": "releasing the handle permits the same writer",
+      "observed": "WRITTEN",
+      "expected": "WRITTEN",
+      "status": "PASS"
+    },
+    {
+      "name": "ACL blocks writes to existing file",
+      "observed": "DENIED:None",
+      "expected": "DENIED:5",
+      "status": "FAIL"
+    },
+    {
+      "name": "ACL blocks new file in the stopped folder",
+      "observed": "DENIED:None",
+      "expected": "DENIED:5",
+      "status": "FAIL"
+    },
+    {
+      "name": "ACL blocks removal from second process",
+      "observed": "DENIED:5",
+      "expected": "DENIED:5",
+      "status": "PASS"
+    },
+    {
+      "name": "old process may still write to an independently allowed folder",
+      "observed": "WRITTEN",
+      "expected": "WRITTEN",
+      "status": "PASS"
+    },
+    {
+      "name": "removal of test-only denial restores fixture writability",
+      "observed": "WRITTEN",
+      "expected": "WRITTEN",
+      "status": "PASS"
+    },
+    {
+      "name": "new isolated fixture remains byte-for-byte unchanged",
+      "observed": true,
+      "expected": true,
+      "status": "PASS"
+    }
+  ]
+}

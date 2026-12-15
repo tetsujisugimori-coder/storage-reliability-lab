@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Storage Reliability Lab 27</title>
+<style>
+:root{font:16px/1.6 'Yu Gothic UI',system-ui,sans-serif;color:#132d33;background:#ecf2ee;--dark:#142f34;--border:#cbd9d1;--sheet:#fffdf7;--green:#205745}
+*{box-sizing:border-box}body{margin:0}a{color:#215841;text-underline-offset:.2em}a:focus-visible,button:focus-visible{outline:3px solid #ae602e;outline-offset:3px}
+header{background:var(--dark);color:#eaf6ec;padding:clamp(1.15rem,5vw,4rem) max(1rem,calc((100% - 65rem)/2))}h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.15;margin:.15em 0}header p{margin:.45em 0;max-width:40rem}.gate{display:inline-block;margin-top:.8em;padding:.2em .55em;border:1px solid #e0bb85;color:#ffe3b1;font-weight:700}
+main{max-width:67rem;margin:auto;padding:1rem 1rem 3rem}nav{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;margin:.65rem 0 1rem}section{background:var(--sheet);padding:clamp(.9rem,2.8vw,1.65rem);border:1px solid var(--border);margin-top:.85rem;border-radius:.5rem}h2{margin:0;font-size:clamp(1.2rem,3vw,1.65rem)}h3{margin:0 0 .35em;font-size:1rem}.small{color:#46615b}p{margin:.55em 0 1em}button{background:var(--green);color:white;padding:.52rem .7rem;border:1px solid var(--green);border-radius:.25rem;font:inherit;cursor:pointer}button.secondary{background:transparent;color:#1d513f}button:disabled{opacity:.65;cursor:wait}
+.controls{display:flex;flex-wrap:wrap;gap:.42rem;margin:.72rem 0}.rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.55rem}.rows>div,output{display:block;padding:.6rem .7rem;background:#eaf1e9;border:1px solid var(--border);border-radius:.25rem}.rows p{margin:0}.gridtable{border-collapse:collapse;width:100%}.gridtable th,.gridtable td{border-bottom:1px solid var(--border);text-align:left;vertical-align:top;padding:.42rem .5rem}.gridtable th{font-weight:700}.scroll{overflow:auto}
+details{margin-top:.65rem}summary{cursor:pointer;color:#215841;font-weight:650}output{white-space:pre-wrap;overflow-wrap:anywhere}.notice{border-left:4px solid #a3692f;padding-left:.75rem}.state-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.32rem}.state-grid p{margin:0;padding:.35rem .48rem;border-bottom:1px solid var(--border)}
+</style>
+</head>
+<body>
+<header><p>Storage Reliability Lab · 第27次 HY〜IL</p><h1>保存と復旧の確認室</h1><p>保存の確定、再取得、最新世代、独立保全を個別に確認する。</p><span class="gate">Windows限定受入A・現用切替・日常利用再開 HOLD</span></header>
+<main>
+<nav aria-label="研究室"><a href="#product">実製品</a><a href="#ssi">保存状態UI</a><a href="#media">媒体と世代</a><a href="#aba">ABA・復旧対照</a><a href="#recovery">復旧条件</a></nav>
+<section id="product"><h2>固定製品と実測の範囲</h2>
+<p class="notice">この教材の操作は固定の合成例です。所有者の判定には原票付きの第27次報告書を参照してください。</p>
+<div class="rows"><div><h3>製品 IndexedDB</h3><p>単一readonlyトランザクションの読み取りと、正本の最新性を別に評価。</p></div><div><h3>合成 SQLite</h3><p>別プロセスを終了し、COMMIT前後の世代と整合性を確認。</p></div><div><h3>物理媒体・遠隔Cloud</h3><p>キャッシュ、記録媒体、プロバイダーの復元・保持、障害領域にそれぞれ試験が必要。</p></div></div></section>
+<section id="ssi"><h2>SSI　同じ世代での保存再試行</h2><p>世代7の試行1と試行2で、現在の状態と前の受領結果を見比べます。</p>
+<div class="interactive" hidden><div class="controls"><button id="ssi-step">編集→保存を1段進める</button><button id="retry">再試行→古い応答</button><button id="readback" class="secondary">別読戻しを受領</button><button id="conflict" class="secondary">競合→救済</button><button id="unknown" class="secondary">観測が途絶える</button></div><output id="event-result" aria-live="polite"></output><details open><summary>取得できた状態</summary><div id="ssi-status" class="state-grid"></div></details></div>
+<div class="static"><p>順序の新しい試行2が完了した後に試行1の応答が届いても、現在のDB確定は変わりません。別読戻し、独立最新性、別媒体保全、Cloud保全、別環境復元にはそれぞれの受領が必要です。観測が途絶えたとき、履歴の受領票と現在UNKNOWNを別に表示します。</p></div></section>
+<section id="media"><h2>世代と独立証人</h2><p>SQLiteまたはIndexedDBの確定後に、媒体へ別世代として保存します。別環境での復元に備え、世代番号と内容指紋を独立台帳と照合します。</p>
+<div class="interactive" hidden><div class="controls" id="media-controls"><button id="media-new">世代2を保全</button><button id="media-old" class="secondary">古いCloudコピーを戻す</button><button id="media-witness" class="secondary">独立台帳との接続を切る</button><button id="media-restore" class="secondary">隔離復元を照合</button><button id="media-reset" class="secondary">初期状態に戻す</button></div><output id="media-result" aria-live="polite"></output></div>
+<div class="scroll"><table class="gridtable"><thead><tr><th>対象</th><th>判定の違い</th></tr></thead><tbody><tr><th>IndexedDB / SQLite</th><td>トランザクションの完了と、その後の別読戻し。</td></tr><tr><th>ローカルファイル</th><td>書込み完了、フラッシュ、プロセス再起動での読戻し。</td></tr><tr><th>物理媒体 / Cloud</th><td>保全先への到達、確定世代の読戻し、復元先とアクセスの確認。</td></tr><tr><th>独立台帳</th><td>保存先と異なる経路で世代下限を確かめる。入手できないとき現在の最新性はUNKNOWN。</td></tr></tbody></table></div></section>
+<section id="aba"><h2>ABAと独立した世代下限</h2><p>本文Aが戻ったとき、内容指紋、世代、連鎖、独立した下限がそれぞれ何を示すかを確認します。</p>
+<!-- SRL27-ACTIVE -->
+<div class="interactive" hidden><div class="controls"><button id="aba-run">A→B→A</button><button id="aba-rollback" class="secondary">保存と台帳を巻き戻す</button><button id="aba-missing" class="secondary">独立台帳を失う</button><button id="aba-stop" class="secondary">停止境界を照合</button></div><output id="aba-result" aria-live="polite"></output>
+<h3>新版の追加編集を保持した合成復旧</h3><div class="controls"><button id="recover-abort">中断→再試行</button><button id="recover-late" class="secondary">照合後の追加編集</button><button id="recover-lost" class="secondary">確定応答の喪失</button></div><output id="recovery-result" aria-live="polite"></output></div>
+<!-- SRL27-END -->
+<div class="static"><p>内容一致だけでは、途中のBや最後の観測後の書込みは分かりません。連鎖を独立した媒体などで保持した下限と比較して、同時巻き戻りを検出します。独立台帳を確認できないとき、最新性はUNKNOWNです。</p><p>新しい復旧バンクに新版追記・添付・競合候補を移し、受領票と別接続で照合します。</p></div>
+</section>
+
+<section id="recovery"><h2>安全切替の残条件</h2><p>合成試験の結果をWindows限定受入や現用切替にそのまま適用できません。現用の同定、採取の個別承認、独立保全、隔離復元、実効停止、正式CI・証拠保全を個別に審査します。</p><p>既存の実原稿685件・添付86件は過去の保全複製。現在の件数・世代はUNKNOWNです。</p></section>
+</main>
+<script>
+/* SRL25 synthetic model. No browser DB, real manuscripts, media or cloud access. */
+const clone = (x) => structuredClone(x);
+const key = (docId, gen) => JSON.stringify([docId, gen]);
+const serialized = (docId, gen, text) => JSON.stringify({docId, gen, text});
+async function sha256(bytes) {
+  const buf = await globalThis.crypto.subtle.digest("SHA-256", new TextEncoder().encode(bytes));
+  return Array.from(new Uint8Array(buf), x => x.toString(16).padStart(2,"0")).join("");
+}
+async function record(docId, gen, bytes) {
+  return {docId, gen, bytes, sha256: await sha256(bytes)};
+}
+async function intact(r) {
+  if (!r || !Number.isSafeInteger(r.gen) || r.gen < 0 || typeof r.bytes !== "string") return false;
+  try {
+    const p = JSON.parse(r.bytes);
+    return p.docId === r.docId && p.gen === r.gen && typeof p.text === "string"
+      && serialized(p.docId,p.gen,p.text) === r.bytes && await sha256(r.bytes) === r.sha256;
+  } catch { return false; }
+}
+const same = (a,b) => !!a && !!b && a.docId === b.docId && a.gen === b.gen && a.sha256 === b.sha256 && a.bytes === b.bytes;
+const floorOf = r => ({docId:r.docId, gen:r.gen, sha256:r.sha256});
+const sameFloor = (a,b) => !!a && !!b && a.docId === b.docId && a.gen === b.gen && a.sha256 === b.sha256;
+const equalFloor = (a,b) => (a===null&&b===null)||sameFloor(a,b);
+class SaveStateInspector {
+  constructor(docId="synthetic-01", text="保存の試験") {
+    this.docId=docId; this.gen=0; this.text=text; this.composition=null;
+    this.history=new Map([[0,serialized(docId,0,text)]]);
+    this.pending=new Map(); this.outcomes=new Map(); this.nextToken=0;
+    this.db=null; this.mirror=null; this.dbVerified=null; this.mirrorVerified=null;
+    this.events=[];
+  }
+  log(action,gen=this.gen,detail="") { this.events.push({action,docId:this.docId,gen,detail}); }
+  edit(text) {
+    if(typeof text!=="string") throw Error("text must be string");
+    if(this.composition!==null) throw Error("commit or cancel composition first");
+    if(text!==this.text) {
+      this.gen++; this.text=text; this.history.set(this.gen,serialized(this.docId,this.gen,text));
+      this.log("INPUT_CONFIRMED");
+    }
+    return this.gen;
+  }
+  beginComposition(text="") { if(this.composition!==null) throw Error("composition active"); this.composition=text; this.log("IME_STARTED"); }
+  updateComposition(text) { if(this.composition===null) throw Error("composition not active"); this.composition=text; this.log("IME_UPDATE"); }
+  cancelComposition() { if(this.composition===null) throw Error("composition not active"); this.composition=null; this.log("IME_CANCELLED"); }
+  commitComposition(text=this.composition) { if(this.composition===null) throw Error("composition not active"); this.composition=null; return this.edit(text); }
+  startSave() {
+    const token=++this.nextToken;
+    const snap=Object.freeze({token,docId:this.docId,gen:this.gen,bytes:this.history.get(this.gen)});
+    this.pending.set(token,snap); this.outcomes.set(snap.gen,"DB_WRITING"); this.log("DB_WRITING",snap.gen,String(token));
+    return token;
+  }
+  async finishSave(token, fault=null) {
+    const snap=this.pending.get(token); if(!snap) return "UNKNOWN_TOKEN";
+    if(fault) { this.pending.delete(token); this.outcomes.set(snap.gen,"SAVE_FAILED"); this.log("SAVE_FAILED",snap.gen,fault); return "SAVE_FAILED"; }
+    const r=await record(snap.docId,snap.gen,snap.bytes);
+    // Another completion may have resolved this token during hashing.
+    if(this.pending.get(token)!==snap) return "STALE_TOKEN";
+    this.pending.delete(token);
+    if(this.db && this.db.gen>r.gen) { this.outcomes.set(r.gen,"STALE_REJECTED"); this.log("STALE_REJECTED",r.gen); return "STALE_REJECTED"; }
+    if(this.db && this.db.gen===r.gen) {
+      if(!same(this.db,r)) { this.outcomes.set(r.gen,"CONFLICT"); this.log("CONFLICT",r.gen); return "CONFLICT"; }
+      this.outcomes.set(r.gen,"DB_SAVED"); this.log("IDEMPOTENT",r.gen); return "DB_SAVED";
+    }
+    this.db=r; this.dbVerified=null;
+    this.outcomes.set(r.gen,"DB_SAVED"); this.log("DB_SAVED",r.gen); return "DB_SAVED";
+  }
+  async verifyDb() {
+    const r=this.db && clone(this.db);
+    if(!r || !await intact(r) || this.history.get(r.gen)!==r.bytes || !same(this.db,r)) {
+      this.dbVerified=null; this.log("DB_VERIFY_FAILED",r?.gen??this.gen); return false;
+    }
+    this.dbVerified=clone(r); this.log("DB_READBACK_VERIFIED",r.gen); return true;
+  }
+  copyMirror() {
+    if(!same(this.db,this.dbVerified)) return false;
+    this.mirror=clone(this.db); this.mirrorVerified=null; this.log("MIRROR_WRITTEN",this.mirror.gen); return true;
+  }
+  async verifyMirror() {
+    const r=this.mirror && clone(this.mirror);
+    if(!await intact(r) || !same(this.mirror,r) || !same(this.dbVerified,r) || !same(this.db,r)) {
+      this.mirrorVerified=null; this.log("MIRROR_VERIFY_FAILED",r?.gen??this.gen); return false;
+    }
+    this.mirrorVerified=clone(r); this.log("MIRROR_VERIFIED",r.gen); return true;
+  }
+  source() { return same(this.db,this.dbVerified)&&same(this.db,this.mirrorVerified)&&same(this.mirror,this.db)? clone(this.db):null; }
+  status(gen=this.gen) {
+    const editing=gen===this.gen;
+    const writing=[...this.pending.values()].some(x=>x.gen===gen);
+    const saved=this.db?.gen===gen && this.history.get(gen)===this.db.bytes;
+    const verified=saved && same(this.db,this.dbVerified);
+    return {
+      docId:this.docId,gen,
+      editing,ime: editing && this.composition!==null,
+      inputConfirmed:this.history.has(gen), waiting:editing && !writing && !saved,
+      writing,dbSaved:saved,readbackVerified:verified,
+      mirrorVerified:verified && same(this.db,this.mirror) && same(this.db,this.mirrorVerified),
+      failure:this.outcomes.get(gen)==="SAVE_FAILED",
+      conflict:["CONFLICT","STALE_REJECTED"].includes(this.outcomes.get(gen)),
+      unknown:!this.history.has(gen)
+    };
+  }
+}
+class MediaLedger {
+  constructor(docId="synthetic-01"){
+    this.docId=docId; this.media={}; this.witness={}; this.restorations={}; this.events=[];
+  }
+  add(name,{capacity=8192,expiresAt=null,encrypted=false}={}){
+    if(Object.hasOwn(this.media,name)) throw Error("already exists");
+    this.media[name]={connected:true, capacity, expiresAt, encryptionClaim:encrypted, records:{}, latest:null, localFloor:null};
+    this.witness[name]={available:true, floor:null};
+  }
+  log(name,result,gen=null){this.events.push({name,result,docId:this.docId,gen});return result;}
+  connected(name,value){this.media[name].connected=!!value;}
+  witnessAvailable(name,value){this.witness[name].available=!!value;}
+  getRecord(name){const m=this.media[name];return m?.latest===null?null:m?.records[m?.latest]??null;}
+  async audit(name, now=Date.now()){
+    const m=this.media[name],w=this.witness[name];
+    if(!m||!w||!w.available) return "UNKNOWN_WITNESS";
+    if(!m.connected)return "HOLD_DISCONNECTED";
+    if(m.expiresAt!==null&&now>=m.expiresAt)return "HOLD_EXPIRED";
+    const r=clone(this.getRecord(name)), external=clone(w.floor), local=clone(m.localFloor), expiry=m.expiresAt;
+    if(!r) return external||m.localFloor?"HOLD_ROLLBACK":"EMPTY";
+    if(!await intact(r)||r.docId!==this.docId)return "HOLD_CORRUPT";
+    if(this.media[name]!==m || this.witness[name]!==w || !m.connected || !w.available || !same(r,this.getRecord(name)) || !equalFloor(w.floor,external) || !equalFloor(m.localFloor,local) || m.expiresAt!==expiry)return "HOLD_CHANGED";
+    if(!external) return "HOLD_UNANCHORED";
+    if(r.gen<external.gen || (m.localFloor && m.localFloor.gen<external.gen))return "HOLD_ROLLBACK";
+    if(r.gen>external.gen)return "HOLD_UNANCHORED";
+    if(!sameFloor(external,floorOf(r)) || !sameFloor(m.localFloor,external))return "HOLD_CONFLICT";
+    return "VERIFIED_SIMULATED";
+  }
+  async backup(name,r,{fault=null,now=Date.now()}={}){
+    r=clone(r);
+    const m=this.media[name],w=this.witness[name];
+    if(!m||!w||!w.available)return this.log(name,"UNKNOWN_WITNESS");
+    if(!m.connected)return this.log(name,"HOLD_DISCONNECTED");
+    if(m.expiresAt!==null&&now>=m.expiresAt)return this.log(name,"HOLD_EXPIRED");
+    if(!await intact(r)||r.docId!==this.docId)return this.log(name,"HOLD_INVALID_SOURCE");
+    const audit=await this.audit(name,now);
+    if(!["EMPTY","VERIFIED_SIMULATED","HOLD_UNANCHORED"].includes(audit))return this.log(name,audit,r.gen);
+    if(this.media[name]!==m || this.witness[name]!==w || !m.connected || !w.available || (m.expiresAt!==null&&now>=m.expiresAt))return this.log(name,"HOLD_CHANGED",r.gen);
+    const old=this.getRecord(name), f=w.floor;
+    if((f&&r.gen<f.gen)||(old&&r.gen<old.gen))return this.log(name,"HOLD_ROLLBACK",r.gen);
+    if((f&&r.gen===f.gen&&!sameFloor(f,floorOf(r))) || (old&&r.gen===old.gen&&!same(old,r)))return this.log(name,"HOLD_CONFLICT",r.gen);
+    const size=Object.values(m.records).reduce((s,x)=>s+new TextEncoder().encode(x.bytes).length,0);
+    if(!m.records[r.gen]&&size+new TextEncoder().encode(r.bytes).length>m.capacity)return this.log(name,"HOLD_CAPACITY",r.gen);
+    if(fault==="write"||fault==="interrupted")return this.log(name,"HOLD_WRITE_FAILED",r.gen);
+    // Independent generation: keep existing generations and write the new generation before moving the floor.
+    m.records[r.gen]=clone(r);m.latest=r.gen;m.localFloor=floorOf(r);
+    if(fault==="after-write")return this.log(name,"HOLD_UNANCHORED",r.gen);
+    const actual=clone(this.getRecord(name));
+    if(!await intact(actual)||!same(actual,r)||!same(actual,this.getRecord(name)))return this.log(name,"HOLD_READBACK",r.gen);
+    if(this.media[name]!==m || this.witness[name]!==w || !m.connected || !w.available || (m.expiresAt!==null&&now>=m.expiresAt))return this.log(name,"HOLD_CHANGED",r.gen);
+    // External anchor is a separate logical object; only advance after readback.
+    if(w.floor&&(w.floor.gen>r.gen || (w.floor.gen===r.gen&&!sameFloor(w.floor,floorOf(r)))))return this.log(name,"HOLD_CONFLICT",r.gen);
+    w.floor=floorOf(r); return this.log(name,await this.audit(name,now),r.gen);
+  }
+  async restore(name,{requiredGeneration,expectedSha256=null,environment="synthetic-linux",now=Date.now()}={}){
+    if(!Number.isSafeInteger(requiredGeneration)||requiredGeneration<0)return this.log(name,"UNKNOWN_REQUIRED_GENERATION");
+    const a=await this.audit(name,now);if(a!=="VERIFIED_SIMULATED")return this.log(name,a);
+    const r=clone(this.getRecord(name));
+    if(r.gen<requiredGeneration)return this.log(name,"HOLD_NOT_LATEST",r.gen);
+    if(r.gen===requiredGeneration&&expectedSha256&&r.sha256!==expectedSha256)return this.log(name,"HOLD_CONFLICT",r.gen);
+    // A distinct map is only a simulated destination, not a separate machine.
+    const isolated=JSON.parse(JSON.stringify(r));
+    if(!await intact(isolated)||!same(r,isolated)||!same(r,this.getRecord(name)))return this.log(name,"HOLD_READBACK",r.gen);
+    if(await this.audit(name,now)!=="VERIFIED_SIMULATED" || !same(r,this.getRecord(name)))return this.log(name,"HOLD_CHANGED",r.gen);
+    this.restorations[name]={environment,docId:r.docId,gen:r.gen,sha256:r.sha256};
+    return this.log(name,"RESTORED_SIMULATED",r.gen);
+  }
+  exportMedia(){return clone(this.media);}
+  exportWitness(){return clone(this.witness);}
+  // Fault simulation and reload, never a legitimate rollback path.
+  loadMedia(m){this.media=clone(m);this.restorations={};}
+  loadWitness(w){this.witness=clone(w);}
+}
+
+const evidenceKinds = new Set(['readback', 'latest', 'medium', 'cloud', 'restored']);
+const origins = new Set(['memo-nexus', 'calculator-memo', 'eam', 'museum']);
+const isCounter = value => Number.isSafeInteger(value) && value > 0;
+const isDigest = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
+const hasProof = event => typeof event.receipt === 'string' && event.receipt !== '';
+
+function createSaveInspector(origin, document) {
+  if (!origins.has(origin) || typeof document !== 'string' || !document) throw new TypeError('Unknown SSI scope');
+  let input = 'unknown';
+  let current = null;
+  let history = null;
+  let observationOrder = 0;
+
+  function accept(event) {
+    if (event.origin !== origin || event.document !== document || !isCounter(event.order) ||
+        event.order <= observationOrder) return false;
+    const accepted = transition(event);
+    if (accepted) observationOrder = event.order;
+    return accepted;
+  }
+
+  function transition(event) {
+    if (event.kind === 'input-composing') { input = 'composing'; return true; }
+    if (event.kind === 'input-cancelled') {
+      if (input !== 'composing') return false;
+      input = current ? 'confirmed' : 'unknown';
+      return true;
+    }
+    if (event.kind === 'begin') {
+      if (!isCounter(event.generation) || !isCounter(event.attempt) || !isDigest(event.digest)) return false;
+      if (current && (event.generation < current.generation || (event.generation === current.generation &&
+          (event.attempt <= current.attempt || event.digest !== current.digest)))) return false;
+      current = { generation: event.generation, attempt: event.attempt, digest: event.digest,
+        phase: 'waiting', observations: {}, rescue: null };
+      input = 'confirmed';
+      return true;
+    }
+    if (!current || current.generation !== event.generation || current.attempt !== event.attempt ||
+        current.digest !== event.digest) return false;
+    if (event.kind === 'writing' && current.phase === 'waiting' && input === 'confirmed') {
+      current.phase = 'writing';
+      return true;
+    }
+    if (event.kind === 'completed' && current.phase === 'writing' && hasProof(event)) {
+      current.phase = 'committed';
+      history = { generation: event.generation, attempt: event.attempt, digest: event.digest, receipt: event.receipt };
+      return true;
+    }
+    if (event.kind === 'conflict' && ['writing', 'committed'].includes(current.phase) && hasProof(event)) {
+      current.phase = 'hold';
+      current.observations = {};
+      return true;
+    }
+    if (event.kind === 'failed' && current.phase === 'writing' && hasProof(event)) {
+      current.phase = 'hold';
+      return true;
+    }
+    if (event.kind === 'unknown' && hasProof(event)) {
+      current.phase = 'unknown';
+      current.observations = {};
+      return true;
+    }
+    if (event.kind === 'rescued' && ['hold', 'unknown'].includes(current.phase) && hasProof(event)) {
+      current.rescue = event.receipt;
+      return true;
+    }
+    if (evidenceKinds.has(event.kind) && current.phase === 'committed' && hasProof(event) &&
+        ['match', 'mismatch'].includes(event.outcome)) {
+      current.observations[event.kind] = { outcome: event.outcome, order: event.order, receipt: event.receipt };
+      return true;
+    }
+    return false;
+  }
+
+  return Object.freeze({ accept, snapshot: () => structuredClone({ origin, document, input, current, history, observationOrder }) });
+}
+
+const witnessAdapters = Object.freeze(Object.fromEntries([...origins].map(origin => [origin, (document) => {
+  const inspector = createSaveInspector(origin, document);
+  return Object.freeze({
+    observe: event => inspector.accept({ ...event, origin, document }), snapshot: inspector.snapshot
+  });
+}])));
+
+const find = id => document.getElementById(id);
+const show = (id, value) => { find(id).textContent = value; };
+for (const item of document.querySelectorAll('.interactive')) item.hidden = false;
+for (const item of document.querySelectorAll('.static')) item.hidden = true;
+
+let inspector = witnessAdapters.museum('synthetic-ssi');
+let order = 0;
+let attempt = 1;
+const emit = (kind, target = attempt, outcome) => inspector.observe({ kind, order: ++order,
+  generation: 7, attempt: target, digest: 'a'.repeat(64), receipt: '合成受領票', outcome });
+const phaseLabels = { waiting: '保存要求済み', writing: 'DB書込み中', committed: 'DBトランザクション完了',
+  hold: '競合・保存保留', unknown: 'UNKNOWN' };
+const evidenceLabels = { readback: '独立読戻し', latest: '最新世代', medium: '別媒体保全', cloud: 'Cloud保全', restored: '別環境復元' };
+
+function state(message) {
+  show('event-result', message);
+  const { input, current, history } = inspector.snapshot();
+  const rows = [current ? `世代${current.generation}　試行${current.attempt}` : '世代　未選択',
+    `入力　${{ unknown: 'UNKNOWN', composing: '未確定', confirmed: '確定' }[input]}`,
+    `現在　${phaseLabels[current?.phase] ?? 'UNKNOWN'}`,
+    `過去の完了　${history ? `試行${history.attempt}` : '未観測'}`,
+    `救済候補　${current?.rescue ? 'あり' : '未確認'}`];
+  for (const [key, label] of Object.entries(evidenceLabels)) {
+    rows.push(`${label}　${{ match: '一致', mismatch: '不一致' }[current?.observations[key]?.outcome] ?? 'UNKNOWN'}`);
+  }
+  find('ssi-status').replaceChildren(...rows.map(row => { const node = document.createElement('p'); node.textContent = row; return node; }));
+}
+
+find('retry').onclick = () => {
+  inspector = witnessAdapters.museum('synthetic-ssi');
+  order = 0;
+  attempt = 1;
+  emit('begin'); emit('writing');
+  attempt = 2;
+  emit('begin'); emit('writing'); emit('completed');
+  state(emit('completed', 1) ? '古い応答を受理' : '試行1の遅延完了を拒否。試行2のDB完了を表示。');
+};
+find('readback').onclick = () => state(emit('readback', attempt, 'match') ? '現在の試行の読戻しを確認。' : '現在のDB完了の確認が必要です。');
+find('conflict').onclick = () => {
+  if (!emit('conflict')) return state('対象試行を先に実行してください。');
+  emit('rescued');
+  state('現在の保存保証を保留し、合成救済候補を保持。');
+};
+find('unknown').onclick = () => state(emit('unknown') ? '現在の状態はUNKNOWN。過去の完了記録を保持。' : '対象試行を先に実行してください。');
+state('保存再試行の合成対照を選んでください。');
+
+let media, original, newRecord;
+const mediaLabel = { VERIFIED_SIMULATED: '合成保全の照合一致', RESTORED_SIMULATED: '合成隔離復元の照合一致',
+  HOLD_ROLLBACK: 'HOLD　保存先が独立台帳より古い', UNKNOWN_WITNESS: 'UNKNOWN　独立台帳に到達できない' };
+
+async function resetMedia() {
+  const product = new SaveStateInspector();
+  media = new MediaLedger();
+  media.add('cloud');
+  async function confirm(body) {
+    product.edit(body);
+    await product.finishSave(product.startSave());
+    await product.verifyDb();
+    product.copyMirror();
+    await product.verifyMirror();
+    return product.source();
+  }
+  await media.backup('cloud', await confirm('合成世代1'));
+  original = media.exportMedia();
+  newRecord = await confirm('合成世代2');
+  show('media-result', '合成　保存先の世代1と独立台帳が一致。');
+}
+
+const controls = [...document.querySelectorAll('#media-controls button')];
+async function perform(action) {
+  for (const control of controls) control.disabled = true;
+  try { await action(); }
+  catch { show('media-result', 'UNKNOWN　合成処理を確認できません。'); }
+  finally { for (const control of controls) control.disabled = false; }
+}
+const showMedia = result => show('media-result', mediaLabel[result] ?? result);
+find('media-new').onclick = () => perform(async () => showMedia(await media.backup('cloud', newRecord)));
+find('media-old').onclick = () => perform(async () => { media.loadMedia(structuredClone(original)); showMedia(await media.audit('cloud')); });
+find('media-witness').onclick = () => perform(async () => { media.witnessAvailable('cloud', false); showMedia(await media.audit('cloud')); });
+find('media-restore').onclick = () => perform(async () => showMedia(await media.restore('cloud', { requiredGeneration: 2 })));
+find('media-reset').onclick = () => perform(resetMedia);
+perform(resetMedia);
+
+const validDigest = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
+const sameRecord = (a, b) => a?.document === b?.document && a?.generation === b?.generation && a?.digest === b?.digest;
+
+async function digest(text) {
+  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(bytes), value => value.toString(16).padStart(2, '0')).join('');
+}
+
+async function linkEntry(record, previous = null) {
+  if (!record?.document || !Number.isSafeInteger(record.generation) || record.generation < 1 || !validDigest(record.digest)) {
+    throw new TypeError('Invalid generation record');
+  }
+  if (previous && (previous.document !== record.document || previous.generation + 1 !== record.generation || !validDigest(previous.link))) {
+    throw new RangeError('Non-consecutive generation');
+  }
+  if (!previous && record.generation !== 1) throw new RangeError('First generation must be one');
+  const fields = [record.document, record.generation, record.digest, previous?.link ?? null];
+  return { document: fields[0], generation: fields[1], digest: fields[2], previousLink: fields[3],
+    link: await digest(JSON.stringify(fields)) };
+}
+
+async function verifyHistory(records) {
+  let previous = null;
+  try {
+    for (const row of records) {
+      const expected = await linkEntry(row, previous);
+      if (expected.link !== row.link || expected.previousLink !== row.previousLink) return null;
+      previous = expected;
+    }
+  } catch { return null; }
+  return previous;
+}
+
+function assess({ first, last, localHead, trustedFloor, writeBoundary = null, restored = null }) {
+  const result = { contentMatches: Boolean(first && last && first.document === last.document && first.digest === last.digest),
+    generationMatches: Boolean(first && last && sameRecord(first, last)),
+    writeDetected: first && last && !sameRecord(first, last) ? 'CHANGE_OBSERVED' : 'UNKNOWN',
+    freshness: 'UNKNOWN', restoreMatch: Boolean(last && restored && sameRecord(last, restored)), migrationReady: false };
+  if (!localHead || !last || !trustedFloor || trustedFloor.document !== last.document) return result;
+  if (last.generation < trustedFloor.generation) return { ...result, freshness: 'HOLD_ROLLBACK' };
+  if (!sameRecord(localHead, last) || (last.generation === trustedFloor.generation &&
+      (!sameRecord(last, trustedFloor) || localHead.link !== trustedFloor.link))) {
+    return { ...result, freshness: 'HOLD_CONFLICT' };
+  }
+  if (last.generation > trustedFloor.generation) return { ...result, freshness: 'HOLD_UNANCHORED' };
+  if (writeBoundary?.capturedLink === localHead.link && writeBoundary?.verifiedStopped === true) {
+    return { ...result, freshness: 'MATCH_AT_TEST_BOUNDARY' };
+  }
+  return { ...result, freshness: 'FLOOR_MATCH_LATER_WRITES_UNKNOWN' };
+}
+
+// Synthetic banks in one IndexedDB. An IDB abort models interruption, not physical power loss.
+function request(job) {
+  return new Promise((resolve, reject) => {
+    job.onsuccess = () => resolve(job.result);
+    job.onerror = () => reject(job.error);
+  });
+}
+
+async function operate(name, mode, action) {
+  const opening = indexedDB.open(name, 1);
+  opening.onupgradeneeded = () => opening.result.createObjectStore('lab');
+  const db = await request(opening);
+  try {
+    const tx = db.transaction('lab', mode, mode === 'readwrite' ? { durability: 'strict' } : {});
+    const completion = new Promise((resolve, reject) => {
+      tx.oncomplete = resolve;
+      tx.onabort = () => reject(tx.error ?? new DOMException('Interrupted transaction', 'AbortError'));
+    });
+    const processing = Promise.resolve().then(() => action(tx.objectStore('lab'), tx)).catch(error => {
+      try { tx.abort(); } catch { /* The failed transaction has already ended. */ }
+      throw error;
+    });
+    const [result] = await Promise.all([processing, completion]);
+    return result;
+  } finally { db.close(); }
+}
+
+async function runRecovery(scenario) {
+  const name = `srl27-synthetic-recovery-${crypto.randomUUID()}`;
+  const write = action => operate(name, 'readwrite', action);
+  const read = () => operate(name, 'readonly', store => request(store.get('state')));
+  const pre = { active: 'new', old: { generation: 1, body: 'A' },
+    new: { generation: 2, body: 'A + 新版追記', conflicts: ['競合候補 A', '競合候補 B'], attachment: [4, 5, 6] }, receipt: null };
+  await write(store => request(store.add(pre, 'state')));
+  const checks = [];
+  const check = (label, observed, expected) => checks.push({ label, observed, expected, pass: observed === expected });
+  let expected = structuredClone(pre.new);
+
+  async function commit(snapshot, fault) {
+    const result = await write(async (store, tx) => {
+      const state = await request(store.get('state'));
+      if (state.active !== 'new' || JSON.stringify(state.new) !== JSON.stringify(snapshot)) return 'HOLD_CHANGED';
+      state.recovery = structuredClone(snapshot);
+      state.active = 'recovery';
+      state.receipt = { active: state.active, generation: snapshot.generation, contents: JSON.stringify(snapshot) };
+      await request(store.put(state, 'state'));
+      if (fault === 'abort') tx.abort();
+      return 'COMMITTED';
+    });
+    return fault === 'lost' && result === 'COMMITTED' ? 'RESPONSE_LOST' : result;
+  }
+
+  try {
+    if (scenario === 'abort') {
+      try { check('確定前の中断', await commit(expected, 'abort'), 'AbortError'); }
+      catch (error) { check('確定前の中断', error.name, 'AbortError'); }
+      const local = await read();
+      check('新領域のまま・受領票なし', local.active === 'new' && local.receipt === null, true);
+    } else if (scenario === 'late') {
+      await write(async store => {
+        const state = await request(store.get('state'));
+        state.new.body += ' + 追加編集';
+        state.new.generation += 1;
+        return request(store.put(state, 'state'));
+      });
+      check('照合後の変更を拒否', await commit(expected), 'HOLD_CHANGED');
+      expected = (await read()).new;
+      check('追加編集保持', expected.body.endsWith('追加編集'), true);
+    }
+    check('別バンク確定', await commit(expected, scenario === 'lost' ? 'lost' : ''),
+      scenario === 'lost' ? 'RESPONSE_LOST' : 'COMMITTED');
+    const state = await read();
+    check('別接続で復元先と受領票が一致', state.active === 'recovery' &&
+      state.receipt?.contents === JSON.stringify(expected) && state.receipt?.active === 'recovery', true);
+    check('新版追記・添付・競合候補の両方を保持', JSON.stringify(state.recovery) === JSON.stringify(expected), true);
+    check('旧バンクの内容を維持', JSON.stringify(state.old) === JSON.stringify(pre.old), true);
+    return { scenario, checks };
+  } finally { await request(indexedDB.deleteDatabase(name)); }
+}
+
+const resultLabels = { UNKNOWN: 'UNKNOWN', HOLD_ROLLBACK: 'HOLD　巻き戻り', HOLD_CONFLICT: 'HOLD　競合',
+  HOLD_UNANCHORED: 'HOLD　未照合の世代', FLOOR_MATCH_LATER_WRITES_UNKNOWN: '下限一致・後着はUNKNOWN',
+  MATCH_AT_TEST_BOUNDARY: '試験の停止境界内で下限一致' };
+
+async function abaReport(scenario) {
+  const a = await linkEntry({ document: 'synthetic', generation: 1, digest: await digest('A') });
+  const b = await linkEntry({ document: 'synthetic', generation: 2, digest: await digest('B') }, a);
+  const a2 = await linkEntry({ document: 'synthetic', generation: 3, digest: await digest('A') }, b);
+  const witness = await verifyHistory([a, b, a2]);
+  const rolledBack = scenario === 'rollback' || scenario === 'missing';
+  const last = rolledBack ? a : a2;
+  const result = assess({ first: a, last, localHead: scenario === 'missing' ? null : last,
+    trustedFloor: scenario === 'missing' ? null : witness,
+    writeBoundary: scenario === 'stop' ? { verifiedStopped: true, capturedLink: a2.link } : null });
+  show('aba-result', `内容指紋　${result.contentMatches ? '一致' : '不一致'}\n` +
+    `観測世代　${a.generation} → ${last.generation}\n最新性　${resultLabels[result.freshness]}\n現用への移行可否　HOLD`);
+}
+
+for (const [id, scenario] of [['aba-run', 'aba'], ['aba-rollback', 'rollback'], ['aba-missing', 'missing'], ['aba-stop', 'stop']]) {
+  find(id).onclick = () => abaReport(scenario).catch(() => show('aba-result', 'UNKNOWN　確認できませんでした。'));
+}
+
+for (const [id, scenario] of [['recover-abort', 'abort'], ['recover-late', 'late'], ['recover-lost', 'lost']]) {
+  const control = find(id);
+  control.onclick = async () => {
+    control.disabled = true;
+    try {
+      const result = await runRecovery(scenario);
+      show('recovery-result', result.checks.map(row => `${row.pass ? 'PASS' : 'FAIL'}　${row.label}`).join('\n'));
+    } catch (error) { show('recovery-result', `UNKNOWN　${error.name}`); }
+    finally { control.disabled = false; }
+  };
+}
+
+let saveStep = 0;
+find('ssi-step').onclick = () => {
+  if (saveStep % 4 === 0) {
+    inspector = witnessAdapters.museum('synthetic-ssi');
+    order = 0; attempt = 1;
+    emit('input-composing');
+    state('合成入力を編集中。まだ保存要求はありません。');
+  } else if (saveStep % 4 === 1) {
+    emit('begin');
+    state('編集内容を確定し、保存を要求しました。');
+  } else if (saveStep % 4 === 2) {
+    emit('writing');
+    state('合成のDB書込みを開始しました。');
+  } else {
+    emit('completed');
+    state('合成のDB確定。別読戻しと保全は未確認。');
+  }
+  saveStep += 1;
+};
+find('retry').addEventListener('click', () => { saveStep = 0; });
+
+</script>
+</body>
+</html>
