@@ -1,0 +1,15 @@
+{
+  "EdgeInteractive": {
+    "tests": 7,
+    "passed": 7,
+    "staticJavascriptDisabled": true
+  },
+  "product": {
+    "noteRescueCandidateHead": "89bfd039701fe80eb6af1f3f2b5e80aa01fef66e",
+    "noteRescueCandidateTree": "b1730e7b44726f1b12444ddb217519f35fbf573b",
+    "initialSeparateArchiveHarness": "7/8, selector matched a note and same-title draft",
+    "candidateStandardZipFreshIDRescue": "PASS",
+    "ordinaryRestoreWithoutHistory": "HOLD"
+  },
+  "goLive": "HOLD"
+}

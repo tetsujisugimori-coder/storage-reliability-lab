@@ -1,0 +1,1 @@
+{"checks":["initial-revision","request-without-db-commit","aborted-transaction","separate-mirror-and-db-revision","backup-is-not-freshness-or-restore-proof","mobile-width","javascript-disabled-preview"],"passed":7}

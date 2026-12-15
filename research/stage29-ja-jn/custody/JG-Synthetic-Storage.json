@@ -1,0 +1,42 @@
+{
+  "specification": "SRL29-JG-SYNTHETIC-STORAGE/1",
+  "runId": "SRL29-JG-LOCAL-01",
+  "environment": "Galleria Windows Codex Local workspace; same host and local volume",
+  "separateReadProcess": true,
+  "scope": "synthetic workspace volume only",
+  "started": "2026-12-15T21:42:36.298950+00:00",
+  "finished": "2026-12-15T21:42:37.780576+00:00",
+  "generations": [
+    {
+      "bytes": 1338,
+      "sha256": "04f6987246949068f7b1ce6bde43a9e0730cd3ecdfaafba89bd91beda2f6b40b",
+      "wholeArchiveCrcPass": true,
+      "memberHashes": {
+        "synthetic-notes.json": "d715e3ef7445bb6c50e6c0a73f0372eb7d53e075d5c2a2eb682c7810a801be82",
+        "synthetic-attachment.bin": "223996d2ad51c5725c57fe30e42db297a5101211e0bd874dd0b7de40e6beda10"
+      },
+      "generation": 1,
+      "exclusiveSaveAndFsync": "PASS",
+      "archiveIdentityMatches": true,
+      "memberHashesMatch": true
+    },
+    {
+      "bytes": 1338,
+      "sha256": "e37d4a114042ba33e573234602076671355f232a481ea94458639331f5e2b766",
+      "wholeArchiveCrcPass": true,
+      "memberHashes": {
+        "synthetic-notes.json": "fefeee0dcca027204e67c1dfdc65fdc917898d8fe8346633751de3fae7aaf9b2",
+        "synthetic-attachment.bin": "bad9a83dbc4abafe09e0f8b6cc247fc5f5ddc405480108e6269faa39ed987b12"
+      },
+      "generation": 2,
+      "exclusiveSaveAndFsync": "PASS",
+      "archiveIdentityMatches": true,
+      "memberHashesMatch": true
+    }
+  ],
+  "overwriteRefused": true,
+  "priorGenerationAfterSecondSaveMatches": true,
+  "vaultCertification": "HOLD",
+  "crossPhysicalDomain": "NOT_TESTED",
+  "status": "PASS"
+}

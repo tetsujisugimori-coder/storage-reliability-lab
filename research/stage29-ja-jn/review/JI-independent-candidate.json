@@ -1,0 +1,291 @@
+{
+  "specification": "SRL29-STANDARD-ZIP/1",
+  "trial": "27781585-5fcb-4a85-8c4d-ba18e04ec318",
+  "started": "2026-12-15T21:53:48.590Z",
+  "environment": "Galleria Windows Codex Local /root/product26",
+  "node": "v24.20.0",
+  "playwright": "1.62.1",
+  "checks": [
+    {
+      "name": "standard-settings-ZIP-coverage-and-side-effects",
+      "started": "2026-12-15T21:53:50.794Z",
+      "status": "PASS",
+      "evidence": {
+        "fixedButton": "バックアップZIPを書き出す",
+        "beforeRevision": 3,
+        "exportedRevision": 4,
+        "trace": {
+          "swRegistrations": 0,
+          "scheduledAtClick": true
+        },
+        "receiptKeysCreated": 2,
+        "archiveSha256": "d954f47cd75f5ebb408a4a784781d949c5ecc541f6c37d533c1f5484803e4bcb",
+        "files": [
+          {
+            "id": "0e31bf32-525a-423f-ae1d-93da77d156fb",
+            "bytes": 327,
+            "sha256": "4028af3714fa07d2f20e758649532faef11b4818c99a2b8dc0c88170a0dc8784"
+          }
+        ],
+        "manifest": {
+          "format": "memo-nexus-backup",
+          "version": 6,
+          "exportedAt": "2026-12-15T21:53:54.601Z",
+          "formatVersion": 6,
+          "appVersion": "0.5.0",
+          "savedAt": "2026-12-15T21:53:54.601Z",
+          "notesCount": 4,
+          "collectionsCount": 7,
+          "tagsCount": 1,
+          "assetsCount": 1,
+          "attachmentIdentity": 1,
+          "coverage": {
+            "inventory": "sha256",
+            "purpose": "portable",
+            "settings": "theme",
+            "deletions": "omitted",
+            "conflictDrafts": "omitted",
+            "unsavedDrafts": "omitted",
+            "deviceSettings": "omitted",
+            "folderAccess": "omitted"
+          },
+          "inventory": [
+            {
+              "name": "collections.json",
+              "size": 1540,
+              "sha256": "3325d4c850168f902735950777e03195de7a42e65ed17c094286b4145d73f1ff"
+            },
+            {
+              "name": "tags.json",
+              "size": 149,
+              "sha256": "535e3533b47937c263dba679bb2c8c191c8018e9f39ef777cdbe3b4a9e48a787"
+            },
+            {
+              "name": "settings.json",
+              "size": 29,
+              "sha256": "523d14bb10378dea78430b9e82cd99668c7b985ab9c9d44b2a8de638013e75fc"
+            },
+            {
+              "name": "notes/SRL29 合成専用 ZIP復元--b04d6018-456e-445a-87bf-8105b7439aa1.md",
+              "size": 746,
+              "sha256": "72428f1b6ed93866a8189ca18d02989c9125b1d1f0a96d9c12ec4a612481feb5"
+            },
+            {
+              "name": "notes/SRL29 合成のごみ箱原稿--srl29-synthetic-paper-trash.md",
+              "size": 530,
+              "sha256": "e589434cb064ffd5202c75bc9029b0877e3dce3ff008f05e45072db314d908ab"
+            },
+            {
+              "name": "notes/2026-12-16 今日メモ--f9bd831a-374a-4e82-ab9b-e4f7504838ab.md",
+              "size": 438,
+              "sha256": "c44ab712cc7dacf8ddabf18cfc613564f1b4a66420a91a1e6ea647965e6aaccc"
+            },
+            {
+              "name": "notes/新規メモ--9f0dd74b-8030-4039-b91c-1aafa9eb8ceb.md",
+              "size": 400,
+              "sha256": "51941a4339e7df3d5a68f74502d0388200053ebe5418a40e4d7c392385f723c4"
+            },
+            {
+              "name": "assets/0e31bf32-525a-423f-ae1d-93da77d156fb.pdf",
+              "size": 327,
+              "sha256": "4028af3714fa07d2f20e758649532faef11b4818c99a2b8dc0c88170a0dc8784"
+            }
+          ]
+        },
+        "entryNames": [
+          "assets/0e31bf32-525a-423f-ae1d-93da77d156fb.pdf",
+          "collections.json",
+          "manifest.json",
+          "notes/2026-12-16 今日メモ--f9bd831a-374a-4e82-ab9b-e4f7504838ab.md",
+          "notes/SRL29 合成のごみ箱原稿--srl29-synthetic-paper-trash.md",
+          "notes/SRL29 合成専用 ZIP復元--b04d6018-456e-445a-87bf-8105b7439aa1.md",
+          "notes/新規メモ--9f0dd74b-8030-4039-b91c-1aafa9eb8ceb.md",
+          "settings.json",
+          "tags.json"
+        ],
+        "membershipFixtures": true,
+        "omittedFixtures": 5
+      },
+      "finished": "2026-12-15T21:53:56.434Z"
+    },
+    {
+      "name": "standard-ZIP-refuses-unbound-fresh-profile",
+      "started": "2026-12-15T21:53:56.435Z",
+      "status": "PASS",
+      "evidence": {
+        "status": "unknown",
+        "saveStoresUnchanged": true
+      },
+      "finished": "2026-12-15T21:54:05.239Z"
+    },
+    {
+      "name": "standard-UI-restores-theme-and-keeps-later-same-id-content",
+      "started": "2026-12-15T21:54:05.240Z",
+      "status": "PASS",
+      "evidence": {
+        "themeRestored": true,
+        "laterSameIdKept": true,
+        "revision": 5
+      },
+      "finished": "2026-12-15T21:54:06.742Z"
+    },
+    {
+      "name": "append-restart-and-regenerate-standard-ZIP",
+      "started": "2026-12-15T21:54:06.743Z",
+      "status": "PASS",
+      "evidence": {
+        "beforeZipSha256": "d954f47cd75f5ebb408a4a784781d949c5ecc541f6c37d533c1f5484803e4bcb",
+        "afterZipSha256": "93ceb9037b1e7fd5291d039f5a6f4e1d1116ea6aa7295846c1c3daeea047a7c4",
+        "revision": 6,
+        "files": [
+          {
+            "id": "0e31bf32-525a-423f-ae1d-93da77d156fb",
+            "bytes": 327,
+            "sha256": "4028af3714fa07d2f20e758649532faef11b4818c99a2b8dc0c88170a0dc8784"
+          }
+        ],
+        "restartedSameProfile": true
+      },
+      "finished": "2026-12-15T21:54:14.359Z"
+    },
+    {
+      "name": "separate-complete-MNBACKUP-captures-the-same-synthetic-state",
+      "started": "2026-12-15T21:54:14.360Z",
+      "status": "PASS",
+      "evidence": {
+        "kind": "complete",
+        "archiveSha256": "5fa851df34f92c35ee3ad2dfab900a89bca829071dcfa74a45ed8f7ed0ab5f48",
+        "manifest": {
+          "appVersion": "0.5.0",
+          "counts": {
+            "attachments": 1,
+            "collections": 7,
+            "drafts": 1,
+            "note-conflicts": 2,
+            "note-tombstones": 1,
+            "notes": 4,
+            "tags": 1
+          },
+          "coverage": {
+            "draftAssetsComplete": true,
+            "draftsStable": true,
+            "externalSettled": true,
+            "ownerQuiescent": true,
+            "settingsStable": true,
+            "soleClient": true,
+            "stores": true
+          },
+          "format": "memo-nexus-state",
+          "generation": "0809f61e-0a87-4e3b-b614-f3219d495388",
+          "inventory": [
+            {
+              "name": "notes.json",
+              "sha256": "48cdee482d942de4f4d97e86a1473b5638c77c724c38476bf8b9b30bb721354f",
+              "size": 1396
+            },
+            {
+              "name": "collections.json",
+              "sha256": "b3597a1762238472a7d658a66be1c221bbb4242f09e36b8607c3e37688a67bb7",
+              "size": 1137
+            },
+            {
+              "name": "tags.json",
+              "sha256": "295d550046a3670e215f8cf9b9aa13c6699c0d76d3070ade2e3c01e2ed96d296",
+              "size": 111
+            },
+            {
+              "name": "assets/0",
+              "sha256": "4028af3714fa07d2f20e758649532faef11b4818c99a2b8dc0c88170a0dc8784",
+              "size": 327
+            },
+            {
+              "name": "attachments.json",
+              "sha256": "d3f549d78b125a0cf3778c4603de813b2a4875b39fac4d8c793886bb4e12451e",
+              "size": 266
+            },
+            {
+              "name": "note-tombstones.json",
+              "sha256": "f374bf0959fa3468785daca10a22e03ae5d92997a4eede655edf9b632337e9aa",
+              "size": 124
+            },
+            {
+              "name": "note-conflicts.json",
+              "sha256": "3527ff4e7d65142e525fdeb05247fe11063b5a9a3d8b0f545a87b5b71475ef17",
+              "size": 1084
+            },
+            {
+              "name": "drafts.json",
+              "sha256": "bf8bd02e2349bcdd9c3e7f292c3caf508c9dcb30d94d94938185691e8a5d034a",
+              "size": 925
+            },
+            {
+              "name": "settings.json",
+              "sha256": "0f4f87db4567232a7f1756aa1534ec1314777b39c3bf5209f87cf9739321cddc",
+              "size": 16
+            }
+          ],
+          "schema": 8,
+          "version": 1
+        }
+      },
+      "finished": "2026-12-15T21:54:16.539Z"
+    },
+    {
+      "name": "standard-ZIP-rejects-damaged-same-profile-even-with-original-restore-receipt",
+      "started": "2026-12-15T21:54:16.539Z",
+      "status": "PASS",
+      "evidence": {
+        "originalZipReceiptPresent": true,
+        "unaccountedIdRejected": true,
+        "noNormalRestoreWrites": true
+      },
+      "finished": "2026-12-15T21:54:23.626Z"
+    },
+    {
+      "name": "candidate-standard-ZIP-isolated-rescue-recovers-with-fresh-ids",
+      "started": "2026-12-15T21:54:23.626Z",
+      "status": "PASS",
+      "evidence": {
+        "sourceId": "b04d6018-456e-445a-87bf-8105b7439aa1",
+        "rescueId": "33a7ab29-391b-406c-ad98-376ee579e238",
+        "files": [
+          {
+            "id": "08b2fdb8-e325-4889-ba19-b3736fd5309c",
+            "parent": "33a7ab29-391b-406c-ad98-376ee579e238",
+            "bytes": 327,
+            "sha256": "4028af3714fa07d2f20e758649532faef11b4818c99a2b8dc0c88170a0dc8784"
+          }
+        ],
+        "bodyAndReferenceMatched": true,
+        "archiveSha256": "c1904f8fb566ee5251569202d040b71b8cca13e350bf603078507091bc36f152",
+        "kind": "partial",
+        "rescueOrigin": "portable-zip",
+        "sourceArchiveSha256": "93ceb9037b1e7fd5291d039f5a6f4e1d1116ea6aa7295846c1c3daeea047a7c4"
+      },
+      "finished": "2026-12-15T21:54:32.674Z"
+    },
+    {
+      "name": "separate-MNBACKUP-product-isolated-rescue-retains-body-and-attachment-with-fresh-ids",
+      "started": "2026-12-15T21:54:32.674Z",
+      "status": "FAIL",
+      "error": "locator.waitFor: Error: strict mode violation: locator('#rescue-source option').filter({ hasText: 'SRL29 合成専用 ZIP復元' }) resolved to 2 elements:",
+      "finished": "2026-12-15T21:54:36.860Z"
+    }
+  ],
+  "head": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+  "tree": "231f24456cdfcb8d87c6e0f456ec94dcaa196666",
+  "manifestSha256": "c8cb58d1aaacca83823d1373079a8d1752ac9ae738e4dc9986f6aae5ddf59180",
+  "fixedAssets": 152,
+  "runnerSha256": "36c9a9c6e6bc3562b73d3eb1242dd26fe0e302489d6c4a62a9b5c7326dd23b9b",
+  "candidate": {
+    "head": "89bfd039701fe80eb6af1f3f2b5e80aa01fef66e",
+    "tree": "b1730e7b44726f1b12444ddb217519f35fbf573b",
+    "file": "backup-bundle-utils.js",
+    "overlaySha256": "defd17ecaf516e262d7492844f1d8430f4ac5f9d5afcaff936d6ac6cab368122",
+    "scope": "one local browser asset over the verified fixed distribution"
+  },
+  "browser": "Edg/159.0.4402.55",
+  "error": "Dependent checks stopped after separate-MNBACKUP-product-isolated-rescue-retains-body-and-attachment-with-fresh-ids",
+  "finished": "2026-12-15T21:54:47.498Z",
+  "status": "FAIL"
+}

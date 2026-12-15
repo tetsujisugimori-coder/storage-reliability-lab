@@ -1,0 +1,65 @@
+{
+  "trial": "d279d29e-c30f-43ed-ad0f-a15e3fbcae39",
+  "started": "2026-12-15T21:44:43.455Z",
+  "environment": "Windows Edge, synthetic loopback origin and dedicated profile",
+  "boundary": "IndexedDB requests use actual transactions; deliberately delayed queue and external floor are models.",
+  "tests": [
+    {
+      "name": "complete-and-independent-indexed-read",
+      "status": "PASS",
+      "evidence": {
+        "outcome": "complete",
+        "requestSucceeded": true,
+        "durability": "strict"
+      }
+    },
+    {
+      "name": "request-success-then-transaction-abort",
+      "status": "PASS",
+      "evidence": {
+        "outcome": "abort",
+        "requestSucceeded": true
+      }
+    },
+    {
+      "name": "delayed-active-and-pending-queue",
+      "status": "PASS",
+      "evidence": {
+        "active": 2,
+        "pending": 3,
+        "before": 1,
+        "after": 3,
+        "sameBodyDifferentRevision": true
+      }
+    },
+    {
+      "name": "mirror-is-outside-idb-transaction",
+      "status": "PASS",
+      "evidence": {
+        "committedRevision": 3,
+        "mismatch": true
+      }
+    },
+    {
+      "name": "dedicated-profile-restart-and-readback",
+      "status": "PASS",
+      "evidence": {
+        "revision": 3,
+        "normalBrowserRestart": true,
+        "attachmentsMatched": true
+      }
+    },
+    {
+      "name": "rolled-back-revision-is-below-model-floor",
+      "status": "PASS",
+      "evidence": {
+        "candidate": 1,
+        "independentFloorModel": 3,
+        "latest": "HOLD"
+      }
+    }
+  ],
+  "browser": "Edg/159.0.0.0",
+  "finished": "2026-12-15T21:44:49.561Z",
+  "passed": 6
+}

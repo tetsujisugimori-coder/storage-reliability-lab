@@ -1,0 +1,61 @@
+{
+  "specification": "SRL29-JK-JN-READBACK/1",
+  "runId": "SRL29-JN-ORIGIN-DRIVE-01",
+  "started": "2026-12-15T21:44:06.357372+00:00",
+  "run": 48804195710,
+  "attempt": 1,
+  "artifactId": 16534685289,
+  "head": "c2daa1c8b7fea04b6aac23e1e03d99225345b0aa",
+  "tree": "721df9b0bf74a12f4829a7cedb4efb0a8d3cbad9",
+  "certification": "GPG-DRIVE-LONG-RETENTION-002",
+  "operator": "/root/custody26",
+  "delegateOrigin": "/root",
+  "environment": "Galleria Windows Codex Local",
+  "newArchiveCopies": 0,
+  "externalWrites": 0,
+  "checks": [
+    {
+      "kind": "artifact",
+      "started": "2026-12-15T21:44:06.357405+00:00",
+      "status": "PASS",
+      "http": [
+        302,
+        200
+      ],
+      "locationPresent": [
+        true,
+        false
+      ],
+      "driveStatus": 200,
+      "bytes": 3336,
+      "sha256": "9fc7cede34122a8b90ba9f14274fee870355e3259c57e5ce48588a916719bbaf",
+      "exactGithubDriveComparison": true,
+      "crcPass": 7,
+      "inventoryMatches": true,
+      "checkoutMatches": true,
+      "finished": "2026-12-15T21:44:08.545311+00:00"
+    },
+    {
+      "kind": "run",
+      "started": "2026-12-15T21:44:08.545345+00:00",
+      "status": "PASS",
+      "http": [
+        302,
+        200
+      ],
+      "locationPresent": [
+        true,
+        false
+      ],
+      "driveStatus": 200,
+      "bytes": 10510,
+      "sha256": "235f2e584963623e7380c9208369ce9f428f707e524dd29f37fc8c686264aa08",
+      "exactGithubDriveComparison": true,
+      "crcPass": 2,
+      "inventoryMatches": true,
+      "checkoutMatches": true,
+      "finished": "2026-12-15T21:44:09.947061+00:00"
+    }
+  ],
+  "finished": "2026-12-15T21:44:09.947117+00:00"
+}

@@ -1,0 +1,352 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-15T21:57:43.999176+00:00",
+  "scope": "public-synthetic-product-test",
+  "files": [
+    {
+      "path": "JC-Standard-ZIP-Operation-Card.md",
+      "bytes": 3788,
+      "sha256": "ef4943a3e80adb7961c2f2fbf01b8a295bc47b3bb54c86a9fa970dde71917748"
+    },
+    {
+      "path": "SRL29-JC-JI-JJ-Product.md",
+      "bytes": 7962,
+      "sha256": "2cc61bde99882075553383493550e8427a8f28d004c41869c2a2d6db2c78c2d2"
+    },
+    {
+      "path": "JI-fixed-product.json",
+      "bytes": 9454,
+      "sha256": "8b691ee6e90f2b618800725a9d026cf1ffb00057b1ec771dd0c9f13c18ca194b"
+    },
+    {
+      "path": "JI-fixed-verified.json",
+      "bytes": 10144,
+      "sha256": "4a672c46ed82a0af3fdb85f45bab3cf51c72afb1245d9f886c952e2614e9f50d"
+    },
+    {
+      "path": "JI-candidate-verified.json",
+      "bytes": 10858,
+      "sha256": "1dda8e167e6724e462893055be96725235b135eeb8f7b6ed7d87bd90491b1725"
+    },
+    {
+      "path": "JI-fixed-final.json",
+      "bytes": 10576,
+      "sha256": "4e9d49d108132d9b682a9b8decd4b3641a09eb9ac064213958668af082bc28b0"
+    },
+    {
+      "path": "JI-candidate-final.json",
+      "bytes": 11290,
+      "sha256": "b00634ac3638b48b183556e28b0826e5e14c21a764b8f520ca4e2f5dedaee090"
+    },
+    {
+      "path": "JI-candidate-targeted-node.tap",
+      "bytes": 19124,
+      "sha256": "5ee734484ed9e259dae39e08484a85bdfc312397f46f121c5dee32f5560b05f8"
+    },
+    {
+      "path": "portable-check.cjs",
+      "bytes": 28277,
+      "sha256": "b4cf90cad7123b80c027d1f0e38cc9a0ea51fdc6770e01aa45b8b3969dba6c88"
+    },
+    {
+      "path": "portable-check-first-observation.cjs",
+      "bytes": 27591,
+      "sha256": "da38e8445ca12d09e0fc8ff7aa8c7c173ca8543982b99fc9f619fdc60247cd79"
+    },
+    {
+      "path": "portable-rescue-fix.patch",
+      "bytes": 2675,
+      "sha256": "823ee856b091b434b80d7067c738dd2c9be29c80a38b3af9f817ef95ab7597ff"
+    },
+    {
+      "path": "portable-rescue-overlay.js",
+      "bytes": 23010,
+      "sha256": "defd17ecaf516e262d7492844f1d8430f4ac5f9d5afcaff936d6ac6cab368122"
+    },
+    {
+      "path": "JI-fixed-final-synthetic-inputs/after.zip",
+      "bytes": 7682,
+      "sha256": "e73439f9bbc16606a5236de6a1accadfff23339412d0f7b2788ec1513cccd7bd",
+      "crc": {
+        "checked": 9,
+        "mismatched": 0
+      },
+      "members": [
+        {
+          "path": "manifest.json",
+          "bytes": 1991,
+          "crc32": "b84f0c04",
+          "sha256": "9990c496b6942c0bfdd351e281fa6d3646bff35f9bff1d6df983106fae4c2eee"
+        },
+        {
+          "path": "collections.json",
+          "bytes": 1540,
+          "crc32": "5748fb55",
+          "sha256": "71dec1465d0a13af1d7f7244c2419fcfa243711cf9fca31ef08b599c0e359186"
+        },
+        {
+          "path": "tags.json",
+          "bytes": 149,
+          "crc32": "b3ef2df3",
+          "sha256": "535e3533b47937c263dba679bb2c8c191c8018e9f39ef777cdbe3b4a9e48a787"
+        },
+        {
+          "path": "settings.json",
+          "bytes": 29,
+          "crc32": "a610c7c3",
+          "sha256": "523d14bb10378dea78430b9e82cd99668c7b985ab9c9d44b2a8de638013e75fc"
+        },
+        {
+          "path": "notes/SRL29 合成専用 ZIP復元--375a4bea-18a1-459c-ad77-c9aeb4f46db6.md",
+          "bytes": 832,
+          "crc32": "571c4428",
+          "sha256": "dd2859b0f6f4261f5f39ae58d7c142d4d7fad2877ab070867e8c91a07874755e"
+        },
+        {
+          "path": "notes/SRL29 合成のごみ箱原稿--srl29-synthetic-paper-trash.md",
+          "bytes": 530,
+          "crc32": "57cff087",
+          "sha256": "605a068439759793cba516cbf3fd676363c853f1cb69a910958c798161540270"
+        },
+        {
+          "path": "notes/2026-12-16 今日メモ--05b21277-4635-4e20-970f-7b09f0a0caba.md",
+          "bytes": 438,
+          "crc32": "01be5cb4",
+          "sha256": "ce7c57521a4c819e105b6b3ea96f3bbaddee5b9820ae709de19a8a9b74a859a0"
+        },
+        {
+          "path": "notes/新規メモ--c64317e2-6a9d-4a1b-895b-b20fe8080a2c.md",
+          "bytes": 400,
+          "crc32": "3c961a24",
+          "sha256": "9f9a606c6a7c1a9908da684e9a830971ba1b0a80ab7ef78663504a00de827eb0"
+        },
+        {
+          "path": "assets/e2ccaa08-d9b6-4811-ad01-2193996a99f6.pdf",
+          "bytes": 327,
+          "crc32": "05b9ce5d",
+          "sha256": "4028af3714fa07d2f20e758649532faef11b4818c99a2b8dc0c88170a0dc8784"
+        }
+      ]
+    },
+    {
+      "path": "JI-fixed-final-synthetic-inputs/before.zip",
+      "bytes": 7596,
+      "sha256": "15e320b99d48716ceecffafc35dc9a08bf5d60f2a68cd4e722232c433e6f626c",
+      "crc": {
+        "checked": 9,
+        "mismatched": 0
+      },
+      "members": [
+        {
+          "path": "manifest.json",
+          "bytes": 1991,
+          "crc32": "31abe8b3",
+          "sha256": "764afef7b812649d732b99a14e457c528c2a35c58a21f2f90bd3aa8be8b7a16b"
+        },
+        {
+          "path": "collections.json",
+          "bytes": 1540,
+          "crc32": "5748fb55",
+          "sha256": "71dec1465d0a13af1d7f7244c2419fcfa243711cf9fca31ef08b599c0e359186"
+        },
+        {
+          "path": "tags.json",
+          "bytes": 149,
+          "crc32": "b3ef2df3",
+          "sha256": "535e3533b47937c263dba679bb2c8c191c8018e9f39ef777cdbe3b4a9e48a787"
+        },
+        {
+          "path": "settings.json",
+          "bytes": 29,
+          "crc32": "a610c7c3",
+          "sha256": "523d14bb10378dea78430b9e82cd99668c7b985ab9c9d44b2a8de638013e75fc"
+        },
+        {
+          "path": "notes/SRL29 合成専用 ZIP復元--375a4bea-18a1-459c-ad77-c9aeb4f46db6.md",
+          "bytes": 746,
+          "crc32": "ce78e0de",
+          "sha256": "bb0e0061a87f4f4863e49028a1b20d51a9f2076893c774b358b456ec74469a00"
+        },
+        {
+          "path": "notes/SRL29 合成のごみ箱原稿--srl29-synthetic-paper-trash.md",
+          "bytes": 530,
+          "crc32": "57cff087",
+          "sha256": "605a068439759793cba516cbf3fd676363c853f1cb69a910958c798161540270"
+        },
+        {
+          "path": "notes/2026-12-16 今日メモ--05b21277-4635-4e20-970f-7b09f0a0caba.md",
+          "bytes": 438,
+          "crc32": "01be5cb4",
+          "sha256": "ce7c57521a4c819e105b6b3ea96f3bbaddee5b9820ae709de19a8a9b74a859a0"
+        },
+        {
+          "path": "notes/新規メモ--c64317e2-6a9d-4a1b-895b-b20fe8080a2c.md",
+          "bytes": 400,
+          "crc32": "3c961a24",
+          "sha256": "9f9a606c6a7c1a9908da684e9a830971ba1b0a80ab7ef78663504a00de827eb0"
+        },
+        {
+          "path": "assets/e2ccaa08-d9b6-4811-ad01-2193996a99f6.pdf",
+          "bytes": 327,
+          "crc32": "05b9ce5d",
+          "sha256": "4028af3714fa07d2f20e758649532faef11b4818c99a2b8dc0c88170a0dc8784"
+        }
+      ]
+    },
+    {
+      "path": "JI-fixed-final-synthetic-inputs/isolated-complete-rescue.mnbackup",
+      "bytes": 3040,
+      "sha256": "7fafea5ee05dc01bd447bb4bad9762e73e8ef1a04c608c7e14808c2a76f00c67"
+    },
+    {
+      "path": "JI-fixed-final-synthetic-inputs/state-complete.mnbackup",
+      "bytes": 6887,
+      "sha256": "fb0d01cccdac7b72c446b02f708ce9c9835ac98f7398c84672981efef891c3df"
+    },
+    {
+      "path": "JI-candidate-final-synthetic-inputs/after.zip",
+      "bytes": 7682,
+      "sha256": "97006beee135d7189152d30d5e28e70220efc31d117787a77ed99623f961ca06",
+      "crc": {
+        "checked": 9,
+        "mismatched": 0
+      },
+      "members": [
+        {
+          "path": "manifest.json",
+          "bytes": 1991,
+          "crc32": "5ad7fa4d",
+          "sha256": "5594d11edcd65015569a801338f02fb42c6814cad36146779cf24a34b9718888"
+        },
+        {
+          "path": "collections.json",
+          "bytes": 1540,
+          "crc32": "cc84e599",
+          "sha256": "a4cf52c83c08c35ce7ba218a6dac2c224dc232759551029bb871eedb2c6f5f5f"
+        },
+        {
+          "path": "tags.json",
+          "bytes": 149,
+          "crc32": "b3ef2df3",
+          "sha256": "535e3533b47937c263dba679bb2c8c191c8018e9f39ef777cdbe3b4a9e48a787"
+        },
+        {
+          "path": "settings.json",
+          "bytes": 29,
+          "crc32": "a610c7c3",
+          "sha256": "523d14bb10378dea78430b9e82cd99668c7b985ab9c9d44b2a8de638013e75fc"
+        },
+        {
+          "path": "notes/SRL29 合成専用 ZIP復元--1d2e90ea-9a01-45bc-9c3a-8a2e59eb27c5.md",
+          "bytes": 832,
+          "crc32": "c8fbc5fa",
+          "sha256": "6cdbd0454b1357089a8f9ce119719bb3613650341d3ec6ccdcd679f86101d6d8"
+        },
+        {
+          "path": "notes/SRL29 合成のごみ箱原稿--srl29-synthetic-paper-trash.md",
+          "bytes": 530,
+          "crc32": "0d0b80b6",
+          "sha256": "9fdf873085d96df3b603d5828cda51245432a9232aef18f0c0a84cdf7c7230b6"
+        },
+        {
+          "path": "notes/2026-12-16 今日メモ--f56e5e74-3b36-4c90-bef7-9187f7588031.md",
+          "bytes": 438,
+          "crc32": "a2a1aeff",
+          "sha256": "7372b66ec1789078a6b6c51397564167436d0f1fbc07f8d7d27b850c9609b799"
+        },
+        {
+          "path": "notes/新規メモ--5feb1c07-f8cc-47ec-8aa9-52b47fbb9045.md",
+          "bytes": 400,
+          "crc32": "0c8c4da7",
+          "sha256": "d7c3687c95e6d7606c9f924e6ae4bd31fd183eded37b75dadceb58a2fc6f901b"
+        },
+        {
+          "path": "assets/719fe1a6-eb26-4ea5-9775-559ce6b2bdbe.pdf",
+          "bytes": 327,
+          "crc32": "05b9ce5d",
+          "sha256": "4028af3714fa07d2f20e758649532faef11b4818c99a2b8dc0c88170a0dc8784"
+        }
+      ]
+    },
+    {
+      "path": "JI-candidate-final-synthetic-inputs/before.zip",
+      "bytes": 7596,
+      "sha256": "e0d2b2a8e7280e202d572516ad5e1edd419e78f678dd7bdee158b9e44c4769f2",
+      "crc": {
+        "checked": 9,
+        "mismatched": 0
+      },
+      "members": [
+        {
+          "path": "manifest.json",
+          "bytes": 1991,
+          "crc32": "361ae072",
+          "sha256": "c62c0793e4e2834957aab384138c850b914c0197130c78e2d4d5e16a6d9d0ad2"
+        },
+        {
+          "path": "collections.json",
+          "bytes": 1540,
+          "crc32": "cc84e599",
+          "sha256": "a4cf52c83c08c35ce7ba218a6dac2c224dc232759551029bb871eedb2c6f5f5f"
+        },
+        {
+          "path": "tags.json",
+          "bytes": 149,
+          "crc32": "b3ef2df3",
+          "sha256": "535e3533b47937c263dba679bb2c8c191c8018e9f39ef777cdbe3b4a9e48a787"
+        },
+        {
+          "path": "settings.json",
+          "bytes": 29,
+          "crc32": "a610c7c3",
+          "sha256": "523d14bb10378dea78430b9e82cd99668c7b985ab9c9d44b2a8de638013e75fc"
+        },
+        {
+          "path": "notes/SRL29 合成専用 ZIP復元--1d2e90ea-9a01-45bc-9c3a-8a2e59eb27c5.md",
+          "bytes": 746,
+          "crc32": "01e84bf3",
+          "sha256": "6ba291315124cce4570699ec5d25665e0419905caab04ad7907ee357a2ed8f63"
+        },
+        {
+          "path": "notes/SRL29 合成のごみ箱原稿--srl29-synthetic-paper-trash.md",
+          "bytes": 530,
+          "crc32": "0d0b80b6",
+          "sha256": "9fdf873085d96df3b603d5828cda51245432a9232aef18f0c0a84cdf7c7230b6"
+        },
+        {
+          "path": "notes/2026-12-16 今日メモ--f56e5e74-3b36-4c90-bef7-9187f7588031.md",
+          "bytes": 438,
+          "crc32": "a2a1aeff",
+          "sha256": "7372b66ec1789078a6b6c51397564167436d0f1fbc07f8d7d27b850c9609b799"
+        },
+        {
+          "path": "notes/新規メモ--5feb1c07-f8cc-47ec-8aa9-52b47fbb9045.md",
+          "bytes": 400,
+          "crc32": "0c8c4da7",
+          "sha256": "d7c3687c95e6d7606c9f924e6ae4bd31fd183eded37b75dadceb58a2fc6f901b"
+        },
+        {
+          "path": "assets/719fe1a6-eb26-4ea5-9775-559ce6b2bdbe.pdf",
+          "bytes": 327,
+          "crc32": "05b9ce5d",
+          "sha256": "4028af3714fa07d2f20e758649532faef11b4818c99a2b8dc0c88170a0dc8784"
+        }
+      ]
+    },
+    {
+      "path": "JI-candidate-final-synthetic-inputs/isolated-complete-rescue.mnbackup",
+      "bytes": 3040,
+      "sha256": "24c34c2dfd2cbf6862d390b421daf215d1689304de506346405c546e723a6762"
+    },
+    {
+      "path": "JI-candidate-final-synthetic-inputs/isolated-portable-ZIP-rescue.mnbackup",
+      "bytes": 2968,
+      "sha256": "1f361bfa6be9ba2c715bf123af682cbbdf863797ec7fda57d37496b24d410587"
+    },
+    {
+      "path": "JI-candidate-final-synthetic-inputs/state-complete.mnbackup",
+      "bytes": 6887,
+      "sha256": "66e11e3d473aa2b9b1d997fae3ee02b7eebe52ad2cc1592e51624f48f3ef07cc"
+    }
+  ]
+}
