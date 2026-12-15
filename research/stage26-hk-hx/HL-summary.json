@@ -1,0 +1,21 @@
+{
+  "runId": "b2185f0f-e31c-42f8-9edb-9f1927113d9b",
+  "started": "2026-12-15T11:50:43.220Z",
+  "ownerWindowReady": "2026-12-15T11:50:51.330Z",
+  "finished": "2026-12-15T11:58:38.078Z",
+  "head": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+  "tree": "231f24456cdfcb8d87c6e0f456ec94dcaa196666",
+  "verifiedAssets": 152,
+  "maxSampleStartGapMs": 229,
+  "targetSampleDelayMs": 200,
+  "status": "HOLD",
+  "samples": 1751,
+  "events": {},
+  "sampledSaveStatuses": {
+    "saved": 1751
+  },
+  "readbackBaselineMatchesAll": true,
+  "maxObservationWindowMs": 77,
+  "rawTraceSha256": "14f9f399045b4d9ebb5a7e644505e62aebbf70949299a77945e9efacc19fffdb",
+  "ownerWindowCloseObserved": false
+}

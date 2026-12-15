@@ -1,0 +1,180 @@
+{
+  "spec": "SRL17-CS-CT-CU/1",
+  "runId": "0240c0bf-6b06-4f9c-a329-3d2f49ce45ac",
+  "startedAt": "2026-12-15T11:55:10.299Z",
+  "node": "v24.20.0",
+  "playwright": "1.62.1",
+  "platform": "win32",
+  "checks": [
+    {
+      "name": "existing source cannot be reinitialized",
+      "observedAt": "2026-12-15T11:55:14.772Z",
+      "verdict": "PASS"
+    },
+    {
+      "name": "preliminary source archive SHA-256",
+      "observedAt": "2026-12-15T11:55:14.844Z",
+      "verdict": "PASS"
+    },
+    {
+      "name": "blocked writer before final capture",
+      "observedAt": "2026-12-15T11:55:14.933Z",
+      "verdict": "PASS"
+    },
+    {
+      "name": "initiating session cannot observe own stop",
+      "observedAt": "2026-12-15T11:55:14.946Z",
+      "verdict": "PASS"
+    },
+    {
+      "name": "fabricated observation cannot authorize final capture",
+      "observedAt": "2026-12-15T11:55:15.022Z",
+      "verdict": "PASS"
+    },
+    {
+      "name": "final source contains change committed after preliminary capture",
+      "observedAt": "2026-12-15T11:55:15.115Z",
+      "verdict": "PASS"
+    },
+    {
+      "name": "blocked writer after final capture",
+      "observedAt": "2026-12-15T11:55:15.154Z",
+      "verdict": "PASS"
+    },
+    {
+      "name": "candidate generation substitution refused",
+      "observedAt": "2026-12-15T11:55:15.166Z",
+      "verdict": "PASS"
+    },
+    {
+      "name": "explicit approval required",
+      "observedAt": "2026-12-15T11:55:15.175Z",
+      "verdict": "PASS"
+    },
+    {
+      "name": "blocked writer after approval",
+      "observedAt": "2026-12-15T11:55:15.224Z",
+      "verdict": "PASS"
+    },
+    {
+      "name": "real IndexedDB transaction abort after receipt put",
+      "observedAt": "2026-12-15T11:55:15.269Z",
+      "verdict": "PASS"
+    },
+    {
+      "name": "abort retains approval and source without active bank or receipt",
+      "observedAt": "2026-12-15T11:55:15.278Z",
+      "verdict": "PASS"
+    },
+    {
+      "name": "simulated lost reply after actual commit",
+      "observedAt": "2026-12-15T11:55:15.321Z",
+      "verdict": "PASS"
+    },
+    {
+      "name": "separate connection reads active data and receipt after missing reply",
+      "observedAt": "2026-12-15T11:55:15.332Z",
+      "verdict": "PASS"
+    },
+    {
+      "name": "duplicate activation refused",
+      "observedAt": "2026-12-15T11:55:15.340Z",
+      "verdict": "PASS"
+    },
+    {
+      "name": "candidate original and active attachment bytes match",
+      "observedAt": "2026-12-15T11:55:15.373Z",
+      "verdict": "PASS"
+    },
+    {
+      "name": "classifies source late write, both edits and same-revision content divergence",
+      "observedAt": "2026-12-15T11:55:15.524Z",
+      "verdict": "PASS"
+    },
+    {
+      "name": "stale rescue refused against newer active revision",
+      "observedAt": "2026-12-15T11:55:15.774Z",
+      "verdict": "PASS"
+    },
+    {
+      "name": "shown comparison cannot silently change while producing rescue plan",
+      "observedAt": "2026-12-15T11:55:15.854Z",
+      "verdict": "PASS"
+    },
+    {
+      "name": "explicit fresh-ID rescue preserves active original and remaps exact-byte attachment",
+      "observedAt": "2026-12-15T11:55:16.072Z",
+      "verdict": "PASS"
+    },
+    {
+      "name": "recovery does not suppress unresolved late-source difference",
+      "observedAt": "2026-12-15T11:55:16.160Z",
+      "verdict": "PASS"
+    },
+    {
+      "name": "higher revision with old content remains a difference",
+      "observedAt": "2026-12-15T11:55:16.278Z",
+      "verdict": "PASS"
+    },
+    {
+      "name": "previous late-source versions survive subsequent writes",
+      "observedAt": "2026-12-15T11:55:16.284Z",
+      "verdict": "PASS"
+    },
+    {
+      "name": "source note absence without a tombstone is UNKNOWN",
+      "observedAt": "2026-12-15T11:55:16.402Z",
+      "verdict": "PASS"
+    },
+    {
+      "name": "source read unavailable is UNKNOWN",
+      "observedAt": "2026-12-15T11:55:16.408Z",
+      "verdict": "PASS"
+    },
+    {
+      "name": "stop release after approval prevents activation",
+      "observedAt": "2026-12-15T11:55:16.581Z",
+      "verdict": "PASS"
+    },
+    {
+      "name": "prior stop observation cannot be reused",
+      "observedAt": "2026-12-15T11:55:16.629Z",
+      "verdict": "PASS"
+    },
+    {
+      "name": "prior candidate approval binding cannot be reused",
+      "observedAt": "2026-12-15T11:55:16.716Z",
+      "verdict": "PASS"
+    },
+    {
+      "name": "expired approval cannot activate (logical clock test)",
+      "observedAt": "2026-12-15T11:55:16.757Z",
+      "verdict": "PASS"
+    },
+    {
+      "name": "concurrent activation admits exactly one commit",
+      "observedAt": "2026-12-15T11:55:16.817Z",
+      "verdict": "PASS"
+    },
+    {
+      "name": "restarted migration retains earlier raw archive",
+      "observedAt": "2026-12-15T11:55:16.825Z",
+      "verdict": "PASS"
+    },
+    {
+      "name": "product legacy activation entry point fails closed",
+      "observedAt": "2026-12-15T11:55:17.530Z",
+      "verdict": "PASS"
+    }
+  ],
+  "edge": "159.0.4402.55",
+  "result": {
+    "initialDigest": "bcd1028a08bbfaed66801e2673ac8b250fe9b73defb1861152f33910f90ef010",
+    "finalDigest": "5b0ab035cf27c4b7533ac7aced1deb1455582bcaf50c21ee5651b078f7211e2c",
+    "attachmentDigest": "060f3cfaeca3563d46ce8e3b665cd59154ebf17c40e815903d0f929e74c8733d",
+    "migrationTicket": "18230db6-ae3c-41eb-95e5-689a6bd9f78e"
+  },
+  "status": "PASS",
+  "deniedOtherRequests": 10,
+  "finishedAt": "2026-12-15T11:57:13.020Z"
+}

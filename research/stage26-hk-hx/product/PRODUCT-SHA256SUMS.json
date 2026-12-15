@@ -1,0 +1,16 @@
+{
+  "suite": "SRL26 product verification",
+  "files": {
+    "capture-entry.js": "2def19789fa6f4ad267706b53c3c1b5845de2cc9ac59bf46feda05df3566d73f",
+    "check-initial.cjs": "a08e21dbaf0442271fc638c1c5edac5d27d543c40f8c5a78f044471331574a8c",
+    "check.cjs": "d7b500f8b9d429edc045832a5f23d9d8cf7c3c7172b85cf24a556388bfa625e8",
+    "hr-check.cjs": "9e439df18012eaa542a74a1d44c3f70cfebef3000e95935e09e5224994f354a5",
+    "stage25-readonly-snapshot.js": "eceb58fa76c99be6c37f33540cb432b4a216432ddc3c664a53606d3aa9d7a51b",
+    "HN-initial.json": "f17358e7c0ccab6b6ba9eb3e3894bcd4a821a8da5e6c22d2e8c037c88012e8dd",
+    "HN-final.json": "15b9aaf1ba6ca83048da2e9a46f3bd414416c3e189f7db5d169979c672baa8b8",
+    "HR-fixed-cycle17.json": "9453a7a029bb472a157993776186f181d1406a9dd444f1d465664758b771945b",
+    "HR-two-versions-initial.json": "be4fd73cf6ffe58b8c4ef1a20a1dfee93e8f4aea0c596fc1384ba06f23da80d0",
+    "HM-HN-Product-Capture.md": "3ed1d7031b09ee407278608884e44110d2164eed744abf85a4dba95f5d9f6adc",
+    "HR-Version-Isolation.md": "1d3d84ea5714b569c448a35f2fec15a4ce5e59a2b12fc05b62984e20f32b6d4b"
+  }
+}

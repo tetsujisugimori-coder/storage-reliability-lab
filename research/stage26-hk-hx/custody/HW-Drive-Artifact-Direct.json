@@ -1,0 +1,14 @@
+{
+  "specification": "SRL26-HW-DRIVE-DIRECT/1",
+  "started": "2026-12-15T11:52:47.475329+00:00",
+  "certification": "GPG-DRIVE-LONG-RETENTION-002",
+  "status": "PASS",
+  "http": 200,
+  "bytes": 3336,
+  "sha256": "9fc7cede34122a8b90ba9f14274fee870355e3259c57e5ce48588a916719bbaf",
+  "exactMatchWithGithubOriginal": true,
+  "crcPassed": 7,
+  "isolatedRestoreAndReadback": 7,
+  "checkoutMatches": true,
+  "finished": "2026-12-15T11:53:01.073638+00:00"
+}

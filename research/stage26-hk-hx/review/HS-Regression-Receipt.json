@@ -1,0 +1,307 @@
+{
+  "specification": "SRL26-HS-INDEPENDENT/1",
+  "reviewer": "/root/review26",
+  "host": "Galleria / Windows Codex Local",
+  "results": {
+    "dependencyInitial": {
+      "runId": "HS-regression-08547fad2a",
+      "started": "2026-12-15T11:49:28.989922+00:00",
+      "head": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+      "tree": "231f24456cdfcb8d87c6e0f456ec94dcaa196666",
+      "node": "v24.20.0",
+      "dependencyInstall": [
+        {
+          "command": [
+            "npm.cmd",
+            "ci",
+            "--offline",
+            "--ignore-scripts",
+            "--no-audit",
+            "--no-fund"
+          ],
+          "exit": 1,
+          "sha256": "61cfb3e0b0292e75bc23dbc91290721db021864a95754dd15d715ce19450100b"
+        },
+        {
+          "command": [
+            "npm.cmd",
+            "ci",
+            "--prefer-offline",
+            "--ignore-scripts",
+            "--no-audit",
+            "--no-fund"
+          ],
+          "exit": 1,
+          "sha256": "be641af585811b875c5cd6d8ae4e15b4a1ae28423caa5e2ed09a2913bcf8ceeb"
+        }
+      ],
+      "regression": [],
+      "status": "HOLD",
+      "lockSHA256": "eab9ef2f7a5400e3e91e1016a86faa9484eca4c7b060b7bb938e7812f110e06d",
+      "npm": "11.17.0",
+      "reason": "Lockfile install did not complete",
+      "ended": "2026-12-15T11:51:19.063034+00:00"
+    },
+    "productionDependencies": {
+      "runId": "HS-regression-95910122d6",
+      "started": "2026-12-15T11:51:23.541841+00:00",
+      "head": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+      "tree": "231f24456cdfcb8d87c6e0f456ec94dcaa196666",
+      "node": "v24.20.0",
+      "dependencyInstall": [
+        {
+          "command": [
+            "npm.cmd",
+            "ci",
+            "--offline",
+            "--omit=dev",
+            "--ignore-scripts",
+            "--no-audit",
+            "--no-fund"
+          ],
+          "exit": 0,
+          "sha256": "9c669d392858344337d47b87f025e7b3e97900589c82f68396ad6a41226e466d"
+        }
+      ],
+      "regression": [
+        {
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=tap"
+          ],
+          "begin": "2026-12-15T11:51:57.908494+00:00",
+          "end": "2026-12-15T11:53:42.998639+00:00",
+          "exit": 1,
+          "counts": {
+            "tests": 2105,
+            "pass": 2092,
+            "fail": 13,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "sha256": "010fb5713cf531aefe98cee439a19067c51dc917695581a229aca8ceb42b0603",
+          "failureLabels": [
+            "chart-actionability-phase-diagnostic.test.js",
+            "authenticated mode requires explicit configuration and subjects, preserves public path/case/slash",
+            "launcher accepts only explicit authenticated config and existing browser origins without URL secrets",
+            "SYNTHETIC finite poll explicitly awaits async reads and records read order",
+            "poll sleep is clamped to the remaining finite deadline",
+            "metadata-only durable receipts restore IDs, replay and per-item states without plaintext",
+            "saving/failure/rejected/expired history and 128-ID limit survive reload without eviction",
+            "exclusive OS lock releases on close; corrupted journal never opens fresh",
+            "write/fsync/rename failures preserve old record and permanently stop operations",
+            "semantic damage fails closed even with recomputed checksum",
+            "dedicated directory permissions exclude other users and oversized journals stop",
+            "receiver bind failure releases the persistent-state lock",
+            "isolated directory selection matches the real OS lock and preserves exclusion and release"
+          ]
+        }
+      ],
+      "status": "PARTIAL",
+      "lockSHA256": "eab9ef2f7a5400e3e91e1016a86faa9484eca4c7b060b7bb938e7812f110e06d",
+      "npm": "11.17.0",
+      "sdk": "1.32.1",
+      "sdkIntegrity": "sha512-2DdE+SJDtzLEEWzY1ZjY7Q+VcPhcV1KisD3zI4u0XZyktsjHum1mwbMI+JaulUBi2OZk+KJAi2uPXzxichPkdw==",
+      "ended": "2026-12-15T11:53:43.034163+00:00"
+    },
+    "managedFull": {
+      "runId": "HS-regression-1344bba1b9",
+      "started": "2026-12-15T11:55:01.314774+00:00",
+      "head": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+      "tree": "231f24456cdfcb8d87c6e0f456ec94dcaa196666",
+      "node": "v24.20.0",
+      "dependencyInstall": [
+        {
+          "command": [
+            "npm.cmd",
+            "ci",
+            "--prefer-offline",
+            "--ignore-scripts",
+            "--no-audit",
+            "--no-fund"
+          ],
+          "exit": 0,
+          "sha256": "c32e0d24627c42201b5a202111ab0f7de65d0625deffc0c99b2171f88f585185"
+        }
+      ],
+      "regression": [
+        {
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=tap",
+            "--test-concurrency=4"
+          ],
+          "begin": "2026-12-15T11:55:58.449024+00:00",
+          "end": "2026-12-15T11:58:02.248127+00:00",
+          "exit": 1,
+          "counts": {
+            "tests": 2115,
+            "pass": 2105,
+            "fail": 10,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "sha256": "02a71035d49ae4d329481ab440df809a765b67f382797f4841c9030475e28b1b",
+          "failureLabels": [
+            "authenticated mode requires explicit configuration and subjects, preserves public path/case/slash",
+            "launcher accepts only explicit authenticated config and existing browser origins without URL secrets",
+            "metadata-only durable receipts restore IDs, replay and per-item states without plaintext",
+            "saving/failure/rejected/expired history and 128-ID limit survive reload without eviction",
+            "exclusive OS lock releases on close; corrupted journal never opens fresh",
+            "write/fsync/rename failures preserve old record and permanently stop operations",
+            "semantic damage fails closed even with recomputed checksum",
+            "dedicated directory permissions exclude other users and oversized journals stop",
+            "receiver bind failure releases the persistent-state lock",
+            "isolated directory selection matches the real OS lock and preserves exclusion and release"
+          ]
+        }
+      ],
+      "status": "PARTIAL",
+      "lockSHA256": "eab9ef2f7a5400e3e91e1016a86faa9484eca4c7b060b7bb938e7812f110e06d",
+      "npm": "11.17.0",
+      "sdk": "1.32.1",
+      "sdkIntegrity": "sha512-2DdE+SJDtzLEEWzY1ZjY7Q+VcPhcV1KisD3zI4u0XZyktsjHum1mwbMI+JaulUBi2OZk+KJAi2uPXzxichPkdw==",
+      "ended": "2026-12-15T11:58:02.256827+00:00"
+    },
+    "normalWindowsFull": {
+      "runId": "HS-regression-a0bce3852b",
+      "started": "2026-12-15T12:00:31.253922+00:00",
+      "head": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+      "tree": "231f24456cdfcb8d87c6e0f456ec94dcaa196666",
+      "node": "v24.20.0",
+      "accountType": "Windows local account",
+      "dependencyInstall": [
+        {
+          "command": [
+            "npm.cmd",
+            "ci",
+            "--prefer-offline",
+            "--ignore-scripts",
+            "--no-audit",
+            "--no-fund"
+          ],
+          "exit": 0,
+          "sha256": "2496c6cb4957f41af9fec0ff58598bc1f595b323eeaa879335a20834ab6a497d"
+        }
+      ],
+      "regression": [
+        {
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=tap",
+            "--test-concurrency=4"
+          ],
+          "begin": "2026-12-15T12:01:07.778098+00:00",
+          "end": "2026-12-15T12:02:57.893349+00:00",
+          "exit": 1,
+          "counts": {
+            "tests": 2115,
+            "pass": 2113,
+            "fail": 2,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "sha256": "7d0867fe1d8318ac543d0d824d0b621991d0c29efa2f876f31e5b7e7ec8a4958",
+          "failureLabels": [
+            "authenticated mode requires explicit configuration and subjects, preserves public path/case/slash",
+            "launcher accepts only explicit authenticated config and existing browser origins without URL secrets"
+          ]
+        }
+      ],
+      "status": "PARTIAL",
+      "lockSHA256": "eab9ef2f7a5400e3e91e1016a86faa9484eca4c7b060b7bb938e7812f110e06d",
+      "npm": "11.17.0",
+      "sdk": "1.32.1",
+      "sdkIntegrity": "sha512-2DdE+SJDtzLEEWzY1ZjY7Q+VcPhcV1KisD3zI4u0XZyktsjHum1mwbMI+JaulUBi2OZk+KJAi2uPXzxichPkdw==",
+      "ended": "2026-12-15T12:02:57.915715+00:00"
+    },
+    "noDependencyWindowsControl": {
+      "runId": "HS-regression-2ed208e0ec",
+      "started": "2026-12-15T12:04:24.942116+00:00",
+      "head": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+      "tree": "231f24456cdfcb8d87c6e0f456ec94dcaa196666",
+      "node": "v24.20.0",
+      "accountType": "Windows local account",
+      "dependencyInstall": [],
+      "regression": [
+        {
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=tap",
+            "--test-concurrency=4"
+          ],
+          "begin": "2026-12-15T12:04:34.844037+00:00",
+          "end": "2026-12-15T12:05:36.801796+00:00",
+          "exit": 1,
+          "counts": {
+            "tests": 2074,
+            "pass": 2070,
+            "fail": 4,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "sha256": "05398e67bc6a415f5d8d8d5afa3ded818288b208744429db9e6835f2f332ef86",
+          "failureLabels": [
+            "chart-actionability-phase-diagnostic.test.js",
+            "mcp-http-oauth.test.js",
+            "launcher accepts only explicit authenticated config and existing browser origins without URL secrets",
+            "memo-search.test.js"
+          ]
+        }
+      ],
+      "status": "PARTIAL",
+      "lockSHA256": "eab9ef2f7a5400e3e91e1016a86faa9484eca4c7b060b7bb938e7812f110e06d",
+      "npm": "11.17.0",
+      "controlledDependencySelection": "No packages installed in the new test checkout",
+      "ended": "2026-12-15T12:05:36.815438+00:00"
+    }
+  },
+  "dependencyInitialCauses": [
+    "ENOTCACHED: missing locked development Playwright tarball",
+    "UNABLE_TO_VERIFY_LEAF_SIGNATURE with default Node CA"
+  ],
+  "recovery": "Windows system CA, official registry, attempt-local npm cache. Fixed package-lock verified before/after.",
+  "qualifiedWindowsAcl": {
+    "tests": 10,
+    "pass": 10,
+    "fail": 0,
+    "source": "received-history.test.js",
+    "rawSha256": "0619b64e725b17bb4dc3c87112bdbd8b524bd392dc60caa449fbdf88f6643994"
+  },
+  "lockedExampleAgainstTests": {
+    "oauthTest": "mcp-http-oauth.test.js",
+    "launcherTest": "memo-nexus-launcher.test.js",
+    "expected": "Example configuration is rejected",
+    "observed": "No exception in the two tests",
+    "fixedSourceUnchanged": true
+  },
+  "collection": {
+    "stage25Linux": 2084,
+    "stage26ProdDepsOnly": 2105,
+    "stage26AllDeps": 2115,
+    "verifiedChartNetGain": 10,
+    "stage25OriginalTapPublic": "NOT_AVAILABLE_IN_SR25_MANIFEST",
+    "stage26NoDeps": 2074,
+    "productionDependencyNetGain": 31,
+    "historicalDenominatorArithmetic": "2074 + verified Chart net expansion 10 = 2084; exact prior TAP test identity unavailable"
+  },
+  "formalCI": "NOT_RUN",
+  "status": "PARTIAL",
+  "recoveryAttempts": [
+    {
+      "id": "HS-regression-af578cfed2",
+      "status": "BLOCKED_BEFORE_TEST",
+      "operation": "Copy official npm cache to a new ordinary-account trial",
+      "observedError": "WinError 3 copying deep cache entries",
+      "recovery": "New official-registry install with Windows CA and fresh local cache"
+    }
+  ]
+}

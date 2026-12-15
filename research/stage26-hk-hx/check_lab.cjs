@@ -1,0 +1,66 @@
+const { readFileSync, writeFileSync } = require('node:fs');
+const { createServer } = require('node:http');
+const { createHash } = require('node:crypto');
+const assert = require('node:assert/strict');
+const { join } = require('node:path');
+
+const [artifact, folder, output] = process.argv.slice(2);
+const { chromium } = require(artifact);
+
+async function check() {
+  const active = readFileSync(join(folder, 'Storage-Lab-26.html'));
+  const staticPage = readFileSync(join(folder, 'SRL26-Owner-Static.html'));
+  const receipt = { schema: 'SRL26-HX-BROWSER/1', started: new Date().toISOString(),
+    sha256: [active, staticPage].map(bytes => createHash('sha256').update(bytes).digest('hex')), cases: [] };
+  const server = createServer((request, response) => {
+    const found = { '/': active, '/static': staticPage }[request.url];
+    if (found) response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }).end(found);
+    else response.writeHead(404).end();
+  });
+  let browser;
+  try {
+    await new Promise((resolve, reject) => server.once('error', reject).listen(0, '127.0.0.1', resolve));
+    const url = `http://127.0.0.1:${server.address().port}`;
+    browser = await chromium.launch({ channel: 'msedge', headless: true, timeout: 16000,
+      args: ['--disable-gpu', '--disable-background-networking', '--disable-sync'] });
+    receipt.edge = browser.version();
+    const page = await browser.newPage({ viewport: { width: 390, height: 800 } });
+    await page.goto(url);
+    const action = async (id, result, expected) => {
+      await page.locator(`#${id}`).click();
+      await page.waitForFunction(({ result, expected }) => document.getElementById(result).textContent.includes(expected),
+        { result, expected }, { timeout: 4000 });
+      receipt.cases.push({ action: id, status: 'PASS' });
+    };
+    await action('retry', 'event-result', '遅延完了を拒否');
+    await action('readback', 'event-result', '読戻しを確認');
+    assert.match(await page.locator('#ssi-status').innerText(), /Cloud保全　UNKNOWN/);
+    await action('conflict', 'event-result', '救済候補を保持');
+    await action('unknown', 'event-result', '過去の完了記録を保持');
+    await action('media-new', 'media-result', '合成保全の照合一致');
+    await action('media-restore', 'media-result', '合成隔離復元の照合一致');
+    await action('media-old', 'media-result', '独立台帳より古い');
+    await action('media-witness', 'media-result', '独立台帳に到達できない');
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    receipt.cases.push({ action: 'narrow viewport', status: 'PASS' });
+    const offlineView = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 390, height: 800 } });
+    await offlineView.goto(url + '/static');
+    assert.equal(await offlineView.locator('script, button').count(), 0);
+    assert.equal(await offlineView.locator('section').count(), 4);
+    assert.match(await offlineView.locator('header').innerText(), /HOLD/);
+    receipt.cases.push({ action: 'script-free narrow viewport', status: 'PASS' });
+    receipt.status = 'PASS';
+  } catch (error) {
+    receipt.status = 'FAIL';
+    receipt.error = String(error.message).split('\n')[0];
+    process.exitCode = 1;
+  } finally {
+    if (browser) await browser.close();
+    if (server.listening) await new Promise(resolve => server.close(resolve));
+    receipt.finished = new Date().toISOString();
+    writeFileSync(output, JSON.stringify(receipt, null, 2) + '\n', { flag: 'wx' });
+    console.log(receipt.status, receipt.cases.length, receipt.error ?? '');
+  }
+}
+
+check().catch(error => { console.error(error.message); process.exitCode = 1; });

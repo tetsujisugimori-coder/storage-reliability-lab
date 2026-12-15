@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Storage Reliability Lab 26</title>
+<style>
+:root{font:16px/1.6 'Yu Gothic UI',system-ui,sans-serif;color:#132d33;background:#ecf2ee;--dark:#142f34;--border:#cbd9d1;--sheet:#fffdf7;--green:#205745}
+*{box-sizing:border-box}body{margin:0}a{color:#215841;text-underline-offset:.2em}a:focus-visible,button:focus-visible{outline:3px solid #ae602e;outline-offset:3px}
+header{background:var(--dark);color:#eaf6ec;padding:clamp(1.15rem,5vw,4rem) max(1rem,calc((100% - 65rem)/2))}h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.15;margin:.15em 0}header p{margin:.45em 0;max-width:40rem}.gate{display:inline-block;margin-top:.8em;padding:.2em .55em;border:1px solid #e0bb85;color:#ffe3b1;font-weight:700}
+main{max-width:67rem;margin:auto;padding:1rem 1rem 3rem}nav{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;margin:.65rem 0 1rem}section{background:var(--sheet);padding:clamp(.9rem,2.8vw,1.65rem);border:1px solid var(--border);margin-top:.85rem;border-radius:.5rem}h2{margin:0;font-size:clamp(1.2rem,3vw,1.65rem)}h3{margin:0 0 .35em;font-size:1rem}.small{color:#46615b}p{margin:.55em 0 1em}button{background:var(--green);color:white;padding:.52rem .7rem;border:1px solid var(--green);border-radius:.25rem;font:inherit;cursor:pointer}button.secondary{background:transparent;color:#1d513f}button:disabled{opacity:.65;cursor:wait}
+.controls{display:flex;flex-wrap:wrap;gap:.42rem;margin:.72rem 0}.rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.55rem}.rows>div,output{display:block;padding:.6rem .7rem;background:#eaf1e9;border:1px solid var(--border);border-radius:.25rem}.rows p{margin:0}.gridtable{border-collapse:collapse;width:100%}.gridtable th,.gridtable td{border-bottom:1px solid var(--border);text-align:left;vertical-align:top;padding:.42rem .5rem}.gridtable th{font-weight:700}.scroll{overflow:auto}
+details{margin-top:.65rem}summary{cursor:pointer;color:#215841;font-weight:650}output{white-space:pre-wrap;overflow-wrap:anywhere}.notice{border-left:4px solid #a3692f;padding-left:.75rem}.state-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.32rem}.state-grid p{margin:0;padding:.35rem .48rem;border-bottom:1px solid var(--border)}
+</style>
+</head>
+<body>
+<header><p>Storage Reliability Lab · 第26次 HK〜HX</p><h1>保存と復旧の確認室</h1><p>保存の確定、再取得、最新世代、独立保全を個別に確認する。</p><span class="gate">Windows限定受入A・現用切替・日常利用再開 HOLD</span></header>
+<main>
+<nav aria-label="研究室"><a href="#product">実製品</a><a href="#ssi">保存状態UI</a><a href="#media">媒体と世代</a><a href="#recovery">復旧条件</a></nav>
+<section id="product"><h2>固定製品と実測の範囲</h2>
+<p class="notice">この教材の操作は固定の合成例です。所有者の判定には原票付きの第26次報告書を参照してください。</p>
+<div class="rows"><div><h3>製品 IndexedDB</h3><p>単一readonlyトランザクションの読み取りと、正本の最新性を別に評価。</p></div><div><h3>合成 SQLite</h3><p>別プロセスを終了し、COMMIT前後の世代と整合性を確認。</p></div><div><h3>物理媒体・遠隔Cloud</h3><p>キャッシュ、記録媒体、プロバイダーの復元・保持、障害領域にそれぞれ試験が必要。</p></div></div></section>
+<section id="ssi"><h2>SSI　同じ世代での保存再試行</h2><p>世代7の試行1と試行2で、現在の状態と前の受領結果を見比べます。</p>
+
+<div class="static"><p>順序の新しい試行2が完了した後に試行1の応答が届いても、現在のDB確定は変わりません。別読戻し、独立最新性、別媒体保全、Cloud保全、別環境復元にはそれぞれの受領が必要です。観測が途絶えたとき、履歴の受領票と現在UNKNOWNを別に表示します。</p></div></section>
+<section id="media"><h2>世代と独立証人</h2><p>SQLiteまたはIndexedDBの確定後に、媒体へ別世代として保存します。別環境での復元に備え、世代番号と内容指紋を独立台帳と照合します。</p>
+
+<div class="scroll"><table class="gridtable"><thead><tr><th>対象</th><th>判定の違い</th></tr></thead><tbody><tr><th>IndexedDB / SQLite</th><td>トランザクションの完了と、その後の別読戻し。</td></tr><tr><th>ローカルファイル</th><td>書込み完了、フラッシュ、プロセス再起動での読戻し。</td></tr><tr><th>物理媒体 / Cloud</th><td>保全先への到達、確定世代の読戻し、復元先とアクセスの確認。</td></tr><tr><th>独立台帳</th><td>保存先と異なる経路で世代下限を確かめる。入手できないとき現在の最新性はUNKNOWN。</td></tr></tbody></table></div></section>
+<section id="recovery"><h2>安全切替の残条件</h2><p>合成試験の結果をWindows限定受入や現用切替にそのまま適用できません。現用の同定、採取の個別承認、独立保全、隔離復元、実効停止、正式CI・証拠保全を個別に審査します。</p><p>既存の実原稿685件・添付86件は過去の保全複製。現在の件数・世代はUNKNOWNです。</p></section>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "runId": "HK-srl25-b27d995963",
+  "started": "2026-12-15T11:50:25.036472+00:00",
+  "ended": "2026-12-15T11:50:29.297805+00:00",
+  "head": "05d1a4b74421e9960d415efddf6398b1c66b45fb",
+  "tree": "df156eb4358e6d7446f96a477c7c4319a7d2845d",
+  "draft": true,
+  "archiveSHA256": "239655f750b4272e4912ae97842c4fb46463d56397e3e2b0b3ddb38592484fd0",
+  "archiveBytes": 795251,
+  "manifestSHA256": "1b7b5d094cac2a8b3d666600d744af9a042815aac2e2b85b1c51df43ea1a1ea2",
+  "manifestEntries": 52,
+  "entriesMatched": 52,
+  "mismatch": [],
+  "specification": "SRL26-HK-INDEPENDENT/1",
+  "memoHead": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+  "memoTree": "231f24456cdfcb8d87c6e0f456ec94dcaa196666",
+  "stage24Head": "72cadfe4982312c7348e95dcdf9e6342f2e39f0f",
+  "stage24Tree": "311b584153838bfba4346ac20e54e4545580ac4f",
+  "ownerApprovalIssueComment": 7733742088,
+  "stage24FollowupIssueComment": 7715978750,
+  "status": "PASS"
+}
