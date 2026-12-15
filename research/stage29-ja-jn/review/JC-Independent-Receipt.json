@@ -1,0 +1,173 @@
+{
+  "schema": "SRL29-JC-INDEPENDENT/1",
+  "result": "LIMITED_PASS",
+  "environment": "Galleria / Windows Codex Local, separate reviewer; synthetic Edge profiles",
+  "verifiedAtJST": "2026-12-16T06:48:24.681672+09:00",
+  "memoHead": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+  "memoTree": "231f24456cdfcb8d87c6e0f456ec94dcaa196666",
+  "completeUiRun": {
+    "engine": "edge",
+    "cases": [
+      "same-origin other tab yields partial; settled sole client yields complete",
+      "complete snapshot; verified persistent checkpoint; materialized fresh-profile restore and readback",
+      "complete backup requires a verified record in storage",
+      "ordinary partial backup cannot restore original IDs",
+      "known deletion on destination prevents external rescue",
+      "rescue export keeps the original deletion boundary",
+      "unrelated data cannot pose as a saved isolated draft",
+      "fabricated plan rejected",
+      "cannot activate before staging",
+      "cannot activate before approval",
+      "cannot activate without rechecking",
+      "backup substitution rejected at activation",
+      "different valid record rejected after planning",
+      "staged generation disappeared before activation, previous generation retained",
+      "already used plan rejected",
+      "stale target rejected",
+      "damaged checkpoint rejected",
+      "old note held as a draft behind destination tombstone",
+      "corrupt input rejected",
+      "failed final readback remains unknown",
+      "unconfirmed generation cannot be exported",
+      "restart cannot clear missing readback",
+      "explicit receipt and content verification enables further restore",
+      "original conflict pair retained",
+      "credential metadata rejected",
+      "normal origin and all captured stores unchanged",
+      "competing transaction changes two stores together after the snapshot",
+      "process restart recovered isolated data",
+      "restart preserved duplicate, case-sensitive, Japanese, empty and Windows-reserved attachment metadata and bytes",
+      "an existing draft from a complete generation still produces a partial rescue plan",
+      "changing a saved draft selection invalidates a staged rescue before approval",
+      "selected rescue excluded known deletions, changed IDs, kept provenance and exported one approved note"
+    ],
+    "started": "2026-12-15T21:45:12.811Z",
+    "large": 349,
+    "largeBytes": 16777216,
+    "sourceSha": "c7f7258a1e34f7a2f3c70a6a1b7feba76652c231b636866b99d74a9cfb5ecfae",
+    "checkpointSha": "9f4fc436b95eb5595e29e16e5e1a24df10daaa58c3b8923127aead30138d3434",
+    "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "status": "PASS",
+    "ended": "2026-12-15T21:45:39.374Z"
+  },
+  "completeFileSeparateReadback": {
+    "bytes": 6029,
+    "sha256": "c7f7258a1e34f7a2f3c70a6a1b7feba76652c231b636866b99d74a9cfb5ecfae",
+    "format": "memo-nexus-state",
+    "version": 1,
+    "counts": {
+      "attachments": 6,
+      "collections": 8,
+      "drafts": 1,
+      "note-conflicts": 2,
+      "note-tombstones": 1,
+      "notes": 4,
+      "tags": 1
+    },
+    "coverage": {
+      "draftAssetsComplete": true,
+      "draftsStable": true,
+      "externalSettled": true,
+      "ownerQuiescent": true,
+      "settingsStable": true,
+      "soleClient": true,
+      "stores": true
+    },
+    "inventoryVerified": 14
+  },
+  "transferUiRun": {
+    "engine": "edge",
+    "notes": 659,
+    "mimeAndBytes": 77,
+    "collections": 26,
+    "tags": 11,
+    "trash": 67,
+    "deletionHistory": 1,
+    "revived": false,
+    "normalDb": false,
+    "inventoryMatches": 85,
+    "incompleteRejected": true,
+    "mismatchRejected": true,
+    "sourceRejections": [
+      "移行元の削除履歴と照合記録が一致することを確認できません",
+      "移行元の削除履歴と照合記録が一致することを確認できません",
+      "本文の添付参照が不正です",
+      "コレクションIDが重複、欠落、または親子関係が不正です"
+    ],
+    "replayRejected": true,
+    "occupiedRejected": true,
+    "oldZipBlocked": true,
+    "restart": true,
+    "sourceSha256": "a80fda70b59daee06ebff65cdfe6756429d87542ce3a690b8d0cb484f8f149b5"
+  },
+  "transferFileSeparateReadback": {
+    "bytes": 230478,
+    "sha256": "a80fda70b59daee06ebff65cdfe6756429d87542ce3a690b8d0cb484f8f149b5",
+    "format": "memo-nexus-state",
+    "version": 1,
+    "counts": {
+      "attachments": 77,
+      "collections": 32,
+      "drafts": 0,
+      "note-conflicts": 0,
+      "note-tombstones": 1,
+      "notes": 659,
+      "tags": 11
+    },
+    "coverage": {
+      "draftAssetsComplete": true,
+      "draftsStable": true,
+      "externalSettled": true,
+      "ownerQuiescent": true,
+      "settingsStable": true,
+      "soleClient": true,
+      "stores": true
+    },
+    "inventoryVerified": 85
+  },
+  "reopenedTransferSeparateReadback": {
+    "bytes": 230421,
+    "sha256": "74200a82e8c57eb96f7fe302b9050f0225799ce7b6ef18b5a1cbed6654ad18f7",
+    "format": "memo-nexus-state",
+    "version": 1,
+    "counts": {
+      "attachments": 77,
+      "collections": 32,
+      "drafts": 0,
+      "note-conflicts": 0,
+      "note-tombstones": 1,
+      "notes": 659,
+      "tags": 11
+    },
+    "coverage": {
+      "draftAssetsComplete": true,
+      "draftsStable": true,
+      "externalSettled": true,
+      "ownerQuiescent": true,
+      "settingsStable": true,
+      "soleClient": true,
+      "stores": true
+    },
+    "inventoryVerified": 85
+  },
+  "portableZipReadback": {
+    "sha256": "367b416cc20cea6bc763493b61533742479aec2aa9fe0d7f158a5b7f5005500d",
+    "version": 6,
+    "coverage": {
+      "inventory": "sha256",
+      "purpose": "portable",
+      "settings": "theme",
+      "deletions": "omitted",
+      "conflictDrafts": "omitted",
+      "unsavedDrafts": "omitted",
+      "deviceSettings": "omitted",
+      "folderAccess": "omitted"
+    },
+    "crcVerified": 741,
+    "inventoryVerified": 740
+  },
+  "backupIntegrityUnitTests": {
+    "correctWorkingDirectory": "33/33",
+    "initialWrongWorkingDirectory": "32/33; ENOENT index.html"
+  }
+}

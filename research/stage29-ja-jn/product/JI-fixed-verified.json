@@ -1,0 +1,277 @@
+{
+  "specification": "SRL29-STANDARD-ZIP/1",
+  "trial": "4c349190-3303-4915-84dc-fe9623a750df",
+  "started": "2026-12-15T21:54:30.610Z",
+  "environment": "Galleria Windows Codex Local /root/product26",
+  "node": "v24.20.0",
+  "playwright": "1.62.1",
+  "checks": [
+    {
+      "name": "standard-settings-ZIP-coverage-and-side-effects",
+      "started": "2026-12-15T21:54:34.042Z",
+      "status": "PASS",
+      "evidence": {
+        "fixedButton": "バックアップZIPを書き出す",
+        "beforeRevision": 3,
+        "exportedRevision": 4,
+        "trace": {
+          "swRegistrations": 0,
+          "scheduledAtClick": true
+        },
+        "receiptKeysCreated": 2,
+        "archiveSha256": "4b094d00595ccdf5e86e6e47e65cdc83a1cb1cd676769bab445fc0d25dc631c4",
+        "files": [
+          {
+            "id": "db1ff25c-087b-42d8-ad50-294de12c6746",
+            "bytes": 327,
+            "sha256": "4028af3714fa07d2f20e758649532faef11b4818c99a2b8dc0c88170a0dc8784"
+          }
+        ],
+        "manifest": {
+          "format": "memo-nexus-backup",
+          "version": 6,
+          "exportedAt": "2026-12-15T21:54:37.766Z",
+          "formatVersion": 6,
+          "appVersion": "0.5.0",
+          "savedAt": "2026-12-15T21:54:37.766Z",
+          "notesCount": 4,
+          "collectionsCount": 7,
+          "tagsCount": 1,
+          "assetsCount": 1,
+          "attachmentIdentity": 1,
+          "coverage": {
+            "inventory": "sha256",
+            "purpose": "portable",
+            "settings": "theme",
+            "deletions": "omitted",
+            "conflictDrafts": "omitted",
+            "unsavedDrafts": "omitted",
+            "deviceSettings": "omitted",
+            "folderAccess": "omitted"
+          },
+          "inventory": [
+            {
+              "name": "collections.json",
+              "size": 1540,
+              "sha256": "2dc4ab9cd041b46652f3b36b7ecfbdc255ab83f5c18522a320e6365b49556ff4"
+            },
+            {
+              "name": "tags.json",
+              "size": 149,
+              "sha256": "535e3533b47937c263dba679bb2c8c191c8018e9f39ef777cdbe3b4a9e48a787"
+            },
+            {
+              "name": "settings.json",
+              "size": 29,
+              "sha256": "523d14bb10378dea78430b9e82cd99668c7b985ab9c9d44b2a8de638013e75fc"
+            },
+            {
+              "name": "notes/SRL29 合成専用 ZIP復元--193f6c91-872d-43e7-b3c1-044764e9e7b9.md",
+              "size": 746,
+              "sha256": "3f4e53994d59a7fff11f660b6b3f83ec7c901e9022b90610962691e19ba09705"
+            },
+            {
+              "name": "notes/SRL29 合成のごみ箱原稿--srl29-synthetic-paper-trash.md",
+              "size": 530,
+              "sha256": "9b13ebc22ca646b343917ffa32fa15fb537a358b5960f03ea193863d61156357"
+            },
+            {
+              "name": "notes/2026-12-16 今日メモ--2d7f13c3-9c96-4f56-9e52-193db5fc8db6.md",
+              "size": 438,
+              "sha256": "cd9a1f7d43c38c1a95491ab3fca093464a32f34267179b3a83830f5fa4fad146"
+            },
+            {
+              "name": "notes/新規メモ--aff4cbe9-3fcc-4931-abb9-8632806b6ebf.md",
+              "size": 400,
+              "sha256": "7d3dc4430ac033c0ddedfc16db691e31192fb8daed742ab8d31222f0f510394f"
+            },
+            {
+              "name": "assets/db1ff25c-087b-42d8-ad50-294de12c6746.pdf",
+              "size": 327,
+              "sha256": "4028af3714fa07d2f20e758649532faef11b4818c99a2b8dc0c88170a0dc8784"
+            }
+          ]
+        },
+        "entryNames": [
+          "assets/db1ff25c-087b-42d8-ad50-294de12c6746.pdf",
+          "collections.json",
+          "manifest.json",
+          "notes/2026-12-16 今日メモ--2d7f13c3-9c96-4f56-9e52-193db5fc8db6.md",
+          "notes/SRL29 合成のごみ箱原稿--srl29-synthetic-paper-trash.md",
+          "notes/SRL29 合成専用 ZIP復元--193f6c91-872d-43e7-b3c1-044764e9e7b9.md",
+          "notes/新規メモ--aff4cbe9-3fcc-4931-abb9-8632806b6ebf.md",
+          "settings.json",
+          "tags.json"
+        ],
+        "membershipFixtures": true,
+        "omittedFixtures": 5
+      },
+      "finished": "2026-12-15T21:54:39.081Z"
+    },
+    {
+      "name": "standard-ZIP-refuses-unbound-fresh-profile",
+      "started": "2026-12-15T21:54:39.081Z",
+      "status": "PASS",
+      "evidence": {
+        "status": "unknown",
+        "saveStoresUnchanged": true
+      },
+      "finished": "2026-12-15T21:54:47.980Z"
+    },
+    {
+      "name": "standard-UI-restores-theme-and-keeps-later-same-id-content",
+      "started": "2026-12-15T21:54:47.980Z",
+      "status": "PASS",
+      "evidence": {
+        "themeRestored": true,
+        "laterSameIdKept": true,
+        "revision": 5
+      },
+      "finished": "2026-12-15T21:54:49.577Z"
+    },
+    {
+      "name": "append-restart-and-regenerate-standard-ZIP",
+      "started": "2026-12-15T21:54:49.577Z",
+      "status": "PASS",
+      "evidence": {
+        "beforeZipSha256": "4b094d00595ccdf5e86e6e47e65cdc83a1cb1cd676769bab445fc0d25dc631c4",
+        "afterZipSha256": "0834f0336b2e445479fc636d17c804714c84cb2956dc339b0055b5b7138d4369",
+        "revision": 6,
+        "files": [
+          {
+            "id": "db1ff25c-087b-42d8-ad50-294de12c6746",
+            "bytes": 327,
+            "sha256": "4028af3714fa07d2f20e758649532faef11b4818c99a2b8dc0c88170a0dc8784"
+          }
+        ],
+        "restartedSameProfile": true
+      },
+      "finished": "2026-12-15T21:54:57.133Z"
+    },
+    {
+      "name": "separate-complete-MNBACKUP-captures-the-same-synthetic-state",
+      "started": "2026-12-15T21:54:57.133Z",
+      "status": "PASS",
+      "evidence": {
+        "kind": "complete",
+        "archiveSha256": "6dfbb2d29a88bf3fcf9b4f20c31d622e59a141a530e0a9bbe09ae5799bc163e3",
+        "manifest": {
+          "appVersion": "0.5.0",
+          "counts": {
+            "attachments": 1,
+            "collections": 7,
+            "drafts": 1,
+            "note-conflicts": 2,
+            "note-tombstones": 1,
+            "notes": 4,
+            "tags": 1
+          },
+          "coverage": {
+            "draftAssetsComplete": true,
+            "draftsStable": true,
+            "externalSettled": true,
+            "ownerQuiescent": true,
+            "settingsStable": true,
+            "soleClient": true,
+            "stores": true
+          },
+          "format": "memo-nexus-state",
+          "generation": "1f5d85dd-b3b8-469c-82f4-4244f2009dd8",
+          "inventory": [
+            {
+              "name": "notes.json",
+              "sha256": "a55e262f51b06416cd5e2ff63009cb009666c3e8803fa32a8fd438a787ceb6fe",
+              "size": 1396
+            },
+            {
+              "name": "collections.json",
+              "sha256": "46d84f69e72cd644ff3d2a9d3f1ee550ee4788d486b5a99dc89e97fa5670ec28",
+              "size": 1137
+            },
+            {
+              "name": "tags.json",
+              "sha256": "295d550046a3670e215f8cf9b9aa13c6699c0d76d3070ade2e3c01e2ed96d296",
+              "size": 111
+            },
+            {
+              "name": "assets/0",
+              "sha256": "4028af3714fa07d2f20e758649532faef11b4818c99a2b8dc0c88170a0dc8784",
+              "size": 327
+            },
+            {
+              "name": "attachments.json",
+              "sha256": "5ce154ebf7cb56958066efd2764ace0358293c6099738b070661c521c5cabf88",
+              "size": 266
+            },
+            {
+              "name": "note-tombstones.json",
+              "sha256": "28b1554994a5ede435bc81b58c07ed9647487c43317330129fd6aff589da572b",
+              "size": 124
+            },
+            {
+              "name": "note-conflicts.json",
+              "sha256": "3c2556ad3c55e4bd13fbfcba19155812da7d1856d67233f161c77c47fe54f668",
+              "size": 1084
+            },
+            {
+              "name": "drafts.json",
+              "sha256": "af60b569abf21dfe38d3208a7d23c60f7591a0155acfb4b23032efe70854ed86",
+              "size": 925
+            },
+            {
+              "name": "settings.json",
+              "sha256": "0f4f87db4567232a7f1756aa1534ec1314777b39c3bf5209f87cf9739321cddc",
+              "size": 16
+            }
+          ],
+          "schema": 8,
+          "version": 1
+        }
+      },
+      "finished": "2026-12-15T21:54:59.295Z"
+    },
+    {
+      "name": "standard-ZIP-rejects-damaged-same-profile-even-with-original-restore-receipt",
+      "started": "2026-12-15T21:54:59.295Z",
+      "status": "PASS",
+      "evidence": {
+        "originalZipReceiptPresent": true,
+        "unaccountedIdRejected": true,
+        "noNormalRestoreWrites": true
+      },
+      "finished": "2026-12-15T21:55:06.605Z"
+    },
+    {
+      "name": "fixed-product-standard-ZIP-isolated-rescue-stops-on-undefined-optional-metadata",
+      "started": "2026-12-15T21:55:06.606Z",
+      "status": "PASS",
+      "evidence": {
+        "productStatus": "停止しました。未定義のメタデータを収録できません",
+        "optionalUndefinedKeys": [
+          "fontSettings",
+          "source"
+        ],
+        "checkpointDisabled": true,
+        "confirmationDisabled": true,
+        "recoveryOutcome": "FAIL_FIXED_PRODUCT"
+      },
+      "finished": "2026-12-15T21:55:09.909Z"
+    },
+    {
+      "name": "separate-MNBACKUP-product-isolated-rescue-retains-body-and-attachment-with-fresh-ids",
+      "started": "2026-12-15T21:55:09.910Z",
+      "status": "FAIL",
+      "error": "locator.waitFor: Error: strict mode violation: locator('#rescue-source option').filter({ hasText: 'SRL29 合成専用 ZIP復元' }) resolved to 2 elements:",
+      "finished": "2026-12-15T21:55:12.755Z"
+    }
+  ],
+  "head": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+  "tree": "231f24456cdfcb8d87c6e0f456ec94dcaa196666",
+  "manifestSha256": "c8cb58d1aaacca83823d1373079a8d1752ac9ae738e4dc9986f6aae5ddf59180",
+  "fixedAssets": 152,
+  "runnerSha256": "36c9a9c6e6bc3562b73d3eb1242dd26fe0e302489d6c4a62a9b5c7326dd23b9b",
+  "browser": "Edg/159.0.4402.55",
+  "error": "Dependent checks stopped after separate-MNBACKUP-product-isolated-rescue-retains-body-and-attachment-with-fresh-ids",
+  "finished": "2026-12-15T21:55:13.430Z",
+  "status": "FAIL"
+}

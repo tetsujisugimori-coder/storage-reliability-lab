@@ -1,0 +1,63 @@
+{
+  "schema": "SRL29-JA-INDEPENDENT/1",
+  "result": "PASS",
+  "reviewer": "/root/review26",
+  "environment": "Galleria / Windows Codex Local; separate reviewer and fresh local Git repository",
+  "startedJST": "2026-12-16T06:43:03.027841+09:00",
+  "finishedJST": "2026-12-16T06:43:04.176567+09:00",
+  "acquisition": "Fresh GitHub fetch on the same host; no reused local Git objects",
+  "source": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/41",
+  "branch": "research/stage28-im-iz",
+  "head": "223e4aaf823e3e7f9e5dffef9faf28707f7bae11",
+  "tree": "1abdc49a1193b68dc1f3799a78b8952d29f6d42e",
+  "parent": "796e73346af9f37821eec52811cff46924d151de",
+  "zip": {
+    "bytes": 122489,
+    "sha256": "3438dd2be0fa908141c70d2c587410c42602fde96e7da807caa8496091221c97",
+    "crc": "52/52",
+    "internalManifest": "51/51",
+    "rawGitBlobs": "50/50"
+  },
+  "externalManifest": {
+    "matched": "11/11",
+    "entries": {
+      "IZ-Final-Fixed-Receipt.json": "2e8ffd33c9889424e74763f558ce4a18c4e9fc80b15b800138b259d226d4e3e4",
+      "SRL28-Backup-Recovery-Report.md": "f3f06a3005fd09e542be978e0fd652a43812993da9df1b06c9fa4c37176b9505",
+      "SRL28-Independent-Review.md": "6f70ffaeb7e2d62bcad5a03fa466a43bd92f0267fc07da378cdf6d86f29fb1c0",
+      "SRL28-Media-Report.md": "af687f8dbd6a42e839eea4c4cf9f32a97b1d3f7765bc9a625a2b5d2e62a43452",
+      "SRL28-Owner-Static.html": "d5c19ef4e65413424dcc336f50e9120763dce94821c71b851dea06de56005627",
+      "SRL28-Physical-IME-Receipt.json": "97b729589ce158d8b3e2ed8bf2ab721b1ea2beae443a7c8be570c44756113c98",
+      "SRL28-Report.md": "5ad7755f42b4b3773963a263ae1569b5502063c0830c07138deec796c115da5f",
+      "SRL28-Restoration-Gate.md": "96bab139680cc333166dbd189d24393b0fd73e006433f597abe3c758dd134bc3",
+      "SRL28-Submission-Receipt.json": "b61e6a0494e2705b67d098de834d92d3b9079bb876b8ac55b872d621a79ad310",
+      "SRL28-Windows-Check.zip": "3438dd2be0fa908141c70d2c587410c42602fde96e7da807caa8496091221c97",
+      "Storage-Lab-28.html": "66f88f4d6801677738b50bf6bd68368e76e6a4915763d3e410a4311211730a66"
+    }
+  },
+  "deliveredByteForByteAgainstGit": [
+    "SRL28-Backup-Recovery-Report.md",
+    "SRL28-Independent-Review.md",
+    "SRL28-Media-Report.md",
+    "SRL28-Owner-Static.html",
+    "SRL28-Physical-IME-Receipt.json",
+    "SRL28-Report.md",
+    "SRL28-Restoration-Gate.md",
+    "Storage-Lab-28.html"
+  ],
+  "submissionReceipt": {
+    "metadata": "PASS",
+    "priorIndependentReceiptHash": "PASS"
+  },
+  "githubCommentsRead": {
+    "stage29Priority": 7750607936,
+    "stage28Approval": 7750671357,
+    "priorImeAddendum": 7748560672
+  },
+  "priorGates": {
+    "release": "PARTIAL",
+    "windowsAcceptanceA": "HOLD",
+    "liveSwitch": "HOLD",
+    "dailyUse": "HOLD",
+    "formalCI": "HOLD"
+  }
+}

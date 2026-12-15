@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storage Reliability Lab 第29次</title><style>
+:root{color-scheme:dark;--panel:#172738;--edge:#466275;--accent:#90d8c3}
+*{box-sizing:border-box}body{margin:0;background:#0e1a27;color:#eef5fc;font:1rem/1.65 "Yu Gothic",system-ui,sans-serif}
+main{max-width:64rem;margin:auto;padding:clamp(1rem,4vw,3rem)}h1,h2{line-height:1.25}
+h1{font-size:clamp(1.9rem,5vw,3rem);margin:.2rem 0}h2{margin-top:0}
+.evidence{font-weight:700;color:var(--accent);margin:.25rem 0}.hold{font-weight:700;color:#ffdb9a}
+.panel{border:1px solid var(--edge);border-radius:14px;margin:1.4rem 0;padding:clamp(1rem,3vw,1.6rem);background:var(--panel)}
+.flow,dl{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr))}
+.flow div,dl div{border:1px solid var(--edge);background:#0e1a27;padding:.65rem;border-radius:8px}
+.flow small,dt{display:block;color:#bfd6e4}dd{margin:0;font-weight:700}
+.controls{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}button{font:inherit;background:#224354;color:white;border:1px solid #72a4ab;border-radius:6px;padding:.45rem .7rem;text-align:left}
+button:focus-visible{outline:3px solid #ffdb9a;outline-offset:3px}
+</style></head><body><main><header><p>Storage Reliability Lab · 第29次 JA〜JN</p><h1>標準バックアップと保存の研究室</h1>
+<p class="hold">Windows限定受入A・現用切替・日常利用再開 HOLD</p></header>
+<section class="panel"><h2>現用原稿を退避する経路</h2>
+<p class="evidence">固定候補の製品仕様</p>
+<ol><li>設定の標準バックアップZIPから、保存済み原稿と添付を本人用ローカルへ書き出す。</li>
+<li>ZIPの全バイトと内部目録を確認し、独立した媒体で世代を保持する。</li>
+<li>別オリジンと専用プロファイルで復元可能性を検証する。削除履歴・照合票がない場合は通常復元を保留する。</li></ol>
+<p>退避候補の完全性、取得した世代の最新性、別環境での復元可能性はそれぞれ評価します。</p></section>
+<section class="panel" id="idb-study">
+  <p class="evidence">合成展示・実際の原稿には接続しません</p>
+  <h2>IndexedDBと標準ZIP</h2>
+  <p>同じオリジンとブラウザープロファイルにある保存ストアを、トランザクションがまとめて更新します。ミラーと書出しZIPは別の経路です。</p>
+  <div class="flow" aria-label="保存経路">
+    <div><strong>エディターと保存キュー</strong><small>編集中・順番待ち</small></div>
+    <div><strong>IndexedDB</strong><small>notes・attachments・索引</small></div>
+    <div><strong>読戻しと標準ZIP</strong><small>同じスナップショットの範囲</small></div>
+    <div><strong>ローカル媒体・独立保全先</strong><small>コピーと復元を個別に照合</small></div>
+  </div>
+  <div class="controls" aria-label="故障対照">
+    <button type="button" data-case="start">保存を待たせる</button>
+    <button type="button" data-case="request">書込み要求を受理</button>
+    <button type="button" data-case="abort">中断する</button>
+    <button type="button" data-case="commit">確定して読戻す</button>
+    <button type="button" data-case="mirror">古いミラーを比較</button>
+    <button type="button" data-case="zip">標準ZIPを保全</button>
+    <button type="button" data-case="restore">別プロファイルへ復元</button>
+  </div>
+  <dl id="lab-readback">
+    <div><dt>保存試行</dt><dd id="lab-queue">待機</dd></div>
+    <div><dt>DB / ミラー</dt><dd id="lab-db">世代1 / 世代1</dd></div>
+    <div><dt>独立読戻し</dt><dd id="lab-witness">世代1を確認</dd></div>
+    <div><dt>標準ZIP</dt><dd id="lab-zip">未取得</dd></div>
+    <div><dt>最新性</dt><dd id="lab-current">UNKNOWN</dd></div>
+    <div><dt>復元</dt><dd id="lab-restore">未試験</dd></div>
+  </dl>
+  <p id="lab-result" aria-live="polite">試す操作を選んでください。</p>
+</section>
+
+<section class="panel"><h2>保存状態を読む</h2><p>編集 → 保存要求 → DB確定 → 独立読戻し。保全先の独立性、最新性、復元の証拠は別に確認します。</p>
+<p>正常なトランザクション完了とブラウザー再起動後の読戻しは、媒体の電源断やCloudの保存保持を確認する試験とは別です。</p></section></main>
+<script>
+(() => {
+  const state = { committed: 1, mirror: 1, readback: 1, attempt: 0, queue: '待機', archive: null, restore: '未試験' };
+  const set = (id, value) => { document.getElementById(id).textContent = value; };
+  function show(message) {
+    set('lab-queue', state.queue);
+    set('lab-db', `世代${state.committed} / 世代${state.mirror}`);
+    set('lab-witness', `世代${state.readback}を確認`);
+    set('lab-zip', state.archive === null ? '未取得' : `世代${state.archive}の退避候補`);
+    set('lab-restore', state.restore);
+    set('lab-result', message);
+  }
+  const cases = {
+    start() {
+      state.attempt += 1;
+      state.queue = `試行${state.attempt} 待ち`;
+      show('キューに入りました。DBと読戻しの世代はそのままです。');
+    },
+    request() {
+      if (!state.queue.endsWith('待ち')) return show('先に保存を待たせてください。');
+      state.queue = `試行${state.attempt} 要求成功・未確定`;
+      show('書込み要求の成功を受け取りました。トランザクション完了はまだです。');
+    },
+    abort() {
+      if (!state.queue.endsWith('未確定')) return show('書込み要求を受理した後で試してください。');
+      state.queue = `試行${state.attempt} 中断`;
+      show('要求が成功していても、中断後の正本は以前の世代です。');
+    },
+    commit() {
+      if (!state.queue.endsWith('未確定')) return show('書込み要求を受理した後で試してください。');
+      state.committed += 1;
+      state.readback = state.committed;
+      state.queue = `試行${state.attempt} DB確定`;
+      show('トランザクションが完了し、別接続の読戻しで一致しました。');
+    },
+    mirror() {
+      state.mirror = Math.max(1, state.committed - 1);
+      show(state.readback === state.mirror ? '比較した世代は一致しています。' : 'ミラーがDBより古い状態です。');
+    },
+    zip() {
+      state.archive = state.committed;
+      state.restore = '未試験';
+      show('この世代は退避候補です。完全削除履歴や未保存原稿の収録は別に確認します。');
+    },
+    restore() {
+      if (state.archive === null) return show('先に標準ZIPを保全してください。');
+      state.restore = '通常取り込み HOLD・隔離救済を検討';
+      show('保存先に対応する削除履歴と照合票が必要です。元のZIPは保持します。');
+    }
+  };
+  document.querySelector('#idb-study .controls').addEventListener('click', event => {
+    const name = event.target.closest('button')?.dataset.case;
+    if (name && Object.hasOwn(cases, name)) cases[name]();
+  });
+})();
+</script>
+</body></html>

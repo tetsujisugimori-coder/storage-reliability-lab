@@ -1,0 +1,30 @@
+{
+  "source": "fixed-product synthetic standard ZIPs and intentional archive faults",
+  "checks": [
+    "before-after notes and actual attachment bytes",
+    "asset-altered-new-crc-old-sha",
+    "missing-asset",
+    "invalid-member-path",
+    "no-content-inventory-stays-partial"
+  ],
+  "candidateReadback": {
+    "integrity": "PASS",
+    "formatVersion": 6,
+    "bytes": 7682,
+    "sha256": "ad9621901d8304f5b5e7682b3089816cebb96b3647030bb6cf1f72e37b4b5936",
+    "crcChecked": 9,
+    "inventoryVerified": 8,
+    "notesCount": 4,
+    "assetsCount": 1,
+    "collectionsCount": 7,
+    "tagsCount": 1,
+    "notesWithRevision": 4,
+    "trashedNotes": 1,
+    "attachmentOwnerIds": 1,
+    "themeSettingPresent": true,
+    "deletionFilePresent": false,
+    "latest": "UNKNOWN",
+    "recoverable": "NOT_TESTED"
+  },
+  "passed": 5
+}

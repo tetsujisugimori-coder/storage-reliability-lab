@@ -1,0 +1,37 @@
+{
+  "specification": "SRL29-JK-CI-READINESS/1",
+  "runId": "SRL29-JK-GALLERIA-01",
+  "observedDateJst": "2026-12-16",
+  "operator": "/root/custody26",
+  "delegatedBy": "/root",
+  "environment": "Galleria Windows Codex Local; GitHub CLI 2.96.0",
+  "memoCandidate": {
+    "pullRequest": 493,
+    "state": "OPEN_DRAFT",
+    "head": "238edf8fbab0ea3d59dc89ed38eb3f72cce11115",
+    "tree": "d9cdbf4285697f4083b69ba73b9d346089a3b4ad",
+    "baseAndParent": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+    "observedActionsRuns": 0,
+    "observedCheckRuns": 0
+  },
+  "projectBudgetCeilingUsd": 20,
+  "serviceBudgetSetting": "UNKNOWN",
+  "serviceStopUsageAtLimit": "UNKNOWN",
+  "currentRemainingBudget": "UNKNOWN",
+  "currentActionsStorageHeadroom": "UNKNOWN",
+  "billingUsageAndSummaryHttp": [404, 404],
+  "billingRequiredScopeAbsent": "user",
+  "billingUiStatus": "BLOCKED_BROWSER_ACCESS_HOST_UNAVAILABLE",
+  "retentionSettings": {
+    "storage-reliability-lab": {"days": 90, "maximumAllowedDays": 90},
+    "memo": {"days": 90, "maximumAllowedDays": 90},
+    "futureRunArtifactActualExpiry": "UNKNOWN"
+  },
+  "officialOriginRetrieval": "PASS_EXISTING_STAGE3_RUN_ATTEMPT_ONLY",
+  "routeProof": "JN-Readback.json",
+  "separateExecutionApproval": "NOT_OBTAINED",
+  "formalCi": "HOLD",
+  "formalAdoption": "HOLD",
+  "actionsStarted": 0,
+  "budgetChanges": 0
+}

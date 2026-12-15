@@ -1,0 +1,29 @@
+<section class="panel" id="idb-study">
+  <p class="evidence">合成展示・実際の原稿には接続しません</p>
+  <h2>IndexedDBと標準ZIP</h2>
+  <p>同じオリジンとブラウザープロファイルにある保存ストアを、トランザクションがまとめて更新します。ミラーと書出しZIPは別の経路です。</p>
+  <div class="flow" aria-label="保存経路">
+    <div><strong>エディターと保存キュー</strong><small>編集中・順番待ち</small></div>
+    <div><strong>IndexedDB</strong><small>notes・attachments・索引</small></div>
+    <div><strong>読戻しと標準ZIP</strong><small>同じスナップショットの範囲</small></div>
+    <div><strong>ローカル媒体・独立保全先</strong><small>コピーと復元を個別に照合</small></div>
+  </div>
+  <div class="controls" aria-label="故障対照">
+    <button type="button" data-case="start">保存を待たせる</button>
+    <button type="button" data-case="request">書込み要求を受理</button>
+    <button type="button" data-case="abort">中断する</button>
+    <button type="button" data-case="commit">確定して読戻す</button>
+    <button type="button" data-case="mirror">古いミラーを比較</button>
+    <button type="button" data-case="zip">標準ZIPを保全</button>
+    <button type="button" data-case="restore">別プロファイルへ復元</button>
+  </div>
+  <dl id="lab-readback">
+    <div><dt>保存試行</dt><dd id="lab-queue">待機</dd></div>
+    <div><dt>DB / ミラー</dt><dd id="lab-db">世代1 / 世代1</dd></div>
+    <div><dt>独立読戻し</dt><dd id="lab-witness">世代1を確認</dd></div>
+    <div><dt>標準ZIP</dt><dd id="lab-zip">未取得</dd></div>
+    <div><dt>最新性</dt><dd id="lab-current">UNKNOWN</dd></div>
+    <div><dt>復元</dt><dd id="lab-restore">未試験</dd></div>
+  </dl>
+  <p id="lab-result" aria-live="polite">試す操作を選んでください。</p>
+</section>
