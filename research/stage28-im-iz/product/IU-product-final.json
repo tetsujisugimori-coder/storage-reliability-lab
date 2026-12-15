@@ -1,0 +1,118 @@
+{
+  "specification": "SRL28-IU-PRODUCT/1",
+  "trial": "8d99a400-7e11-4ed5-8339-9c645689377a",
+  "started": "2026-12-15T20:18:11.314Z",
+  "environment": "Galleria Windows Codex Local /root/product26, dedicated headless Edge profiles",
+  "host": "ギャラリア",
+  "node": "v24.20.0",
+  "playwright": "1.62.1",
+  "checks": [
+    {
+      "name": "ordinary-editor-creates-note-and-two-durable-backup-generations",
+      "started": "2026-12-15T20:18:16.216Z",
+      "status": "PASS",
+      "evidence": {
+        "old": {
+          "revision": 2,
+          "archiveSha256": "bb1181f26ac9594b5eebdad3839e5143dede7b3a81e34ffa7f9bfce99d08dfb4",
+          "files": [
+            {
+              "id": "9d3ac684-b3e4-4c83-82a8-309b5a2ebbfe",
+              "owner": "a00e83a8-21ac-4284-9d64-e99e51eec73a",
+              "bytes": 327,
+              "sha256": "a544cb37d565f8a1c9d919cad3e24f487918a1cd32522a527279d2419d7f8882"
+            }
+          ]
+        },
+        "new": {
+          "revision": 3,
+          "archiveSha256": "a08a10c279f36ca3a69345631f8dddf4077888b9f707e1fe124bf1bcf7c8f37b",
+          "files": [
+            {
+              "id": "95201105-30d5-44c0-86e3-3500e129be51",
+              "owner": "a00e83a8-21ac-4284-9d64-e99e51eec73a",
+              "bytes": 327,
+              "sha256": "4e248b4dd772dca5830922393cdf9cd2977242157f16e2b3717100ec2bbd8d7e"
+            },
+            {
+              "id": "9d3ac684-b3e4-4c83-82a8-309b5a2ebbfe",
+              "owner": "a00e83a8-21ac-4284-9d64-e99e51eec73a",
+              "bytes": 327,
+              "sha256": "a544cb37d565f8a1c9d919cad3e24f487918a1cd32522a527279d2419d7f8882"
+            }
+          ]
+        },
+        "productUi": true
+      },
+      "finished": "2026-12-15T20:18:28.072Z"
+    },
+    {
+      "name": "product-isolated-recovery-ui-loads-the-old-bank",
+      "started": "2026-12-15T20:18:28.083Z",
+      "status": "PASS",
+      "evidence": {
+        "oldBank": "08d87a2d-1aaa-4ee1-b079-3d1aa0a0f610",
+        "oldRevision": 2,
+        "checkpointSha256": "9f4fc436b95eb5595e29e16e5e1a24df10daaa58c3b8923127aead30138d3434"
+      },
+      "finished": "2026-12-15T20:18:32.861Z"
+    },
+    {
+      "name": "same-id-conflict-preserves-old-bank-and-both-inputs",
+      "started": "2026-12-15T20:18:32.869Z",
+      "status": "PASS",
+      "evidence": {
+        "code": "メモ本文・revisionの同一IDに異なる履歴があります。両方の原物を保持してください",
+        "oldBankUnchanged": true,
+        "oldInputSha256": "bb1181f26ac9594b5eebdad3839e5143dede7b3a81e34ffa7f9bfce99d08dfb4",
+        "newInputSha256": "a08a10c279f36ca3a69345631f8dddf4077888b9f707e1fe124bf1bcf7c8f37b"
+      },
+      "finished": "2026-12-15T20:18:33.950Z"
+    },
+    {
+      "name": "product-recovery-refuses-an-older-than-required-receipt",
+      "started": "2026-12-15T20:18:37.147Z",
+      "status": "PASS",
+      "evidence": {
+        "policyMinimum": 2,
+        "inputSequence": 1,
+        "activeUnchanged": true
+      },
+      "finished": "2026-12-15T20:18:37.350Z"
+    },
+    {
+      "name": "product-activation-transaction-abort-does-not-change-active-bank",
+      "started": "2026-12-15T20:18:37.350Z",
+      "status": "PASS",
+      "evidence": {
+        "realIdbAbort": true,
+        "activeUnchanged": true,
+        "receiptAbsent": true,
+        "stoppedExport": true
+      },
+      "finished": "2026-12-15T20:18:37.625Z"
+    },
+    {
+      "name": "lost-final-readback-keeps-newest-bank-with-export-held",
+      "started": "2026-12-15T20:18:37.626Z",
+      "status": "FAIL",
+      "error": "page.evaluate: TypeError: Cannot read properties of undefined (reading 'validateMemberships')",
+      "finished": "2026-12-15T20:18:43.411Z"
+    }
+  ],
+  "head": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+  "tree": "231f24456cdfcb8d87c6e0f456ec94dcaa196666",
+  "fixedAssets": 152,
+  "manifestSha256": "c8cb58d1aaacca83823d1373079a8d1752ac9ae738e4dc9986f6aae5ddf59180",
+  "runnerSha256": "de292a6adaaac303e1e1b3b077bdde876924598123221375c3c50e45b7c91d02",
+  "browser": "Edg/159.0.4402.55",
+  "syntheticInputs": {
+    "old.mnbackup": "bb1181f26ac9594b5eebdad3839e5143dede7b3a81e34ffa7f9bfce99d08dfb4",
+    "new.mnbackup": "a08a10c279f36ca3a69345631f8dddf4077888b9f707e1fe124bf1bcf7c8f37b",
+    "old-receipt.json": "8024ca2df89a60c15aa2de9847631d6773d67d7166c00b01b072baea64bc078f",
+    "new-receipt.json": "3a29bcf6b46f811fe89ac19a97e5cc99f81c5b0bcd6d816ed43f1ebf785dd2b1"
+  },
+  "error": "Dependent product test could not continue after lost-final-readback-keeps-newest-bank-with-export-held",
+  "finished": "2026-12-15T20:18:48.300Z",
+  "status": "FAIL"
+}

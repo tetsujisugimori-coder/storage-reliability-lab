@@ -1,0 +1,20 @@
+{
+  "specification": "SRL28-IU-IW-ARTIFACT-MANIFEST/1",
+  "files": {
+    "SRL28-IU-IW-Product.md": "cbec1f1b29a0f40b2c3523b4499bda38f3870ae17ae2fcd6fd272b0642967707",
+    "iu-check.cjs": "bf0fbbb1717075ebf26a87df2078507c303af979a52b77a8d3687cbe0bacba1c",
+    "iu-check-initial.cjs": "099543cdde93bac531d1793a11a5e91fb62e57c5c7c58570d38016db1fa97697",
+    "iu-check-restart-initial.cjs": "de292a6adaaac303e1e1b3b077bdde876924598123221375c3c50e45b7c91d02",
+    "IU-product-first.json": "900af554281fbeefe1d77db637a81b8eb1341848838cba46689c0a8df4fd9b1b",
+    "IU-product-final.json": "32e238cf1ef060629c883368f635031499662aee5dfef01f814e6ad97d319bee",
+    "IU-product-verified.json": "23e7b71eff1953bffe24b63e3f3e40d2b5c05aca0cbde5dbfa85cde0382e9f79",
+    "IU-stock-first.json": "9768b1f707459008c25760c8d84a81de96decddca2fd0e46e37b2267b3814877",
+    "iw-witness.cjs": "73eeb935525a1266778003cce13eabc2b91750fba53fd454312930d0f3b9e56f",
+    "IW-config-controls.json": "a050b3e3e95b483236a21202170f000a61baada87eebc220398b46cf8c6a6a86",
+    "IW-Regression-Readback.json": "0f99aa97451830f2bb330fb1caa56fad6113f40c05420f0b223cc29a36b09760",
+    "IU-product-verified-synthetic-inputs/old.mnbackup": "a9e6ffe6291d75171fb65b04752aa60ed04715d3b4f2995ebaa0fa38c5057d4c",
+    "IU-product-verified-synthetic-inputs/new.mnbackup": "f86e3a8fa633d845a046b06feeec8c503439de0708d25d935aff945c48d30597",
+    "IU-product-verified-synthetic-inputs/old-receipt.json": "f62f3165a69cd80453e47e42145c48a43d09764967af71d37a31f18ce563e160",
+    "IU-product-verified-synthetic-inputs/new-receipt.json": "7c02fc388a99b18e2e5037fd05bf527add647d21c8745a2e617a197adb686cfc"
+  }
+}

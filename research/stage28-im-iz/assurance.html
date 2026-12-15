@@ -1,0 +1,19 @@
+<section id="assurance">
+<h2>6層の保存保証</h2>
+<ol class="data-flow" aria-label="合成原稿の保全と復元の流れ">
+  <li><strong>IndexedDB</strong><span>原稿・添付・世代の確定</span></li>
+  <li><strong>物理媒体・Cloud</strong><span>世代を保持して読戻す</span></li>
+  <li><strong>隔離復元先</strong><span>本文・添付・参照を照合</span></li>
+</ol>
+<p class="notice">独立した世代下限を確かめ、古いコピーを最新版として選ばない。実原稿の保全や復元には別の照合票を使います。</p>
+<!-- ASSURANCE_ACTIVE -->
+<div class="interactive" hidden>
+  <div class="controls"><button id="layers-confirm">DB確定から照合</button><button id="layers-rollback" class="secondary">同期で旧世代が伝播</button><button id="layers-witness" class="secondary">独立下限が見つからない</button><button id="layers-key" class="secondary">復旧鍵が見つからない</button><button id="layers-restore" class="secondary">隔離復元を実行</button></div>
+  <output id="layers-result" aria-live="polite"></output>
+  <div id="layers-status" class="state-grid"></div>
+</div>
+<!-- ASSURANCE_END -->
+<details><summary>判定に必要な証拠</summary>
+  <dl><dt>完全性</dt><dd>原稿・添付・削除記録の対象範囲と指紋。</dd><dt>整合性</dt><dd>原稿IDや添付参照の対応と世代。</dd><dt>原子性</dt><dd>確定票と操作の境界。中断時の読戻し。</dd><dt>永続性</dt><dd>プロセス終了後や別の読み取り経路での確認。</dd><dt>最新性</dt><dd>独立下限、書込み主体、確定時の同一性。</dd><dt>復旧可能性</dt><dd>復旧鍵、隔離先、全件の復元読戻し。</dd></dl>
+</details>
+</section>

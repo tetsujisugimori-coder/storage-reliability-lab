@@ -1,0 +1,42 @@
+{
+  "specification": "SRL28-IW-ORIGIN-ROUTE/1",
+  "started": "2026-12-15T20:15:02.970462+00:00",
+  "run": 48804195710,
+  "attempt": 1,
+  "artifactsWritten": 0,
+  "checks": [
+    {
+      "kind": "artifact",
+      "status": "PASS",
+      "http": [
+        302,
+        200
+      ],
+      "locationPresent": [
+        true,
+        false
+      ],
+      "bytes": 3336,
+      "sha256": "9fc7cede34122a8b90ba9f14274fee870355e3259c57e5ce48588a916719bbaf",
+      "exactComparison": true,
+      "crcPass": true
+    },
+    {
+      "kind": "run-attempt-logs",
+      "status": "PASS",
+      "http": [
+        302,
+        200
+      ],
+      "locationPresent": [
+        true,
+        false
+      ],
+      "bytes": 10510,
+      "sha256": "235f2e584963623e7380c9208369ce9f428f707e524dd29f37fc8c686264aa08",
+      "exactComparison": true,
+      "crcPass": true
+    }
+  ],
+  "finished": "2026-12-15T20:15:05.607342+00:00"
+}

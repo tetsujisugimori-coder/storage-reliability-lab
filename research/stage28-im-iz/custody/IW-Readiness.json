@@ -1,0 +1,30 @@
+{
+  "specification": "SRL28-IW-READINESS/1",
+  "runId": "SRL28-IW-IZ-GALLERIA-01",
+  "checkedOnJst": "2026-12-16",
+  "reviewer": "/root/custody26",
+  "delegateOrigin": "/root",
+  "environment": "Galleria Windows Codex Local; GitHub CLI 2.96.0, Python 3.14.7",
+  "projectBudgetCeilingUsd": 20,
+  "ceilingSource": "User instruction for stage 28 IW",
+  "serviceBudgetSetting": "UNKNOWN",
+  "stopUsageAtLimit": "UNKNOWN",
+  "currentRemainingBudget": "UNKNOWN",
+  "currentActionsStorageUsageAndHeadroom": "UNKNOWN",
+  "billingUsageHttpStatus": 404,
+  "billingUsageSummaryHttpStatus": 404,
+  "acceptedOAuthScopeMissing": "user",
+  "privateBillingUi": "BLOCKED_BROWSER_ACCESS_HOST_UNAVAILABLE",
+  "repoRetentionReadback": {
+    "source": "GET /repos/{owner}/{repo}/actions/permissions/artifact-and-log-retention",
+    "storage-reliability-lab": { "days": 90, "maximumAllowedDays": 90, "actionsEnabled": true, "defaultTokenPermission": "read" },
+    "memo": { "days": 90, "maximumAllowedDays": 90, "actionsEnabled": true, "defaultTokenPermission": "read" }
+  },
+  "officialOriginRetrieval": "PASS_EXISTING_RUN_ATTEMPT_ONLY",
+  "officialOriginReceipt": "IW-Origin-Route.json",
+  "artifactsAndLogFutureActualRetention": "UNKNOWN",
+  "separateExecutionApproval": "NOT_OBTAINED",
+  "formalCi": "HOLD",
+  "workflowStarts": 0,
+  "billingChanges": 0
+}

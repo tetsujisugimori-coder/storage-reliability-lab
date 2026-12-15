@@ -1,0 +1,41 @@
+{
+  "schema": "SRL28-IM-FIXED-INDEPENDENT/1",
+  "reviewer": "/root/review26",
+  "id": "IM-fixed-3a19dc9ce",
+  "host": "Galleria / Windows Codex Local",
+  "started": "2026-12-15T20:16:01.461211+00:00",
+  "status": "PASS",
+  "srlHead": "796e73346af9f37821eec52811cff46924d151de",
+  "srlTree": "4d3cb5c09b03127db97e38686353b78b6b1994a4",
+  "baseHead": "54678960d50272e5b5181485c37e395322ede8eb",
+  "baseTree": "ba09930810486af182dc9885d20841c44a31fc45",
+  "approvalComment": 7748270941,
+  "previousApprovalComment": 7738978656,
+  "approvalBodySha256": "82df2f764fb882dc4de8ae070024369d4f552f902acd48d77f46966e7b2c0725",
+  "previousApprovalBodySha256": "fd5f35992d4d85566b3bb1d0f2857801e7d022760795648782209c255742a0ef",
+  "gitHubTarSha256": "02b64c4f6749c29be606c941a29a7719ae1232d65b8d4386f9ab28a5e3068109",
+  "gitHubTarBytes": 945673,
+  "previousIndependentFixedEntriesMatched": 17,
+  "externalChecksumsMatched": 16,
+  "windowZipSHA256": "4916bfd75c066092754d431a17791db06eba43264ee24c81caaeacfa442b2eb8",
+  "windowZipCrc": 53,
+  "windowZipManifestMatched": 52,
+  "windowZipEntriesExactAgainstGit": 52,
+  "windowZipChangesAgainstGit": [],
+  "iaVerification": {
+    "preferredMemoBase": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+    "preferredMemoBaseTree": "231f24456cdfcb8d87c6e0f456ec94dcaa196666",
+    "bundleCommit": "238edf8fbab0ea3d59dc89ed38eb3f72cce11115",
+    "bundleTree": "d9cdbf4285697f4083b69ba73b9d346089a3b4ad",
+    "bundleSha256": "06407ac75ae2c8ed9b76d973454618571d2a35db5987fd2502656950f0e1d904",
+    "patchSha256": "e96a064815c52d845f48d0981653298868625890973c36d380b63c87b3cca01c",
+    "reconstructedTree": "d9cdbf4285697f4083b69ba73b9d346089a3b4ad",
+    "changedFiles": [
+      "mcp-http-oauth.config.example.json",
+      "mcp-http-oauth.test.js",
+      "memo-nexus-launcher.test.js"
+    ],
+    "status": "PASS"
+  },
+  "finished": "2026-12-15T20:16:20.067948+00:00"
+}

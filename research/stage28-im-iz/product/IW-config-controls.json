@@ -1,0 +1,31 @@
+{
+  "specification": "SRL28-IW-OAUTH-CONTROLS/1",
+  "runId": "0d187167-2a7a-4de3-8654-adad2ed5bc34",
+  "started": "2026-12-15T20:16:35.836Z",
+  "environment": "Galleria Windows Codex Local /root/product26",
+  "node": "v24.20.0",
+  "checks": [
+    {
+      "case": "in-memory unchanged example",
+      "expected": "invalid_configuration",
+      "status": "PASS"
+    },
+    {
+      "case": "unchanged example copied outside checkout under a different name",
+      "expected": "invalid_configuration",
+      "status": "PASS"
+    },
+    {
+      "case": "explicit valid synthetic configuration outside checkout",
+      "expected": "accepted",
+      "status": "PASS"
+    }
+  ],
+  "moduleSha256": {
+    "mcp-http-oauth.config.example.json": "4b223bb16a5272bfd6873bb4ff69bcabb2ded640b86f5a2efb775dd1c6ba9795",
+    "mcp-http-auth.js": "c96cbbbf98a93f09748c587dc69d7bc327e20fe4709a72a53322faf35b051125",
+    "memo-nexus-launcher-check.js": "258ad827eb1fe53960fc7326c3f4061470fa9ebc5d4859f6b640ccb3007ea656"
+  },
+  "status": "PASS",
+  "finished": "2026-12-15T20:16:35.909Z"
+}
