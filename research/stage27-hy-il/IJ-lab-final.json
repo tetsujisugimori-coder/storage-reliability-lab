@@ -1,0 +1,85 @@
+{
+  "schema": "SRL27-HX-BROWSER/1",
+  "started": "2026-12-15T15:16:37.127Z",
+  "sha256": [
+    "b26ba7f7498575aedff85209424d762a008b459c727540119189df80c7d3ea60",
+    "2a5418796ff4ec0f97db8927c082caf377d49af3d4ea8df408cdedf2d2fed5fa"
+  ],
+  "cases": [
+    {
+      "action": "retry",
+      "status": "PASS"
+    },
+    {
+      "action": "readback",
+      "status": "PASS"
+    },
+    {
+      "action": "conflict",
+      "status": "PASS"
+    },
+    {
+      "action": "unknown",
+      "status": "PASS"
+    },
+    {
+      "action": "media-new",
+      "status": "PASS"
+    },
+    {
+      "action": "media-restore",
+      "status": "PASS"
+    },
+    {
+      "action": "media-old",
+      "status": "PASS"
+    },
+    {
+      "action": "media-witness",
+      "status": "PASS"
+    },
+    {
+      "action": "ssi-step",
+      "status": "PASS"
+    },
+    {
+      "action": "ssi-step",
+      "status": "PASS"
+    },
+    {
+      "action": "ssi-step",
+      "status": "PASS"
+    },
+    {
+      "action": "ssi-step",
+      "status": "PASS"
+    },
+    {
+      "action": "aba-run",
+      "status": "PASS"
+    },
+    {
+      "action": "aba-rollback",
+      "status": "PASS"
+    },
+    {
+      "action": "aba-missing",
+      "status": "PASS"
+    },
+    {
+      "action": "recover-late",
+      "status": "PASS"
+    },
+    {
+      "action": "narrow viewport",
+      "status": "PASS"
+    },
+    {
+      "action": "script-free narrow viewport",
+      "status": "PASS"
+    }
+  ],
+  "edge": "159.0.4402.55",
+  "status": "PASS",
+  "finished": "2026-12-15T15:16:41.653Z"
+}

@@ -1,0 +1,165 @@
+{
+  "schema": "SRL27-IA-INDEPENDENT/1",
+  "id": "IA-r-74a56c48",
+  "reviewer": "/root/review26",
+  "host": "Galleria / Windows Codex Local",
+  "started": "2026-12-15T15:07:33.519101+00:00",
+  "candidate": "238edf8fbab0ea3d59dc89ed38eb3f72cce11115",
+  "tree": "d9cdbf4285697f4083b69ba73b9d346089a3b4ad",
+  "base": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+  "baseTree": "231f24456cdfcb8d87c6e0f456ec94dcaa196666",
+  "runs": [
+    {
+      "case": "base-two",
+      "began": "2026-12-15T15:07:50.828485+00:00",
+      "ended": "2026-12-15T15:07:53.702909+00:00",
+      "exit": 1,
+      "counts": {
+        "tests": 2,
+        "pass": 0,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "sha256": "e2dcf78426bb06339b00401ca0e3310e808f3b455ec5345b8002247ae3372959",
+      "failures": [
+        "authenticated mode requires explicit configuration and subjects, preserves public path/case/slash",
+        "launcher accepts only explicit authenticated config and existing browser origins without URL secrets"
+      ]
+    },
+    {
+      "case": "fixed-two",
+      "began": "2026-12-15T15:07:53.705925+00:00",
+      "ended": "2026-12-15T15:07:58.022191+00:00",
+      "exit": 0,
+      "counts": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "sha256": "05c6b87337cc33c373b1f5cbc4db6981f153353a94540f197280a9aee993a6dd",
+      "failures": []
+    },
+    {
+      "case": "fixed-related",
+      "began": "2026-12-15T15:07:58.023239+00:00",
+      "ended": "2026-12-15T15:09:01.939355+00:00",
+      "exit": 0,
+      "counts": {
+        "tests": 17,
+        "pass": 17,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "sha256": "17ff6c976515e93e04cee4b446cd90d4d131b783d89cb7ea4f4e7263929b9d72",
+      "failures": []
+    },
+    {
+      "case": "fixed-full",
+      "began": "2026-12-15T15:09:01.945187+00:00",
+      "ended": "2026-12-15T15:10:46.902761+00:00",
+      "exit": 0,
+      "counts": {
+        "tests": 2115,
+        "pass": 2115,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "sha256": "6a98a83408aa34297f8a0cb58e15e619409c423ab340fdd7c1624e405518729b",
+      "failures": []
+    }
+  ],
+  "status": "PASS",
+  "changedFiles": [
+    "mcp-http-oauth.config.example.json",
+    "mcp-http-oauth.test.js",
+    "memo-nexus-launcher.test.js"
+  ],
+  "exampleChangesOnlyAllowedSubjects": true,
+  "dependencies": {
+    "start": "2026-12-15T15:05:38.776945+00:00",
+    "end": "2026-12-15T15:06:09.040936+00:00",
+    "head": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+    "gitLockSHA256": "9a63651fd9e566514b934723f360bd9e6bf9873867434d4bdfc62d39bd146b0b",
+    "command": [
+      "npm.cmd",
+      "ci",
+      "--prefer-offline",
+      "--ignore-scripts",
+      "--no-audit",
+      "--no-fund"
+    ],
+    "exit": 0,
+    "logSHA256": "b0e04668c63305f3503b270fd5eb9afaea23adcccc0443fc56b9c49d60358cb5",
+    "packages": {
+      "@modelcontextprotocol/sdk": "1.32.1",
+      "playwright": "1.62.1",
+      "playwright-offline": "1.64.0",
+      "jose": "6.2.12"
+    }
+  },
+  "archives": {
+    "base": {
+      "sha256": "a7905caf0f8fc1797c7e25e30e519fa74c904d3b544f85a3cf373b68d09d284a",
+      "lockSHA256": "9a63651fd9e566514b934723f360bd9e6bf9873867434d4bdfc62d39bd146b0b",
+      "gitDirectoryPresent": false
+    },
+    "fixed": {
+      "sha256": "bfb80faf31f348a33cae90b05a059ae15cb673d2fa4c7b3925fc8c9074c94e2c",
+      "lockSHA256": "9a63651fd9e566514b934723f360bd9e6bf9873867434d4bdfc62d39bd146b0b",
+      "gitDirectoryPresent": false
+    }
+  },
+  "fullSubtestLabelsCompared": {
+    "sameMultiset": true,
+    "prior": 2113,
+    "current": 2113,
+    "priorOnly": [],
+    "currentOnly": []
+  },
+  "finished": "2026-12-15T15:10:46.965634+00:00",
+  "reportedNamedTapResultsCompared": {
+    "prior": 2115,
+    "current": 2115,
+    "sameMultiset": true,
+    "priorOnly": [],
+    "currentOnly": [],
+    "multisetSha256": "e73a6afd65c9dad5029bbe52c1877395deaa4764a29043f31065b644b2aa0f5b"
+  },
+  "independentConfigPathControl": {
+    "started": "2026-12-15T15:11:02.028584+00:00",
+    "finished": "2026-12-15T15:11:03.530908+00:00",
+    "cases": [
+      {
+        "case": "base outside checkout",
+        "observed": "accepted",
+        "expected": "accepted",
+        "fixtureSha256": "abec9ecb9a337525e7402487c6009b80848b613f84c9eb3b2034856cb7c9ff52"
+      },
+      {
+        "case": "base inside checkout",
+        "observed": "rejected-invalid_configuration",
+        "expected": "rejected-invalid_configuration",
+        "fixtureSha256": "abec9ecb9a337525e7402487c6009b80848b613f84c9eb3b2034856cb7c9ff52"
+      },
+      {
+        "case": "fixed outside checkout renamed",
+        "observed": "rejected-invalid_configuration",
+        "expected": "rejected-invalid_configuration",
+        "fixtureSha256": "e1f6c6993c9100fcd5aad8431721f42729e59b98d6c4ba4365288eb6c954694e"
+      }
+    ],
+    "standaloneSynthetic": true,
+    "allMatched": true
+  },
+  "independentConfigPathControlSha256": "021e47d846c43ae1703ed2cf64bdc64b6d7ba6d6851fb49db7e51ee62ca43893",
+  "originalRunReceiptSha256": "bcbe51780a9fc9d5d7d8e846b822c35431b975be1076eee687c0a92dd0b00fec"
+}

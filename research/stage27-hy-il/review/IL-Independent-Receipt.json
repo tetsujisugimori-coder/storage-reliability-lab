@@ -1,0 +1,148 @@
+{
+  "schema": "SRL27-IL-INDEPENDENT/1",
+  "reviewer": "/root/review26",
+  "environment": "Galleria / Windows Codex Local, normal Windows account, separate copies and profiles",
+  "fixedIndependentInputSHA256": {
+    "ib-browser.cjs": "2a1a06fcb4406506f2ee60fcfe21868309203a58c375a2c0c42cd6fd7878219b",
+    "freshness.mjs": "f7438e6f7edb80eb2c7db5f94c0c77d975ec38c664c34ddb9eae155ad66d25fa",
+    "recovery.mjs": "cb085baa7d3e2d250f533f31dd62f313e5df4dcb1c7ad164ec96397906f9de07",
+    "folder_control.py": "023031e8d3770a84507add2a438619dee71c836dafac176e72657b7ba8fccad7",
+    "check_lab.cjs": "8ea39993ccc3d71f41d5fb3a7fd31dcdeb2fdbda8f00a4f7c8bc3481e74251d9",
+    "Storage-Lab-27.html": "b26ba7f7498575aedff85209424d762a008b459c727540119189df80c7d3ea60",
+    "SRL27-Owner-Static.html": "2a5418796ff4ec0f97db8927c082caf377d49af3d4ea8df408cdedf2d2fed5fa"
+  },
+  "IB": {
+    "receiptSHA256": "4ad9f6d2c929ff529ff613bca198b98651db4f37e3f6c1530e92d0817f86b2b9",
+    "runId": "456dcf14-d647-4806-a875-997817a4a83e",
+    "started": "2026-12-15T15:13:55.854Z",
+    "finished": "2026-12-15T15:14:00.788Z",
+    "productHead": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+    "productTree": "231f24456cdfcb8d87c6e0f456ec94dcaa196666",
+    "tests": 11,
+    "pass": 11,
+    "scope": "Fixed product synthetic IndexedDB; separately read witness on the same physical host"
+  },
+  "IG": {
+    "sameReceipt": true,
+    "scenarios": {
+      "normal": 4,
+      "abort": 6,
+      "late": 6,
+      "lost": 4
+    },
+    "checks": 20,
+    "pass": 20,
+    "scope": "Laboratory IndexedDB transactions; no cross-medium restoration"
+  },
+  "IF": {
+    "receiptSHA256": "8d978a8a3278e6a068375de03b3f5be7ab0add83af1d8415f6a73843c5230528",
+    "started": "2026-12-15T15:13:54.150008+00:00",
+    "finished": "2026-12-15T15:13:59.742535+00:00",
+    "tests": 12,
+    "pass": 12,
+    "scope": "Windows NTFS, synthetic fixture, second OS process, same Windows principal",
+    "limitations": [
+      "No native browser folder handle was registered",
+      "No whole-client or remote stop",
+      "No privilege escalation or owner changing ACL during the measured interval"
+    ]
+  },
+  "HTML": {
+    "initial": {
+      "status": "FAIL",
+      "passBeforeTestStop": 8,
+      "receiptSHA256": "a9be5751591c08e86a7a9a77bde30e3b4d24c8e41bbcd886ff088eddbd136690",
+      "checkerSHA256": "13360b02e795dc63045b64d2d288ab2afc0a79a5a5904897f5c97b56e0b6fa0a",
+      "recordedError": "page.waitForFunction: Timeout 4000ms exceeded.",
+      "cause": "Japanese expectation strings in newly-added checker cases had become literal question marks"
+    },
+    "final": {
+      "receiptSHA256": "91d712c6d7f130e3447a1c1ef37ac55e11f0d4b521bceb6f1b161b29325db684",
+      "schema": "SRL27-HX-BROWSER/1",
+      "started": "2026-12-15T15:16:28.290Z",
+      "sha256": [
+        "b26ba7f7498575aedff85209424d762a008b459c727540119189df80c7d3ea60",
+        "2a5418796ff4ec0f97db8927c082caf377d49af3d4ea8df408cdedf2d2fed5fa"
+      ],
+      "cases": [
+        {
+          "action": "retry",
+          "status": "PASS"
+        },
+        {
+          "action": "readback",
+          "status": "PASS"
+        },
+        {
+          "action": "conflict",
+          "status": "PASS"
+        },
+        {
+          "action": "unknown",
+          "status": "PASS"
+        },
+        {
+          "action": "media-new",
+          "status": "PASS"
+        },
+        {
+          "action": "media-restore",
+          "status": "PASS"
+        },
+        {
+          "action": "media-old",
+          "status": "PASS"
+        },
+        {
+          "action": "media-witness",
+          "status": "PASS"
+        },
+        {
+          "action": "ssi-step",
+          "status": "PASS"
+        },
+        {
+          "action": "ssi-step",
+          "status": "PASS"
+        },
+        {
+          "action": "ssi-step",
+          "status": "PASS"
+        },
+        {
+          "action": "ssi-step",
+          "status": "PASS"
+        },
+        {
+          "action": "aba-run",
+          "status": "PASS"
+        },
+        {
+          "action": "aba-rollback",
+          "status": "PASS"
+        },
+        {
+          "action": "aba-missing",
+          "status": "PASS"
+        },
+        {
+          "action": "recover-late",
+          "status": "PASS"
+        },
+        {
+          "action": "narrow viewport",
+          "status": "PASS"
+        },
+        {
+          "action": "script-free narrow viewport",
+          "status": "PASS"
+        }
+      ],
+      "edge": "159.0.4402.55",
+      "status": "PASS",
+      "finished": "2026-12-15T15:16:32.875Z"
+    },
+    "htmlPayloadUnchangedAcrossAttempts": true
+  },
+  "status": "PASS_SYNTHETIC"
+}

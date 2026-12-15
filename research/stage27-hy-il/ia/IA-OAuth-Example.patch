@@ -1,0 +1,38 @@
+diff --git a/mcp-http-oauth.config.example.json b/mcp-http-oauth.config.example.json
+index 6549146..20d2344 100644
+--- a/mcp-http-oauth.config.example.json
++++ b/mcp-http-oauth.config.example.json
+@@ -6,5 +6,5 @@
+   "resource_metadata": "http://127.0.0.1:8792/.well-known/oauth-protected-resource/mcp",
+   "authorization_servers": ["https://fictional-tenant.example.invalid/"],
+   "scopes_supported": ["memo:submit"],
+-  "allowedSubjects": ["auth0|fictional-user-replace-me"]
++  "allowedSubjects": []
+ }
+diff --git a/mcp-http-oauth.test.js b/mcp-http-oauth.test.js
+index 2d62b60..3c0ee3b 100644
+--- a/mcp-http-oauth.test.js
++++ b/mcp-http-oauth.test.js
+@@ -497,6 +497,7 @@ test("real connection close before authentication response records response_abor
+ });
+ test("authenticated mode requires explicit configuration and subjects, preserves public path/case/slash", async () => {
+   assert.equal(validateConfig(config).resource, config.resource);
++  assert.throws(() => validateConfig(require("./mcp-http-oauth.config.example.json")), /invalid_configuration/);
+   assert.throws(() => loadConfig(require("node:path").join(__dirname, "mcp-http-oauth.config.example.json")), /invalid_configuration/);
+   assert.equal(validateConfig({ ...config, resource: config.resource + "/" }).resource, config.resource + "/");
+   assert.equal(validateConfig({ ...config, audience: config.audience + "/Case" }).audience, config.audience + "/Case");
+diff --git a/memo-nexus-launcher.test.js b/memo-nexus-launcher.test.js
+index 999841b..c09edde 100644
+--- a/memo-nexus-launcher.test.js
++++ b/memo-nexus-launcher.test.js
+@@ -23,6 +23,9 @@ test("launcher accepts only explicit authenticated config and existing browser o
+     for (const invalid of [{ ...config, mode: "discovery" }, { ...config, port: 8793 }, { ...config, allowedSubjects: [] }]) {
+       fs.writeFileSync(file, JSON.stringify(invalid)); assert.throws(() => validate(file, "http://127.0.0.1:5500/"));
+     }
+-    assert.throws(() => validate(path.join(__dirname, "mcp-http-oauth.config.example.json"), "http://127.0.0.1:5500/"));
++    const example = path.join(__dirname, "mcp-http-oauth.config.example.json");
++    assert.throws(() => validate(example, "http://127.0.0.1:5500/"), /invalid_configuration/);
++    fs.copyFileSync(example, file);
++    assert.throws(() => validate(file, "http://127.0.0.1:5500/"), /invalid_configuration/);
+   } finally { fs.rmSync(directory, { recursive: true, force: true }); }
+ });

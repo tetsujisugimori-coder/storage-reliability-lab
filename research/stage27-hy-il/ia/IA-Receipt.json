@@ -1,0 +1,157 @@
+{
+  "specification": "SRL27-IA-DELIVERY/1",
+  "operator": "/root/product26",
+  "supervisor": "/root",
+  "environment": "Galleria / Windows Codex Local",
+  "base": {
+    "specification": "SRL27-IA-TEST/1",
+    "trial": "base-repro",
+    "mode": "base",
+    "started": "2026-12-15T15:07:14.767912+00:00",
+    "head": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+    "tree": "231f24456cdfcb8d87c6e0f456ec94dcaa196666",
+    "archiveSha256": "860b5c1c4cbeae63d27a7282f88a2adfddedf4ccfa60eedb511adb5df127cdcb",
+    "checks": [
+      {
+        "name": "npm-ci",
+        "started": "2026-12-15T15:07:17.349671+00:00",
+        "finished": "2026-12-15T15:07:23.307209+00:00",
+        "exit": 0,
+        "sha256": "ce0ecfd5c0413ef9119430e4d6e089fedc41b8d3727bd281002065c1385d2b86"
+      },
+      {
+        "name": "targeted",
+        "started": "2026-12-15T15:07:23.308281+00:00",
+        "finished": "2026-12-15T15:07:24.454406+00:00",
+        "exit": 1,
+        "sha256": "0e5d5dd2622f73cdddeafea265bbd1dbf3e374b2f14f63388ee4e97e08393ad5",
+        "counts": {
+          "tests": 2,
+          "pass": 0,
+          "fail": 2,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "failureLabels": [
+          "authenticated mode requires explicit configuration and subjects, preserves public path/case/slash",
+          "launcher accepts only explicit authenticated config and existing browser origins without URL secrets"
+        ]
+      }
+    ],
+    "archiveCommitId": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+    "checkoutMetadata": "absent in all archive ancestors",
+    "accountType": "Windows local account",
+    "node": "v24.20.0",
+    "npm": "11.17.0",
+    "lockSha256": "eab9ef2f7a5400e3e91e1016a86faa9484eca4c7b060b7bb938e7812f110e06d",
+    "dependencies": {
+      "@modelcontextprotocol/sdk": "1.32.1",
+      "jose": "6.2.12",
+      "playwright": "1.62.1",
+      "playwright-offline": "1.64.0"
+    },
+    "status": "REPRODUCED",
+    "finished": "2026-12-15T15:07:24.454965+00:00",
+    "installedPackageCount": 99
+  },
+  "candidate": {
+    "specification": "SRL27-IA-TEST/1",
+    "trial": "fixed-run",
+    "mode": "fixed",
+    "started": "2026-12-15T15:07:14.428570+00:00",
+    "head": "238edf8fbab0ea3d59dc89ed38eb3f72cce11115",
+    "tree": "d9cdbf4285697f4083b69ba73b9d346089a3b4ad",
+    "archiveSha256": "f89d95573496d6d9ecf4e042b7b0289a8fcb8480e2fb95c22a4210037ea6ffa0",
+    "checks": [
+      {
+        "name": "npm-ci",
+        "started": "2026-12-15T15:07:17.329138+00:00",
+        "finished": "2026-12-15T15:07:23.160644+00:00",
+        "exit": 0,
+        "sha256": "ce0ecfd5c0413ef9119430e4d6e089fedc41b8d3727bd281002065c1385d2b86"
+      },
+      {
+        "name": "targeted",
+        "started": "2026-12-15T15:07:23.161909+00:00",
+        "finished": "2026-12-15T15:07:24.464268+00:00",
+        "exit": 0,
+        "sha256": "c180a74fba4718e7609c45ece9cf73385779c17cccd782f3e52bbc688fb004b2",
+        "counts": {
+          "tests": 2,
+          "pass": 2,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "failureLabels": []
+      },
+      {
+        "name": "related-auth",
+        "started": "2026-12-15T15:07:24.464802+00:00",
+        "finished": "2026-12-15T15:07:59.929848+00:00",
+        "exit": 0,
+        "sha256": "b4a9c2dc6f56546965e1ae8092a53588e7f214728ee5d4dfb5e04960d51d7982",
+        "counts": {
+          "tests": 39,
+          "pass": 39,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "failureLabels": []
+      },
+      {
+        "name": "regression",
+        "started": "2026-12-15T15:07:59.932613+00:00",
+        "finished": "2026-12-15T15:10:01.588388+00:00",
+        "exit": 0,
+        "sha256": "792ccd63770c678052ee0d1a1732e592ea986799867e32eeb299e4afdee233e3",
+        "counts": {
+          "tests": 2115,
+          "pass": 2115,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "failureLabels": []
+      }
+    ],
+    "archiveCommitId": "238edf8fbab0ea3d59dc89ed38eb3f72cce11115",
+    "checkoutMetadata": "absent in all archive ancestors",
+    "accountType": "Windows local account",
+    "node": "v24.20.0",
+    "npm": "11.17.0",
+    "lockSha256": "eab9ef2f7a5400e3e91e1016a86faa9484eca4c7b060b7bb938e7812f110e06d",
+    "dependencies": {
+      "@modelcontextprotocol/sdk": "1.32.1",
+      "jose": "6.2.12",
+      "playwright": "1.62.1",
+      "playwright-offline": "1.64.0"
+    },
+    "status": "PASS",
+    "finished": "2026-12-15T15:10:01.641738+00:00",
+    "installedPackageCount": 99
+  },
+  "changedFiles": [
+    "mcp-http-oauth.config.example.json",
+    "mcp-http-oauth.test.js",
+    "memo-nexus-launcher.test.js"
+  ],
+  "sameGitObjects": [
+    "mcp-http-auth.js",
+    "memo-nexus-launcher-check.js",
+    "mcp-http-server.js",
+    "package-lock.json",
+    "start-mcp-http-oauth.ps1"
+  ],
+  "sha256": {
+    "IA-OAuth-Example-Report.md": "d5447dca4ee0a7f46e43d96ad6e5f2b82dd9dec97d7ff4a19c70a117b12e494e",
+    "IA-OAuth-Example.patch": "e96a064815c52d845f48d0981653298868625890973c36d380b63c87b3cca01c",
+    "IA-Memo-Candidate.bundle": "06407ac75ae2c8ed9b76d973454618571d2a35db5987fd2502656950f0e1d904",
+    "retest.py": "589697449684cc615d543beec4b15faa8a64cfcca27774363e2f2489b05fae70"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "schema": "SRL27-HY-INDEPENDENT/1",
+  "id": "HY-independent-e2504ea8f",
+  "started": "2026-12-15T15:08:19.166130+00:00",
+  "reviewer": "/root/review26",
+  "host": "Galleria / Windows Codex Local",
+  "status": "PARTIAL",
+  "independentArchivesReusedFrom": "HY-independent-c8307c5a8",
+  "initialReceiptSha256": "6b0b2d1e392f4807dba4b2b0c46a607934cb922c48e0f66da15d917e9079d6b1",
+  "head": "54678960d50272e5b5181485c37e395322ede8eb",
+  "tree": "ba09930810486af182dc9885d20841c44a31fc45",
+  "base": "05d1a4b74421e9960d415efddf6398b1c66b45fb",
+  "baseTree": "df156eb4358e6d7446f96a477c7c4319a7d2845d",
+  "memoHead": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+  "memoTree": "231f24456cdfcb8d87c6e0f456ec94dcaa196666",
+  "srlApprovedComment": 7738978656,
+  "priorApprovedComment": 7733742088,
+  "approvalBodySha256": "fd5f35992d4d85566b3bb1d0f2857801e7d022760795648782209c255742a0ef",
+  "priorApprovalBodySha256": "ec70cf972626a28315e97a2b2efa6159083de33eb293db0415f02fc66997de78",
+  "srlGitHubArchive": {
+    "bytes": 875394,
+    "sha256": "fde8f04c602e0f856be84c68f03284492ff7ee95e8d53d22b11dd9c85a26a03a"
+  },
+  "memoGitHubArchive": {
+    "bytes": 40217656,
+    "sha256": "4461ffd650b04492c3f8aa228ea72a85c30767cf1f20b0cca7c7387a3f2898fe"
+  },
+  "independentFixedReceiptEntriesMatched": 26,
+  "deliveryHashesMatched": 8,
+  "windowsZipSha256": "947a9f57f6c70e64f1fdbed98d4ccb69ccf4d8f9c7fb4fb0f5748c1cfd7c1d09",
+  "previousSsiReferenceExact": false,
+  "windowsZipCrcMatched": 55,
+  "windowsZipManifestMatched": 54,
+  "windowsZipGitHubMembersMatched": 52,
+  "nestedCrcMatched": 158,
+  "productAssetsMatchedManifest": 152,
+  "productAssetsExactlyMatchedGitHub": 148,
+  "productAssetsMatchedAfterLineEndingNormalization": 152,
+  "previousPublicFilesMatched": 52,
+  "sourceLineEndingDifferences": [
+    {
+      "name": "reference/stage25-ssi.mjs",
+      "onlyCrLfNormalization": true,
+      "kitSHA256": "036a99a1008bb85d44234245cde03d62ade729d65b06fc13f27d2d5a6eb34802",
+      "gitHubSHA256": "356ffb3a199dfb0313b7fe7cbe75a106ddccc1f468ee0cb9515d68b2a35304bf",
+      "kitCRLF": 175,
+      "gitHubCRLF": 0
+    },
+    {
+      "name": "nested/app/ai-news-template.json",
+      "onlyCrLfNormalization": true,
+      "kitSHA256": "a674839adb475dc4f78d7075583f5afc508949983244e9252250e1be5bab1792",
+      "gitHubSHA256": "d00eb2cded0c2a8f13e43699e4cdfaf6e40082d5c9a2f40e62184b9de23fe340",
+      "kitCRLF": 27,
+      "gitHubCRLF": 0
+    },
+    {
+      "name": "nested/app/extensions/web-clipper/manifest.json",
+      "onlyCrLfNormalization": true,
+      "kitSHA256": "7d852edaae943fdd54e59ee57ccf36bc9e80b779f291ea62463058f777a07e17",
+      "gitHubSHA256": "c528ac290bcb4f8a428a2839fc33b13f206bddb4697cb1e6bef3cf4de97bf9f1",
+      "kitCRLF": 23,
+      "gitHubCRLF": 0
+    },
+    {
+      "name": "nested/app/package-lock.json",
+      "onlyCrLfNormalization": true,
+      "kitSHA256": "eab9ef2f7a5400e3e91e1016a86faa9484eca4c7b060b7bb938e7812f110e06d",
+      "gitHubSHA256": "9a63651fd9e566514b934723f360bd9e6bf9873867434d4bdfc62d39bd146b0b",
+      "kitCRLF": 1294,
+      "gitHubCRLF": 0
+    },
+    {
+      "name": "nested/app/package.json",
+      "onlyCrLfNormalization": true,
+      "kitSHA256": "6504d7ca950a82d5566a8844de4ac5d1289f20cf62d5d34f757b8e87f0067778",
+      "gitHubSHA256": "79cb31c95c96dc491fcffd98e189e9c3504a3d6d341bd596b555c8b95d15d1e9",
+      "kitCRLF": 48,
+      "gitHubCRLF": 0
+    }
+  ],
+  "finished": "2026-12-15T15:08:28.070285+00:00"
+}

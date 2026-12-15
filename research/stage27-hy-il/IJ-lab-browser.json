@@ -1,0 +1,46 @@
+{
+  "schema": "SRL27-HX-BROWSER/1",
+  "started": "2026-12-15T15:15:51.519Z",
+  "sha256": [
+    "b26ba7f7498575aedff85209424d762a008b459c727540119189df80c7d3ea60",
+    "2a5418796ff4ec0f97db8927c082caf377d49af3d4ea8df408cdedf2d2fed5fa"
+  ],
+  "cases": [
+    {
+      "action": "retry",
+      "status": "PASS"
+    },
+    {
+      "action": "readback",
+      "status": "PASS"
+    },
+    {
+      "action": "conflict",
+      "status": "PASS"
+    },
+    {
+      "action": "unknown",
+      "status": "PASS"
+    },
+    {
+      "action": "media-new",
+      "status": "PASS"
+    },
+    {
+      "action": "media-restore",
+      "status": "PASS"
+    },
+    {
+      "action": "media-old",
+      "status": "PASS"
+    },
+    {
+      "action": "media-witness",
+      "status": "PASS"
+    }
+  ],
+  "edge": "159.0.4402.55",
+  "status": "FAIL",
+  "error": "page.waitForFunction: Timeout 4000ms exceeded.",
+  "finished": "2026-12-15T15:15:57.863Z"
+}

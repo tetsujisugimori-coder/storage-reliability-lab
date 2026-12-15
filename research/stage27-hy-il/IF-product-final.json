@@ -1,0 +1,80 @@
+{
+  "specification": "SRL27-IF-PRODUCT/1",
+  "trial": "9aedeae4-f04f-4f24-b494-601e667eb7eb",
+  "started": "2026-12-15T15:19:26.146Z",
+  "execution": "Galleria Windows Codex Local, fresh profiles",
+  "host": "ギャラリア",
+  "node": "v24.20.0",
+  "versions": {
+    "old": {
+      "head": "b902c990a8f5e5a826cfa475db6de7490ced4da7",
+      "tree": "f036e9111d5306086e582ad1d2943696a131451c",
+      "resources": 80
+    },
+    "new": {
+      "head": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+      "tree": "231f24456cdfcb8d87c6e0f456ec94dcaa196666",
+      "resources": 152
+    }
+  },
+  "checks": [
+    {
+      "testId": "old-portable-ZIP-without-trusted-history-rejected-in-new-profile",
+      "started": "2026-12-15T15:19:44.431Z",
+      "status": "PASS",
+      "evidence": {
+        "ordinaryImportBlocked": true,
+        "bytes": 4470,
+        "zipSha256": "e2194e965760a5040a387f956d0c19a942125f210b735501f646ad1f044af375",
+        "newerDataUnchanged": true
+      },
+      "finished": "2026-12-15T15:19:45.554Z"
+    },
+    {
+      "testId": "old-SW-offline-save-and-after-reconnect-isolated",
+      "started": "2026-12-15T15:19:45.554Z",
+      "status": "PASS",
+      "evidence": {
+        "oldControlledOffline": true,
+        "reconnectedOldCommitRevision": 3,
+        "newDataUnchanged": true,
+        "oldWritesStillPossibleWithinOldScope": true
+      },
+      "finished": "2026-12-15T15:19:51.990Z"
+    },
+    {
+      "testId": "product-multiple-tabs-late-write-and-newer-editor-survives",
+      "started": "2026-12-15T15:19:51.991Z",
+      "status": "PASS",
+      "evidence": {
+        "oldPeerRevision": 4,
+        "newRevision": 2,
+        "newerProductBodyUnchanged": true
+      },
+      "finished": "2026-12-15T15:19:54.329Z"
+    },
+    {
+      "testId": "independent-OPFS-file-namespaces",
+      "started": "2026-12-15T15:19:54.329Z",
+      "status": "PASS",
+      "evidence": {
+        "originPrivateFilesystem": "separate",
+        "WindowsPickerBoundPhysicalFolders": "NOT_TESTED"
+      },
+      "finished": "2026-12-15T15:19:54.555Z"
+    },
+    {
+      "testId": "same-localStorage-key-isolated-across-old-and-new-origins",
+      "started": "2026-12-15T15:19:54.555Z",
+      "status": "PASS",
+      "evidence": {
+        "oldAndNew": "separate",
+        "scope": "same synthetic key, fixed product windows"
+      },
+      "finished": "2026-12-15T15:19:54.585Z"
+    }
+  ],
+  "browser": "Edg/159.0.4402.55",
+  "finished": "2026-12-15T15:19:56.378Z",
+  "status": "PASS"
+}

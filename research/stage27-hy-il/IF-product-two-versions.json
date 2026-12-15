@@ -1,0 +1,70 @@
+{
+  "specification": "SRL26-HR/1",
+  "trial": "52f995a3-151d-4fb3-8c2e-729f10f1b424",
+  "started": "2026-12-15T15:12:05.759Z",
+  "execution": "Galleria Windows Codex Local /root/product26, fresh profiles",
+  "host": "ギャラリア",
+  "node": "v24.20.0",
+  "versions": {
+    "old": {
+      "head": "b902c990a8f5e5a826cfa475db6de7490ced4da7",
+      "tree": "f036e9111d5306086e582ad1d2943696a131451c",
+      "resources": 80
+    },
+    "new": {
+      "head": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+      "tree": "231f24456cdfcb8d87c6e0f456ec94dcaa196666",
+      "resources": 152
+    }
+  },
+  "checks": [
+    {
+      "testId": "old-portable-ZIP-without-trusted-history-rejected-in-new-profile",
+      "started": "2026-12-15T15:12:52.168Z",
+      "status": "PASS",
+      "evidence": {
+        "ordinaryImportBlocked": true,
+        "bytes": 4470,
+        "zipSha256": "8175a6ad1e836842fb84fff64a895c61c95f3beca06a562adfdd8ded6d067739",
+        "newerDataUnchanged": true
+      },
+      "finished": "2026-12-15T15:12:53.685Z"
+    },
+    {
+      "testId": "old-SW-offline-save-and-after-reconnect-isolated",
+      "started": "2026-12-15T15:12:53.685Z",
+      "status": "PASS",
+      "evidence": {
+        "oldControlledOffline": true,
+        "reconnectedOldCommitRevision": 3,
+        "newDataUnchanged": true,
+        "oldWritesStillPossibleWithinOldScope": true
+      },
+      "finished": "2026-12-15T15:13:01.489Z"
+    },
+    {
+      "testId": "product-multiple-tabs-late-write-and-newer-editor-survives",
+      "started": "2026-12-15T15:13:01.490Z",
+      "status": "PASS",
+      "evidence": {
+        "oldPeerRevision": 4,
+        "newRevision": 2,
+        "newerProductBodyUnchanged": true
+      },
+      "finished": "2026-12-15T15:13:03.962Z"
+    },
+    {
+      "testId": "independent-OPFS-file-namespaces",
+      "started": "2026-12-15T15:13:03.962Z",
+      "status": "PASS",
+      "evidence": {
+        "originPrivateFilesystem": "separate",
+        "WindowsPickerBoundPhysicalFolders": "NOT_TESTED"
+      },
+      "finished": "2026-12-15T15:13:04.212Z"
+    }
+  ],
+  "browser": "Edg/159.0.4402.55",
+  "finished": "2026-12-15T15:13:04.763Z",
+  "status": "PASS"
+}

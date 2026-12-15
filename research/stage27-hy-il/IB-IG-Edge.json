@@ -1,0 +1,19 @@
+{
+  "specification": "SRL27-IB-IG/1",
+  "runId": "0505785b-4f57-4348-99fb-a2c817254593",
+  "started": "2026-12-15T15:08:52.194Z",
+  "tests": [],
+  "recovery": [],
+  "head": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+  "tree": "231f24456cdfcb8d87c6e0f456ec94dcaa196666",
+  "verifiedAssets": 152,
+  "edge": "159.0.4402.55",
+  "status": "FAIL",
+  "error": "locator.waitFor: Timeout 18000ms exceeded.",
+  "finished": "2026-12-15T15:10:30.871Z",
+  "limitations": [
+    "Synthetic fixture and direct IndexedDB fault injection only. The witness resides outside the browser in the same host.",
+    "Recovery uses a dedicated laboratory DB. Interruption is an actual IDB abort, not physical power loss.",
+    "Product live migration remains blocked. No physical IME evidence or live data access."
+  ]
+}
