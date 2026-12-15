@@ -1,0 +1,174 @@
+{
+  "specification": "SRL26-PRODUCT-CAPTURE/1",
+  "id": "eec9c08b-0833-45aa-ba74-2636b665e6ee",
+  "started": "2026-12-15T11:56:09.771Z",
+  "host": "ギャラリア",
+  "username": "Windows interactive account",
+  "node": "v24.20.0",
+  "playwright": "1.62.1",
+  "execution": "Windows Codex Local /root/product26",
+  "protocolIme": "CDP",
+  "physicalIme": "NOT_TESTED",
+  "cases": [
+    {
+      "name": "idle-product-db-and-no-side-effects",
+      "started": "2026-12-15T11:56:23.494Z",
+      "status": "PASS",
+      "proof": {
+        "calls": [
+          [
+            "db",
+            "transaction",
+            "readonly"
+          ],
+          [
+            "db",
+            "transaction",
+            "readonly"
+          ]
+        ],
+        "independentStoresCompared": [
+          "notes",
+          "collections",
+          "tags",
+          "attachments",
+          "note-tombstones",
+          "note-conflicts",
+          "local-config"
+        ],
+        "localStorageEqual": true,
+        "queueEqual": true,
+        "receipt": {
+          "format": "memo-nexus-srl-readonly-snapshot-v1",
+          "sha256": "644890d5cc6ceecd6bfe05736bf96db2cb8a84b115d036d8cb6b5854febbe6bf",
+          "size": 7058,
+          "status": "STABLE_SAMPLES_ONLY",
+          "latest": false,
+          "migrationReady": false
+        }
+      },
+      "finished": "2026-12-15T11:56:23.732Z"
+    },
+    {
+      "name": "pending-uncommitted-editor-is-separate",
+      "started": "2026-12-15T11:56:23.732Z",
+      "status": "PASS",
+      "proof": {
+        "candidateRetainedOutsideCommittedSample": true,
+        "observedQueueState": "dirty",
+        "kind": "STABLE_SAMPLES_ONLY"
+      },
+      "finished": "2026-12-15T11:56:24.440Z"
+    },
+    {
+      "name": "CDP-composition-uncommitted-is-separate",
+      "started": "2026-12-15T11:56:24.440Z",
+      "status": "PASS",
+      "proof": {
+        "automatable": "Edge CDP Input.imeSetComposition",
+        "composing": true,
+        "savedBodyUnchanged": true
+      },
+      "finished": "2026-12-15T11:56:24.728Z"
+    },
+    {
+      "name": "in-flight-save-with-independent-IDB-writer-lock",
+      "started": "2026-12-15T11:56:24.728Z",
+      "status": "PASS",
+      "proof": {
+        "activeRevision": 5,
+        "kind": "HOLD_CHANGED"
+      },
+      "finished": "2026-12-15T11:56:25.559Z"
+    },
+    {
+      "name": "other-tab-generation-change-between-samples",
+      "started": "2026-12-15T11:56:25.560Z",
+      "status": "PASS",
+      "proof": {
+        "separateTab": true,
+        "operation": "explicit synthetic IndexedDB writer",
+        "samplesKept": 2
+      },
+      "finished": "2026-12-15T11:56:25.694Z"
+    },
+    {
+      "name": "ABA-between-samples-remains-unknown",
+      "started": "2026-12-15T11:56:25.694Z",
+      "status": "PASS",
+      "proof": {
+        "independentlyObservedDurableB": true,
+        "samplesMissedInterveningCommit": true,
+        "latest": false
+      },
+      "finished": "2026-12-15T11:56:25.851Z"
+    },
+    {
+      "name": "commit-after-final-read-remains-unknown",
+      "started": "2026-12-15T11:56:25.853Z",
+      "status": "PASS",
+      "proof": {
+        "capturedRevision": 6,
+        "subsequentRevision": 7,
+        "latest": false
+      },
+      "finished": "2026-12-15T11:56:25.987Z"
+    },
+    {
+      "name": "abort-between-transactions-produces-no-receipt",
+      "started": "2026-12-15T11:56:25.987Z",
+      "status": "PASS",
+      "proof": {
+        "code": "ACQUISITION_INTERRUPTED",
+        "receipt": false
+      },
+      "finished": "2026-12-15T11:56:26.062Z"
+    },
+    {
+      "name": "attachment-bytes-present-then-missing",
+      "started": "2026-12-15T11:56:26.062Z",
+      "status": "PASS",
+      "proof": {
+        "bytes": 6,
+        "sha256": "7e67d87b489c06e4c8fb67aa595b66e372f61860c3399ffee709b1be1b6bd1c9",
+        "missingRejected": true
+      },
+      "finished": "2026-12-15T11:56:26.285Z"
+    },
+    {
+      "name": "soft-delete-tombstone-and-conflict-store-retained",
+      "started": "2026-12-15T11:56:26.285Z",
+      "status": "PASS",
+      "proof": {
+        "softDelete": true,
+        "permanentTombstone": true,
+        "conflictRows": true,
+        "fixtureInsertion": "synthetic IDB writer"
+      },
+      "finished": "2026-12-15T11:56:26.451Z"
+    },
+    {
+      "name": "acquisition-binary-limit-no-receipt",
+      "started": "2026-12-15T11:56:26.451Z",
+      "status": "PASS",
+      "proof": {
+        "testedBound": "64 MiB acquisition binary limit",
+        "standaloneFilesystemENOSPC": "NOT_TESTED",
+        "noReceipt": true
+      },
+      "finished": "2026-12-15T11:56:27.523Z"
+    }
+  ],
+  "head": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+  "tree": "231f24456cdfcb8d87c6e0f456ec94dcaa196666",
+  "manifestSha256": "c8cb58d1aaacca83823d1373079a8d1752ac9ae738e4dc9986f6aae5ddf59180",
+  "verifiedAssets": 152,
+  "sourceSha256": {
+    "stage25": "eceb58fa76c99be6c37f33540cb432b4a216432ddc3c664a53606d3aa9d7a51b",
+    "adapter": "2def19789fa6f4ad267706b53c3c1b5845de2cc9ac59bf46feda05df3566d73f",
+    "runner": "a08e21dbaf0442271fc638c1c5edac5d27d543c40f8c5a78f044471331574a8c"
+  },
+  "browser": "Edg/159.0.4402.55",
+  "finished": "2026-12-15T11:58:16.391Z",
+  "result": "PASS"
+}

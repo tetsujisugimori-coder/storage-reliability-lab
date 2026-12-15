@@ -1,0 +1,268 @@
+{
+  "specification": "SRL26-HX-INDEPENDENT/1",
+  "reviewer": "/root/review26",
+  "sameHostSeparateReviewer": true,
+  "sourceRebuild": {
+    "begin": "2026-12-15T12:00:49.703146+00:00",
+    "end": "2026-12-15T12:00:56.140533+00:00",
+    "sources": {
+      "ssi-attempts.mjs": "02e4c78acd096a7f62b1fd9ab0f44d2ad04f603996d7ead41ac829e4ec0a6399",
+      "ssi-attempts.test.mjs": "25ba99db6e8ac55544f0afc90d4e16f6c36d33919b71cbaa31da3b5f0740891a",
+      "media_probe.py": "c956ee1aac191c14ca77299509a79c596f246234d354277beac88b1e36b4db14",
+      "build_lab.py": "a0b56dbb38487451ffeeaaf05557b8b1d029fe3da6103ffa62ecc1bee288c138",
+      "lab-template.html": "43d0c76b99a9e09c8f1a84da98143870d8e97318d04555b7186e8ae0f7c8ba39",
+      "lab-ui.js": "b4902e76e05dca137dfe590257b0de78884738cedf4802f7aabb46d50a630724",
+      "check_lab.cjs": "12969b1504228ad0f65c0d081ca0cfad5529294810184775afcb5f43ff5ebf26",
+      "launch-lab.py": "691462504d7049f24792111de276eb7656e4e3489d7cea17ef34196fb3381b17",
+      "START-CHECK.cmd": "b93c86304aa7b7613c55ddec3c1602fd56bd90b3e342d56428c16b4c9142c018",
+      "stage25-ssi.mjs": "356ffb3a199dfb0313b7fe7cbe75a106ddccc1f468ee0cb9515d68b2a35304bf"
+    },
+    "outputs": {
+      "Storage-Lab-26.html": {
+        "sha256": "5391c1b602097b75b9bbde877343bcbaaaf1c603f1a15316c13207d00c86cbee",
+        "size": 26212,
+        "fixedComparison": "PASS"
+      },
+      "SRL26-Owner-Static.html": {
+        "sha256": "fdf503da63dddf09f0d65b3e8485fe605dc782f05fc5a404f53763f7b35ee15d",
+        "size": 5436,
+        "fixedComparison": "PASS"
+      }
+    },
+    "checks": [
+      {
+        "name": "ssi",
+        "exit": 0,
+        "sha": "e43749c2654b860d96ca56700b3ac0e1b3c292d921955efd6fcdb3e73da36057",
+        "summary": [
+          "# tests 5",
+          "# suites 0",
+          "# pass 5",
+          "# fail 0",
+          "# cancelled 0",
+          "# skipped 0",
+          "# todo 0",
+          "# duration_ms 1076.304"
+        ]
+      },
+      {
+        "name": "media",
+        "exit": 0,
+        "sha": "7fb43e33faf6325e98acce2c3a9e539c64c275e28e9a2ec08e3b9d27c4442be5",
+        "summary": [
+          "11 / 11"
+        ]
+      },
+      {
+        "name": "build",
+        "exit": 0,
+        "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "summary": []
+      }
+    ]
+  },
+  "browser": {
+    "schema": "SRL26-HX-BROWSER/1",
+    "started": "2026-12-15T12:01:16.357Z",
+    "sha256": [
+      "5391c1b602097b75b9bbde877343bcbaaaf1c603f1a15316c13207d00c86cbee",
+      "fdf503da63dddf09f0d65b3e8485fe605dc782f05fc5a404f53763f7b35ee15d"
+    ],
+    "cases": [
+      {
+        "action": "retry",
+        "status": "PASS"
+      },
+      {
+        "action": "readback",
+        "status": "PASS"
+      },
+      {
+        "action": "conflict",
+        "status": "PASS"
+      },
+      {
+        "action": "unknown",
+        "status": "PASS"
+      },
+      {
+        "action": "media-new",
+        "status": "PASS"
+      },
+      {
+        "action": "media-restore",
+        "status": "PASS"
+      },
+      {
+        "action": "media-old",
+        "status": "PASS"
+      },
+      {
+        "action": "media-witness",
+        "status": "PASS"
+      },
+      {
+        "action": "narrow viewport",
+        "status": "PASS"
+      },
+      {
+        "action": "script-free narrow viewport",
+        "status": "PASS"
+      }
+    ],
+    "edge": "159.0.4402.55",
+    "status": "PASS",
+    "finished": "2026-12-15T12:02:41.137Z"
+  },
+  "media": {
+    "schema": "SRL26-HU/1",
+    "start": "2026-12-15T12:00:52.254513+00:00",
+    "end": "2026-12-15T12:00:55.390062+00:00",
+    "os": "win32",
+    "python": "3.14.7",
+    "sqlite": "3.50.4",
+    "scope": "actual local storage and process exit; same physical fault domain; no power loss",
+    "capacityFault": "injected before write",
+    "witnessKey": "ephemeral test-only HMAC key",
+    "cloudSync": "older bytes and local receipt simulated on disk",
+    "results": [
+      {
+        "name": "buffered write before abrupt exit",
+        "observed": 0,
+        "expected": 0,
+        "status": "PASS"
+      },
+      {
+        "name": "file flush and fsync before abrupt exit",
+        "observed": 96,
+        "expected": 96,
+        "status": "PASS"
+      },
+      {
+        "name": "SQLite exit before commit",
+        "observed": {
+          "generation": 1,
+          "match": true,
+          "quickCheck": true
+        },
+        "expected": {
+          "generation": 1,
+          "match": true,
+          "quickCheck": true
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "SQLite exit after commit",
+        "observed": {
+          "generation": 2,
+          "match": true,
+          "quickCheck": true
+        },
+        "expected": {
+          "generation": 2,
+          "match": true,
+          "quickCheck": true
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "known generation authenticated readback",
+        "observed": "MATCH",
+        "expected": "MATCH",
+        "status": "PASS"
+      },
+      {
+        "name": "old synchronized data and local receipt",
+        "observed": "HOLD_ROLLBACK",
+        "expected": "HOLD_ROLLBACK",
+        "status": "PASS"
+      },
+      {
+        "name": "independent witness unavailable",
+        "observed": "UNKNOWN_WITNESS",
+        "expected": "UNKNOWN_WITNESS",
+        "status": "PASS"
+      },
+      {
+        "name": "same-generation data substitution",
+        "observed": "HOLD_CONFLICT",
+        "expected": "HOLD_CONFLICT",
+        "status": "PASS"
+      },
+      {
+        "name": "capacity injection retains prior bytes",
+        "observed": true,
+        "expected": true,
+        "status": "PASS"
+      },
+      {
+        "name": "same-host isolated destination restores bytes",
+        "observed": true,
+        "expected": true,
+        "status": "PASS"
+      },
+      {
+        "name": "previous generation remains auditable",
+        "observed": true,
+        "expected": true,
+        "status": "PASS"
+      }
+    ]
+  },
+  "legacyModelWindowsReplay": {
+    "start": "2026-12-15T11:52:47.391459+00:00",
+    "end": "2026-12-15T11:53:12.431889+00:00",
+    "results": [
+      {
+        "suite": "capture",
+        "exit": 1,
+        "sha256": "1cd7dc932edf223c83be280e43fc05f4ecfdfe1ed94d0a904bd864e04a5a8e9a",
+        "counts": [
+          "not ok 28 - actual ZIP pack and separately readback then JS verifies retained full capture bytes",
+          "# tests 28",
+          "# pass 27",
+          "# fail 1"
+        ]
+      },
+      {
+        "suite": "zip",
+        "exit": 0,
+        "sha256": "2ebddca4a29a9b4bf1df62b0b4b69188dd9b5e77b37c708aa9c5f211faf39738",
+        "counts": [
+          "Ran 8 tests in 0.033s"
+        ]
+      },
+      {
+        "suite": "migration",
+        "exit": 1,
+        "sha256": "09cf5e48b8df3ba617167d97741efefb193bf24423cfa238ca90c23a80ed34c7",
+        "counts": [
+          "Ran 23 tests in 6.521s",
+          "FAILED (errors=23)"
+        ]
+      },
+      {
+        "suite": "ssi",
+        "exit": 1,
+        "sha256": "e882f67d1607cc57e47f032b910b9485144f88b8cb866bec597265bb794636c9",
+        "counts": [
+          "not ok 40 - logical file persistence and reload of independent witness detect medium + local lower-bound rollback",
+          "# tests 44",
+          "# pass 43",
+          "# fail 1"
+        ]
+      }
+    ]
+  },
+  "windowsCmd": {
+    "status": "PASS",
+    "exit": 0,
+    "attempt": "START-CHECK.cmd --smoke",
+    "launchSHA256": "3981ddcf56e2424ded55e03c62284976a394d9d7307bccce0934946e2c9a2f18",
+    "cmdSHA256": "6f1e2fb1d01773700e49717587554c3d1b885f3bc0002614b27d7c99a5d8e280",
+    "output": "SRL26 dedicated Edge and loopback smoke PASS"
+  },
+  "physicalIphone": "NOT_TESTED",
+  "status": "PASS_SYNTHETIC"
+}

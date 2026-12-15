@@ -1,0 +1,22 @@
+{
+  "runId": "6d7ca9a3-b19c-4919-aab6-c7956d641615",
+  "head": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+  "tree": "231f24456cdfcb8d87c6e0f456ec94dcaa196666",
+  "status": "PASS",
+  "revision": 2,
+  "beforeAfterExact": true,
+  "screenMatch": {
+    "sameId": true,
+    "sameTitle": true,
+    "sameBody": true
+  },
+  "operatorBoundary": "Owner closes the dedicated browser window. Runner reopens the same profile and origin.",
+  "verifiedAssets": 152,
+  "sha256": "ab7cfecf63fd8ac0518534daa68aed5abcf32b3e57111c95c581a75059e1c0be",
+  "sourceTimes": {
+    "started": "2026-12-14T20:54:09.934Z",
+    "ownerWindowClosed": "2026-12-14T20:56:48.400Z",
+    "reopened": "2026-12-14T20:56:49.132Z",
+    "finished": "2026-12-14T20:56:49.336Z"
+  }
+}

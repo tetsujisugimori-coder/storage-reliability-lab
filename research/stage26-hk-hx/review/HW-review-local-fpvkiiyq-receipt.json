@@ -1,0 +1,26 @@
+{
+  "specification": "SRL26-HW-INDEPENDENT-DIRECT/1",
+  "runId": "HW-review-local-fpvkiiyq",
+  "started": "2026-12-15T11:59:04.502113+00:00",
+  "reviewer": "/root/review26",
+  "uploader": "/root/custody26",
+  "separation": "Separate agents, connector calls, and local directories; same host and Google credential",
+  "source": "Certified Drive 002 raw connector download",
+  "githubRun": 48804195710,
+  "githubAttempt": 1,
+  "status": "PASS",
+  "http": 200,
+  "bytes": 10510,
+  "sha256": "235f2e584963623e7380c9208369ce9f428f707e524dd29f37fc8c686264aa08",
+  "exactMatchWithOriginal": true,
+  "crcPassed": 2,
+  "isolatedRestoreAndReadback": 2,
+  "checkoutMatches": true,
+  "head": "c2daa1c8b7fea04b6aac23e1e03d99225345b0aa",
+  "tree": "721df9b0bf74a12f4829a7cedb4efb0a8d3cbad9",
+  "checkoutLines": [
+    169,
+    170
+  ],
+  "finished": "2026-12-15T11:59:14.139582+00:00"
+}

@@ -1,0 +1,136 @@
+{
+  "specification": "SRL26-HN-INDEPENDENT/1",
+  "reviewer": "/root/review26",
+  "qualification": "Separate reviewer, byte-identical local copy, fresh Edge profile and origin; same Windows host",
+  "initial": {
+    "id": "eec9c08b-0833-45aa-ba74-2636b665e6ee",
+    "started": "2026-12-15T11:56:09.771Z",
+    "finished": "2026-12-15T11:58:16.391Z",
+    "result": "PASS",
+    "browser": "Edg/159.0.4402.55",
+    "node": "v24.20.0",
+    "head": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+    "tree": "231f24456cdfcb8d87c6e0f456ec94dcaa196666",
+    "manifestSha256": "c8cb58d1aaacca83823d1373079a8d1752ac9ae738e4dc9986f6aae5ddf59180",
+    "assets": null,
+    "protocolIme": "CDP",
+    "physicalIme": "NOT_TESTED",
+    "cases": [
+      {
+        "name": "idle-product-db-and-no-side-effects",
+        "status": "PASS"
+      },
+      {
+        "name": "pending-uncommitted-editor-is-separate",
+        "status": "PASS"
+      },
+      {
+        "name": "CDP-composition-uncommitted-is-separate",
+        "status": "PASS"
+      },
+      {
+        "name": "in-flight-save-with-independent-IDB-writer-lock",
+        "status": "PASS"
+      },
+      {
+        "name": "other-tab-generation-change-between-samples",
+        "status": "PASS"
+      },
+      {
+        "name": "ABA-between-samples-remains-unknown",
+        "status": "PASS"
+      },
+      {
+        "name": "commit-after-final-read-remains-unknown",
+        "status": "PASS"
+      },
+      {
+        "name": "abort-between-transactions-produces-no-receipt",
+        "status": "PASS"
+      },
+      {
+        "name": "attachment-bytes-present-then-missing",
+        "status": "PASS"
+      },
+      {
+        "name": "soft-delete-tombstone-and-conflict-store-retained",
+        "status": "PASS"
+      },
+      {
+        "name": "acquisition-binary-limit-no-receipt",
+        "status": "PASS"
+      }
+    ]
+  },
+  "final": {
+    "id": "0c3113e8-8434-4cdd-8a18-25016bf993e1",
+    "started": "2026-12-15T12:01:55.315Z",
+    "finished": "2026-12-15T12:02:49.106Z",
+    "result": "PASS",
+    "browser": "Edg/159.0.4402.55",
+    "node": "v24.20.0",
+    "head": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+    "tree": "231f24456cdfcb8d87c6e0f456ec94dcaa196666",
+    "manifestSha256": "c8cb58d1aaacca83823d1373079a8d1752ac9ae738e4dc9986f6aae5ddf59180",
+    "assets": null,
+    "protocolIme": "CDP",
+    "physicalIme": "NOT_TESTED",
+    "cases": [
+      {
+        "name": "idle-product-db-and-no-side-effects",
+        "status": "PASS"
+      },
+      {
+        "name": "pending-uncommitted-editor-is-separate",
+        "status": "PASS"
+      },
+      {
+        "name": "CDP-composition-uncommitted-is-separate",
+        "status": "PASS"
+      },
+      {
+        "name": "in-flight-save-with-independent-IDB-writer-lock",
+        "status": "PASS"
+      },
+      {
+        "name": "other-tab-generation-change-between-samples",
+        "status": "PASS"
+      },
+      {
+        "name": "ABA-between-samples-remains-unknown",
+        "status": "PASS"
+      },
+      {
+        "name": "commit-after-final-read-remains-unknown",
+        "status": "PASS"
+      },
+      {
+        "name": "abort-between-transactions-produces-no-receipt",
+        "status": "PASS"
+      },
+      {
+        "name": "attachment-bytes-present-then-missing",
+        "status": "PASS"
+      },
+      {
+        "name": "soft-delete-tombstone-and-conflict-store-retained",
+        "status": "PASS"
+      },
+      {
+        "name": "acquisition-binary-limit-no-receipt",
+        "status": "PASS"
+      },
+      {
+        "name": "separate-product-editor-commits-during-acquisition",
+        "status": "PASS"
+      }
+    ]
+  },
+  "originalReceiptSha256": "2e45ed17104c2fc2e60c7160b51d456d3df3633a744ad27c08fccecdea976422",
+  "fixedChecksums": {
+    "capture-entry.js": "2def19789fa6f4ad267706b53c3c1b5845de2cc9ac59bf46feda05df3566d73f",
+    "check.cjs": "d7b500f8b9d429edc045832a5f23d9d8cf7c3c7172b85cf24a556388bfa625e8",
+    "stage25-readonly-snapshot.js": "eceb58fa76c99be6c37f33540cb432b4a216432ddc3c664a53606d3aa9d7a51b"
+  },
+  "status": "PASS_SYNTHETIC"
+}

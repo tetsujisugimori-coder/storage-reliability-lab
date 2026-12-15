@@ -1,0 +1,96 @@
+{
+  "specification": "SRL26-HW-GITHUB-ACQUISITION/1",
+  "started": "2026-12-15T11:50:44.209589+00:00",
+  "repo": "tetsujisugimori-coder/storage-reliability-lab",
+  "run": 48804195710,
+  "attempt": 1,
+  "artifact": 16534685289,
+  "retrieval": [
+    {
+      "kind": "artifact",
+      "started": "2026-12-15T11:50:44.766481+00:00",
+      "http": [
+        302,
+        200
+      ],
+      "locationPresent": [
+        true,
+        false
+      ],
+      "status": "PASS",
+      "bytes": 3336,
+      "sha256": "9fc7cede34122a8b90ba9f14274fee870355e3259c57e5ce48588a916719bbaf",
+      "readbackMatch": true,
+      "crcPass": true,
+      "entries": [
+        {
+          "name": "core.tap",
+          "bytes": 5561,
+          "crc32": "5fd143eb"
+        },
+        {
+          "name": "sqlite.json",
+          "bytes": 813,
+          "crc32": "e4323f9b"
+        },
+        {
+          "name": "checkout.txt",
+          "bytes": 82,
+          "crc32": "dc9c8e2d"
+        },
+        {
+          "name": "browser.json",
+          "bytes": 1340,
+          "crc32": "de4cc2af"
+        },
+        {
+          "name": "stage2.txt",
+          "bytes": 2287,
+          "crc32": "0da0c955"
+        },
+        {
+          "name": "stage3.txt",
+          "bytes": 523,
+          "crc32": "c639b660"
+        },
+        {
+          "name": "versions.txt",
+          "bytes": 23,
+          "crc32": "4558fca8"
+        }
+      ],
+      "finished": "2026-12-15T11:50:46.246263+00:00"
+    },
+    {
+      "kind": "run-attempt-logs",
+      "started": "2026-12-15T11:50:46.246294+00:00",
+      "http": [
+        302,
+        200
+      ],
+      "locationPresent": [
+        true,
+        false
+      ],
+      "status": "PASS",
+      "bytes": 10510,
+      "sha256": "235f2e584963623e7380c9208369ce9f428f707e524dd29f37fc8c686264aa08",
+      "readbackMatch": true,
+      "crcPass": true,
+      "entries": [
+        {
+          "name": "0_synthetic.txt",
+          "bytes": 43698,
+          "crc32": "e284777c"
+        },
+        {
+          "name": "synthetic/system.txt",
+          "bytes": 826,
+          "crc32": "ad73b43e"
+        }
+      ],
+      "finished": "2026-12-15T11:50:47.596193+00:00"
+    }
+  ],
+  "finished": "2026-12-15T11:50:47.596228+00:00"
+}

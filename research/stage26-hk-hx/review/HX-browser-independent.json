@@ -1,0 +1,53 @@
+{
+  "schema": "SRL26-HX-BROWSER/1",
+  "started": "2026-12-15T12:01:16.357Z",
+  "sha256": [
+    "5391c1b602097b75b9bbde877343bcbaaaf1c603f1a15316c13207d00c86cbee",
+    "fdf503da63dddf09f0d65b3e8485fe605dc782f05fc5a404f53763f7b35ee15d"
+  ],
+  "cases": [
+    {
+      "action": "retry",
+      "status": "PASS"
+    },
+    {
+      "action": "readback",
+      "status": "PASS"
+    },
+    {
+      "action": "conflict",
+      "status": "PASS"
+    },
+    {
+      "action": "unknown",
+      "status": "PASS"
+    },
+    {
+      "action": "media-new",
+      "status": "PASS"
+    },
+    {
+      "action": "media-restore",
+      "status": "PASS"
+    },
+    {
+      "action": "media-old",
+      "status": "PASS"
+    },
+    {
+      "action": "media-witness",
+      "status": "PASS"
+    },
+    {
+      "action": "narrow viewport",
+      "status": "PASS"
+    },
+    {
+      "action": "script-free narrow viewport",
+      "status": "PASS"
+    }
+  ],
+  "edge": "159.0.4402.55",
+  "status": "PASS",
+  "finished": "2026-12-15T12:02:41.137Z"
+}
