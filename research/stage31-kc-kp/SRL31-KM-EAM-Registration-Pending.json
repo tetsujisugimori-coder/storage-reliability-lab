@@ -1,0 +1,39 @@
+﻿{
+  "status": "HOLD",
+  "operation": "production EAM registration candidate",
+  "run": 48804195710,
+  "attempt": 1,
+  "recognition": "GPG-DRIVE-LONG-RETENTION-002",
+  "rows": [
+    {
+      "kind": "artifact",
+      "id": 16534685289,
+      "bytes": 3336,
+      "sha256": "9fc7cede34122a8b90ba9f14274fee870355e3259c57e5ce48588a916719bbaf",
+      "crc": "7/7",
+      "alreadyFormallyPreserved": true,
+      "operationRetention": "2027-12-13T23:59:59+09:00"
+    },
+    {
+      "kind": "run-attempt-original-logs",
+      "bytes": 10510,
+      "sha256": "235f2e584963623e7380c9208369ce9f428f707e524dd29f37fc8c686264aa08",
+      "crc": "2/2",
+      "alreadyFormallyPreserved": false,
+      "operationRetentionDesignation": "2027-12-15T23:59:59+09:00",
+      "mustResolve": [
+        "capacity observation at addition",
+        "SRL27-IK-EX-48804195710-A1"
+      ]
+    }
+  ],
+  "checkedDirectDownload": "2026-12-17T07:37:23+09:00",
+  "mustResolve": [
+    "canonical EAM",
+    "generation checkpoint and independent floor",
+    "effective write privilege",
+    "duplicate and generation comparison",
+    "individual owner approval"
+  ],
+  "writes": 0
+}
