@@ -1,0 +1,22 @@
+{
+  "specification": "SRL30-JT-MEDIA-GATE/1",
+  "runId": "SRL30-JT-MEDIA-01",
+  "observedJst": "2026-12-17T05:52:38.9684194+09:00",
+  "operator": "/root/custody26",
+  "delegateOrigin": "/root",
+  "environment": "Galleria normal Windows principal, read-only Storage inventory",
+  "visiblePhysicalDiskCount": 1,
+  "systemDiskType": "NVMe",
+  "workspaceOnSystemDisk": true,
+  "workspaceFilesystem": "NTFS",
+  "visibleExternalCandidateCount": 0,
+  "newLinuxPhysicalHostAccess": "UNKNOWN",
+  "vaultCertification": "HOLD",
+  "vaultActualVolumeAndAcl": "NOT_TESTED",
+  "vaultCurrentCapacity": "UNKNOWN",
+  "liveGenerationComparison": "HOLD_NON_SYNCED_LOCAL_INPUT_NOT_YET_AVAILABLE",
+  "physicalIndependence": "NOT_ESTABLISHED",
+  "externalMediaRestore": "NOT_TESTED",
+  "ownerMaterialAccesses": 0,
+  "externalWrites": 0
+}

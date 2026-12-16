@@ -1,0 +1,71 @@
+{
+  "started": "2026-12-16T20:54:59.346Z",
+  "cases": [
+    {
+      "name": "known two-generation package",
+      "outcome": "PASS",
+      "archiveIntegrity": "PASS",
+      "recoveryInputs": "MATCH",
+      "reason": null
+    },
+    {
+      "name": "archive-only",
+      "outcome": "PASS",
+      "archiveIntegrity": "PASS",
+      "recoveryInputs": "HOLD",
+      "reason": "INDEPENDENT_RECORD_OR_FLOOR_MISSING"
+    },
+    {
+      "name": "external hash and floor absent",
+      "outcome": "PASS",
+      "archiveIntegrity": "PASS",
+      "recoveryInputs": "HOLD",
+      "reason": "INDEPENDENT_RECORD_OR_FLOOR_MISSING"
+    },
+    {
+      "name": "wrong floor",
+      "outcome": "PASS",
+      "archiveIntegrity": "PASS",
+      "recoveryInputs": "HOLD",
+      "reason": "FIXED_RECOVERY_CHECK_REJECTED"
+    },
+    {
+      "name": "missing previous record",
+      "outcome": "PASS",
+      "archiveIntegrity": "PASS",
+      "recoveryInputs": "HOLD",
+      "reason": "FIXED_RECOVERY_CHECK_REJECTED"
+    },
+    {
+      "name": "wrong record hash",
+      "outcome": "PASS",
+      "archiveIntegrity": "PASS",
+      "recoveryInputs": "HOLD",
+      "reason": "FIXED_RECOVERY_CHECK_REJECTED"
+    },
+    {
+      "name": "later receipt paired to older archive",
+      "outcome": "PASS",
+      "archiveIntegrity": "PASS",
+      "recoveryInputs": "HOLD",
+      "reason": "FIXED_RECOVERY_CHECK_REJECTED"
+    },
+    {
+      "name": "changed archive payload",
+      "outcome": "PASS",
+      "archiveIntegrity": "FAIL",
+      "recoveryInputs": "NOT_TESTED",
+      "reason": "ARCHIVE_REJECTED_BY_FIXED_DECODER"
+    },
+    {
+      "name": "transfer envelope routed to transfer-specific check",
+      "outcome": "PASS",
+      "archiveIntegrity": "PASS",
+      "recoveryInputs": "HOLD",
+      "reason": "USE_DESTINATION_TRANSFER_REQUEST"
+    }
+  ],
+  "scope": "Synthetic fixtures and exact fixed Memo product verifier. No read on live environment.",
+  "finished": "2026-12-16T20:54:59.361Z",
+  "passed": 9
+}

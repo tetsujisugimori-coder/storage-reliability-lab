@@ -1,0 +1,90 @@
+{
+  "schema": "SRL30-JO-INDEPENDENT/1",
+  "result": "PASS",
+  "reviewer": "/root/review26",
+  "environment": "Galleria / Windows Codex Local; new acquisition on the same host",
+  "startedJST": "2026-12-17T05:53:48.138406+09:00",
+  "finishedJST": "2026-12-17T05:53:48.382053+09:00",
+  "head": "971bdad05c9d2ab99dc0bb64c21c44959b438b61",
+  "tree": "c8612754434f3f0dd52a8f969851c3f7dc72f14a",
+  "parent": "223e4aaf823e3e7f9e5dffef9faf28707f7bae11",
+  "source": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/42",
+  "ownerApproval": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/42#issuecomment-7767357204",
+  "package": {
+    "bytes": 170034,
+    "sha256": "d0cb48b26a211ae6fa7e8dd70c93ec88fd851e22dbd0bd22c0f06772cf8455bc",
+    "crc": "71/71",
+    "gitRawBlobs": "69/69",
+    "internalManifest": "70/70",
+    "externalManifest": "13/13"
+  },
+  "priorEvidenceReadback": {
+    "implementation:fixed": {
+      "harness": "8/8",
+      "receiptSha256": "4e9d49d108132d9b682a9b8decd4b3641a09eb9ac064213958668af082bc28b0",
+      "selectedRescue": "FAIL"
+    },
+    "implementation:candidate": {
+      "harness": "8/8",
+      "receiptSha256": "b00634ac3638b48b183556e28b0826e5e14c21a764b8f520ca4e2f5dedaee090",
+      "selectedRescue": "LIMITED_PASS"
+    },
+    "independent:fixed": {
+      "harness": "8/8",
+      "receiptSha256": "933aa1667f3f81f37f06a565ea6aca3ee5cb0ed5458f6efa1ef3bc758514185d",
+      "selectedRescue": "FAIL"
+    },
+    "independent:candidate": {
+      "harness": "8/8",
+      "receiptSha256": "8afcd7790000a35e165710c013c33ef7c114be6fd87d63fd00baec40dd57c0e3",
+      "selectedRescue": "LIMITED_PASS"
+    }
+  },
+  "portableRescuePatchSha256": "823ee856b091b434b80d7067c738dd2c9be29c80a38b3af9f817ef95ab7597ff",
+  "auditRerunFromRemoteGitBlobs": {
+    "integrity": "PASS",
+    "formatVersion": 6,
+    "bytes": 7682,
+    "sha256": "ad9621901d8304f5b5e7682b3089816cebb96b3647030bb6cf1f72e37b4b5936",
+    "crcChecked": 9,
+    "inventoryVerified": 8,
+    "notesCount": 4,
+    "assetsCount": 1,
+    "collectionsCount": 7,
+    "tagsCount": 1,
+    "notesWithRevision": 4,
+    "trashedNotes": 1,
+    "attachmentOwnerIds": 1,
+    "themeSettingPresent": true,
+    "deletionFilePresent": false,
+    "latest": "UNKNOWN",
+    "recoverable": "NOT_TESTED",
+    "comparison": {
+      "notes": {
+        "added": 0,
+        "changed": 1,
+        "missingFromCandidate": 0,
+        "unchanged": 3
+      },
+      "attachments": {
+        "added": 0,
+        "changed": 0,
+        "missingFromCandidate": 0,
+        "unchanged": 1
+      },
+      "collections": {
+        "added": 0,
+        "changed": 0,
+        "missingFromCandidate": 0,
+        "unchanged": 7
+      },
+      "tags": {
+        "added": 0,
+        "changed": 0,
+        "missingFromCandidate": 0,
+        "unchanged": 1
+      },
+      "sameIdChangedRecordsNeedReconciliation": true
+    }
+  }
+}

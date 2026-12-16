@@ -1,0 +1,64 @@
+{
+  "specification": "SRL30-JW-JY-DIGESTS/1",
+  "publicFiles": [
+    {
+      "path": "SRL30-JW-JY-Product.md",
+      "bytes": 5815,
+      "sha256": "32f7755b656dd6b71f8946582bd3b422ea2ba93ea3793da8813e30a853ec95a7"
+    },
+    {
+      "path": "regression-public.json",
+      "bytes": 5610,
+      "sha256": "04f3e333cb49cfe305f755be075eaaf612ee50e6c785418b68e394e4ebc04301"
+    },
+    {
+      "path": "metadata-public.json",
+      "bytes": 3797,
+      "sha256": "2141ea2a6dfd654f1a3677177415172870a00b96645c63b2343c687838de27bf"
+    },
+    {
+      "path": "edge-candidate.json",
+      "bytes": 11290,
+      "sha256": "140451b7404dcd5927d1438ffb6f0800d366eed2d65dc65105bfd830b43ffea9"
+    },
+    {
+      "path": "workflow-events.json",
+      "bytes": 30349,
+      "sha256": "93f8d014e6d430c5f859f0efb315fef7f4b52d2dc9ad04e142de4b64535e832b"
+    },
+    {
+      "path": "full-regression.py",
+      "bytes": 4847,
+      "sha256": "988ddca402a8d714597ef7dc12e8a4249bea9d326bcbfa4bfeadb076d370fb65"
+    },
+    {
+      "path": "portable-metadata-check.cjs",
+      "bytes": 7344,
+      "sha256": "20a13294f426023e40d6965cf365fae05f7433e0aa9ba5b6854c7b66611f17b8"
+    },
+    {
+      "path": "public-evidence.py",
+      "bytes": 2482,
+      "sha256": "f75934db2677e65d7eb218510b3e438d434102b95b8e82569d690ab11414dfec"
+    },
+    {
+      "path": "workflow-readback.py",
+      "bytes": 3028,
+      "sha256": "3d849c565962ef210154e127fda27cf53b471d2defd68f48cbd2d1c6ce7ef2f6"
+    },
+    {
+      "path": "srl30-source-fixture.zip",
+      "bytes": 7682,
+      "sha256": "97006beee135d7189152d30d5e28e70220efc31d117787a77ed99623f961ca06",
+      "crc": {
+        "matching": 9,
+        "mismatched": 0
+      }
+    }
+  ],
+  "localTransportBundle": {
+    "path": "Memo-Portable-Rescue.bundle",
+    "bytes": 992,
+    "sha256": "cbda275b6ca208994785a00774360b707614105616ab27b4ea47ae30387ce1a0"
+  }
+}

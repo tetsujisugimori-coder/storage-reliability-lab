@@ -1,0 +1,14 @@
+{
+  "id": "0ac9a5cd-32a5-4622-b2be-bc3cd21cdf6c",
+  "started": "2026-12-16T20:58:29.279Z",
+  "outcomes": [
+    "OPFS close can precede IndexedDB publication",
+    "normal Edge restart read back both committed paths",
+    "dedicated profile fenced writes with identical logical file name",
+    "existing IndexedDB reference does not certify OPFS bytes"
+  ],
+  "scope": "Actual IndexedDB and OPFS on same Windows host; separate same-host profiles",
+  "browser": "Edg/159.0.0.0",
+  "finished": "2026-12-16T20:58:40.512Z",
+  "passed": 4
+}

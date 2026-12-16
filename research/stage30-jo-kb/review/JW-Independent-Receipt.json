@@ -1,0 +1,52 @@
+{
+  "schema": "SRL30-JW-INDEPENDENT/1",
+  "reviewer": "/root/review26",
+  "host": "Galleria / Windows Codex Local",
+  "freshProductRemoteSource": true,
+  "sameHostSeparateReviewer": true,
+  "verifiedJST": "2026-12-17T05:56:15.253173+09:00",
+  "base": {
+    "head": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+    "tree": "231f24456cdfcb8d87c6e0f456ec94dcaa196666",
+    "focusedNode": "33/33"
+  },
+  "candidate": {
+    "headFromFixedPriorReceipt": "89bfd039701fe80eb6af1f3f2b5e80aa01fef66e",
+    "treeIndependentlyRebuilt": "b1730e7b44726f1b12444ddb217519f35fbf573b",
+    "changedFiles": [
+      "backup-bundle-utils.js",
+      "backup-bundle-utils.test.js"
+    ],
+    "focusedNode": "34/34"
+  },
+  "metadataCases": "10/10",
+  "strictNegativeControls": "6/6",
+  "browser": {
+    "stock": {
+      "testConditions": "8/8",
+      "ordinaryNewAndDamagedProfileProtection": "PASS",
+      "selectedZipRescue": "FAIL",
+      "completeBundleSelectedRescue": "LIMITED_PASS",
+      "edge": "Edg/159.0.4402.55",
+      "rawFilename": "JW-Edge-stock.json",
+      "rawSha256": "e866fd83be52a8dc9224ad3808f715128baad246c3c1f35450fc704add2f2148",
+      "runnerSha256": "b4cf90cad7123b80c027d1f0e38cc9a0ea51fdc6770e01aa45b8b3969dba6c88",
+      "startedUTC": "2026-12-16T20:55:27.206Z",
+      "finishedUTC": "2026-12-16T20:55:36.221Z"
+    },
+    "candidate": {
+      "testConditions": "8/8",
+      "ordinaryNewAndDamagedProfileProtection": "PASS",
+      "selectedZipRescue": "LIMITED_PASS",
+      "completeBundleSelectedRescue": "LIMITED_PASS",
+      "edge": "Edg/159.0.4402.55",
+      "rawFilename": "JW-Edge-candidate.json",
+      "rawSha256": "d8f5c774adc510cf1cd738f1aa14945baec503bca06e753b68289ffebae346c5",
+      "runnerSha256": "b4cf90cad7123b80c027d1f0e38cc9a0ea51fdc6770e01aa45b8b3969dba6c88",
+      "startedUTC": "2026-12-16T20:55:24.583Z",
+      "finishedUTC": "2026-12-16T20:55:36.225Z"
+    }
+  },
+  "scope": "Synthetic fixtures only. Optional metadata is retained at parsing if present; selected rescue output requires its own metadata-retention review.",
+  "rawLabelNote": "The product runner embeds the author label; actual independent execution is documented in this receipt."
+}
