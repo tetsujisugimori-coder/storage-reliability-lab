@@ -1,0 +1,188 @@
+{
+  "schema": "SRL31-KI-INDEPENDENT/1",
+  "reviewer": "/root/review26",
+  "environment": "Galleria / Windows Codex Local; separate reviewer and acquisitions on the same host",
+  "recordedJST": "2026-12-17T07:37:45.354412+09:00",
+  "status": "LIMITED_PASS_WITH_INITIAL_FAILURES_PRESERVED",
+  "integration": {
+    "head": "171fbe519be533191ecf9d2f2416add7f499e0fb",
+    "tree": "352d4a24213083357798cb7b8fb9549f58e4d9f0",
+    "parents": [
+      "238edf8fbab0ea3d59dc89ed38eb3f72cce11115",
+      "89bfd039701fe80eb6af1f3f2b5e80aa01fef66e"
+    ],
+    "exactLocalMergeTree": true,
+    "bundleSha256": "3a9f7e3ed1f5339c56be030ff932d020f8d881be939b1f944798b4591cfcfd08",
+    "archiveSha256": "981a1faf4093c5aaa841830d2149376f7a78a8787e793ce3b2e540c158b8fcbc",
+    "lockSha256": "eab9ef2f7a5400e3e91e1016a86faa9484eca4c7b060b7bb938e7812f110e06d",
+    "node": "v24.20.0",
+    "npm": "11.17.0",
+    "lockDependencies": {
+      "@modelcontextprotocol/sdk": "1.32.1",
+      "jose": "6.2.12",
+      "playwright": "1.62.1",
+      "playwright-offline": "1.64.0"
+    }
+  },
+  "nodeRuns": {
+    "first": {
+      "file": "regression.tap",
+      "exit": 1,
+      "started": "2026-12-16T22:31:58.540628+00:00",
+      "finished": "2026-12-16T22:34:03.229634+00:00",
+      "sha256": "1d1e4181643045b4c5bb6b02f43e84ed5d034c549fc0a050266f5af3e6fea39b",
+      "counts": {
+        "tests": 2116,
+        "pass": 2115,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failureLabels": [
+        "SYNTHETIC finite poll explicitly awaits async reads and records read order"
+      ]
+    },
+    "isolatedUnchangedFailedCaseRepeat": {
+      "count": "1/1",
+      "sha256": "1a645cd944eeaad5643a9296f1c50f6f5f07d8fdcbd9a4c2f53863384b72337b"
+    },
+    "fullRepeat": {
+      "file": "regression.tap",
+      "exit": 0,
+      "started": "2026-12-16T22:35:04.381446+00:00",
+      "finished": "2026-12-16T22:35:44.348871+00:00",
+      "sha256": "00c40648eab8df50172af57dd269f77578ad48ba042685af2d502a568906bc51",
+      "counts": {
+        "tests": 2116,
+        "pass": 2116,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failureLabels": []
+    },
+    "implementationVsIndependentFinalOutcomeLabels": "2116/2116",
+    "focused": [
+      {
+        "case": "locked-focused",
+        "started": "2026-12-16T22:32:39.792367+00:00",
+        "finished": "2026-12-16T22:33:53.755351+00:00",
+        "exit": 0,
+        "stdoutSha256": "811833f6ea497543a292c554ebaa9900ce0ef612b7eb47f4f13981723e1fc9ae",
+        "counts": {
+          "tests": 97,
+          "pass": 97,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "passing": true,
+        "requiredChecks": [
+          "authenticated mode requires explicit configuration and subjects, preserves public path/case/slash",
+          "launcher accepts only explicit authenticated config and existing browser origins without URL secrets"
+        ]
+      },
+      {
+        "case": "portable-metadata",
+        "started": "2026-12-16T22:33:53.756462+00:00",
+        "finished": "2026-12-16T22:33:54.614437+00:00",
+        "exit": 0,
+        "stdoutSha256": "16455554a7906776bb648812c062dee5c50c6bdd85603c1a7ec710eea776ac69",
+        "counts": {
+          "tests": 9,
+          "pass": 9,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "passing": true,
+        "requiredChecks": []
+      }
+    ]
+  },
+  "edge": {
+    "stockRestoreHistory": {
+      "case": "restore-history-stock",
+      "started": "2026-12-16T22:33:55.953727+00:00",
+      "finished": "2026-12-16T22:34:16.146996+00:00",
+      "exit": 1,
+      "stdoutSha256": "23896ec4ae0841fc95017612aa6037a8c13b326ae8b2d8c885d6566e4735bb19",
+      "passing": false,
+      "classification": "verification harness compared full preview text with saved body"
+    },
+    "firstCorrectedOracleSnapshot": {
+      "case": "restore-history-oracle",
+      "started": "2026-12-16T22:34:16.147522+00:00",
+      "finished": "2026-12-16T22:34:16.435869+00:00",
+      "exit": 1,
+      "stdoutSha256": "1208e3409ffa0494e22f2593fa731b46aa25dd177d82f2ce19a1b4b953ed7a41",
+      "passing": false,
+      "classification": "Expected digest typo; stopped before Edge"
+    },
+    "deletionPreservation": {
+      "case": "deletion-preservation-stock",
+      "started": "2026-12-16T22:34:16.436141+00:00",
+      "finished": "2026-12-16T22:34:31.117229+00:00",
+      "exit": 0,
+      "stdoutSha256": "5755548aef192d6640e9e61f2a91aab1c594c638923e13dcf46f2e0f39b90c9b",
+      "productChecks": [
+        {
+          "browser": "edge",
+          "status": "PASS"
+        }
+      ],
+      "sourceSha256": {
+        "app.js": "aa4878d567d40a5f936ea7d885d8ff1a26036eb38bf3ebf4c59e0c5c03365548",
+        "note-conflict-store.js": "891b87ac7f86c81515871f674868a8fd05ad6a8e415a30fdc9f4d819de5189a1",
+        "note-conflict-ui.js": "d5ec6f7febff08569fc892f421c482f512166bee496bd339d55cc8f0e04e69b5",
+        "note-save-foundation.js": "99750f79100b553b3ef955a4f7167ac7035de5eada3fd09815c3a51307facc2f"
+      },
+      "passing": true
+    },
+    "correctedOracleFinal": {
+      "passed": "27/27",
+      "rawSha256": "51ce759d5d1a929a644670340a1dac4e8a19c8c921928cb697dc6405087b102f",
+      "runnerSha256": "ea60bb9627775ccde8a63851e144fd29fe45043bc2bded528a1438b50f1a9084",
+      "browser": "159.0.4402.55",
+      "syntheticOnly": true,
+      "testHarnessChanges": [
+        "separate body text from visible provenance",
+        "reload stale source test context after injected history fault"
+      ],
+      "checks": [
+        "unwitnessed archive blocked on fresh destination",
+        "normal confirmation disabled",
+        "theme cannot enable a blocked package",
+        "commit guard rejects with zero ordinary write transactions",
+        "decoded selected original old.zip",
+        "rescue requires checkpoint old.zip",
+        "only selected note under fresh ID after reload old.zip",
+        "source identity and SHA-256 retained old.zip",
+        "quarantine leaves ordinary profile untouched",
+        "no errors in rescue controls",
+        "broken replacement cannot commit the previous selection",
+        "each issued archive has its own byte fingerprint",
+        "locally issued archive with witnessed empty history qualifies",
+        "a misleading backup timestamp cannot enable a same-ID replacement",
+        "past body can be inspected in quarantine",
+        "witnessed backup preserves exact current note and revision",
+        "known later deletion matches independent witness",
+        "known deleted ID is skipped",
+        "history loss after preview stops commit",
+        "missing deletion row blocks entire package",
+        "history gap still blocks after reload",
+        "new export after a gap starts a new history epoch",
+        "only the new export qualifies in the new epoch",
+        "missing attachment prevents rescue",
+        "rescue rekeys note and attachment and preserves bytes",
+        "unselected manuscript never enters quarantine",
+        "final ordinary write count remains zero"
+      ]
+    }
+  },
+  "scope": "A local fixed integration and synthetic tests. Formal CI and applied production change are outside this evidence. The frozen regression runner embeds its implementing author label; this receipt names the actual independent runner."
+}

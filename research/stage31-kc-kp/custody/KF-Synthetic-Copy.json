@@ -1,0 +1,19 @@
+{
+  "specification": "SRL31-KF-SYNTHETIC-COPY/1",
+  "runId": "SRL31-KF-LOCAL-01",
+  "operator": "/root/custody26",
+  "environment": "Galleria Windows Codex Local; fresh workspace NTFS only",
+  "started": "2026-12-16T22:32:01.287814+00:00",
+  "finished": "2026-12-16T22:32:01.744392+00:00",
+  "newSourceAndTarget": true,
+  "separateReadProcess": true,
+  "bytes": 1338,
+  "sha256": "04f6987246949068f7b1ce6bde43a9e0730cd3ecdfaafba89bd91beda2f6b40b",
+  "wholeArchiveCrcPass": true,
+  "memberHashesMatch": true,
+  "fullByteCompare": true,
+  "overwriteRefused": true,
+  "targetUnchangedByCollision": true,
+  "independentPhysicalTransfer": "NOT_TESTED",
+  "status": "PASS"
+}

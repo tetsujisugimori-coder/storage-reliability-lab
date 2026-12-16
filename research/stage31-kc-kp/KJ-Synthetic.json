@@ -1,0 +1,16 @@
+{
+  "run": "e9432663-9a09-42c8-8f00-5b8cd621465d",
+  "started": "2026-12-16T22:36:11.542Z",
+  "passed": [
+    "same origin and same profile share old storage",
+    "different origin isolates storage in the shared profile",
+    "different profile isolates storage at the same origin",
+    "old worker writes after restart but cannot reach new origin and profile",
+    "negative control: same OS identity can overwrite a shared external path",
+    "the tested old route kept a separately named external sentinel unchanged"
+  ],
+  "target": "Synthetic Windows Edge origins/profiles and dedicated filesystem sentinel paths only",
+  "browser": "Edg/159.0.0.0",
+  "finished": "2026-12-16T22:37:15.272Z",
+  "count": 6
+}

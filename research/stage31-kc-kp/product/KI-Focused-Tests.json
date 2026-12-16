@@ -1,0 +1,289 @@
+{
+  "specification": "SRL31-KI-FOCUS-PUBLIC/1",
+  "tree": "352d4a24213083357798cb7b8fb9549f58e4d9f0",
+  "trials": [
+    {
+      "specification": "SRL31-KI-FOCUS/1",
+      "mode": "node",
+      "head": "171fbe519be533191ecf9d2f2416add7f499e0fb",
+      "started": "2026-12-16T22:32:50.472328+00:00",
+      "node": "v24.20.0",
+      "checks": [
+        {
+          "case": "locked-focused",
+          "started": "2026-12-16T22:32:51.688008+00:00",
+          "finished": "2026-12-16T22:33:57.546052+00:00",
+          "exit": 0,
+          "stdoutSha256": "23a000796aa5027070b58fb7ef4fa3c755aa4d18b6793e32b9712c79fde7f9b8",
+          "counts": {
+            "tests": 97,
+            "pass": 97,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "passing": true,
+          "requiredChecks": [
+            "authenticated mode requires explicit configuration and subjects, preserves public path/case/slash",
+            "launcher accepts only explicit authenticated config and existing browser origins without URL secrets"
+          ]
+        },
+        {
+          "case": "portable-metadata",
+          "started": "2026-12-16T22:33:57.547788+00:00",
+          "finished": "2026-12-16T22:33:58.375704+00:00",
+          "exit": 0,
+          "stdoutSha256": "94109b0f2549f6599afc00db2afa83cc932926d899cb3d14c423eb5c431e7abe",
+          "counts": {
+            "tests": 9,
+            "pass": 9,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "passing": true,
+          "requiredChecks": []
+        }
+      ],
+      "finished": "2026-12-16T22:33:58.377638+00:00",
+      "status": "PASS"
+    },
+    {
+      "specification": "SRL31-KI-FOCUS/1",
+      "mode": "browser",
+      "head": "171fbe519be533191ecf9d2f2416add7f499e0fb",
+      "started": "2026-12-16T22:32:50.455307+00:00",
+      "node": "v24.20.0",
+      "checks": [
+        {
+          "case": "restore-history-stock",
+          "started": "2026-12-16T22:32:51.763759+00:00",
+          "finished": "2026-12-16T22:33:51.710586+00:00",
+          "exit": 1,
+          "stdoutSha256": "d5143ef8e6f7e10cd65ba6a04618c1e25df57cab6e04a94a81905d453b539148",
+          "passing": false,
+          "classification": "verification harness compared full preview text with saved body"
+        },
+        {
+          "case": "restore-history-oracle",
+          "started": "2026-12-16T22:33:51.711471+00:00",
+          "finished": "2026-12-16T22:33:52.140020+00:00",
+          "exit": 1,
+          "stdoutSha256": "3cadd085976aa65ec6d3643e22077eb7fd7f49b7e4f315031237c5171ff3a2f2",
+          "passing": false,
+          "classification": "auxiliary runner fingerprint transcription was incorrect"
+        },
+        {
+          "case": "deletion-preservation-stock",
+          "started": "2026-12-16T22:33:52.140534+00:00",
+          "finished": "2026-12-16T22:34:16.683288+00:00",
+          "exit": 0,
+          "stdoutSha256": "246a9c46de4b5b2bdddd8aec1d3e1ceea0e03bd29829bf10de6a787124e4f20b",
+          "productChecks": [
+            {
+              "browser": "edge",
+              "browserVersion": "159.0.4402.55",
+              "checks": [
+                {
+                  "name": "live-deletion",
+                  "status": "PASS"
+                },
+                {
+                  "name": "same-tab-reload",
+                  "status": "PASS"
+                },
+                {
+                  "name": "popout-open",
+                  "status": "PASS"
+                },
+                {
+                  "name": "popout-reload",
+                  "status": "PASS"
+                }
+              ]
+            }
+          ],
+          "sourceSha256": {
+            "app.js": "aa4878d567d40a5f936ea7d885d8ff1a26036eb38bf3ebf4c59e0c5c03365548",
+            "note-conflict-store.js": "891b87ac7f86c81515871f674868a8fd05ad6a8e415a30fdc9f4d819de5189a1",
+            "note-conflict-ui.js": "d5ec6f7febff08569fc892f421c482f512166bee496bd339d55cc8f0e04e69b5",
+            "note-save-foundation.js": "99750f79100b553b3ef955a4f7167ac7035de5eada3fd09815c3a51307facc2f"
+          },
+          "passing": true
+        }
+      ],
+      "playwright": "1.62.1",
+      "finished": "2026-12-16T22:34:16.684866+00:00",
+      "status": "PARTIAL"
+    },
+    {
+      "specification": "SRL31-KI-FOCUS/1",
+      "mode": "browser",
+      "head": "171fbe519be533191ecf9d2f2416add7f499e0fb",
+      "started": "2026-12-16T22:34:43.158042+00:00",
+      "node": "v24.20.0",
+      "checks": [
+        {
+          "case": "restore-history-stock",
+          "started": "2026-12-16T22:34:43.393455+00:00",
+          "finished": "2026-12-16T22:34:46.301880+00:00",
+          "exit": 1,
+          "stdoutSha256": "d5143ef8e6f7e10cd65ba6a04618c1e25df57cab6e04a94a81905d453b539148",
+          "passing": false,
+          "classification": "verification harness compared full preview text with saved body"
+        },
+        {
+          "case": "restore-history-oracle",
+          "started": "2026-12-16T22:34:46.302564+00:00",
+          "finished": "2026-12-16T22:34:50.092949+00:00",
+          "exit": 1,
+          "stdoutSha256": "3af74ab5905b9bdede5fb18d64c928173b0c206680600d7a278926578a76d95f",
+          "passing": false,
+          "classification": "product refused stale editor state after direct synthetic database change"
+        },
+        {
+          "case": "deletion-preservation-stock",
+          "started": "2026-12-16T22:34:50.093305+00:00",
+          "finished": "2026-12-16T22:34:54.697555+00:00",
+          "exit": 0,
+          "stdoutSha256": "257a909c58091635ce20bbb01da5603300132683c14affe08acb5b6c497381c6",
+          "productChecks": [
+            {
+              "browser": "edge",
+              "browserVersion": "159.0.4402.55",
+              "checks": [
+                {
+                  "name": "live-deletion",
+                  "status": "PASS"
+                },
+                {
+                  "name": "same-tab-reload",
+                  "status": "PASS"
+                },
+                {
+                  "name": "popout-open",
+                  "status": "PASS"
+                },
+                {
+                  "name": "popout-reload",
+                  "status": "PASS"
+                }
+              ]
+            }
+          ],
+          "sourceSha256": {
+            "app.js": "aa4878d567d40a5f936ea7d885d8ff1a26036eb38bf3ebf4c59e0c5c03365548",
+            "note-conflict-store.js": "891b87ac7f86c81515871f674868a8fd05ad6a8e415a30fdc9f4d819de5189a1",
+            "note-conflict-ui.js": "d5ec6f7febff08569fc892f421c482f512166bee496bd339d55cc8f0e04e69b5",
+            "note-save-foundation.js": "99750f79100b553b3ef955a4f7167ac7035de5eada3fd09815c3a51307facc2f"
+          },
+          "passing": true
+        }
+      ],
+      "playwright": "1.62.1",
+      "finished": "2026-12-16T22:34:54.698511+00:00",
+      "status": "PARTIAL"
+    },
+    {
+      "specification": "SRL31-KI-FOCUS/1",
+      "mode": "browser",
+      "head": "171fbe519be533191ecf9d2f2416add7f499e0fb",
+      "started": "2026-12-16T22:35:45.280253+00:00",
+      "node": "v24.20.0",
+      "checks": [
+        {
+          "case": "restore-history-stock",
+          "started": "2026-12-16T22:35:45.555112+00:00",
+          "finished": "2026-12-16T22:35:49.842214+00:00",
+          "exit": 1,
+          "stdoutSha256": "d5143ef8e6f7e10cd65ba6a04618c1e25df57cab6e04a94a81905d453b539148",
+          "passing": false,
+          "classification": "verification harness compared full preview text with saved body"
+        },
+        {
+          "case": "restore-history-oracle",
+          "started": "2026-12-16T22:35:49.842764+00:00",
+          "finished": "2026-12-16T22:37:14.621659+00:00",
+          "exit": 0,
+          "stdoutSha256": "f913c60942e7d83eaf77d04deec30827fc6bf3b65b2f4999b9740b1af72ccce6",
+          "browser": "159.0.4402.55",
+          "engine": "edge",
+          "checks": [
+            "unwitnessed archive blocked on fresh destination",
+            "normal confirmation disabled",
+            "theme cannot enable a blocked package",
+            "commit guard rejects with zero ordinary write transactions",
+            "decoded selected original old.zip",
+            "rescue requires checkpoint old.zip",
+            "only selected note under fresh ID after reload old.zip",
+            "source identity and SHA-256 retained old.zip",
+            "quarantine leaves ordinary profile untouched",
+            "no errors in rescue controls",
+            "broken replacement cannot commit the previous selection",
+            "each issued archive has its own byte fingerprint",
+            "locally issued archive with witnessed empty history qualifies",
+            "a misleading backup timestamp cannot enable a same-ID replacement",
+            "past body can be inspected in quarantine",
+            "witnessed backup preserves exact current note and revision",
+            "known later deletion matches independent witness",
+            "known deleted ID is skipped",
+            "history loss after preview stops commit",
+            "missing deletion row blocks entire package",
+            "history gap still blocks after reload",
+            "new export after a gap starts a new history epoch",
+            "only the new export qualifies in the new epoch",
+            "missing attachment prevents rescue",
+            "rescue rekeys note and attachment and preserves bytes",
+            "unselected manuscript never enters quarantine",
+            "final ordinary write count remains zero"
+          ],
+          "originalsUsed": false,
+          "passing": true
+        },
+        {
+          "case": "deletion-preservation-stock",
+          "started": "2026-12-16T22:37:14.624030+00:00",
+          "finished": "2026-12-16T22:37:28.659078+00:00",
+          "exit": 0,
+          "stdoutSha256": "8b61b8b86856e3310370a4fcc133fa3038d453eeda5c870f09a3111bb6dff0f9",
+          "productChecks": [
+            {
+              "browser": "edge",
+              "browserVersion": "159.0.4402.55",
+              "checks": [
+                {
+                  "name": "live-deletion",
+                  "status": "PASS"
+                },
+                {
+                  "name": "same-tab-reload",
+                  "status": "PASS"
+                },
+                {
+                  "name": "popout-open",
+                  "status": "PASS"
+                },
+                {
+                  "name": "popout-reload",
+                  "status": "PASS"
+                }
+              ]
+            }
+          ],
+          "sourceSha256": {
+            "app.js": "aa4878d567d40a5f936ea7d885d8ff1a26036eb38bf3ebf4c59e0c5c03365548",
+            "note-conflict-store.js": "891b87ac7f86c81515871f674868a8fd05ad6a8e415a30fdc9f4d819de5189a1",
+            "note-conflict-ui.js": "d5ec6f7febff08569fc892f421c482f512166bee496bd339d55cc8f0e04e69b5",
+            "note-save-foundation.js": "99750f79100b553b3ef955a4f7167ac7035de5eada3fd09815c3a51307facc2f"
+          },
+          "passing": true
+        }
+      ],
+      "playwright": "1.62.1",
+      "finished": "2026-12-16T22:37:28.660145+00:00",
+      "status": "PARTIAL"
+    }
+  ]
+}

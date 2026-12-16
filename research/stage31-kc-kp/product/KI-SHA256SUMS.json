@@ -1,0 +1,73 @@
+{
+  "specification": "SRL31-KI-DIGESTS/1",
+  "publicFiles": [
+    {
+      "path": "SRL31-KI-Product.md",
+      "bytes": 5029,
+      "sha256": "402a30961f7af551b7b20bc51af118446d3343677d12e3d2524bebaf4bcb9727"
+    },
+    {
+      "path": "public-source-readback.json",
+      "bytes": 1571,
+      "sha256": "5992eb15cb398c13b38aee853b6358eced04ae77e95cb385ca4a55e838d7db22"
+    },
+    {
+      "path": "KI-Full-Regression.json",
+      "bytes": 1441,
+      "sha256": "434ea0056bfc773d07956b0989151b4568f03f5f7d7268a4ca5926dee949c2af"
+    },
+    {
+      "path": "KI-Focused-Tests.json",
+      "bytes": 11238,
+      "sha256": "f6f48c735e072e3a2807f73b1ac4fe9b64d722e8414c636252a723bbba186476"
+    },
+    {
+      "path": "full-regression.py",
+      "bytes": 4847,
+      "sha256": "e2bf9be8be32411cb72eb8c23ea1229536a582a820bb3c9ef95045514b43e87f"
+    },
+    {
+      "path": "focus-check.py",
+      "bytes": 5262,
+      "sha256": "867c2c0ef95c14173be43e36e458e97e5156624fa72b122e03e409b509ceb432"
+    },
+    {
+      "path": "public-source-readback.py",
+      "bytes": 1614,
+      "sha256": "f0798a008afd88fe02a5893791e664f2e8ef527948d8da9fc71ae201ff8459c3"
+    },
+    {
+      "path": "restore-oracle.cjs",
+      "bytes": 1530,
+      "sha256": "ea60bb9627775ccde8a63851e144fd29fe45043bc2bded528a1438b50f1a9084"
+    },
+    {
+      "path": "portable-metadata-check.cjs",
+      "bytes": 7344,
+      "sha256": "20a13294f426023e40d6965cf365fae05f7433e0aa9ba5b6854c7b66611f17b8"
+    },
+    {
+      "path": "build-public-receipts.py",
+      "bytes": 3935,
+      "sha256": "05d8ccc900d4008fbd4b6893257f8a3432d5050eb6e8f147c0cfb447cd7aaeea"
+    },
+    {
+      "path": "srl31-source-fixture.zip",
+      "bytes": 7682,
+      "sha256": "97006beee135d7189152d30d5e28e70220efc31d117787a77ed99623f961ca06",
+      "crcMatches": 9
+    }
+  ],
+  "locallyFixedTransport": [
+    {
+      "path": "integration.tar",
+      "bytes": 60088320,
+      "sha256": "981a1faf4093c5aaa841830d2149376f7a78a8787e793ce3b2e540c158b8fcbc"
+    },
+    {
+      "path": "Memo-SRL31-KI.bundle",
+      "bytes": 1978,
+      "sha256": "3a9f7e3ed1f5339c56be030ff932d020f8d881be939b1f944798b4591cfcfd08"
+    }
+  ]
+}

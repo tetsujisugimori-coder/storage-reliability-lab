@@ -1,0 +1,23 @@
+{
+  "specification": "SRL31-KM-CI-READINESS/1",
+  "checkedDateJst": "2026-12-17",
+  "operator": "/root/custody26",
+  "environment": "Galleria Windows Codex Local",
+  "pr493": {"head":"238edf8fbab0ea3d59dc89ed38eb3f72cce11115","tree":"d9cdbf4285697f4083b69ba73b9d346089a3b4ad","state":"OPEN_DRAFT","actionsRuns":0,"checkRuns":0},
+  "pr494": {"head":"89bfd039701fe80eb6af1f3f2b5e80aa01fef66e","tree":"b1730e7b44726f1b12444ddb217519f35fbf573b","state":"OPEN_DRAFT","actionsRuns":0,"checkRuns":0},
+  "commonBaseAndParent": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+  "policyLimitUsd": 20,
+  "configuredBudget": "UNKNOWN",
+  "stopUsageAtLimit": "UNKNOWN",
+  "currentBudgetRemaining": "UNKNOWN",
+  "actionsStorageHeadroom": "UNKNOWN",
+  "billingUsageAndSummaryHttp": [404,404],
+  "acceptedOAuthScopeNotPresent": "user",
+  "repositoryRetention": {"storage-reliability-lab":{"days":90,"maximumAllowedDays":90},"memo":{"days":90,"maximumAllowedDays":90}},
+  "officialSourceRetrievalAttempt1": "PASS",
+  "officialSourceReceipt": "KM-Readback.json",
+  "formalCi": "HOLD",
+  "formalAdoption": "HOLD",
+  "actionsStarted": 0,
+  "budgetChanges": 0
+}

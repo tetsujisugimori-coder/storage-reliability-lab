@@ -1,0 +1,56 @@
+{
+  "schema": "SRL31-KE-AGGREGATE/1",
+  "historicalPreservationReceiptVerified": true,
+  "scope": "Owner-approved confined comparison; common recorded fields only",
+  "result": "PASS",
+  "summary": {
+    "notes": {
+      "unchanged": 685,
+      "absentFromHistorical": 3
+    },
+    "attachments": {
+      "unchanged": 86
+    },
+    "collections": {
+      "unchanged": 26
+    },
+    "tags": {
+      "unchanged": 13
+    },
+    "sharedNoteIds": 685,
+    "comparableRevisions": 0,
+    "historicalDraft": {
+      "captured": true,
+      "boundByCapturedId": false,
+      "matchingSavedTextCount": 1
+    },
+    "portableDraft": "NOT_INCLUDED",
+    "historicalPermanentTombstones": 0,
+    "portablePermanentTombstones": "NOT_INCLUDED",
+    "historicalConflictRecords": 0,
+    "portableConflictRecords": "NOT_INCLUDED",
+    "historicalRelationships": {
+      "unresolvedNoteCollection": 0,
+      "unresolvedNoteTag": 0,
+      "attachmentOwnerMissing": 0,
+      "notesWithUnresolvedOrWrongOwnerAttachment": 0
+    },
+    "portableRelationships": {
+      "unresolvedNoteCollection": 0,
+      "unresolvedNoteTag": 0,
+      "attachmentOwnerMissing": 0,
+      "notesWithUnresolvedOrWrongOwnerAttachment": 0
+    },
+    "recordedContentComparison": "COMPLETE_FOR_COMMON_PORTABLE_FIELDS",
+    "latest": "UNKNOWN",
+    "actualRestore": "NOT_TESTED"
+  },
+  "historicalNotesWithRecordedRevision": 685,
+  "authoritativeLatest": "UNKNOWN",
+  "privateLedgerReadback": true,
+  "attachmentTypeMetadata": {
+    "portableGenericMime": 86,
+    "crossGenerationMimeDifferences": 86,
+    "rawAttachmentMatches": 86
+  }
+}

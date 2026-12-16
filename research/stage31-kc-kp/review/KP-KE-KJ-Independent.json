@@ -1,0 +1,47 @@
+{
+  "schema": "SRL31-KP-KE-KJ-INDEPENDENT/1",
+  "result": "LIMITED_PASS",
+  "reviewer": "/root/review26",
+  "environment": "Galleria / Windows Codex Local; separated synthetic workspace and Edge profiles on the same host",
+  "recordedJST": "2026-12-17T07:43:22.892869+09:00",
+  "python": "3.14.7",
+  "node": "v24.20.0",
+  "sourceSha256": {
+    "test_comparison.py": "f9536685e29a5b083606cf5c7bd0fe43ce1abde0a982e9b0cfc9131584990a9a",
+    "compare_generations.py": "ca9cfd795543f3806d257d2c129806e507503c6209499985ac61a11f00c74638",
+    "audit_zip.py": "72f8c50dda51794d5568307387c60b087ed5255369bf62300706f74e17deb25f",
+    "check_legacy_boundary.cjs": "99011b9507b34cbea06e8ee04721ad2efb58da57ba102e462ef2b87fac435b19"
+  },
+  "KE": {
+    "counts": "9/9",
+    "freshness": "UNKNOWN",
+    "coverage": [
+      "ID-linked changes and trash state",
+      "permanent-deletion conflict in historical records",
+      "attachment byte change",
+      "catalog changes",
+      "missing revisions and drafts",
+      "source identity mismatch refused"
+    ],
+    "rawSha256": "4b6f32c6d535c5611ba2aec0b554f41ff71d9b9da4ae3f2eafb28953be948b8a"
+  },
+  "KJ": {
+    "counts": "6/6",
+    "edge": "Edg/159.0.0.0",
+    "startedUTC": "2026-12-16T22:42:50.164Z",
+    "finishedUTC": "2026-12-16T22:43:04.374Z",
+    "observations": [
+      "same origin and same profile share old storage",
+      "different origin isolates storage in the shared profile",
+      "different profile isolates storage at the same origin",
+      "old worker writes after restart but cannot reach new origin and profile",
+      "negative control: same OS identity can overwrite a shared external path",
+      "the tested old route kept a separately named external sentinel unchanged"
+    ],
+    "rawSha256": "9449df6cdd49887011c0139d6b8e33ef913a3df6abf2d98ae19bdcd66b79d97b",
+    "liveWriterShutdown": "NOT_TESTED",
+    "realExternalFolderProtection": "NOT_TESTED",
+    "physicalFailureDomain": "NOT_TESTED"
+  },
+  "scope": "Generated synthetic notes, test browser origins, and synthetic file sentinels only."
+}

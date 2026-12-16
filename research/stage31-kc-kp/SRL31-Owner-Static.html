@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storage Reliability Lab 第31次</title><style>
+:root{background:#142237;color:#f1f6fc;font:1rem/1.65 "Yu Gothic",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0}main{max-width:62rem;margin:auto;padding:clamp(1rem,4vw,3rem)}h1,h2{line-height:1.25}h1{font-size:clamp(2rem,4.8vw,3.1rem);margin:.25rem 0}
+.aside{color:#a7d9d2;font-weight:bold}.hold{color:#ffdaa1;font-weight:bold}section{background:#1d3048;border:1px solid #55738f;border-radius:14px;padding:clamp(1rem,3vw,1.5rem);margin:1rem 0}
+dl{display:grid;gap:.65rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))}dl>div{padding:.7rem;background:#15263a;border:1px solid #55738f;border-radius:8px}dt{color:#b8d3e5}dd{margin:0;font-weight:bold}
+.controls{display:flex;flex-wrap:wrap;gap:.5rem}button{font:inherit;background:#2a506a;color:#fff;border:1px solid #8eaaba;border-radius:5px;padding:.35rem .6rem}button:focus-visible{outline:3px solid #ffdaa1;outline-offset:2px}
+</style></head><body><main><header><p class="aside">Storage Reliability Lab · 第31次 KC〜KP</p><h1>原稿の保全と復元を検証</h1>
+<p class="hold">Windows限定受入A・現用切替・日常利用再開 HOLD</p></header>
+<section><h2>保全形式と用途</h2><ul>
+<li><strong>標準バックアップ</strong>　保存済み本文と添付を先に退避。完全削除履歴や未保存本文などは別に確認。</li>
+<li><strong>完全バックアップ</strong>　固定製品で取得条件を確認。確定記録との照合後に全件隔離復元。</li>
+<li><strong>移行受付</strong>　承認済みの新環境に限定し、受付番号と入手した資料を対応付ける。</li>
+<li><strong>選択救済</strong>　旧資料の原稿や添付を別IDで回収し、正本への上書きを避ける。</li>
+</ul></section>
+<section><h2>保存状態の判定</h2><p>保存完了、読戻し確認、独立保全、最新性、復元可能性を個別に確認する。取得中、検証中、競合、不足、失敗、承認待ちの状態を画面に残す。</p><p>初回ローカル退避を確認済み。固定製品での全件隔離復元と独立媒体への保全は承認・適格性・全件照合が必要。</p></section></main></body></html>

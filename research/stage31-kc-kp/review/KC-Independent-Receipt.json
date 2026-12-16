@@ -1,0 +1,62 @@
+{
+  "schema": "SRL31-KC-INDEPENDENT/1",
+  "result": "PASS",
+  "reviewer": "/root/review26",
+  "environment": "Galleria / Windows Codex Local; same-host separate repository and reviewer",
+  "startedJST": "2026-12-17T07:30:49.924777+09:00",
+  "finishedJST": "2026-12-17T07:30:50.179576+09:00",
+  "fixedDraft": {
+    "head": "5513b353092789d9f9da37831ece1624175d45d0",
+    "tree": "4b3ebb4b94acb2dd33d2511b176d76c980048cb8",
+    "parent": "971bdad05c9d2ab99dc0bb64c21c44959b438b61",
+    "draft": true,
+    "status": "OPEN",
+    "url": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/43"
+  },
+  "windowsKit": {
+    "sha256": "43298dcb2997ee6a919ab1d587b8f30b40bc68c66457671e9d5592a8e0b71a94",
+    "bytes": 116925,
+    "crc": "60/60",
+    "rawGitBlobs": "58/58",
+    "internalSha256": "59/59",
+    "externalSha256": "13/13"
+  },
+  "migrationRemoteReplay": {
+    "count": "9/9",
+    "rawSha256": "49e8618f6346c852f636273147f716c6d8c7dde2ea29c699e7c2b8ace8d93209",
+    "latest": "UNKNOWN",
+    "restore": "NOT_TESTED"
+  },
+  "memoFixedRefs": {
+    "491": {
+      "head": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+      "tree": "231f24456cdfcb8d87c6e0f456ec94dcaa196666",
+      "parent": "80ac372cbdf94614fe192b6c5eccfa8fb8520e23"
+    },
+    "493": {
+      "head": "238edf8fbab0ea3d59dc89ed38eb3f72cce11115",
+      "tree": "d9cdbf4285697f4083b69ba73b9d346089a3b4ad",
+      "parent": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67"
+    },
+    "494": {
+      "head": "89bfd039701fe80eb6af1f3f2b5e80aa01fef66e",
+      "tree": "b1730e7b44726f1b12444ddb217519f35fbf573b",
+      "parent": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67"
+    }
+  },
+  "approval": {
+    "id": 7787658442,
+    "publishedItems": 13,
+    "liveExecutionRequiresSeparateApproval": true,
+    "source": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/43#issuecomment-7787658442"
+  },
+  "ownerOnly0656": {
+    "source": "public owner approval reports prior private local review",
+    "initialLocalExport": "REPORTED_LIMITED_PASS",
+    "independentRawAcquisition": "NOT_TESTED",
+    "productionCurrentness": "UNKNOWN",
+    "independentCustody": "HOLD",
+    "fullIsolatedRestore": "HOLD",
+    "cutover": "HOLD"
+  }
+}

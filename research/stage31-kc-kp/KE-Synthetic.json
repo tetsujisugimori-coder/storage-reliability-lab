@@ -1,0 +1,6 @@
+{
+  "test": "synthetic KE comparison",
+  "status": "PASS",
+  "checks": 9,
+  "scope": "synthetic only"
+}

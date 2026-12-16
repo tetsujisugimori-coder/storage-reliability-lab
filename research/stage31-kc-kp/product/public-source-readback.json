@@ -1,0 +1,46 @@
+{
+  "specification": "SRL31-KI-PUBLIC-READBACK/1",
+  "started": "2026-12-16T22:33:35.664163+00:00",
+  "finished": "2026-12-16T22:34:04.669548+00:00",
+  "pulls": [
+    {
+      "baseRefName": "lab/mr11-stage22-fb-fq",
+      "headRefName": "lab/mr11-stage23-fr-gf",
+      "headRefOid": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+      "isDraft": true,
+      "number": 491,
+      "state": "OPEN",
+      "url": "https://github.com/tetsujisugimori-coder/memo/pull/491",
+      "tree": "231f24456cdfcb8d87c6e0f456ec94dcaa196666",
+      "parents": [
+        "80ac372cbdf94614fe192b6c5eccfa8fb8520e23"
+      ]
+    },
+    {
+      "baseRefName": "lab/mr11-stage23-fr-gf",
+      "headRefName": "research/stage28-oauth-example",
+      "headRefOid": "238edf8fbab0ea3d59dc89ed38eb3f72cce11115",
+      "isDraft": true,
+      "number": 493,
+      "state": "OPEN",
+      "url": "https://github.com/tetsujisugimori-coder/memo/pull/493",
+      "tree": "d9cdbf4285697f4083b69ba73b9d346089a3b4ad",
+      "parents": [
+        "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67"
+      ]
+    },
+    {
+      "baseRefName": "lab/mr11-stage23-fr-gf",
+      "headRefName": "research/stage30-portable-zip-rescue",
+      "headRefOid": "89bfd039701fe80eb6af1f3f2b5e80aa01fef66e",
+      "isDraft": true,
+      "number": 494,
+      "state": "OPEN",
+      "url": "https://github.com/tetsujisugimori-coder/memo/pull/494",
+      "tree": "b1730e7b44726f1b12444ddb217519f35fbf573b",
+      "parents": [
+        "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "checks": [
+    "capture-in-progress",
+    "verification-is-separate",
+    "readback-does-not-prove-freshness-or-recovery",
+    "separate-media-readback-and-conflict",
+    "missing-failure-and-approval-wait",
+    "narrow-viewport",
+    "static-without-script"
+  ],
+  "passed": 7
+}

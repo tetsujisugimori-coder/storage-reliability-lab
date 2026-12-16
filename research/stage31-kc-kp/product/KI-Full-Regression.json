@@ -1,0 +1,46 @@
+{
+  "specification": "SRL31-KI-REGRESSION/1",
+  "trial": "windows-run",
+  "started": "2026-12-16T22:30:32.872801+00:00",
+  "commit": "171fbe519be533191ecf9d2f2416add7f499e0fb",
+  "tree": "352d4a24213083357798cb7b8fb9549f58e4d9f0",
+  "archiveSha256": "981a1faf4093c5aaa841830d2149376f7a78a8787e793ce3b2e540c158b8fcbc",
+  "operator": "/root/product26",
+  "checks": [
+    {
+      "file": "npm-ci.log",
+      "exit": 0,
+      "started": "2026-12-16T22:30:35.866392+00:00",
+      "finished": "2026-12-16T22:30:41.686997+00:00",
+      "sha256": "f830586d121fde87b83c59cc3f16419ffa4390aa34a0a3fdbfbe7dd33521f56c"
+    },
+    {
+      "file": "regression.tap",
+      "exit": 0,
+      "started": "2026-12-16T22:30:41.690322+00:00",
+      "finished": "2026-12-16T22:31:28.467310+00:00",
+      "sha256": "52eb5d61de23baef137eb2499984fea335ba808409ba4976a8297be100afed5d",
+      "counts": {
+        "tests": 2116,
+        "pass": 2116,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failureLabels": []
+    }
+  ],
+  "lockSha256": "eab9ef2f7a5400e3e91e1016a86faa9484eca4c7b060b7bb938e7812f110e06d",
+  "node": "v24.20.0",
+  "npm": "11.17.0",
+  "execution": "Windows local account",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.1",
+    "jose": "6.2.12",
+    "playwright": "1.62.1",
+    "playwright-offline": "1.64.0"
+  },
+  "status": "PASS",
+  "finished": "2026-12-16T22:31:28.563744+00:00"
+}
