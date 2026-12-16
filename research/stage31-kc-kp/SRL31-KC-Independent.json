@@ -1,0 +1,13 @@
+﻿{
+  "time": "2026-12-17T07:30:18.872557+09:00",
+  "reviewer": "/root/srl31_review",
+  "source": "GitHub #43 and known public Windows check kit",
+  "head": "5513b353092789d9f9da37831ece1624175d45d0",
+  "tree": "4b3ebb4b94acb2dd33d2511b176d76c980048cb8",
+  "sizeBytes": 116925,
+  "sha256": "43298dcb2997ee6a919ab1d587b8f30b40bc68c66457671e9d5592a8e0b71a94",
+  "crcMatches": 60,
+  "innerShaMatches": 59,
+  "gitRawMatches": 58,
+  "readbackFingerprintUnchanged": true
+}
