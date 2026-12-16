@@ -1,0 +1,12 @@
+{
+  "checks": [
+    "static contains no script",
+    "DB commit distinguished from separate readback",
+    "portable export and full archive separate",
+    "input match is not a restore or latestness verdict",
+    "mobile width",
+    "static preview works without JavaScript",
+    "patched product HTML labels preserve separate action and receipt controls"
+  ],
+  "passed": 7
+}

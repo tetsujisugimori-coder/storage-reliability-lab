@@ -1,0 +1,149 @@
+{
+  "scope": "stock Node regression; full TAP retained locally by SHA-256",
+  "results": [
+    {
+      "specification": "SRL30-JW-REGRESSION/1",
+      "trial": "base-run",
+      "started": "2026-12-16T20:53:26.627082+00:00",
+      "commit": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+      "tree": "231f24456cdfcb8d87c6e0f456ec94dcaa196666",
+      "archiveSha256": "860b5c1c4cbeae63d27a7282f88a2adfddedf4ccfa60eedb511adb5df127cdcb",
+      "operator": "/root/product26",
+      "checks": [
+        {
+          "file": "npm-ci.log",
+          "exit": 0,
+          "started": "2026-12-16T20:53:28.360840+00:00",
+          "finished": "2026-12-16T20:53:32.145446+00:00",
+          "sha256": "ac13d3f2e4491d60bb25473fbfc63844324a94801623a1d730a3f84eb7fb5d7a"
+        },
+        {
+          "file": "regression.tap",
+          "exit": 1,
+          "started": "2026-12-16T20:53:32.146723+00:00",
+          "finished": "2026-12-16T20:54:07.319106+00:00",
+          "sha256": "571ed47991e286808659b10c326bc1373c14405094f5a4dded3d39c97d8d1a61",
+          "counts": {
+            "tests": 2115,
+            "pass": 2113,
+            "fail": 2,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "failureLabels": [
+            "authenticated mode requires explicit configuration and subjects, preserves public path/case/slash",
+            "launcher accepts only explicit authenticated config and existing browser origins without URL secrets"
+          ]
+        }
+      ],
+      "lockSha256": "eab9ef2f7a5400e3e91e1016a86faa9484eca4c7b060b7bb938e7812f110e06d",
+      "node": "v24.20.0",
+      "npm": "11.17.0",
+      "execution": "Windows local account",
+      "dependencies": {
+        "@modelcontextprotocol/sdk": "1.32.1",
+        "jose": "6.2.12",
+        "playwright": "1.62.1",
+        "playwright-offline": "1.64.0"
+      },
+      "status": "PARTIAL",
+      "finished": "2026-12-16T20:54:07.324809+00:00"
+    },
+    {
+      "specification": "SRL30-JW-REGRESSION/1",
+      "trial": "candidate-run",
+      "started": "2026-12-16T20:53:05.956811+00:00",
+      "commit": "89bfd039701fe80eb6af1f3f2b5e80aa01fef66e",
+      "tree": "b1730e7b44726f1b12444ddb217519f35fbf573b",
+      "archiveSha256": "3d060f84066581c9b38b933fcdba0ad3addac21382832aec5aa9f9c2a41ce10f",
+      "operator": "/root/product26",
+      "checks": [
+        {
+          "file": "npm-ci.log",
+          "exit": 0,
+          "started": "2026-12-16T20:53:07.772453+00:00",
+          "finished": "2026-12-16T20:53:12.250418+00:00",
+          "sha256": "ac13d3f2e4491d60bb25473fbfc63844324a94801623a1d730a3f84eb7fb5d7a"
+        },
+        {
+          "file": "regression.tap",
+          "exit": 1,
+          "started": "2026-12-16T20:53:12.251581+00:00",
+          "finished": "2026-12-16T20:53:45.391901+00:00",
+          "sha256": "a7ee5f7216d390f3c4d4210d5ab99e75683786c7b98fccc51adea7cfed8c5977",
+          "counts": {
+            "tests": 2116,
+            "pass": 2114,
+            "fail": 2,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "failureLabels": [
+            "authenticated mode requires explicit configuration and subjects, preserves public path/case/slash",
+            "launcher accepts only explicit authenticated config and existing browser origins without URL secrets"
+          ]
+        }
+      ],
+      "lockSha256": "eab9ef2f7a5400e3e91e1016a86faa9484eca4c7b060b7bb938e7812f110e06d",
+      "node": "v24.20.0",
+      "npm": "11.17.0",
+      "execution": "Windows local account",
+      "dependencies": {
+        "@modelcontextprotocol/sdk": "1.32.1",
+        "jose": "6.2.12",
+        "playwright": "1.62.1",
+        "playwright-offline": "1.64.0"
+      },
+      "status": "PARTIAL",
+      "finished": "2026-12-16T20:53:45.398744+00:00"
+    },
+    {
+      "specification": "SRL30-JW-REGRESSION/1",
+      "trial": "integration-run",
+      "started": "2026-12-16T20:56:41.365191+00:00",
+      "commit": "1e6359d61e9f20a54fa7377a47c6a95ceac7df9a",
+      "tree": "352d4a24213083357798cb7b8fb9549f58e4d9f0",
+      "archiveSha256": "4162e43dd1d73686d5485cd6cce11d322ba9b01639aeaa77d99bc0d19823707e",
+      "operator": "/root/product26",
+      "checks": [
+        {
+          "file": "npm-ci.log",
+          "exit": 0,
+          "started": "2026-12-16T20:56:51.230362+00:00",
+          "finished": "2026-12-16T20:57:13.369977+00:00",
+          "sha256": "b7b60b82218579534298e57be746f89160508fbee19dfdb32d3310c34b2395f3"
+        },
+        {
+          "file": "regression.tap",
+          "exit": 0,
+          "started": "2026-12-16T20:57:13.376884+00:00",
+          "finished": "2026-12-16T20:58:27.497836+00:00",
+          "sha256": "78ee22df644dc645415f6361066355253e9e3aba95779c30f7e253b51847fe34",
+          "counts": {
+            "tests": 2116,
+            "pass": 2116,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "failureLabels": []
+        }
+      ],
+      "lockSha256": "eab9ef2f7a5400e3e91e1016a86faa9484eca4c7b060b7bb938e7812f110e06d",
+      "node": "v24.20.0",
+      "npm": "11.17.0",
+      "execution": "Windows local account",
+      "dependencies": {
+        "@modelcontextprotocol/sdk": "1.32.1",
+        "jose": "6.2.12",
+        "playwright": "1.62.1",
+        "playwright-offline": "1.64.0"
+      },
+      "status": "PASS",
+      "finished": "2026-12-16T20:58:27.543502+00:00"
+    }
+  ]
+}

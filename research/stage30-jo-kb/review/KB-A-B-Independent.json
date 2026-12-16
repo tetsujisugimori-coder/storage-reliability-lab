@@ -1,0 +1,134 @@
+{
+  "schema": "SRL30-KB-A-B-INDEPENDENT/1",
+  "result": "LIMITED_PASS",
+  "reviewer": "/root/review26",
+  "environment": "Galleria / Windows Codex Local; separate reviewer and copied sources on the same host",
+  "recordedJST": "2026-12-17T06:05:25.530372+09:00",
+  "sourcePaths": {
+    "migration-check.cjs": "25dac296ad85625f6858dffd390ccf0bd79d454096135800e18cd4c6e950bfad",
+    "migration-controls.cjs": "91baa7323b7ff673c533a76275ee72868bbba9f8b455771d2731c9ac5c97fe83",
+    "storage-link-study.cjs": "96b9d075fb253c29fb4c4cb5d334e9f52eba143ee8b7f16dd1ded68d1a2faed5"
+  },
+  "syntheticFixtureHashes": {
+    "new.mnbackup": "f86e3a8fa633d845a046b06feeec8c503439de0708d25d935aff945c48d30597",
+    "old.mnbackup": "a9e6ffe6291d75171fb65b04752aa60ed04715d3b4f2995ebaa0fa38c5057d4c",
+    "new-receipt.json": "7c02fc388a99b18e2e5037fd05bf527add647d21c8745a2e617a197adb686cfc",
+    "old-receipt.json": "f62f3165a69cd80453e47e42145c48a43d09764967af71d37a31f18ce563e160",
+    "transfer.mnbackup": "a80fda70b59daee06ebff65cdfe6756429d87542ce3a690b8d0cb484f8f149b5"
+  },
+  "fixedMemoHead": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+  "fixedMemoTree": "231f24456cdfcb8d87c6e0f456ec94dcaa196666",
+  "readOnlyMigrationControls": {
+    "started": "2026-12-16T21:04:59.298Z",
+    "cases": [
+      {
+        "name": "known two-generation package",
+        "outcome": "PASS",
+        "archiveIntegrity": "PASS",
+        "recoveryInputs": "MATCH",
+        "reason": null
+      },
+      {
+        "name": "archive-only",
+        "outcome": "PASS",
+        "archiveIntegrity": "PASS",
+        "recoveryInputs": "HOLD",
+        "reason": "INDEPENDENT_RECORD_OR_FLOOR_MISSING"
+      },
+      {
+        "name": "external hash and floor absent",
+        "outcome": "PASS",
+        "archiveIntegrity": "PASS",
+        "recoveryInputs": "HOLD",
+        "reason": "INDEPENDENT_RECORD_OR_FLOOR_MISSING"
+      },
+      {
+        "name": "wrong floor",
+        "outcome": "PASS",
+        "archiveIntegrity": "PASS",
+        "recoveryInputs": "HOLD",
+        "reason": "FIXED_RECOVERY_CHECK_REJECTED"
+      },
+      {
+        "name": "missing previous record",
+        "outcome": "PASS",
+        "archiveIntegrity": "PASS",
+        "recoveryInputs": "HOLD",
+        "reason": "FIXED_RECOVERY_CHECK_REJECTED"
+      },
+      {
+        "name": "wrong record hash",
+        "outcome": "PASS",
+        "archiveIntegrity": "PASS",
+        "recoveryInputs": "HOLD",
+        "reason": "FIXED_RECOVERY_CHECK_REJECTED"
+      },
+      {
+        "name": "later receipt paired to older archive",
+        "outcome": "PASS",
+        "archiveIntegrity": "PASS",
+        "recoveryInputs": "HOLD",
+        "reason": "FIXED_RECOVERY_CHECK_REJECTED"
+      },
+      {
+        "name": "changed archive payload",
+        "outcome": "PASS",
+        "archiveIntegrity": "FAIL",
+        "recoveryInputs": "NOT_TESTED",
+        "reason": "ARCHIVE_REJECTED_BY_FIXED_DECODER"
+      },
+      {
+        "name": "transfer envelope routed to transfer-specific check",
+        "outcome": "PASS",
+        "archiveIntegrity": "PASS",
+        "recoveryInputs": "HOLD",
+        "reason": "USE_DESTINATION_TRANSFER_REQUEST"
+      }
+    ],
+    "scope": "Synthetic fixtures and exact fixed Memo product verifier. No read on live environment.",
+    "finished": "2026-12-16T21:04:59.314Z",
+    "passed": 9
+  },
+  "migrationCli": {
+    "match": {
+      "archiveIntegrity": "PASS",
+      "recoveryInputs": "MATCH",
+      "latestGeneration": "UNKNOWN",
+      "provenance": "UNKNOWN",
+      "restored": "NOT_TESTED"
+    },
+    "archive-only": {
+      "archiveIntegrity": "PASS",
+      "recoveryInputs": "HOLD",
+      "latestGeneration": "UNKNOWN",
+      "provenance": "UNKNOWN",
+      "restored": "NOT_TESTED",
+      "reason": "INDEPENDENT_RECORD_OR_FLOOR_MISSING"
+    },
+    "transfer": {
+      "archiveIntegrity": "PASS",
+      "recoveryInputs": "HOLD",
+      "latestGeneration": "UNKNOWN",
+      "provenance": "UNKNOWN",
+      "restored": "NOT_TESTED",
+      "reason": "USE_DESTINATION_TRANSFER_REQUEST"
+    }
+  },
+  "latestGeneration": "UNKNOWN",
+  "provenance": "UNKNOWN",
+  "liveRestore": "NOT_TESTED",
+  "independentEdgeStorage": {
+    "browser": "Edg/159.0.0.0",
+    "started": "2026-12-16T21:05:03.937Z",
+    "finished": "2026-12-16T21:05:05.594Z",
+    "outcomes": [
+      "OPFS close can precede IndexedDB publication",
+      "normal Edge restart read back both committed paths",
+      "dedicated profile fenced writes with identical logical file name",
+      "existing IndexedDB reference does not certify OPFS bytes"
+    ],
+    "passed": 4,
+    "scope": "Actual IndexedDB and OPFS on same Windows host; separate same-host profiles"
+  },
+  "scope": "Public synthetic fixtures, separate reviewer workspace and isolated loopback Edge only."
+}

@@ -1,0 +1,105 @@
+{
+  "scope": "local synthetic external controls; absolute paths and diagnostic text excluded",
+  "results": [
+    {
+      "target": "base",
+      "rawSha256": "0b7eb9d0f7dbb68ef18faaa6756e84a0be9f171a8cc45ebde39f6fc813612522",
+      "counts": {
+        "tests": 9,
+        "pass": 6,
+        "fail": 3,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "observations": [
+        {
+          "outcome": "PASS",
+          "case": "the original ZIP hash, contents and PDF attachment remain unchanged by the product reads\r"
+        },
+        {
+          "outcome": "FAIL",
+          "case": "the omitted keys are absent own properties and the product equality path accepts the note\r"
+        },
+        {
+          "outcome": "FAIL",
+          "case": "explicit null source/font and non-array explanation preserve their omission semantics\r"
+        },
+        {
+          "outcome": "PASS",
+          "case": "valid source, explanations and font settings survive the portable parser exactly\r"
+        },
+        {
+          "outcome": "FAIL",
+          "case": "wrong types remain within their existing coverage: source/font scalar parsing and explanations filtering\r"
+        },
+        {
+          "outcome": "PASS",
+          "case": "metadata embedded in a supported optional field is still refused by the isolated archive sanitizer\r"
+        },
+        {
+          "outcome": "PASS",
+          "case": "the undefined and non-finite values rejected by the integrity comparator remain rejected\r"
+        },
+        {
+          "outcome": "PASS",
+          "case": "the existing inventory rejects changes and the deletion payload remains explicitly unsupported\r"
+        },
+        {
+          "outcome": "PASS",
+          "case": "the normal restore gate distinguishes unbound, unaccounted, inconsistent and deletion-accounted IDs\r"
+        }
+      ]
+    },
+    {
+      "target": "candidate",
+      "rawSha256": "40582372bf62f66351e8e4c2230f69546bcd3f6a2af5128df161d37ac3054076",
+      "counts": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "observations": [
+        {
+          "outcome": "PASS",
+          "case": "the original ZIP hash, contents and PDF attachment remain unchanged by the product reads\r"
+        },
+        {
+          "outcome": "PASS",
+          "case": "the omitted keys are absent own properties and the product equality path accepts the note\r"
+        },
+        {
+          "outcome": "PASS",
+          "case": "explicit null source/font and non-array explanation preserve their omission semantics\r"
+        },
+        {
+          "outcome": "PASS",
+          "case": "valid source, explanations and font settings survive the portable parser exactly\r"
+        },
+        {
+          "outcome": "PASS",
+          "case": "wrong types remain within their existing coverage: source/font scalar parsing and explanations filtering\r"
+        },
+        {
+          "outcome": "PASS",
+          "case": "metadata embedded in a supported optional field is still refused by the isolated archive sanitizer\r"
+        },
+        {
+          "outcome": "PASS",
+          "case": "the undefined and non-finite values rejected by the integrity comparator remain rejected\r"
+        },
+        {
+          "outcome": "PASS",
+          "case": "the existing inventory rejects changes and the deletion payload remains explicitly unsupported\r"
+        },
+        {
+          "outcome": "PASS",
+          "case": "the normal restore gate distinguishes unbound, unaccounted, inconsistent and deletion-accounted IDs\r"
+        }
+      ]
+    }
+  ]
+}

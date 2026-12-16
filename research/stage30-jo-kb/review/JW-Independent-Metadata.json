@@ -1,0 +1,85 @@
+{
+  "schema": "SRL30-JW-INDEPENDENT-METADATA/1",
+  "reviewer": "/root/review26",
+  "environment": "Galleria / Windows Codex Local; separate source and synthetic fixture",
+  "started": "2026-12-16T20:55:04.388Z",
+  "finished": "2026-12-16T20:55:04.431Z",
+  "node": "v24.20.0",
+  "stock": {
+    "variant": "stock",
+    "cases": [
+      {
+        "omitted": [],
+        "strictMetadataCheck": "ACCEPTED"
+      },
+      {
+        "omitted": [
+          "source"
+        ],
+        "strictMetadataCheck": "REJECTED"
+      },
+      {
+        "omitted": [
+          "explanations"
+        ],
+        "strictMetadataCheck": "REJECTED"
+      },
+      {
+        "omitted": [
+          "fontSettings"
+        ],
+        "strictMetadataCheck": "REJECTED"
+      },
+      {
+        "omitted": [
+          "source",
+          "explanations",
+          "fontSettings"
+        ],
+        "strictMetadataCheck": "REJECTED"
+      }
+    ],
+    "backupParserSha256": "9d1973d9f18ff3530f3b35384152138599137b5b1b17400f61cf99bc2bd745f4",
+    "archiveSafetySha256": "0bed409f4ffb01650a16f331098086d5ddb20f839d868364349599ee19611cf9",
+    "strictRejectionControls": "3/3"
+  },
+  "candidate": {
+    "variant": "candidate",
+    "cases": [
+      {
+        "omitted": [],
+        "strictMetadataCheck": "ACCEPTED"
+      },
+      {
+        "omitted": [
+          "source"
+        ],
+        "strictMetadataCheck": "ACCEPTED"
+      },
+      {
+        "omitted": [
+          "explanations"
+        ],
+        "strictMetadataCheck": "ACCEPTED"
+      },
+      {
+        "omitted": [
+          "fontSettings"
+        ],
+        "strictMetadataCheck": "ACCEPTED"
+      },
+      {
+        "omitted": [
+          "source",
+          "explanations",
+          "fontSettings"
+        ],
+        "strictMetadataCheck": "ACCEPTED"
+      }
+    ],
+    "backupParserSha256": "defd17ecaf516e262d7492844f1d8430f4ac5f9d5afcaff936d6ac6cab368122",
+    "archiveSafetySha256": "0bed409f4ffb01650a16f331098086d5ddb20f839d868364349599ee19611cf9",
+    "strictRejectionControls": "3/3"
+  },
+  "scope": "ZIP parse and shared strict metadata checks; exported rescue metadata retention requires separate validation"
+}

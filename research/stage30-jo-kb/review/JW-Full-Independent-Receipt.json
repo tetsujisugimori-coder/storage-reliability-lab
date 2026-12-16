@@ -1,0 +1,70 @@
+{
+  "schema": "SRL30-JW-FULL-INDEPENDENT/1",
+  "reviewer": "/root/review26",
+  "status": "PARTIAL",
+  "host": "Galleria / Windows Codex Local; separate source, npm cache and test runs on the same host",
+  "recordedJST": "2026-12-17T06:00:22.117027+09:00",
+  "lockSha256": "eab9ef2f7a5400e3e91e1016a86faa9484eca4c7b060b7bb938e7812f110e06d",
+  "node": "v24.20.0",
+  "npm": "11.17.0",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.1",
+    "jose": "6.2.12",
+    "playwright": "1.62.1",
+    "playwright-offline": "1.64.0"
+  },
+  "base": {
+    "fixedHead": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+    "tree": "231f24456cdfcb8d87c6e0f456ec94dcaa196666",
+    "result": {
+      "file": "regression.tap",
+      "exit": 1,
+      "started": "2026-12-16T20:58:58.208656+00:00",
+      "finished": "2026-12-16T21:00:06.877623+00:00",
+      "sha256": "6fbe6a23f47b92f8a50deaa894f8954a064847bfb7a88acbcc3c5dbd9e390fcb",
+      "counts": {
+        "tests": 2115,
+        "pass": 2113,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failureLabels": [
+        "authenticated mode requires explicit configuration and subjects, preserves public path/case/slash",
+        "launcher accepts only explicit authenticated config and existing browser origins without URL secrets"
+      ]
+    }
+  },
+  "candidate": {
+    "fixedHead": "89bfd039701fe80eb6af1f3f2b5e80aa01fef66e",
+    "tree": "b1730e7b44726f1b12444ddb217519f35fbf573b",
+    "result": {
+      "file": "regression.tap",
+      "exit": 1,
+      "started": "2026-12-16T20:58:17.963035+00:00",
+      "finished": "2026-12-16T20:59:31.553964+00:00",
+      "sha256": "abdf5b994689eee13f30765636b4c3eeb612fe60efdcd9bf3a716eff63ed1fbb",
+      "counts": {
+        "tests": 2116,
+        "pass": 2114,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failureLabels": [
+        "authenticated mode requires explicit configuration and subjects, preserves public path/case/slash",
+        "launcher accepts only explicit authenticated config and existing browser origins without URL secrets"
+      ]
+    }
+  },
+  "outcomeLabelsRemoved": 0,
+  "outcomeLabelsAdded": [
+    {
+      "status": "PASS",
+      "name": "ZIPから読み取る原稿は省略された任意メタデータを持たない"
+    }
+  ],
+  "runnerLabel": "The frozen harness embeds its author label. The actual separate runner is stated here."
+}

@@ -1,0 +1,73 @@
+--- a/index.html
++++ b/index.html
+@@ -500,9 +500,10 @@
+         <p class="settings-note"><a class="storage-guide-link" href="storage-guide.html" tabindex="0" target="_blank" rel="noopener noreferrer">データ保存・バックアップの使い方（別タブ）</a></p>
+         <div class="settings-actions">
+           <button id="settingsBackupBtn" type="button">バックアップZIPを書き出す</button>
+-          <p class="settings-note">メモと添付、コレクション、タグを収録します。保存先設定、完全削除の履歴、未保存の原稿は収録対象外です。</p>
++          <p class="settings-note">標準ZIPは保存済みメモと添付の控えです。コレクション、タグ、テーマを含みます。完全削除の履歴、未保存原稿、競合原稿、端末の保存先設定は含みません。別プロファイルでは削除履歴の照合結果によって通常取り込みが停止します。</p>
+           <p id="backupImportStatus" class="settings-note" role="status" aria-live="polite"></p>
+           <a href="backup-workspace/index.html">完全バックアップ・隔離復元</a>
++          <p class="settings-note">完全バックアップ（.mnbackup）は保存を止めてから取得します。別に保管した確定記録と照合して隔離復元できます。</p>
+         </div>
+       </section>
+       <section class="settings-section">
+--- a/storage-guide.html
++++ b/storage-guide.html
+@@ -34,15 +34,15 @@
+       <p>編集後は、メモタイトル付近の「保存済み」と時刻を確認してください。「編集中...」「保存中...」「保存エラー」は、保存完了の表示とは異なります。</p>
+       <aside class="notice" aria-labelledby="storage-notice">
+         <h3 id="storage-notice">別の端末へ自動では移りません</h3>
+-        <p>端末・ブラウザ・開くURLが違うと、保存領域も異なる場合があります。別端末へのクラウド自動同期はありません。端末を移る前やブラウザのサイトデータを削除する前に、完全バックアップZIPを手元へ残してください。</p>
++        <p>端末・ブラウザ・開くURLが違うと、保存領域も異なる場合があります。別端末へのクラウド自動同期はありません。端末を移る前やブラウザのサイトデータを削除する前に、バックアップZIPを手元へ残してください。</p>
+       </aside>
+     </section>
+     <section id="backup" aria-labelledby="backup-heading">
+       <p class="section-number" aria-hidden="true">02 / BACKUP</p>
+-      <h2 id="backup-heading">完全バックアップZIPを残す</h2>
++      <h2 id="backup-heading">バックアップZIPを残す</h2>
+       <ol>
+         <li>PCではアプリ上部の「設定」、スマートフォンでは「その他」→「設定」を開きます。</li>
+-        <li>「バックアップ」の「完全バックアップZIPを書き出す」を押します。</li>
++        <li>「バックアップ」の「バックアップZIPを書き出す」を押します。</li>
+         <li>ブラウザのダウンロード先でZIPファイルを確認し、必要に応じて別の安全な場所にも保管します。</li>
+       </ol>
+       <div class="detail-card">
+@@ -50,7 +50,7 @@
+         <p>通常メモ・ゴミ箱のメモ・コレクション・タグ定義・画像やPDFの添付を含みます。Markdown本文に加え、復元に使う情報をまとめて出力します。</p>
+         <p>全体のフォント設定など、端末のブラウザに保存する設定は含まれません。メモ個別のフォント設定は含まれます。</p>
+       </div>
+-      <p>一部だけ書き出したい場合は、メモやコレクションの「…」メニューからエクスポートできます。全体の控えには、設定画面の完全バックアップZIPを使ってください。</p>
++      <p>一部だけ書き出したい場合は、メモやコレクションの「…」メニューからエクスポートできます。全体の控えには、設定画面のバックアップZIPを使ってください。</p>
+       <p class="small-note">対応ブラウザではローカルフォルダへの保存も利用できます。利用可否や保存先の操作はブラウザによって異なります。</p>
+     </section>
+     <section id="restore" aria-labelledby="restore-heading">
+@@ -58,14 +58,14 @@
+       <h2 id="restore-heading">内容を確認してから取り込む</h2>
+       <ol>
+         <li>アプリの「設定」（スマートフォンでは「その他」→「設定」）を開き、「取り込み」→「バックアップ／Markdown ZIP取り込み」を押し、ZIPファイルを選びます。</li>
+-        <li>完全バックアップでは、追加・更新・既存維持・スキップのメモ一覧や、添付などの変更、注意事項を確認します。</li>
++        <li>取込み画面で、既存として保持するメモ、スキップの理由、変更内容と注意事項を確認します。</li>
+         <li>確認後に「この内容で取り込む」を押し、完了表示を待ちます。取り込まない場合は「キャンセル」を選びます。</li>
+       </ol>
+       <aside class="notice" aria-labelledby="restore-notice">
+-        <h3 id="restore-notice">バックアップ時点への巻き戻しではありません</h3>
+-        <p>復元は、現在のデータへの追加・更新です。バックアップにない既存メモは削除しません。同じIDのメモとコレクションは、バックアップ側の更新日時が厳密に新しい場合だけ採用し、同日時では既存を維持します。</p>
++        <h3 id="restore-notice">標準ZIPの通常取り込み条件</h3>
++        <p>ZIPに対応する端末内の照合記録と削除履歴を確認します。照合できないときは停止します。同じIDの既存メモと添付は保持し、完全削除済みのIDは追加しません。別環境の全件移行は完全バックアップ・隔離復元で確認します。</p>
+       </aside>
+-      <p>通常のMarkdown ZIPも取り込めます。完全バックアップとは扱いが異なります。確認中に保存データが変わった場合は、最新の内容を再確認してから確定してください。</p>
++      <p>通常のMarkdown ZIPも取り込めます。設定から書き出した標準ZIPとは扱いが異なります。確認中に保存データが変わった場合は、最新の内容を再確認してから確定してください。</p>
+     </section>
+     <section id="check" aria-labelledby="check-heading">
+       <p class="section-number" aria-hidden="true">04 / CHECK</p>
+--- a/backup-workspace/index.html
++++ b/backup-workspace/index.html
+@@ -33,6 +33,7 @@
+       <p id="daily-trial-link" hidden><a href="trial.html">隔離復元を試験DBに反映</a></p>
+       <section>
+         <h2>このブラウザーから取得</h2>
++        <p>ここで保存するのは .mnbackup 本体です。復旧に使う確定記録、独立に控えたSHA-256と世代番号は別に保管してください。保存時の条件が揃わない場合は部分バックアップになります。</p>
+         <p>
+           保存済みのメモ、添付、階層、タグ、削除履歴、競合原稿、このプロファイルの退避原稿とテーマを取得します。外部フォルダーの実ファイルと端末権限は含みません。
+         </p>

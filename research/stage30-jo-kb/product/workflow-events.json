@@ -1,0 +1,753 @@
+{
+  "specification": "SRL30-JY-TRIGGERS/1",
+  "recordedAt": "2026-12-16T20:57:30.914423+00:00",
+  "targetBase": "lab/mr11-stage23-fr-gf",
+  "targetBranch": "research/stage30-portable-zip-rescue",
+  "candidate": "89bfd039701fe80eb6af1f3f2b5e80aa01fef66e",
+  "candidateMessage": "Omit absent optional metadata from portable ZIP notes [skip ci]",
+  "pages": {
+    "source": {
+      "branch": "main",
+      "path": "/"
+    },
+    "build_type": "legacy",
+    "status": "built"
+  },
+  "branchRules": [],
+  "scopes": [
+    {
+      "role": "default",
+      "commit": "4237b93735acb62e7e95934348119612c5188bce",
+      "workflows": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "gitBlob": "4fc9aba9db5af1b0f83bffbd4293514ec30fe0a8",
+          "line": 3,
+          "declaration": [
+            "on:",
+            "  pull_request:",
+            "    branches:",
+            "      - main",
+            "  push:",
+            "    branches:",
+            "      - main",
+            "  workflow_dispatch:",
+            "    inputs:",
+            "      combo_profile:",
+            "        description: Run and profile only the composite Chart E2E on WebKit",
+            "        type: boolean",
+            "        default: false",
+            "      dual_axis_profile:",
+            "        description: Profile dual-axis Chart E2E on WebKit",
+            "        type: boolean",
+            "        default: false",
+            "      tooltip_profile:",
+            "        description: Profile tooltip Chart E2E on WebKit",
+            "        type: boolean",
+            "        default: false",
+            "      card_click_trace:",
+            "        description: Trace selected Chart card clicks on WebKit when both profiles are enabled",
+            "        type: boolean",
+            "        default: false",
+            "      tooltip_diagnostic:",
+            "        description: Diagnose the tooltip c10 light 320 card click on WebKit",
+            "        type: boolean",
+            "        default: false",
+            "      card_click_internals:",
+            "        description: Measure all 96 tooltip card click boundaries on WebKit",
+            "        type: boolean",
+            "        default: false",
+            "      tooltip_handler_boundary:",
+            "        description: Observe selected tooltip click capture to post-app listener boundaries on WebKit",
+            "        type: boolean",
+            "        default: false",
+            "      tooltip_click_boundaries:",
+            "        description: Measure ten tooltip click pointer, focus, handler and rAF boundaries on WebKit",
+            "        type: boolean",
+            "        default: false",
+            "      tooltip_t0_t1_trace:",
+            "        description: Save three tooltip card locator.click traces on WebKit",
+            "        type: boolean",
+            "        default: false",
+            "      stable_frames:",
+            "        description: Capture selected tooltip Stable phases, frame geometry and traces on WebKit",
+            "        type: boolean",
+            "        default: false",
+            "      webkit_inspector_timeline:",
+            "        description: Probe WebKit Inspector Timeline access on Ubuntu",
+            "        type: boolean",
+            "        default: false",
+            ""
+          ]
+        },
+        {
+          "path": ".github/workflows/feature-palette.yml",
+          "gitBlob": "b790186fd35d7ccd06f196e346a9d7df57fdf492",
+          "line": 2,
+          "declaration": [
+            "on:",
+            "  pull_request:",
+            "    paths:",
+            "      - 'app.js'",
+            "      - 'index.html'",
+            "      - 'style.css'",
+            "      - 'feature-palette*'",
+            "      - 'mobile-writing-mode*'",
+            "      - '.github/workflows/feature-palette.yml'",
+            "  workflow_dispatch:"
+          ]
+        },
+        {
+          "path": ".github/workflows/fixed-report-track-a.yml",
+          "gitBlob": "e6b4ed3457a865ab337057b95e5c1bf87e6a1ea7",
+          "line": 2,
+          "declaration": [
+            "on:",
+            "  pull_request:",
+            "  workflow_dispatch:"
+          ]
+        },
+        {
+          "path": ".github/workflows/mcp-search-worker-feasibility.yml",
+          "gitBlob": "3b72a59556f278f5169818dafc35c5596c1b58e3",
+          "line": 2,
+          "declaration": [
+            "on:",
+            "  pull_request:",
+            "    paths:",
+            "      - 'experiments/mcp-search-worker-feasibility/**'",
+            "      - '.github/workflows/mcp-search-worker-feasibility.yml'",
+            "  workflow_dispatch:",
+            ""
+          ]
+        },
+        {
+          "path": ".github/workflows/mcp-search-worker-recovery.yml",
+          "gitBlob": "e55017ae0a40ffe275d0be2e2acf65e533f8fc08",
+          "line": 2,
+          "declaration": [
+            "on:",
+            "  pull_request:",
+            "    paths:",
+            "      - 'experiments/mcp-search-worker-recovery/**'",
+            "      - '.github/workflows/mcp-search-worker-recovery.yml'",
+            "  workflow_dispatch:",
+            "    inputs:",
+            "      finite_diagnosis:",
+            "        description: Explicitly authorize a new finite T7 diagnostic run",
+            "        type: boolean",
+            "        default: false"
+          ]
+        },
+        {
+          "path": ".github/workflows/palette-conflict-integration.yml",
+          "gitBlob": "c1476d1b6f6e0f044cda6fe2da61d473f5f4f53a",
+          "line": 2,
+          "declaration": [
+            "on:",
+            "  pull_request:",
+            "  workflow_dispatch:"
+          ]
+        },
+        {
+          "path": ".github/workflows/startup-recovery.yml",
+          "gitBlob": "2da88b2411be4fa5cf6f801ea9a618e41bad8564",
+          "line": 2,
+          "declaration": [
+            "on:",
+            "  pull_request:",
+            "    branches: [main]",
+            "    paths:",
+            "      - app.js",
+            "      - index.html",
+            "      - style.css",
+            "      - startup-resilience.js",
+            "      - startup-resilience.test.cjs",
+            "      - emergency-json-restore.js",
+            "      - emergency-json-restore.test.cjs",
+            "      - emergency-restore.html",
+            "      - emergency-restore-ui.js",
+            "      - startup-recovery.e2e.cjs",
+            "      - startup-safety-regressions.e2e.cjs",
+            "      - scripts/stage-ci-evidence.cjs",
+            "      - scripts/ci-evidence-expected.json",
+            "      - .github/actions/memo-ci-evidence/**",
+            "      - startup-edge-native.e2e.cjs",
+            "      - local-save-state.js",
+            "      - local-fs-adapter.js",
+            "      - manual-local-save.js",
+            "      - package.json",
+            "      - .github/workflows/startup-recovery.yml"
+          ]
+        },
+        {
+          "path": ".github/workflows/track-b-windows-conflict.yml",
+          "gitBlob": "c19612f6acf735835c2c4e9da7280d44ac7e1bee",
+          "line": 2,
+          "declaration": [
+            "on:",
+            "  push:",
+            "    branches: [investigate/windows-conflict-track-b-20261111, integrate/save-conflict-palette-20261110]",
+            "  pull_request:",
+            "    branches: [main]",
+            "  workflow_dispatch:"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "proposed-base",
+      "commit": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+      "workflows": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "gitBlob": "be1357c5e4079ff5ed0f191c3e49a3fe6aaec656",
+          "line": 3,
+          "declaration": [
+            "on:",
+            "  pull_request:",
+            "    branches:",
+            "      - main",
+            "  push:",
+            "    branches:",
+            "      - main",
+            "  workflow_dispatch:",
+            "    inputs:",
+            "      combo_profile:",
+            "        description: Run and profile only the composite Chart E2E on WebKit",
+            "        type: boolean",
+            "        default: false",
+            "      dual_axis_profile:",
+            "        description: Profile dual-axis Chart E2E on WebKit",
+            "        type: boolean",
+            "        default: false",
+            "      tooltip_profile:",
+            "        description: Profile tooltip Chart E2E on WebKit",
+            "        type: boolean",
+            "        default: false",
+            "      card_click_trace:",
+            "        description: Trace selected Chart card clicks on WebKit when both profiles are enabled",
+            "        type: boolean",
+            "        default: false",
+            "      tooltip_diagnostic:",
+            "        description: Diagnose the tooltip c10 light 320 card click on WebKit",
+            "        type: boolean",
+            "        default: false",
+            "      card_click_internals:",
+            "        description: Measure all 96 tooltip card click boundaries on WebKit",
+            "        type: boolean",
+            "        default: false",
+            "      tooltip_handler_boundary:",
+            "        description: Observe selected tooltip click capture to post-app listener boundaries on WebKit",
+            "        type: boolean",
+            "        default: false",
+            "      tooltip_click_boundaries:",
+            "        description: Measure ten tooltip click pointer, focus, handler and rAF boundaries on WebKit",
+            "        type: boolean",
+            "        default: false",
+            "      tooltip_t0_t1_trace:",
+            "        description: Save three tooltip card locator.click traces on WebKit",
+            "        type: boolean",
+            "        default: false",
+            "      stable_frames:",
+            "        description: Capture selected tooltip Stable phases, frame geometry and traces on WebKit",
+            "        type: boolean",
+            "        default: false",
+            "      webkit_inspector_timeline:",
+            "        description: Probe WebKit Inspector Timeline access on Ubuntu",
+            "        type: boolean",
+            "        default: false",
+            ""
+          ]
+        },
+        {
+          "path": ".github/workflows/complete-recovery-a-h.yml",
+          "gitBlob": "b108a950b4c305738bb1809b4f8138bb66500a4b",
+          "line": 2,
+          "declaration": [
+            "on:",
+            "  push:",
+            "    branches: [research/complete-recovery-a-h-20261209]",
+            "    paths:",
+            "      - '.github/workflows/complete-recovery-a-h.yml'",
+            "      - 'backup-workspace/recovery-check.*'",
+            "      - 'backup-workspace/index.html'",
+            "      - 'research/memo-ah-complete-recovery/**'"
+          ]
+        },
+        {
+          "path": ".github/workflows/complete-recovery-i-t.yml",
+          "gitBlob": "5fd3d96f5205de8901a53f91decc2d06d8723467",
+          "line": 3,
+          "declaration": [
+            "on:",
+            "  push:",
+            "    branches: [integrate/complete-recovery-i-t-20261209]",
+            "    paths:",
+            "      - '.github/workflows/complete-recovery-i-t.yml'",
+            "      - 'backup-workspace/**'",
+            "      - 'backup-workspace.e2e.cjs'",
+            "      - 'research/memo-ah-complete-recovery/**'",
+            ""
+          ]
+        },
+        {
+          "path": ".github/workflows/feature-palette.yml",
+          "gitBlob": "1c1af4d70c56356f2de2d5eb633041fc270f2127",
+          "line": 2,
+          "declaration": [
+            "on:",
+            "  pull_request:",
+            "    paths:",
+            "      - 'app.js'",
+            "      - 'index.html'",
+            "      - 'style.css'",
+            "      - 'feature-palette*'",
+            "      - 'mobile-writing-mode*'",
+            "      - '.github/workflows/feature-palette.yml'",
+            "  workflow_dispatch:"
+          ]
+        },
+        {
+          "path": ".github/workflows/fixed-report-track-a.yml",
+          "gitBlob": "e6b4ed3457a865ab337057b95e5c1bf87e6a1ea7",
+          "line": 2,
+          "declaration": [
+            "on:",
+            "  pull_request:",
+            "  workflow_dispatch:"
+          ]
+        },
+        {
+          "path": ".github/workflows/isolated-sync.yml",
+          "gitBlob": "9b1efc272f037a0152ad1707ebbceeb8ec258cc1",
+          "line": 3,
+          "declaration": [
+            "on:",
+            "  pull_request:",
+            "    branches: [main, recovery/p-ab-20261206]",
+            "    paths:",
+            "      - sync-workspace/**",
+            "      - backup-workspace/**",
+            "      - sync-workspace.e2e.cjs",
+            "      - restore-history.e2e.cjs",
+            "      - shared-folder-conflict.e2e.cjs",
+            "      - scripts/build-sync-fixture.cjs",
+            "      - attachment-utils.js",
+            "      - backup-bundle-utils.js",
+            "      - note-conflict-store.js",
+            "      - package.json",
+            "      - package-lock.json",
+            "      - .github/actions/checkout-identity/**",
+            "      - .github/workflows/isolated-sync.yml",
+            ""
+          ]
+        },
+        {
+          "path": ".github/workflows/local-attachment-dw-eg.yml",
+          "gitBlob": "769a00bf0bc3074ef47118bd0c12c07bf007c6d4",
+          "line": 2,
+          "declaration": [
+            "on:",
+            "  push:",
+            "    branches: [research/dw-eg-windows-local-20261209]",
+            "    paths: ['.github/workflows/local-attachment-dw-eg.yml', 'research/local-attachment-dw-eg/**', 'attachment-storage-preview.js', 'app.js', 'index.html', 'version.test.js', 'note-conflict-custom-writers.test.js']"
+          ]
+        },
+        {
+          "path": ".github/workflows/local-recovery-eh-er.yml",
+          "gitBlob": "d78cad3cd423f48bd5ed79118b48656618f3a9f9",
+          "line": 2,
+          "declaration": [
+            "on:",
+            "  push:",
+            "    branches: [research/eh-er-windows-recovery-20261209]",
+            "    paths: ['.github/workflows/local-recovery-eh-er.yml', 'research/memo-eh-er/reconnect-contract.cjs', 'app.js', 'index.html', 'local-save-state.js', 'status-time-utils.test.js']"
+          ]
+        },
+        {
+          "path": ".github/workflows/mcp-search-worker-feasibility.yml",
+          "gitBlob": "3b72a59556f278f5169818dafc35c5596c1b58e3",
+          "line": 2,
+          "declaration": [
+            "on:",
+            "  pull_request:",
+            "    paths:",
+            "      - 'experiments/mcp-search-worker-feasibility/**'",
+            "      - '.github/workflows/mcp-search-worker-feasibility.yml'",
+            "  workflow_dispatch:",
+            ""
+          ]
+        },
+        {
+          "path": ".github/workflows/mcp-search-worker-recovery.yml",
+          "gitBlob": "e55017ae0a40ffe275d0be2e2acf65e533f8fc08",
+          "line": 2,
+          "declaration": [
+            "on:",
+            "  pull_request:",
+            "    paths:",
+            "      - 'experiments/mcp-search-worker-recovery/**'",
+            "      - '.github/workflows/mcp-search-worker-recovery.yml'",
+            "  workflow_dispatch:",
+            "    inputs:",
+            "      finite_diagnosis:",
+            "        description: Explicitly authorize a new finite T7 diagnostic run",
+            "        type: boolean",
+            "        default: false"
+          ]
+        },
+        {
+          "path": ".github/workflows/palette-conflict-integration.yml",
+          "gitBlob": "5db02bdddf3782ac84dca3df7c8441ae1df74b3d",
+          "line": 2,
+          "declaration": [
+            "on:",
+            "  pull_request:",
+            "  workflow_dispatch:"
+          ]
+        },
+        {
+          "path": ".github/workflows/startup-recovery.yml",
+          "gitBlob": "a2842dbc6567fc4b3f8030fd4f172816eeb35d9c",
+          "line": 2,
+          "declaration": [
+            "on:",
+            "  pull_request:",
+            "    branches: [main, recovery/p-ab-20261206]",
+            "    paths:",
+            "      - app.js",
+            "      - index.html",
+            "      - style.css",
+            "      - startup-resilience.js",
+            "      - startup-resilience.test.cjs",
+            "      - emergency-json-restore.js",
+            "      - emergency-json-restore.test.cjs",
+            "      - emergency-restore.html",
+            "      - emergency-restore-ui.js",
+            "      - backup-workspace/**",
+            "      - sync-workspace/**",
+            "      - sync-workspace.e2e.cjs",
+            "      - backup-workspace.e2e.cjs",
+            "      - local-generation.js",
+            "      - local-generation.e2e.cjs",
+            "      - startup-recovery.e2e.cjs",
+            "      - startup-safety-regressions.e2e.cjs",
+            "      - scripts/stage-ci-evidence.cjs",
+            "      - scripts/ci-evidence-expected.json",
+            "      - .github/actions/memo-ci-evidence/**",
+            "      - startup-edge-native.e2e.cjs",
+            "      - startup-folder-reconnect.e2e.cjs",
+            "      - local-save-state.js",
+            "      - local-fs-adapter.js",
+            "      - manual-local-save.js",
+            "      - package.json",
+            "      - .github/workflows/startup-recovery.yml"
+          ]
+        },
+        {
+          "path": ".github/workflows/track-b-windows-conflict.yml",
+          "gitBlob": "c19612f6acf735835c2c4e9da7280d44ac7e1bee",
+          "line": 2,
+          "declaration": [
+            "on:",
+            "  push:",
+            "    branches: [investigate/windows-conflict-track-b-20261111, integrate/save-conflict-palette-20261110]",
+            "  pull_request:",
+            "    branches: [main]",
+            "  workflow_dispatch:"
+          ]
+        },
+        {
+          "path": ".github/workflows/windows-daily-use.yml",
+          "gitBlob": "3fdee8eae0e1632b8fd19fdf2036c69476928757",
+          "line": 3,
+          "declaration": [
+            "on:",
+            "  pull_request:",
+            "    branches: [integrate/complete-recovery-i-t-20261209, integrate/windows-daily-use-u-af-20261210]",
+            "    types: [opened, synchronize, reopened]",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "commit": "89bfd039701fe80eb6af1f3f2b5e80aa01fef66e",
+      "workflows": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "gitBlob": "be1357c5e4079ff5ed0f191c3e49a3fe6aaec656",
+          "line": 3,
+          "declaration": [
+            "on:",
+            "  pull_request:",
+            "    branches:",
+            "      - main",
+            "  push:",
+            "    branches:",
+            "      - main",
+            "  workflow_dispatch:",
+            "    inputs:",
+            "      combo_profile:",
+            "        description: Run and profile only the composite Chart E2E on WebKit",
+            "        type: boolean",
+            "        default: false",
+            "      dual_axis_profile:",
+            "        description: Profile dual-axis Chart E2E on WebKit",
+            "        type: boolean",
+            "        default: false",
+            "      tooltip_profile:",
+            "        description: Profile tooltip Chart E2E on WebKit",
+            "        type: boolean",
+            "        default: false",
+            "      card_click_trace:",
+            "        description: Trace selected Chart card clicks on WebKit when both profiles are enabled",
+            "        type: boolean",
+            "        default: false",
+            "      tooltip_diagnostic:",
+            "        description: Diagnose the tooltip c10 light 320 card click on WebKit",
+            "        type: boolean",
+            "        default: false",
+            "      card_click_internals:",
+            "        description: Measure all 96 tooltip card click boundaries on WebKit",
+            "        type: boolean",
+            "        default: false",
+            "      tooltip_handler_boundary:",
+            "        description: Observe selected tooltip click capture to post-app listener boundaries on WebKit",
+            "        type: boolean",
+            "        default: false",
+            "      tooltip_click_boundaries:",
+            "        description: Measure ten tooltip click pointer, focus, handler and rAF boundaries on WebKit",
+            "        type: boolean",
+            "        default: false",
+            "      tooltip_t0_t1_trace:",
+            "        description: Save three tooltip card locator.click traces on WebKit",
+            "        type: boolean",
+            "        default: false",
+            "      stable_frames:",
+            "        description: Capture selected tooltip Stable phases, frame geometry and traces on WebKit",
+            "        type: boolean",
+            "        default: false",
+            "      webkit_inspector_timeline:",
+            "        description: Probe WebKit Inspector Timeline access on Ubuntu",
+            "        type: boolean",
+            "        default: false",
+            ""
+          ]
+        },
+        {
+          "path": ".github/workflows/complete-recovery-a-h.yml",
+          "gitBlob": "b108a950b4c305738bb1809b4f8138bb66500a4b",
+          "line": 2,
+          "declaration": [
+            "on:",
+            "  push:",
+            "    branches: [research/complete-recovery-a-h-20261209]",
+            "    paths:",
+            "      - '.github/workflows/complete-recovery-a-h.yml'",
+            "      - 'backup-workspace/recovery-check.*'",
+            "      - 'backup-workspace/index.html'",
+            "      - 'research/memo-ah-complete-recovery/**'"
+          ]
+        },
+        {
+          "path": ".github/workflows/complete-recovery-i-t.yml",
+          "gitBlob": "5fd3d96f5205de8901a53f91decc2d06d8723467",
+          "line": 3,
+          "declaration": [
+            "on:",
+            "  push:",
+            "    branches: [integrate/complete-recovery-i-t-20261209]",
+            "    paths:",
+            "      - '.github/workflows/complete-recovery-i-t.yml'",
+            "      - 'backup-workspace/**'",
+            "      - 'backup-workspace.e2e.cjs'",
+            "      - 'research/memo-ah-complete-recovery/**'",
+            ""
+          ]
+        },
+        {
+          "path": ".github/workflows/feature-palette.yml",
+          "gitBlob": "1c1af4d70c56356f2de2d5eb633041fc270f2127",
+          "line": 2,
+          "declaration": [
+            "on:",
+            "  pull_request:",
+            "    paths:",
+            "      - 'app.js'",
+            "      - 'index.html'",
+            "      - 'style.css'",
+            "      - 'feature-palette*'",
+            "      - 'mobile-writing-mode*'",
+            "      - '.github/workflows/feature-palette.yml'",
+            "  workflow_dispatch:"
+          ]
+        },
+        {
+          "path": ".github/workflows/fixed-report-track-a.yml",
+          "gitBlob": "e6b4ed3457a865ab337057b95e5c1bf87e6a1ea7",
+          "line": 2,
+          "declaration": [
+            "on:",
+            "  pull_request:",
+            "  workflow_dispatch:"
+          ]
+        },
+        {
+          "path": ".github/workflows/isolated-sync.yml",
+          "gitBlob": "9b1efc272f037a0152ad1707ebbceeb8ec258cc1",
+          "line": 3,
+          "declaration": [
+            "on:",
+            "  pull_request:",
+            "    branches: [main, recovery/p-ab-20261206]",
+            "    paths:",
+            "      - sync-workspace/**",
+            "      - backup-workspace/**",
+            "      - sync-workspace.e2e.cjs",
+            "      - restore-history.e2e.cjs",
+            "      - shared-folder-conflict.e2e.cjs",
+            "      - scripts/build-sync-fixture.cjs",
+            "      - attachment-utils.js",
+            "      - backup-bundle-utils.js",
+            "      - note-conflict-store.js",
+            "      - package.json",
+            "      - package-lock.json",
+            "      - .github/actions/checkout-identity/**",
+            "      - .github/workflows/isolated-sync.yml",
+            ""
+          ]
+        },
+        {
+          "path": ".github/workflows/local-attachment-dw-eg.yml",
+          "gitBlob": "769a00bf0bc3074ef47118bd0c12c07bf007c6d4",
+          "line": 2,
+          "declaration": [
+            "on:",
+            "  push:",
+            "    branches: [research/dw-eg-windows-local-20261209]",
+            "    paths: ['.github/workflows/local-attachment-dw-eg.yml', 'research/local-attachment-dw-eg/**', 'attachment-storage-preview.js', 'app.js', 'index.html', 'version.test.js', 'note-conflict-custom-writers.test.js']"
+          ]
+        },
+        {
+          "path": ".github/workflows/local-recovery-eh-er.yml",
+          "gitBlob": "d78cad3cd423f48bd5ed79118b48656618f3a9f9",
+          "line": 2,
+          "declaration": [
+            "on:",
+            "  push:",
+            "    branches: [research/eh-er-windows-recovery-20261209]",
+            "    paths: ['.github/workflows/local-recovery-eh-er.yml', 'research/memo-eh-er/reconnect-contract.cjs', 'app.js', 'index.html', 'local-save-state.js', 'status-time-utils.test.js']"
+          ]
+        },
+        {
+          "path": ".github/workflows/mcp-search-worker-feasibility.yml",
+          "gitBlob": "3b72a59556f278f5169818dafc35c5596c1b58e3",
+          "line": 2,
+          "declaration": [
+            "on:",
+            "  pull_request:",
+            "    paths:",
+            "      - 'experiments/mcp-search-worker-feasibility/**'",
+            "      - '.github/workflows/mcp-search-worker-feasibility.yml'",
+            "  workflow_dispatch:",
+            ""
+          ]
+        },
+        {
+          "path": ".github/workflows/mcp-search-worker-recovery.yml",
+          "gitBlob": "e55017ae0a40ffe275d0be2e2acf65e533f8fc08",
+          "line": 2,
+          "declaration": [
+            "on:",
+            "  pull_request:",
+            "    paths:",
+            "      - 'experiments/mcp-search-worker-recovery/**'",
+            "      - '.github/workflows/mcp-search-worker-recovery.yml'",
+            "  workflow_dispatch:",
+            "    inputs:",
+            "      finite_diagnosis:",
+            "        description: Explicitly authorize a new finite T7 diagnostic run",
+            "        type: boolean",
+            "        default: false"
+          ]
+        },
+        {
+          "path": ".github/workflows/palette-conflict-integration.yml",
+          "gitBlob": "5db02bdddf3782ac84dca3df7c8441ae1df74b3d",
+          "line": 2,
+          "declaration": [
+            "on:",
+            "  pull_request:",
+            "  workflow_dispatch:"
+          ]
+        },
+        {
+          "path": ".github/workflows/startup-recovery.yml",
+          "gitBlob": "a2842dbc6567fc4b3f8030fd4f172816eeb35d9c",
+          "line": 2,
+          "declaration": [
+            "on:",
+            "  pull_request:",
+            "    branches: [main, recovery/p-ab-20261206]",
+            "    paths:",
+            "      - app.js",
+            "      - index.html",
+            "      - style.css",
+            "      - startup-resilience.js",
+            "      - startup-resilience.test.cjs",
+            "      - emergency-json-restore.js",
+            "      - emergency-json-restore.test.cjs",
+            "      - emergency-restore.html",
+            "      - emergency-restore-ui.js",
+            "      - backup-workspace/**",
+            "      - sync-workspace/**",
+            "      - sync-workspace.e2e.cjs",
+            "      - backup-workspace.e2e.cjs",
+            "      - local-generation.js",
+            "      - local-generation.e2e.cjs",
+            "      - startup-recovery.e2e.cjs",
+            "      - startup-safety-regressions.e2e.cjs",
+            "      - scripts/stage-ci-evidence.cjs",
+            "      - scripts/ci-evidence-expected.json",
+            "      - .github/actions/memo-ci-evidence/**",
+            "      - startup-edge-native.e2e.cjs",
+            "      - startup-folder-reconnect.e2e.cjs",
+            "      - local-save-state.js",
+            "      - local-fs-adapter.js",
+            "      - manual-local-save.js",
+            "      - package.json",
+            "      - .github/workflows/startup-recovery.yml"
+          ]
+        },
+        {
+          "path": ".github/workflows/track-b-windows-conflict.yml",
+          "gitBlob": "c19612f6acf735835c2c4e9da7280d44ac7e1bee",
+          "line": 2,
+          "declaration": [
+            "on:",
+            "  push:",
+            "    branches: [investigate/windows-conflict-track-b-20261111, integrate/save-conflict-palette-20261110]",
+            "  pull_request:",
+            "    branches: [main]",
+            "  workflow_dispatch:"
+          ]
+        },
+        {
+          "path": ".github/workflows/windows-daily-use.yml",
+          "gitBlob": "3fdee8eae0e1632b8fd19fdf2036c69476928757",
+          "line": 3,
+          "declaration": [
+            "on:",
+            "  pull_request:",
+            "    branches: [integrate/complete-recovery-i-t-20261209, integrate/windows-daily-use-u-af-20261210]",
+            "    types: [opened, synchronize, reopened]",
+            ""
+          ]
+        }
+      ]
+    }
+  ]
+}
