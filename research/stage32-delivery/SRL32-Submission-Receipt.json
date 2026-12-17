@@ -1,0 +1,12 @@
+{
+  "name": "SRL32-Windows-Check.zip",
+  "bytes": 60968,
+  "head": "bf0b0d22d50422fd300500e46ca6a71c03a10c81",
+  "tree": "960da8a96fa1c0eb71dc0a0690e79375077887ca",
+  "sha256": "2a661e7949330311322995a879ef622af9f3689a28bbe8eececb70a3f3bb5384",
+  "crcCount": 32,
+  "gitBlobByteMatches": 30,
+  "manifestCount": 31,
+  "base": "94ab0af224c4b30af97d7527f29ef90740eba54c",
+  "selfReference": "ZIP binds its source commit; the SHA list also covers this receipt."
+}
