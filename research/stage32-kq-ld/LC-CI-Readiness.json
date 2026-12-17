@@ -1,0 +1,36 @@
+{
+  "schema": "SRL32-LC-CI-READINESS/1",
+  "trial": "SRL32-LC-PREFLIGHT-01",
+  "observedOnJst": "2026-12-17",
+  "centralPolicy": {
+    "head": "2142ba7f5b03d105547d63f206b7d885c83cc3ff",
+    "tree": "41eed6a0fe0f75f600ffc28c0ec7061e177ab51e",
+    "version": "v0.5.0",
+    "acquisition": "GPG-CI-LOG-ACQUISITION v1.0.0",
+    "nonConfidentialDriveCertification": "GPG-DRIVE-LONG-RETENTION-002",
+    "certificationExpiresJst": "2027-12-31T23:59:59+09:00"
+  },
+  "taskCeilingUsd": 20,
+  "serviceConfiguredBudget": "UNKNOWN",
+  "stopOnBudgetExhaustion": "UNKNOWN",
+  "remainingBudgetUsd": "UNKNOWN",
+  "availableActionsStorage": "UNKNOWN",
+  "readOnlyUsageAndSummaryHttpStatuses": [404, 404],
+  "actionsRetentionDays": {
+    "storage-reliability-lab": {"days": 90, "maximumAllowedDays": 90},
+    "memo": {"days": 90, "maximumAllowedDays": 90}
+  },
+  "fixedCandidates": [
+    {"memoPr": 493, "draft": true, "head": "238edf8fbab0ea3d59dc89ed38eb3f72cce11115", "tree": "d9cdbf4285697f4083b69ba73b9d346089a3b4ad", "headWorkflowRuns": 0, "headCheckRuns": 0},
+    {"memoPr": 494, "draft": true, "head": "89bfd039701fe80eb6af1f3f2b5e80aa01fef66e", "tree": "b1730e7b44726f1b12444ddb217519f35fbf573b", "headWorkflowRuns": 0, "headCheckRuns": 0}
+  ],
+  "originalArtifact": {"custody": "PASS", "gitHubExpired": false, "gitHubExpiresJst": "2026-12-25T23:37:03+09:00", "custodyOperationalRetentionThroughJst": "2027-12-13T23:59:59+09:00"},
+  "originalRunAttemptZip": {"readback": "PASS", "formalCustody": "HOLD", "historicalCapacityException": "SRL27-IK-EX-48804195710-A1", "gitHubExactExpiry": "UNKNOWN", "existingOperationalRetentionThroughJst": "2027-12-15T23:59:59+09:00"},
+  "currentDriveAccountCapacity": "UNKNOWN",
+  "officialCiIndividualApproval": "PENDING",
+  "formalCi": "HOLD",
+  "productionEam": "HOLD",
+  "officialCiStarts": 0,
+  "externalWrites": 0,
+  "productionEamWrites": 0
+}

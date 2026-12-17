@@ -1,0 +1,31 @@
+{
+  "schema": "SRL32-KS-LINUX-READINESS/1",
+  "trial": "SRL32-KS-PUBLIC-01",
+  "observedOnJst": "2026-12-17",
+  "observerEnvironment": "Galleria Windows Codex Local",
+  "evidenceClass": "indirect-current-public-record-and-historical-owner-hardware-test",
+  "publicIssue": "https://github.com/tetsujisugimori-coder/linux-power-lab/issues/6",
+  "ownerReport": "https://github.com/tetsujisugimori-coder/linux-power-lab/issues/6#issuecomment-7774771026",
+  "ownerTest": {
+    "platform": "Omarchy 4.6.1 x86",
+    "bootMedium": "internal 1 TB SSD",
+    "installationAndRestart": "OWNER_OBSERVED",
+    "wifiAfterWait": "OWNER_OBSERVED",
+    "ipv4Echo": "4/4",
+    "ipv6Echo": "4/4"
+  },
+  "handbookDraft": {
+    "pr": 5,
+    "head": "3cba7fd3dd0792c63aba886eb6d2e663565292a0",
+    "tree": "4d36f488d091645fa749591e99ef48ffa2805f94"
+  },
+  "currentConnectionRoute": "UNKNOWN",
+  "authorizedIdentityAndPermissions": "UNKNOWN",
+  "custodyMediaIdentityAndIndependence": "UNKNOWN",
+  "custodyCapacityEncryptionAndKeyRecovery": "UNKNOWN",
+  "retention": "UNKNOWN",
+  "independentRestore": "NOT_TESTED",
+  "remoteConnections": 0,
+  "externalWrites": 0,
+  "transferAndCustodyDecision": "HOLD"
+}

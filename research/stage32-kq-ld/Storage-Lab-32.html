@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>保存技術実験室 第32次</title>
+<style>
+:root{color-scheme:light;background:#eff3f3;color:#152d31;font:17px/1.65 system-ui,sans-serif}
+body{max-width:54rem;margin:auto;padding:2.25rem 1rem 3rem}h1,h2,legend{line-height:1.25}
+h1{font-size:clamp(1.8rem,6vw,3rem);margin-bottom:.6rem}h2{font-size:1.25rem}
+header{border-bottom:2px solid #477376;padding-bottom:1rem;margin-bottom:1.25rem}
+main{display:grid;gap:1rem}section,fieldset{background:#fff;border:1px solid #91a7a6;border-radius:.8rem;padding:1.25rem;margin:0}
+label{display:block;margin:.3rem 0;cursor:pointer}input{accent-color:#155e53;margin-right:.45rem}
+output{display:block;font-weight:700;margin-top:.9rem;padding:.65rem;background:#edf5ed;border-radius:.45rem}
+small{color:#304c50}dt{font-weight:bold}dd{margin:0 0 .5rem 1rem}
+:focus-visible{outline:3px solid #124e88;outline-offset:3px}
+</style>
+</head>
+<body>
+<header><h1>保存技術実験室 第32次</h1><p>標準ZIPを退避したあと、独立保全と正規移行をどう確認するか。</p></header>
+<main>
+<section><h2>Memo-Nexus 復旧状況</h2>
+<dl><dt>初回ローカル退避</dt><dd>限定範囲で確認済み。688原稿・添付86件。</dd>
+<dt>全件隔離復元と再起動照合</dt><dd>HOLD。実原稿の正規移行用入力と実行承認が必要。</dd>
+<dt>Windows限定受入A・日常利用再開</dt><dd>HOLD。独立保全、旧版停止、最終世代、正式CI・採用を審査中。</dd></dl></section>
+<fieldset><legend>合成対照の操作</legend>
+<p>条件を切り替えると、どの時点で移行を保留するか表示します。</p>
+<label><input id="raw" type="checkbox" checked> 原本の指紋が一致</label>
+<label><input id="medium" type="checkbox"> 独立媒体から直接読戻し</label>
+<label><input id="history" type="checkbox"> revision・削除履歴・独立確定票を照合</label>
+<label><input id="handoff" type="checkbox"> 受付番号・本体SHA-256・隔離先が一致</label>
+<label><input id="restart" type="checkbox"> 再起動後に全件照合</label>
+<label><input id="late" type="checkbox"> 停止後に旧版の後着編集を検出</label>
+<output id="result" aria-live="polite">HOLD。独立媒体から直接読戻しが必要。</output>
+</fieldset>
+<section><h2>固定製品の合成対照</h2><p>完全隔離復元32/32、移行659原稿・77添付を再起動後照合。別オリジンの保護対照6/6。コールドオフライン起動FAIL、オンライン復帰後のDB読戻しPASS。</p><small>操作結果は合成対照です。実原稿の復旧判定は担当者が原票で行います。</small></section>
+</main>
+<script>
+const checked=id=>document.getElementById(id).checked;
+function update(){
+  let status="合成候補。旧版全経路の実効停止と個別承認を照合する。";
+  if(!checked("raw")) status="FAIL。原本と指紋が一致しない。";
+  else if(checked("late")) status="HOLD。後着編集を別候補として保持し、世代を再照合する。";
+  else if(!checked("medium")) status="HOLD。独立媒体から直接読戻しが必要。";
+  else if(!checked("history")) status="HOLD。revision・削除履歴・独立確定票が未確認。";
+  else if(!checked("handoff")) status="HOLD。受付番号と入力・隔離先の対応が未確認。";
+  else if(!checked("restart")) status="HOLD。再起動後の全件照合が必要。";
+  document.getElementById("result").textContent=status;
+}
+document.querySelectorAll("input").forEach(input=>input.addEventListener("change",update));
+update();
+</script>
+</body>
+</html>
