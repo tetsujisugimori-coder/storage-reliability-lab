@@ -1,0 +1,185 @@
+{
+  "schema": "SRL32-KQ-INDEPENDENT/1",
+  "reviewer": "/root/review26",
+  "environment": "Galleria / Windows Codex Local; separate fresh GitHub acquisition on the same host",
+  "result": "PASS_PUBLIC_PAIRED_READBACK",
+  "startedJST": "2026-12-17T09:03:57.867369+09:00",
+  "originalDraft": {
+    "head": "94ab0af224c4b30af97d7527f29ef90740eba54c",
+    "tree": "9eeb14c6f310ffaeeb7922b7ce0e0d27690aef17",
+    "parent": "5513b353092789d9f9da37831ece1624175d45d0",
+    "number": 44
+  },
+  "supplement": {
+    "head": "a39b9a01075f5f6a9e5f9679978cfa6684400cfb",
+    "tree": "d436ec6acb16ec899d0cdb997805211c38eed6da",
+    "parent": "5513b353092789d9f9da37831ece1624175d45d0"
+  },
+  "originalArchive": {
+    "bytes": 12307,
+    "sha256": "710bd7a3a85ba421581b497a43cddb748588635b0ca9118d4166ec6a07381725",
+    "crc": "9/9",
+    "archiveFilesMatchingPublicGit": "8/8",
+    "internalSha256": "8/8",
+    "externalSha256": "19/19",
+    "artifactLocation": "ZIP raw blob in Draft #44"
+  },
+  "supplementArchive": {
+    "bytes": 84048,
+    "sha256": "f197f074d3902022356d3a2607a7bf17e2cd1710548512ed2fc0918254dded5f",
+    "crc": "49/49",
+    "archiveFilesMatchingPublicGit": "47/47",
+    "internalSha256": "48/48",
+    "externalSha256": "12/12",
+    "artifactLocation": "local Windows package; exact public Git sources and artifact SHA in GitHub supplement"
+  },
+  "integrationEvidence": {
+    "tree": "352d4a24213083357798cb7b8fb9549f58e4d9f0",
+    "distinctReportedHeads": [
+      "3d60f73926b0d6302dc05f534e08f1f750671666",
+      "171fbe519be533191ecf9d2f2416add7f499e0fb"
+    ],
+    "suiteCardinality": 2116,
+    "distinctSourceTrees": 1,
+    "draft44Evidence": {
+      "first": {
+        "sha256": "5f5d506a0d64a68d944ed278dc51951a1a23510aba93364427bca73c5d950960",
+        "bytes": 479708,
+        "total": 2116,
+        "pass": 2100,
+        "fail": 16,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "errorCount": 16,
+        "reason": "Missing MEMO_SOURCE meant the public synthetic detached-commit fixture's fallback source path did not exist."
+      },
+      "rerun": {
+        "sha256": "89efa5ed923ee40f5e9440c7c3f735a2c1e576764b698439997a1ed72cd617ba",
+        "bytes": 469949,
+        "total": 2116,
+        "pass": 2116,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "todo": 0,
+        "errorCount": 0,
+        "configuration": "MEMO_SOURCE bound to the separate extracted fixed source as in the previously published runner."
+      }
+    },
+    "supplementEvidence": {
+      "first": {
+        "file": "regression.tap",
+        "exit": 1,
+        "started": "2026-12-16T22:31:58.540628+00:00",
+        "finished": "2026-12-16T22:34:03.229634+00:00",
+        "sha256": "1d1e4181643045b4c5bb6b02f43e84ed5d034c549fc0a050266f5af3e6fea39b",
+        "counts": {
+          "tests": 2116,
+          "pass": 2115,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "failureLabels": [
+          "SYNTHETIC finite poll explicitly awaits async reads and records read order"
+        ]
+      },
+      "rerun": {
+        "file": "regression.tap",
+        "exit": 0,
+        "started": "2026-12-16T22:35:04.381446+00:00",
+        "finished": "2026-12-16T22:35:44.348871+00:00",
+        "sha256": "00c40648eab8df50172af57dd269f77578ad48ba042685af2d502a568906bc51",
+        "counts": {
+          "tests": 2116,
+          "pass": 2116,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "failureLabels": []
+      },
+      "implementation": {
+        "file": "regression.tap",
+        "exit": 0,
+        "started": "2026-12-16T22:30:41.690322+00:00",
+        "finished": "2026-12-16T22:31:28.467310+00:00",
+        "sha256": "52eb5d61de23baef137eb2499984fea335ba808409ba4976a8297be100afed5d",
+        "counts": {
+          "tests": 2116,
+          "pass": 2116,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "failureLabels": []
+      }
+    },
+    "testCountsAreNotSummed": true,
+    "lockSha256": "eab9ef2f7a5400e3e91e1016a86faa9484eca4c7b060b7bb938e7812f110e06d",
+    "rawLogLocations": "Published summaries and fingerprints; no raw TAP, log, JSONL, or bundle tracked in either stage subtree",
+    "originalCommitObject": "GitHub git commit API returned HTTP 404; comparison uses fixed public receipt",
+    "supplementCommitObject": "GitHub git commit API returned HTTP 404; exact object verified from local synthetic increment bundle"
+  },
+  "memoDependencies": {
+    "main": {
+      "head": "4237b93735acb62e7e95934348119612c5188bce",
+      "tree": "c37ae017751e7d4300063402a91a7b3b37c30784"
+    },
+    "drafts": {
+      "491": {
+        "head": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+        "tree": "231f24456cdfcb8d87c6e0f456ec94dcaa196666",
+        "parent": "80ac372cbdf94614fe192b6c5eccfa8fb8520e23",
+        "aheadOfFixedMain": 69,
+        "behindFixedMain": 0,
+        "comparisonSource": "GitHub compare API"
+      },
+      "493": {
+        "head": "238edf8fbab0ea3d59dc89ed38eb3f72cce11115",
+        "tree": "d9cdbf4285697f4083b69ba73b9d346089a3b4ad",
+        "parent": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+        "aheadOfFixedMain": 70,
+        "behindFixedMain": 0,
+        "comparisonSource": "GitHub compare API"
+      },
+      "494": {
+        "head": "89bfd039701fe80eb6af1f3f2b5e80aa01fef66e",
+        "tree": "b1730e7b44726f1b12444ddb217519f35fbf573b",
+        "parent": "bc9bda19fdcb74c0ab17ecf11f1e1f0c43c02e67",
+        "aheadOfFixedMain": 70,
+        "behindFixedMain": 0,
+        "comparisonSource": "GitHub compare API"
+      }
+    },
+    "localSupplementRebuiltCleanTree": "352d4a24213083357798cb7b8fb9549f58e4d9f0"
+  },
+  "approval": {
+    "reviewId": 6381933770,
+    "researchApprovalItems": "14/14",
+    "reviewState": "COMMENTED",
+    "supplementCommentId": 7788408676,
+    "formalAdoption": "HOLD"
+  },
+  "readOnlyScope": {
+    "stage31PublicFiles": "verified",
+    "ownerOnlyRawArtifacts": "no direct access",
+    "privateAggregateClaims": "reported and acknowledged; no duplicate counting",
+    "windowsAcceptanceA": "HOLD",
+    "currentCutover": "HOLD",
+    "dailyUse": "HOLD",
+    "actionsObservedOnOriginalAndSupplement": [
+      0,
+      0
+    ],
+    "checkRunsObserved": [
+      0,
+      0
+    ]
+  },
+  "finishedJST": "2026-12-17T09:04:01.453996+09:00"
+}

@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "scope": "synthetic only, internal SSD",
+  "method": "7z AES-256 encrypted headers",
+  "sourceSha256": "2010fb3eae242c2fbdf74fe1af2451bfaa840cb1ea7d29c34faae40709b357e3",
+  "encryptedSha256": "4a2b33e61fb2ca5cf8907cb2eb86690e4140aa8d1b20b3b32f37688e9a932900",
+  "encryptedBytes": 389730,
+  "visibleInputNameWithWrongSecret": false,
+  "wrongSecretRejected": true,
+  "innerCRC": "4/4",
+  "decodedBytesIdentical": true,
+  "passwordViaStdinWithoutArgument": true,
+  "plaintextExtractedToDisk": false
+}

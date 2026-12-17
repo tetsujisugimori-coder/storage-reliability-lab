@@ -1,0 +1,3 @@
+6812b3db4a6ff622323a71808d70c477f5a9a052db5d81eaa1dbeb4e25448d8d  SRL32-Owner-Static.html
+9dac0968ce2ecccb79f61c8b2c43036941dd1dc5822fffc1396ffb2623c76f53  SRL32-Submission-Receipt.json
+2a661e7949330311322995a879ef622af9f3689a28bbe8eececb70a3f3bb5384  SRL32-Windows-Check.zip

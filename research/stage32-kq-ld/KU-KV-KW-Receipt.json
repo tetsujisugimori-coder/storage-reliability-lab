@@ -1,0 +1,241 @@
+{
+  "specification": "SRL32-KU-KV-KW-PUBLIC/1",
+  "operator": "/root/product26",
+  "fixed": {
+    "head": "171fbe519be533191ecf9d2f2416add7f499e0fb",
+    "tree": "352d4a24213083357798cb7b8fb9549f58e4d9f0"
+  },
+  "newRuns": {
+    "completeRecovery": {
+      "engine": "edge",
+      "cases": [
+        "same-origin other tab yields partial; settled sole client yields complete",
+        "complete snapshot; verified persistent checkpoint; materialized fresh-profile restore and readback",
+        "complete backup requires a verified record in storage",
+        "ordinary partial backup cannot restore original IDs",
+        "known deletion on destination prevents external rescue",
+        "rescue export keeps the original deletion boundary",
+        "unrelated data cannot pose as a saved isolated draft",
+        "fabricated plan rejected",
+        "cannot activate before staging",
+        "cannot activate before approval",
+        "cannot activate without rechecking",
+        "backup substitution rejected at activation",
+        "different valid record rejected after planning",
+        "staged generation disappeared before activation, previous generation retained",
+        "already used plan rejected",
+        "stale target rejected",
+        "damaged checkpoint rejected",
+        "old note held as a draft behind destination tombstone",
+        "corrupt input rejected",
+        "failed final readback remains unknown",
+        "unconfirmed generation cannot be exported",
+        "restart cannot clear missing readback",
+        "explicit receipt and content verification enables further restore",
+        "original conflict pair retained",
+        "credential metadata rejected",
+        "normal origin and all captured stores unchanged",
+        "competing transaction changes two stores together after the snapshot",
+        "process restart recovered isolated data",
+        "restart preserved duplicate, case-sensitive, Japanese, empty and Windows-reserved attachment metadata and bytes",
+        "an existing draft from a complete generation still produces a partial rescue plan",
+        "changing a saved draft selection invalidates a staged rescue before approval",
+        "selected rescue excluded known deletions, changed IDs, kept provenance and exported one approved note"
+      ],
+      "started": "2026-12-17T00:00:23.316Z",
+      "large": 342,
+      "largeBytes": 16777216,
+      "coldOffline": {
+        "appStarts": "FAIL",
+        "failure": "ERR_INTERNET_DISCONNECTED",
+        "onlineAppStarts": "PASS",
+        "onlineDatabaseReadback": "PASS"
+      },
+      "sourceSha": "68c12108b31a7a7c0d3b7596f092edd4b2b1d2cd1d76ce93113344f745d019b8",
+      "checkpointSha": "9f4fc436b95eb5595e29e16e5e1a24df10daaa58c3b8923127aead30138d3434",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+      "status": "PASS",
+      "ended": "2026-12-17T00:01:10.333Z",
+      "rawSha256": "da85864cb8f452b5d2bbb5b185ff023c94e1381c162aece0ec8f9716ae931f0d"
+    },
+    "sameOriginIsolatedTransfer": {
+      "engine": "edge",
+      "notes": 659,
+      "mimeAndBytes": 77,
+      "collections": 26,
+      "tags": 11,
+      "trash": 67,
+      "deletionHistory": 1,
+      "revived": false,
+      "normalDb": false,
+      "inventoryMatches": 85,
+      "incompleteRejected": true,
+      "mismatchRejected": true,
+      "sourceRejections": [
+        "移行元の削除履歴と照合記録が一致することを確認できません",
+        "移行元の削除履歴と照合記録が一致することを確認できません",
+        "本文の添付参照が不正です",
+        "コレクションIDが重複、欠落、または親子関係が不正です"
+      ],
+      "replayRejected": true,
+      "occupiedRejected": true,
+      "oldZipBlocked": true,
+      "restart": true,
+      "sourceSha256": "31422929fd1213fdc88402343f6fecd45cb3a2ce712b8d3f07a08d386a31e6ae",
+      "status": "PASS",
+      "rawSha256": "caf2330074518f866bbac21cb23babed4d4528549efc66b587154105d9844bfe"
+    },
+    "protectedDifferentOrigin": [
+      {
+        "specification": "SRL32-KU-KV-KW-PROTECTED/1",
+        "trial": "c72df79e-db91-40dc-b50a-817084cb6c15",
+        "started": "2026-12-17T00:03:54.511Z",
+        "environment": "Galleria, Windows Codex Local",
+        "operator": "/root/product26",
+        "node": "v24.20.0",
+        "playwright": "1.62.1",
+        "fixed": {
+          "head": "171fbe519be533191ecf9d2f2416add7f499e0fb",
+          "tree": "352d4a24213083357798cb7b8fb9549f58e4d9f0"
+        },
+        "checks": [
+          {
+            "name": "protected receipt is destination-bound and survives process restart",
+            "started": "2026-12-17T00:03:54.577Z",
+            "evidence": {
+              "differentProfileDifferentTicket": true,
+              "sameProfileSameTicket": true,
+              "phase": "requested"
+            },
+            "status": "PASS",
+            "finished": "2026-12-17T00:04:03.963Z"
+          },
+          {
+            "name": "normal source plus deletion witness produces complete archive with distinct draft",
+            "started": "2026-12-17T00:04:03.963Z",
+            "status": "FAIL",
+            "failure": "Cannot read properties of undefined (reading 'validateMemberships')",
+            "finished": "2026-12-17T00:04:10.378Z"
+          }
+        ],
+        "edge": "Edg/159.0.4402.55",
+        "failure": "Cannot read properties of undefined (reading 'validateMemberships')",
+        "finished": "2026-12-17T00:04:12.885Z",
+        "status": "FAIL",
+        "rawSha256": "5057bd22928a32254085eb7d94d63b3e89b9396eef4b13686fd9bf673c442c96"
+      },
+      {
+        "specification": "SRL32-KU-KV-KW-PROTECTED/1",
+        "trial": "f3270c6c-ff21-43b5-b00f-8cf102278be8",
+        "started": "2026-12-17T00:04:47.325Z",
+        "environment": "Galleria, Windows Codex Local",
+        "operator": "/root/product26",
+        "node": "v24.20.0",
+        "playwright": "1.62.1",
+        "fixed": {
+          "head": "171fbe519be533191ecf9d2f2416add7f499e0fb",
+          "tree": "352d4a24213083357798cb7b8fb9549f58e4d9f0"
+        },
+        "checks": [
+          {
+            "name": "protected receipt is destination-bound and survives process restart",
+            "started": "2026-12-17T00:04:47.405Z",
+            "evidence": {
+              "differentProfileDifferentTicket": true,
+              "sameProfileSameTicket": true,
+              "phase": "requested"
+            },
+            "status": "PASS",
+            "finished": "2026-12-17T00:04:56.290Z"
+          },
+          {
+            "name": "normal source plus deletion witness produces complete archive with distinct draft",
+            "started": "2026-12-17T00:04:56.290Z",
+            "evidence": {
+              "sourceSha256": "a5214370667f37018c9d901ecc370f935de30be492e4687b5b57a0c5a446ab38",
+              "counts": {
+                "attachments": 1,
+                "collections": 6,
+                "drafts": 1,
+                "note-conflicts": 0,
+                "note-tombstones": 1,
+                "notes": 3,
+                "tags": 0
+              },
+              "unconfirmedBodyKeptSeparately": true
+            },
+            "status": "PASS",
+            "finished": "2026-12-17T00:05:02.744Z"
+          },
+          {
+            "name": "wrong destination and wrong SHA stop before checkpoint",
+            "started": "2026-12-17T00:05:02.744Z",
+            "evidence": {
+              "wrongDestinationBlocked": true,
+              "wrongShaBlocked": true
+            },
+            "status": "PASS",
+            "finished": "2026-12-17T00:05:03.084Z"
+          },
+          {
+            "name": "checkpoint interruption leaves no active principal, retry reads staged generation",
+            "started": "2026-12-17T00:05:03.084Z",
+            "evidence": {
+              "logicalShutdownBeforeApproval": true,
+              "checkpointSha256": "9f4fc436b95eb5595e29e16e5e1a24df10daaa58c3b8923127aead30138d3434",
+              "sameBodyRevisionMimeBytesDraftAndTombstone": true,
+              "duplicateRejected": true
+            },
+            "status": "PASS",
+            "finished": "2026-12-17T00:05:09.705Z"
+          },
+          {
+            "name": "protected bank preparation survives restart and retains activation hold",
+            "started": "2026-12-17T00:05:09.705Z",
+            "evidence": {
+              "preparedBankRechecked": true,
+              "preparedDigest": "71d512dde7454cbe64a1fbb146bfb25e2575242e22a74cdf1bc68ea543b31f2e",
+              "editorBlocked": true,
+              "activated": false
+            },
+            "status": "PASS",
+            "finished": "2026-12-17T00:05:10.829Z"
+          },
+          {
+            "name": "source recheck distinguishes wrong ticket, wrong digest, and later edit",
+            "started": "2026-12-17T00:05:10.829Z",
+            "evidence": {
+              "sameSourceMatched": true,
+              "wrongTicketRejected": true,
+              "wrongShaRejected": true,
+              "laterChangeRejected": true,
+              "laterArchiveSha256": "5399eae29a006eff4a58c4db4ad4b67731e43bcd319a3ad35227cab6939a1dc9",
+              "activated": false
+            },
+            "status": "PASS",
+            "finished": "2026-12-17T00:05:11.114Z"
+          }
+        ],
+        "edge": "Edg/159.0.4402.55",
+        "finished": "2026-12-17T00:05:13.091Z",
+        "status": "PASS",
+        "rawSha256": "bb62d9a8e696209ec6ae85db2a2580445ca50387f42e5fbaa4ae56fa0312283b"
+      }
+    ]
+  },
+  "reused": [
+    {
+      "name": "KI-Full-Regression.json",
+      "sha256": "434ea0056bfc773d07956b0989151b4568f03f5f7d7268a4ca5926dee949c2af"
+    },
+    {
+      "name": "KI-Focused-Tests.json",
+      "sha256": "f6f48c735e072e3a2807f73b1ac4fe9b64d722e8414c636252a723bbba186476"
+    },
+    {
+      "name": "IU-product-verified.json",
+      "sha256": "23e7b71eff1953bffe24b63e3f3e40d2b5c05aca0cbde5dbfa85cde0382e9f79",
+      "purpose": "Stage 28 interrupted/unknown recovery evidence"
+    }
+  ]
+}

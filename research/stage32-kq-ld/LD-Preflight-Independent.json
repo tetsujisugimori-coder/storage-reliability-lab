@@ -1,0 +1,79 @@
+{
+  "schema": "SRL32-LD-INDEPENDENT-PREFLIGHT/1",
+  "reviewer": "/root/review26",
+  "environment": "Galleria / Windows Codex Local; separate review workspace, before Git freeze",
+  "confirmedJST": "2026-12-17T09:15:16.438811+09:00",
+  "copiedSourceSha256": {
+    "START-CHECK.cmd": "6f1e2fb1d01773700e49717587554c3d1b885f3bc0002614b27d7c99a5d8e280",
+    "launch-lab.py": "ee19110dc11e6796e46074283c99ed62d55ecc22e1fc9a8b70092666e7cafdfc",
+    "Storage-Lab-32.html": "eef794c810c0b45f9bd7db30647a467ba7e021499ec3ab4796e97566351d477c",
+    "SRL32-Owner-Static.html": "6812b3db4a6ff622323a71808d70c477f5a9a052db5d81eaa1dbeb4e25448d8d",
+    "qualify_media.ps1": "756bd54fc71ea9a1ac94b942823e00c42d5409df1245aaeed7ff5084035b5dd1",
+    "qualify_media.py": "42f18bbb3b83537596afb09805cc96def14ecd974722f9df932dba09ac36a921",
+    "encrypt_preservation.py": "6cff7270b3005dc55b505bc26a647250f1852eb04cabfa2c69c5d2e3ed140352",
+    "package_kit.py": "6e3b737fa5b15df580185325b5e413b2388ac8663ab5a4cd692dbc7d11af72ee"
+  },
+  "sourceStillMatchesSnapshot": {
+    "START-CHECK.cmd": true,
+    "launch-lab.py": true,
+    "Storage-Lab-32.html": true,
+    "SRL32-Owner-Static.html": true,
+    "qualify_media.ps1": true,
+    "qualify_media.py": true,
+    "encrypt_preservation.py": true,
+    "package_kit.py": true
+  },
+  "powershellSyntax": "PASS",
+  "pythonSyntax": "4/4",
+  "windowsDedicatedEdgeSmoke": "PASS",
+  "html": {
+    "schema": "SRL32-LD-HTML-INDEPENDENT/1",
+    "started": "2026-12-17T00:14:30.985Z",
+    "engine": "Microsoft Edge",
+    "browser": "159.0.4402.55",
+    "cases": [
+      "separate medium outstanding",
+      "raw digest mismatch",
+      "raw match returns to medium gate",
+      "receipt or history outstanding",
+      "handoff outstanding",
+      "restart outstanding",
+      "synthetic candidate and approval still required",
+      "late writer overrides candidate",
+      "interactive 390px width",
+      "static display with JavaScript disabled"
+    ],
+    "finished": "2026-12-17T00:14:49.097Z",
+    "passed": 10
+  },
+  "mockMedia": {
+    "scope": "Same-host review workspace only",
+    "build": {
+      "status": "PASS",
+      "bytes": 389476,
+      "sha256": "2010fb3eae242c2fbdf74fe1af2451bfaa840cb1ea7d29c34faae40709b357e3",
+      "crc": 4,
+      "memberPayloadsReadBack": 4,
+      "restoredAndReadBack": 0
+    },
+    "write": {
+      "status": "PASS",
+      "bytes": 389476,
+      "sha256": "2010fb3eae242c2fbdf74fe1af2451bfaa840cb1ea7d29c34faae40709b357e3",
+      "crc": 4,
+      "memberPayloadsReadBack": 4,
+      "restoredAndReadBack": 0,
+      "exclusiveCreateAndOverwriteRefusal": true,
+      "syntheticCorruptionRefusal": true
+    },
+    "read": {
+      "status": "PASS",
+      "bytes": 389476,
+      "sha256": "2010fb3eae242c2fbdf74fe1af2451bfaa840cb1ea7d29c34faae40709b357e3",
+      "crc": 4,
+      "memberPayloadsReadBack": 4,
+      "restoredAndReadBack": 4
+    }
+  },
+  "physicalScope": "This receipt covers synthetic workspace storage only. Physical SSD readback requires the separate completed Watch proof."
+}

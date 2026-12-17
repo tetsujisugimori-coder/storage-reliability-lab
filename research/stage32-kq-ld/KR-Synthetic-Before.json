@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "timestamp": "2026-12-17T09:03:09.3914957+09:00",
+  "scope": "synthetic only",
+  "media": {
+    "fileSystem": "exFAT",
+    "bus": "USB",
+    "diskBytes": 2000398934016,
+    "volumeBytes": 2000365289472,
+    "volumeFreeBytes": 2000361095168,
+    "distinctSystemDisk": true
+  },
+  "wrongIdentityGuardTest": true,
+  "written": {
+    "status": "PASS",
+    "bytes": 389476,
+    "sha256": "2010fb3eae242c2fbdf74fe1af2451bfaa840cb1ea7d29c34faae40709b357e3",
+    "crc": 4,
+    "memberPayloadsReadBack": 4,
+    "restoredAndReadBack": 0,
+    "exclusiveCreateAndOverwriteRefusal": true,
+    "syntheticCorruptionRefusal": true
+  },
+  "directNewProcessReadback": {
+    "status": "PASS",
+    "bytes": 389476,
+    "sha256": "2010fb3eae242c2fbdf74fe1af2451bfaa840cb1ea7d29c34faae40709b357e3",
+    "crc": 4,
+    "memberPayloadsReadBack": 4,
+    "restoredAndReadBack": 0
+  }
+}
