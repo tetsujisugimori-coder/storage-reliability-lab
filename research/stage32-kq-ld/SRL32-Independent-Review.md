@@ -8,6 +8,7 @@
 | KR-Synthetic-Before.json | 外付けSSDに合成ZIPを新規作成し、別プロセスで直接読戻し | PASS |
 | 媒体の安全な取り外し・再接続と審査担当による読戻し | 物理切離し・同一媒体・合成復元の対応 | HOLD。物理再接続原票待ち |
 | KU-KV-KW-Receipt.json | 製品試験担当が固定bundleの隔離Edgeで再実行 | 合成完全復旧32/32、合成全件移行659原稿・77添付、方式B 6/6。追加のコールドオフライン起動FAIL |
+| LD-Preflight-Independent.json | 別担当が専用Edgeの起動、展示とJavaScriptなしの表示、合成復元ツールを再実行 | 展示10/10、合成CRC4/4。媒体を使った試験とは区別 |
 | LC-Readback.json | 証拠保全担当がGitHubと認定Drive両系統を直接再取得 | 全バイト一致。第3次Artifactの正式保全PASS。原ログの正式保全とEAMはHOLD |
 | 実原稿の複製・隔離復元と現用停止 | 各承認と再起動・直接読戻し | HOLD |
 

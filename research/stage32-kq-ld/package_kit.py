@@ -11,7 +11,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 ROOT = "research/stage32-kq-ld/"
 REQUIRED = {"Storage-Lab-32.html", "SRL32-Owner-Static.html", "START-CHECK.cmd", "launch-lab.py",
             "SRL32-Report.md", "SRL32-Independent-Review.md", "SRL32-Restoration-Gate.md",
-            "SRL32-Backup-Coverage.md",
+            "SRL32-Backup-Methods.md",
             "SRL32-Media-Qualification.md", "qualify_media.py", "SRL32-Stage31-Reconciliation.md", "SRL32-Stop-Final-Generation.md", "SRL32-Next-Approval.md"}
 
 
