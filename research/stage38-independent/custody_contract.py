@@ -1,0 +1,67 @@
+"""Synthetic-only custody contract; no connector, EAM, or real locator storage."""
+from dataclasses import dataclass
+from datetime import date
+from hashlib import sha256
+
+
+@dataclass(frozen=True)
+class Receipt:
+    evidence: str
+    generation: int
+    length: int
+    digest: str
+    private_aliases: tuple[str, ...]
+    owner: str | None
+    retain_until: date | None
+
+
+def assess(evidence, receipt, index, fetch, *, minimum_generation, today,
+           saver, reviewer, restore=None, authorized=False, latest_generation=None):
+    """Callbacks are synthetic. Never emit an alias, contents, ID, digest, or credential."""
+    state = dict(saved='UNKNOWN', location='UNKNOWN', direct_read='NOT_TESTED',
+                 identity='UNKNOWN', generation_floor='UNKNOWN', latest='UNKNOWN', retention='UNKNOWN',
+                 restored='NOT_TESTED', formal='HOLD', matches=0, mismatches=0)
+    if receipt and receipt.evidence != evidence:
+        raise ValueError('receipt evidence mismatch')
+    aliases = tuple(dict.fromkeys([*index.get(evidence, ()), *(receipt.private_aliases if receipt else ())]))
+    if receipt:
+        state['saved'] = 'RECEIPT'
+        state['generation_floor'] = ('UNKNOWN' if minimum_generation is None else
+                                     'PASS' if receipt.generation >= minimum_generation else 'STALE')
+        state['latest'] = ('UNKNOWN' if latest_generation is None else
+                           'PASS' if receipt.generation == latest_generation else 'MISMATCH')
+        state['retention'] = ('UNKNOWN' if not receipt.owner or receipt.retain_until is None else
+                              'PASS' if receipt.retain_until >= today else 'EXPIRED')
+    blocked = False
+    for alias in aliases:
+        try:
+            data = fetch(alias)
+        except (PermissionError, ConnectionError):
+            blocked = True
+            continue
+        except FileNotFoundError:
+            continue
+        state['location'] = 'RESOLVED'
+        state['direct_read'] = 'PASS'
+        if receipt is None:
+            continue
+        if (len(data), sha256(data).hexdigest()) != (receipt.length, receipt.digest):
+            state['mismatches'] += 1
+            continue
+        state['matches'] += 1
+        if reviewer != saver and restore is not None:
+            try:
+                restored = restore(alias)
+            except (PermissionError, ConnectionError, FileNotFoundError):
+                state['restored'] = 'BLOCKED'
+                continue
+            state['restored'] = 'PASS' if restored == data else 'FAIL'
+    if state['direct_read'] != 'PASS' and blocked:
+        state['direct_read'] = 'BLOCKED'
+    if state['matches']:
+        state['identity'] = 'PASS'
+    elif state['mismatches']:
+        state['identity'] = 'FAIL'
+    if (authorized and state['identity'] == state['generation_floor'] == state['latest'] == state['retention'] == state['restored'] == 'PASS'):
+        state['formal'] = 'PASS_MODEL_ONLY'
+    return state
