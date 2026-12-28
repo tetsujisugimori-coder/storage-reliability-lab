@@ -1,0 +1,13 @@
+test_new_first_shared_domain_blocks_old (test_mixed_model.MixedIsolationTests.test_new_first_shared_domain_blocks_old) ... ok
+test_old_first_shared_domain_blocks_switch (test_mixed_model.MixedIsolationTests.test_old_first_shared_domain_blocks_switch) ... ok
+test_separate_domain_cannot_block_old_inflight_write (test_mixed_model.MixedIsolationTests.test_separate_domain_cannot_block_old_inflight_write) ... ok
+test_separate_domain_offline_rejoin_is_not_fenced (test_mixed_model.MixedIsolationTests.test_separate_domain_offline_rejoin_is_not_fenced) ... ok
+test_unknown_after_output_requires_target_generation_and_bytes (test_mixed_model.MixedIsolationTests.test_unknown_after_output_requires_target_generation_and_bytes) ... ok
+test_unknown_does_not_retrigger_output (test_mixed_model.MixedIsolationTests.test_unknown_does_not_retrigger_output) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+OK
+
+EXIT_CODE=0

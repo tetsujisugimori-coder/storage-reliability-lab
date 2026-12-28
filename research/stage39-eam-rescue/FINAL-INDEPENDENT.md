@@ -1,0 +1,9 @@
+# Stage 39 final candidate independent preflight
+
+2026-12-28 JST, Galleria Windows, separate agent and separate workspace; same host and Codex sandbox identity. No real credentials, preservation artifacts, browser profile or EAM were accessed.
+
+The independently copied candidate Python files were run with Python 3.14.7: 50/50 expectation tests, exit 0. This includes historical tests reproducing prior unsafe responses; their OK does not erase historical FAIL. eam_model.py SHA-256 907d414ea63efe4c4a701bacac247c47ea222303c9a21f6200ca4db339dcf2b1 and test_eam_model.py SHA-256 0bcd09c57574799e6804cc563174ab5c0be7c592ce3101dc57786c0e208e6ff2 match the independently reviewed fix2. Real host, account, authorization, provenance, actual recovery and products remain outside scope. Old alias missing after valid move results PARTIAL/HOLD; unrelated orphan index blocks the audit.
+
+The seven document snapshots were reviewed for consistency against our known observations. INVENTORY-INDEPENDENT.md references independent-metadata.json and MIXED-REPORT.md references test-results.txt, neither present in the candidate at inspection. The candidate inventory states 36 entries and has 36 rows, each draft. A pattern scan of all 22 candidate files found no Windows Users absolute path, private-key header, GitHub token or email address. This limited scan does not establish absence of all private information. Parent notified; candidate content not modified by reviewer.
+
+Follow-up: author added the two missing references. Both are present and valid/readable: metadata main/tip 1/824, common 1, added 823, and mixed-model log 6 test OK, exit 0. These do not turn unsafe-old-writer observations into safety success. Repeat limited pattern scan across 24 files found none of the four patterns. Snapshots preserve the reviewed artifacts.
