@@ -1,0 +1,1792 @@
+{
+  "captured_at_jst": "2026-12-28T20:06:47",
+  "scope": "Live API rechecked HEAD/base/Draft for 36 prior PRs; historical CI and evidence were reused, not re-fetched.",
+  "pr_count_live": 37,
+  "all_draft": true,
+  "unchanged_prior_36": true,
+  "metadata_changes": [],
+  "additional_unlisted_pr_numbers": [],
+  "main_sha": "3b5fd1d9a4fb44a753c84708580db6c99ef89fd9",
+  "rows": [
+    {
+      "number": 47,
+      "url": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/47",
+      "title": "第39次 合成証拠追跡・故障対照と統合準備",
+      "draft": true,
+      "head": "a57463e67e3242667b22640d45e04b37c096be62",
+      "head_tree": "c623e5760cb9d9a88c1914f1be4f47914783a3cf",
+      "head_branch": "research/stage39-eam-20261228",
+      "base": "80c8acba9e4a1bde99d7c9956ce92d953fa86846",
+      "base_branch": "research/stage38-independent-20261228",
+      "base_pr": 46,
+      "changed_files": 25,
+      "classification": "集約統合候補",
+      "classification_condition": "Research candidate only; final integration destination and evidence continuity are not decided.",
+      "distinct_result": "Stage 39 EAM model, rescue faults, mixed-version synthetic tests, PR inventory.",
+      "review_test_report": "50 synthetic observations, independent agent and area on same host and credential; includes reproduction of historical failures.",
+      "custody_report": "Existing reports reused; owner-only original receipts not directly inspected.",
+      "product_or_actual_environment_condition": "Real EAM, authorization, preservation, cloud and product not verified."
+    },
+    {
+      "number": 46,
+      "url": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/46",
+      "title": "第38次：所在追跡と救済中断の独立合成対照",
+      "draft": true,
+      "head": "80c8acba9e4a1bde99d7c9956ce92d953fa86846",
+      "head_tree": "0293e7c0ab9c3bd995916f1023c97b36880883aa",
+      "head_branch": "research/stage38-independent-20261228",
+      "base": "37762dad95a4b192fae03190546fbb4d5914a28e",
+      "base_branch": "research/stage32-kq-ld",
+      "base_pr": 45,
+      "immediate_successor_prs": [],
+      "changed_files": 22,
+      "tip46_comparison": {
+        "total": 22,
+        "same": 22,
+        "removed": 0,
+        "different": 0,
+        "missing": 0
+      },
+      "ancestry_to_46": {
+        "status": "identical",
+        "ahead": 0,
+        "behind": 0,
+        "merge_base": "80c8acba9e4a1bde99d7c9956ce92d953fa86846",
+        "total_commits": 0,
+        "too_large": null
+      },
+      "classification": "集約統合候補",
+      "classification_condition": "候補のみ。固有根拠・審査・保全の継承確認と別途判断が必要。終了・統合は未承認。",
+      "distinct_result": "v7同一複製と合成救済中断",
+      "review_test_report": "別担当・別作業領域で固定22/22、33/33、旧FAIL再現を#1に記録",
+      "custody_report": "本人限定原票の直接確認なし。#469の原Artifact 5/5は既存報告の対象限定",
+      "product_or_actual_environment_condition": "製品受入・実同期・一括Run原ログ保全は別判定",
+      "formal_review_at_exact_head": [],
+      "github_review_count": 0,
+      "github_issue_comment_count": 0,
+      "source_links": [
+        "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/46",
+        "https://github.com/tetsujisugimori-coder/storage-reliability-lab/issues/1#issuecomment-8138799796",
+        "https://github.com/tetsujisugimori-coder/storage-reliability-lab/issues/1#issuecomment-8138826756"
+      ],
+      "pr_event_runs_at_exact_head": [],
+      "ci_scope": "HEAD指定・event=pull_requestの照会では0件。他イベント、外部CI、check runsの不在は結論しない。",
+      "custody_directly_checked": false
+    },
+    {
+      "number": 45,
+      "url": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/45",
+      "title": "第32次 KQ〜LD 独立媒体適格性・正規移行とMemo-Nexus復旧判定",
+      "draft": true,
+      "head": "37762dad95a4b192fae03190546fbb4d5914a28e",
+      "head_tree": "195b7358cd8a45d4dd504cb3bb072336f06d5c5c",
+      "head_branch": "research/stage32-kq-ld",
+      "base": "94ab0af224c4b30af97d7527f29ef90740eba54c",
+      "base_branch": "research/stage31-kc-kp",
+      "base_pr": 44,
+      "immediate_successor_prs": [
+        46
+      ],
+      "changed_files": 36,
+      "tip46_comparison": {
+        "total": 36,
+        "same": 36,
+        "removed": 0,
+        "different": 0,
+        "missing": 0
+      },
+      "ancestry_to_46": {
+        "status": "ahead",
+        "ahead": 1,
+        "behind": 0,
+        "merge_base": "37762dad95a4b192fae03190546fbb4d5914a28e",
+        "total_commits": 1,
+        "too_large": null
+      },
+      "classification": "後続PRに包含済みの候補",
+      "classification_condition": "候補のみ。固有根拠・審査・保全の継承確認と別途判断が必要。終了・統合は未承認。",
+      "distinct_result": "媒体適格性、正規移行と復旧",
+      "review_test_report": "別担当による固定物3/3・ZIP CRC32/32・blob30/30・目録31/31、改行差の初回失敗を記録",
+      "custody_report": "第3次Artifact保全PASS、実原稿2世代は所有者報告に基づく対象限定PASS",
+      "product_or_actual_environment_condition": "全件隔離復元・現用切替・Windows受入AはHOLD",
+      "formal_review_at_exact_head": [],
+      "github_review_count": 0,
+      "github_issue_comment_count": 3,
+      "source_links": [
+        "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/45",
+        "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/45#issuecomment-7790338759",
+        "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/45#issuecomment-7794236198"
+      ],
+      "pr_event_runs_at_exact_head": [],
+      "ci_scope": "HEAD指定・event=pull_requestの照会では0件。他イベント、外部CI、check runsの不在は結論しない。",
+      "custody_directly_checked": false
+    },
+    {
+      "number": 44,
+      "url": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/44",
+      "title": "第31次 KC〜KP：実原稿の世代照合・隔離復元判定",
+      "draft": true,
+      "head": "94ab0af224c4b30af97d7527f29ef90740eba54c",
+      "head_tree": "9eeb14c6f310ffaeeb7922b7ce0e0d27690aef17",
+      "head_branch": "research/stage31-kc-kp",
+      "base": "5513b353092789d9f9da37831ece1624175d45d0",
+      "base_branch": "research/stage30-jo-kb",
+      "base_pr": 43,
+      "immediate_successor_prs": [
+        45
+      ],
+      "changed_files": 21,
+      "tip46_comparison": {
+        "total": 21,
+        "same": 21,
+        "removed": 0,
+        "different": 0,
+        "missing": 0
+      },
+      "ancestry_to_46": {
+        "status": "ahead",
+        "ahead": 6,
+        "behind": 0,
+        "merge_base": "94ab0af224c4b30af97d7527f29ef90740eba54c",
+        "total_commits": 6,
+        "too_large": null
+      },
+      "classification": "後続PRに包含済みの候補",
+      "classification_condition": "候補のみ。固有根拠・審査・保全の継承確認と別途判断が必要。終了・統合は未承認。",
+      "distinct_result": "世代照合と隔離復元判定",
+      "review_test_report": "本文に固定製品2,116/2,116を実装・独立担当が再実行と記載。PR reviewは独立試験の代替ではない",
+      "custody_report": "現用標準ZIP・保全複製の比較は公開報告参照、本人限定原票を今回未確認",
+      "product_or_actual_environment_condition": "通常隔離復元は履歴UNKNOWNで停止",
+      "formal_review_at_exact_head": [
+        {
+          "state": "COMMENTED",
+          "url": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/44#pullrequestreview-6381933770",
+          "commit": "94ab0af224c4b30af97d7527f29ef90740eba54c"
+        }
+      ],
+      "github_review_count": 1,
+      "github_issue_comment_count": 1,
+      "source_links": [
+        "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/44",
+        "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/44#issuecomment-7788408676",
+        "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/44#pullrequestreview-6381933770"
+      ],
+      "pr_event_runs_at_exact_head": [],
+      "ci_scope": "HEAD指定・event=pull_requestの照会では0件。他イベント、外部CI、check runsの不在は結論しない。",
+      "custody_directly_checked": false
+    },
+    {
+      "number": 43,
+      "url": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/43",
+      "title": "第30次 JO〜KB — 標準ZIP退避と完全バックアップ復旧",
+      "draft": true,
+      "head": "5513b353092789d9f9da37831ece1624175d45d0",
+      "head_tree": "4b3ebb4b94acb2dd33d2511b176d76c980048cb8",
+      "head_branch": "research/stage30-jo-kb",
+      "base": "971bdad05c9d2ab99dc0bb64c21c44959b438b61",
+      "base_branch": "research/stage29-ja-jn",
+      "base_pr": 42,
+      "immediate_successor_prs": [
+        44
+      ],
+      "changed_files": 59,
+      "tip46_comparison": {
+        "total": 59,
+        "same": 59,
+        "removed": 0,
+        "different": 0,
+        "missing": 0
+      },
+      "ancestry_to_46": {
+        "status": "ahead",
+        "ahead": 7,
+        "behind": 0,
+        "merge_base": "5513b353092789d9f9da37831ece1624175d45d0",
+        "total_commits": 7,
+        "too_large": null
+      },
+      "classification": "後続PRに包含済みの候補",
+      "classification_condition": "候補のみ。固有根拠・審査・保全の継承確認と別途判断が必要。終了・統合は未承認。",
+      "distinct_result": "標準ZIPと完全バックアップ復旧",
+      "review_test_report": "基点配布物独立照合、合成9対照を本文に報告",
+      "custody_report": "所有者の標準ZIP書出し申告と独立照合HOLDを区別",
+      "product_or_actual_environment_condition": "Windows受入A・現用切替HOLD",
+      "formal_review_at_exact_head": [],
+      "github_review_count": 0,
+      "github_issue_comment_count": 1,
+      "source_links": [
+        "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/43"
+      ],
+      "pr_event_runs_at_exact_head": [],
+      "ci_scope": "HEAD指定・event=pull_requestの照会では0件。他イベント、外部CI、check runsの不在は結論しない。",
+      "custody_directly_checked": false
+    },
+    {
+      "number": 42,
+      "url": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/42",
+      "title": "第29次 JA〜JN — 標準バックアップによる復旧準備とIndexedDB研究",
+      "draft": true,
+      "head": "971bdad05c9d2ab99dc0bb64c21c44959b438b61",
+      "head_tree": "c8612754434f3f0dd52a8f969851c3f7dc72f14a",
+      "head_branch": "research/stage29-ja-jn",
+      "base": "223e4aaf823e3e7f9e5dffef9faf28707f7bae11",
+      "base_branch": "research/stage28-im-iz",
+      "base_pr": 41,
+      "immediate_successor_prs": [
+        43
+      ],
+      "changed_files": 70,
+      "tip46_comparison": {
+        "total": 70,
+        "same": 70,
+        "removed": 0,
+        "different": 0,
+        "missing": 0
+      },
+      "ancestry_to_46": {
+        "status": "ahead",
+        "ahead": 8,
+        "behind": 0,
+        "merge_base": "971bdad05c9d2ab99dc0bb64c21c44959b438b61",
+        "total_commits": 8,
+        "too_large": null
+      },
+      "classification": "後続PRに包含済みの候補",
+      "classification_condition": "候補のみ。固有根拠・審査・保全の継承確認と別途判断が必要。終了・統合は未承認。",
+      "distinct_result": "標準バックアップとIndexedDB",
+      "review_test_report": "独立取得、別プロファイルの合成Edge基点/候補各8/8を本文に報告",
+      "custody_report": "現用原稿退避HOLDの記録",
+      "product_or_actual_environment_condition": "現用原稿・製品適用は別判定",
+      "formal_review_at_exact_head": [],
+      "github_review_count": 0,
+      "github_issue_comment_count": 1,
+      "source_links": [
+        "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/42"
+      ],
+      "pr_event_runs_at_exact_head": [],
+      "ci_scope": "HEAD指定・event=pull_requestの照会では0件。他イベント、外部CI、check runsの不在は結論しない。",
+      "custody_directly_checked": false
+    },
+    {
+      "number": 41,
+      "url": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/41",
+      "title": "第28次 IM〜IZ — Memo-Nexus実用復旧の受入準備と独立保全",
+      "draft": true,
+      "head": "223e4aaf823e3e7f9e5dffef9faf28707f7bae11",
+      "head_tree": "1abdc49a1193b68dc1f3799a78b8952d29f6d42e",
+      "head_branch": "research/stage28-im-iz",
+      "base": "796e73346af9f37821eec52811cff46924d151de",
+      "base_branch": "research/stage27-hy-il",
+      "base_pr": 40,
+      "immediate_successor_prs": [
+        42
+      ],
+      "changed_files": 51,
+      "tip46_comparison": {
+        "total": 51,
+        "same": 51,
+        "removed": 0,
+        "different": 0,
+        "missing": 0
+      },
+      "ancestry_to_46": {
+        "status": "ahead",
+        "ahead": 9,
+        "behind": 0,
+        "merge_base": "223e4aaf823e3e7f9e5dffef9faf28707f7bae11",
+        "total_commits": 9,
+        "too_large": null
+      },
+      "classification": "後続PRに包含済みの候補",
+      "classification_condition": "候補のみ。固有根拠・審査・保全の継承確認と別途判断が必要。終了・統合は未承認。",
+      "distinct_result": "物理IMEと隔離復旧",
+      "review_test_report": "合成隔離復旧の実装・独立各6/6を本文に報告",
+      "custody_report": "#40固定成果の独立照合を記録。原証拠個別保全の現在状態は別票",
+      "product_or_actual_environment_condition": "受入・現用切替HOLD",
+      "formal_review_at_exact_head": [],
+      "github_review_count": 0,
+      "github_issue_comment_count": 2,
+      "source_links": [
+        "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/41"
+      ],
+      "pr_event_runs_at_exact_head": [],
+      "ci_scope": "HEAD指定・event=pull_requestの照会では0件。他イベント、外部CI、check runsの不在は結論しない。",
+      "custody_directly_checked": false
+    },
+    {
+      "number": 40,
+      "url": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/40",
+      "title": "第27次 HY〜IL Memo-Nexus復旧・最新性と独立保全研究",
+      "draft": true,
+      "head": "796e73346af9f37821eec52811cff46924d151de",
+      "head_tree": "4d3cb5c09b03127db97e38686353b78b6b1994a4",
+      "head_branch": "research/stage27-hy-il",
+      "base": "54678960d50272e5b5181485c37e395322ede8eb",
+      "base_branch": "research/stage26-hk-hx",
+      "base_pr": 39,
+      "immediate_successor_prs": [
+        41
+      ],
+      "changed_files": 53,
+      "tip46_comparison": {
+        "total": 53,
+        "same": 53,
+        "removed": 0,
+        "different": 0,
+        "missing": 0
+      },
+      "ancestry_to_46": {
+        "status": "ahead",
+        "ahead": 10,
+        "behind": 0,
+        "merge_base": "796e73346af9f37821eec52811cff46924d151de",
+        "total_commits": 10,
+        "too_large": null
+      },
+      "classification": "後続PRに包含済みの候補",
+      "classification_condition": "候補のみ。固有根拠・審査・保全の継承確認と別途判断が必要。終了・統合は未承認。",
+      "distinct_result": "復旧・最新性・独立保全",
+      "review_test_report": "OAuth例示2件FAILを再現、修正候補実装・独立各2,115/2,115と本文に報告",
+      "custody_report": "第3次原Artifact保全PASS、一括Run原ログは別判定",
+      "product_or_actual_environment_condition": "物理IME・実原稿復元HOLD",
+      "formal_review_at_exact_head": [],
+      "github_review_count": 0,
+      "github_issue_comment_count": 2,
+      "source_links": [
+        "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/40"
+      ],
+      "pr_event_runs_at_exact_head": [],
+      "ci_scope": "HEAD指定・event=pull_requestの照会では0件。他イベント、外部CI、check runsの不在は結論しない。",
+      "custody_directly_checked": false
+    },
+    {
+      "number": 39,
+      "url": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/39",
+      "title": "第26次 HK〜HX Memo-Nexus実用復旧と保存保証",
+      "draft": true,
+      "head": "54678960d50272e5b5181485c37e395322ede8eb",
+      "head_tree": "ba09930810486af182dc9885d20841c44a31fc45",
+      "head_branch": "research/stage26-hk-hx",
+      "base": "05d1a4b74421e9960d415efddf6398b1c66b45fb",
+      "base_branch": "research/stage25-gw-hj",
+      "base_pr": 38,
+      "immediate_successor_prs": [
+        40
+      ],
+      "changed_files": 53,
+      "tip46_comparison": {
+        "total": 53,
+        "same": 53,
+        "removed": 0,
+        "different": 0,
+        "missing": 0
+      },
+      "ancestry_to_46": {
+        "status": "ahead",
+        "ahead": 11,
+        "behind": 0,
+        "merge_base": "54678960d50272e5b5181485c37e395322ede8eb",
+        "total_commits": 11,
+        "too_large": null
+      },
+      "classification": "後続PRに包含済みの候補",
+      "classification_condition": "候補のみ。固有根拠・審査・保全の継承確認と別途判断が必要。終了・統合は未承認。",
+      "distinct_result": "実用復旧と保存保証",
+      "review_test_report": "実Edge合成12/12、回帰2,113/2,115、OAuth例示2件FAILを本文に報告",
+      "custody_report": "個別保全状況は原票参照、今回未確認",
+      "product_or_actual_environment_condition": "最終世代UNKNOWN、正式CI未起動の記録",
+      "formal_review_at_exact_head": [],
+      "github_review_count": 0,
+      "github_issue_comment_count": 1,
+      "source_links": [
+        "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/39"
+      ],
+      "pr_event_runs_at_exact_head": [],
+      "ci_scope": "HEAD指定・event=pull_requestの照会では0件。他イベント、外部CI、check runsの不在は結論しない。",
+      "custody_directly_checked": false
+    },
+    {
+      "number": 38,
+      "url": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/38",
+      "title": "第25次 GW〜HJ Memo-Nexus実用復旧優先と保存技術発展研究",
+      "draft": true,
+      "head": "05d1a4b74421e9960d415efddf6398b1c66b45fb",
+      "head_tree": "df156eb4358e6d7446f96a477c7c4319a7d2845d",
+      "head_branch": "research/stage25-gw-hj",
+      "base": "72cadfe4982312c7348e95dcdf9e6342f2e39f0f",
+      "base_branch": "research/stage24-gg-gv",
+      "base_pr": 37,
+      "immediate_successor_prs": [
+        39
+      ],
+      "changed_files": 53,
+      "tip46_comparison": {
+        "total": 53,
+        "same": 53,
+        "removed": 0,
+        "different": 0,
+        "missing": 0
+      },
+      "ancestry_to_46": {
+        "status": "ahead",
+        "ahead": 12,
+        "behind": 0,
+        "merge_base": "05d1a4b74421e9960d415efddf6398b1c66b45fb",
+        "total_commits": 12,
+        "too_large": null
+      },
+      "classification": "後続PRに包含済みの候補",
+      "classification_condition": "候補のみ。固有根拠・審査・保全の継承確認と別途判断が必要。終了・統合は未承認。",
+      "distinct_result": "保存技術・復旧優先",
+      "review_test_report": "既存認定Drive第3次Artifactを直接読戻し、CRC/復元7/7と本文に報告",
+      "custody_report": "第3次対象限定。EAMと一括Run原ログZIPはHOLD",
+      "product_or_actual_environment_condition": "Windows受入A・現用切替HOLD",
+      "formal_review_at_exact_head": [],
+      "github_review_count": 0,
+      "github_issue_comment_count": 1,
+      "source_links": [
+        "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/38"
+      ],
+      "pr_event_runs_at_exact_head": [],
+      "ci_scope": "HEAD指定・event=pull_requestの照会では0件。他イベント、外部CI、check runsの不在は結論しない。",
+      "custody_directly_checked": false
+    },
+    {
+      "number": 37,
+      "url": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/37",
+      "title": "第24次 GG〜GV Windows限定受入・SSI・合成切替研究",
+      "draft": true,
+      "head": "72cadfe4982312c7348e95dcdf9e6342f2e39f0f",
+      "head_tree": "311b584153838bfba4346ac20e54e4545580ac4f",
+      "head_branch": "research/stage24-gg-gv",
+      "base": "706c264912de604bc7e59a00831a5f8837e6a5b3",
+      "base_branch": "research/stage23-fr-gf",
+      "base_pr": 35,
+      "immediate_successor_prs": [
+        38
+      ],
+      "changed_files": 49,
+      "tip46_comparison": {
+        "total": 49,
+        "same": 49,
+        "removed": 0,
+        "different": 0,
+        "missing": 0
+      },
+      "ancestry_to_46": {
+        "status": "ahead",
+        "ahead": 13,
+        "behind": 0,
+        "merge_base": "72cadfe4982312c7348e95dcdf9e6342f2e39f0f",
+        "total_commits": 13,
+        "too_large": null
+      },
+      "classification": "後続PRに包含済みの候補",
+      "classification_condition": "候補のみ。固有根拠・審査・保全の継承確認と別途判断が必要。終了・統合は未承認。",
+      "distinct_result": "Windows受入・SSI・切替研究",
+      "review_test_report": "製品固定版の独立2,010/2,010、合成Edge20/20と本文に報告",
+      "custody_report": "元配布と既存複製の照合PASS、当時の認定先直接再取得HOLD。後続#38を別参照",
+      "product_or_actual_environment_condition": "Windows受入A・現用切替HOLD",
+      "formal_review_at_exact_head": [
+        {
+          "state": "COMMENTED",
+          "url": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/37#pullrequestreview-6340074516",
+          "commit": "72cadfe4982312c7348e95dcdf9e6342f2e39f0f"
+        }
+      ],
+      "github_review_count": 1,
+      "github_issue_comment_count": 3,
+      "source_links": [
+        "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/37",
+        "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/37#pullrequestreview-6340074516"
+      ],
+      "pr_event_runs_at_exact_head": [],
+      "ci_scope": "HEAD指定・event=pull_requestの照会では0件。他イベント、外部CI、check runsの不在は結論しない。",
+      "custody_directly_checked": false
+    },
+    {
+      "number": 35,
+      "url": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/35",
+      "title": "Stage 23: Windows recovery and independent save verification",
+      "draft": true,
+      "head": "706c264912de604bc7e59a00831a5f8837e6a5b3",
+      "head_tree": "fef8196eaadf497e81f38da241e3044b2cc18f2d",
+      "head_branch": "research/stage23-fr-gf",
+      "base": "b65a99446f860763903c815ede4b9c62c676b9a7",
+      "base_branch": "research/stage22-fb-fq",
+      "base_pr": 32,
+      "immediate_successor_prs": [
+        37
+      ],
+      "changed_files": 76,
+      "tip46_comparison": {
+        "total": 76,
+        "same": 76,
+        "removed": 0,
+        "different": 0,
+        "missing": 0
+      },
+      "ancestry_to_46": {
+        "status": "ahead",
+        "ahead": 14,
+        "behind": 0,
+        "merge_base": "706c264912de604bc7e59a00831a5f8837e6a5b3",
+        "total_commits": 14,
+        "too_large": null
+      },
+      "classification": "後続PRに包含済みの候補",
+      "classification_condition": "候補のみ。固有根拠・審査・保全の継承確認と別途判断が必要。終了・統合は未承認。",
+      "distinct_result": "Windows復旧と独立保存検証",
+      "review_test_report": "製品固定HEADと独立審査を本文で参照",
+      "custody_report": "本人専用成果物はPR対象外。個別保全の状態は別票",
+      "product_or_actual_environment_condition": "現用復旧と研究の範囲を分離",
+      "formal_review_at_exact_head": [],
+      "github_review_count": 0,
+      "github_issue_comment_count": 1,
+      "source_links": [
+        "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/35"
+      ],
+      "pr_event_runs_at_exact_head": [],
+      "ci_scope": "HEAD指定・event=pull_requestの照会では0件。他イベント、外部CI、check runsの不在は結論しない。",
+      "custody_directly_checked": false
+    },
+    {
+      "number": 32,
+      "url": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/32",
+      "title": "Stage 22: Windows recovery and isolated restore validation",
+      "draft": true,
+      "head": "b65a99446f860763903c815ede4b9c62c676b9a7",
+      "head_tree": "02a83dff58001de2c1b67cfab2b7b8f167024449",
+      "head_branch": "research/stage22-fb-fq",
+      "base": "589eb6b9e2a370826e455b7dbcff804bcb2351c2",
+      "base_branch": "research/stage21-ep-fa",
+      "base_pr": 30,
+      "immediate_successor_prs": [
+        35
+      ],
+      "changed_files": 22,
+      "tip46_comparison": {
+        "total": 22,
+        "same": 22,
+        "removed": 0,
+        "different": 0,
+        "missing": 0
+      },
+      "ancestry_to_46": {
+        "status": "ahead",
+        "ahead": 15,
+        "behind": 0,
+        "merge_base": "b65a99446f860763903c815ede4b9c62c676b9a7",
+        "total_commits": 15,
+        "too_large": null
+      },
+      "classification": "後続PRに包含済みの候補",
+      "classification_condition": "候補のみ。固有根拠・審査・保全の継承確認と別途判断が必要。終了・統合は未承認。",
+      "distinct_result": "Windows復旧と隔離復元",
+      "review_test_report": "合成隔離復元12/12、許可ゲート9/9、独立配布・ランチャー23/23を本文に報告",
+      "custody_report": "原証拠の案件別状況は今回未確認",
+      "product_or_actual_environment_condition": "製品実環境受入は別判定",
+      "formal_review_at_exact_head": [],
+      "github_review_count": 0,
+      "github_issue_comment_count": 2,
+      "source_links": [
+        "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/32"
+      ],
+      "pr_event_runs_at_exact_head": [],
+      "ci_scope": "HEAD指定・event=pull_requestの照会では0件。他イベント、外部CI、check runsの不在は結論しない。",
+      "custody_directly_checked": false
+    },
+    {
+      "number": 30,
+      "url": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/30",
+      "title": "第21次 EP〜FA｜Windows保存領域と比較・確定の実測",
+      "draft": true,
+      "head": "589eb6b9e2a370826e455b7dbcff804bcb2351c2",
+      "head_tree": "3d111918e4f863b78f190355d08185fff9eb7970",
+      "head_branch": "research/stage21-ep-fa",
+      "base": "1a31bd8ad3db98cac6a9d0015bf7469719babcfc",
+      "base_branch": "research/stage20-ed-eo",
+      "base_pr": 27,
+      "immediate_successor_prs": [
+        32
+      ],
+      "changed_files": 4,
+      "tip46_comparison": {
+        "total": 4,
+        "same": 4,
+        "removed": 0,
+        "different": 0,
+        "missing": 0
+      },
+      "ancestry_to_46": {
+        "status": "ahead",
+        "ahead": 16,
+        "behind": 0,
+        "merge_base": "589eb6b9e2a370826e455b7dbcff804bcb2351c2",
+        "total_commits": 16,
+        "too_large": null
+      },
+      "classification": "後続PRに包含済みの候補",
+      "classification_condition": "候補のみ。固有根拠・審査・保全の継承確認と別途判断が必要。終了・統合は未承認。",
+      "distinct_result": "Windows保存と条件付き確定",
+      "review_test_report": "NTFS合成14 PASS、ジャンクション拒否で未試験。非同期照合14/14 Windows再実行を本文に報告",
+      "custody_report": "原証拠の案件別状況は今回未確認",
+      "product_or_actual_environment_condition": "製品受入・原稿取得・正式CI HOLD",
+      "formal_review_at_exact_head": [
+        {
+          "state": "COMMENTED",
+          "url": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/30#pullrequestreview-6319852870",
+          "commit": "589eb6b9e2a370826e455b7dbcff804bcb2351c2"
+        }
+      ],
+      "github_review_count": 1,
+      "github_issue_comment_count": 1,
+      "source_links": [
+        "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/30",
+        "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/30#pullrequestreview-6319852870"
+      ],
+      "pr_event_runs_at_exact_head": [],
+      "ci_scope": "HEAD指定・event=pull_requestの照会では0件。他イベント、外部CI、check runsの不在は結論しない。",
+      "custody_directly_checked": false
+    },
+    {
+      "number": 27,
+      "url": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/27",
+      "title": "第20次 ED–EO｜外部保存の分離、確定直前の原稿照合、Windows準備",
+      "draft": true,
+      "head": "1a31bd8ad3db98cac6a9d0015bf7469719babcfc",
+      "head_tree": "07086be83e0145ee9e406f5a34b42e0cfa0fd68a",
+      "head_branch": "research/stage20-ed-eo",
+      "base": "f630050d1a24cb3553408d0372fb84e708fb3be5",
+      "base_branch": "lab/cycle19-dp-ec-cloud",
+      "base_pr": 26,
+      "immediate_successor_prs": [
+        30
+      ],
+      "changed_files": 13,
+      "tip46_comparison": {
+        "total": 13,
+        "same": 13,
+        "removed": 0,
+        "different": 0,
+        "missing": 0
+      },
+      "ancestry_to_46": {
+        "status": "ahead",
+        "ahead": 17,
+        "behind": 0,
+        "merge_base": "1a31bd8ad3db98cac6a9d0015bf7469719babcfc",
+        "total_commits": 17,
+        "too_large": null
+      },
+      "classification": "後続PRに包含済みの候補",
+      "classification_condition": "候補のみ。固有根拠・審査・保全の継承確認と別途判断が必要。終了・統合は未承認。",
+      "distinct_result": "外部保存分離とWindows準備",
+      "review_test_report": "Linux・SQLite・ブラウザーの合成対照を本文に報告",
+      "custody_report": "当時の正式保全登録HOLD、後日の対象限定PASSは別票",
+      "product_or_actual_environment_condition": "実機・OneDriveは当時未試験",
+      "formal_review_at_exact_head": [],
+      "github_review_count": 0,
+      "github_issue_comment_count": 1,
+      "source_links": [
+        "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/27"
+      ],
+      "pr_event_runs_at_exact_head": [],
+      "ci_scope": "HEAD指定・event=pull_requestの照会では0件。他イベント、外部CI、check runsの不在は結論しない。",
+      "custody_directly_checked": false
+    },
+    {
+      "number": 26,
+      "url": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/26",
+      "title": "第19次 DP〜EC｜方式Bの隔離、原稿救済、原証拠の正式保存",
+      "draft": true,
+      "head": "f630050d1a24cb3553408d0372fb84e708fb3be5",
+      "head_tree": "598d47bf8ff6144db57ec7e81513fde2875fad61",
+      "head_branch": "lab/cycle19-dp-ec-cloud",
+      "base": "65442980945491d4a7010e23a508718b751566d3",
+      "base_branch": "lab/cycle18-db-do",
+      "base_pr": 25,
+      "immediate_successor_prs": [
+        27
+      ],
+      "changed_files": 39,
+      "tip46_comparison": {
+        "total": 39,
+        "same": 39,
+        "removed": 0,
+        "different": 0,
+        "missing": 0
+      },
+      "ancestry_to_46": {
+        "status": "ahead",
+        "ahead": 18,
+        "behind": 0,
+        "merge_base": "f630050d1a24cb3553408d0372fb84e708fb3be5",
+        "total_commits": 18,
+        "too_large": null
+      },
+      "classification": "後続PRに包含済みの候補",
+      "classification_condition": "候補のみ。固有根拠・審査・保全の継承確認と別途判断が必要。終了・統合は未承認。",
+      "distinct_result": "方式B隔離、救済と原証拠",
+      "review_test_report": "隔離復元3/3等の合成結果を本文に報告",
+      "custody_report": "認定Drive第2号への保存と独立再取得・CRC・隔離復元を本文に報告、案件単位に限定",
+      "product_or_actual_environment_condition": "実装統合・物理独立性は別判定",
+      "formal_review_at_exact_head": [],
+      "github_review_count": 0,
+      "github_issue_comment_count": 0,
+      "source_links": [
+        "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/26"
+      ],
+      "pr_event_runs_at_exact_head": [],
+      "ci_scope": "HEAD指定・event=pull_requestの照会では0件。他イベント、外部CI、check runsの不在は結論しない。",
+      "custody_directly_checked": false
+    },
+    {
+      "number": 25,
+      "url": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/25",
+      "title": "第18次 DB〜DO 現用原稿救済・隔離と保全",
+      "draft": true,
+      "head": "65442980945491d4a7010e23a508718b751566d3",
+      "head_tree": "24bedc443506a62506d5df161714c337eaed6c9f",
+      "head_branch": "lab/cycle18-db-do",
+      "base": "63660e739a950141a0de90af06ca46df3f88c95a",
+      "base_branch": "lab/cycle17-co-da",
+      "base_pr": 23,
+      "immediate_successor_prs": [
+        26
+      ],
+      "changed_files": 36,
+      "tip46_comparison": {
+        "total": 36,
+        "same": 36,
+        "removed": 0,
+        "different": 0,
+        "missing": 0
+      },
+      "ancestry_to_46": {
+        "status": "ahead",
+        "ahead": 19,
+        "behind": 0,
+        "merge_base": "65442980945491d4a7010e23a508718b751566d3",
+        "total_commits": 19,
+        "too_large": null
+      },
+      "classification": "後続PRに包含済みの候補",
+      "classification_condition": "候補のみ。固有根拠・審査・保全の継承確認と別途判断が必要。終了・統合は未承認。",
+      "distinct_result": "実原稿救済・隔離と保全",
+      "review_test_report": "無改変旧版の後着書込み、分離・非分離の対照を本文に報告",
+      "custody_report": "案件別保全の詳細はPR記録及び各原票参照",
+      "product_or_actual_environment_condition": "全件復元・Windows受入A HOLD",
+      "formal_review_at_exact_head": [],
+      "github_review_count": 0,
+      "github_issue_comment_count": 1,
+      "source_links": [
+        "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/25"
+      ],
+      "pr_event_runs_at_exact_head": [],
+      "ci_scope": "HEAD指定・event=pull_requestの照会では0件。他イベント、外部CI、check runsの不在は結論しない。",
+      "custody_directly_checked": false
+    },
+    {
+      "number": 23,
+      "url": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/23",
+      "title": "第17次 CO〜DA Windows移行停止・差分救済・限定受入",
+      "draft": true,
+      "head": "63660e739a950141a0de90af06ca46df3f88c95a",
+      "head_tree": "491c444401867a69b62218760bf1998d8d98dd86",
+      "head_branch": "lab/cycle17-co-da",
+      "base": "81296a438ad4e2369769a9988dbe1d3629d4f2f9",
+      "base_branch": "lab/cycle16-by-cn",
+      "base_pr": 22,
+      "immediate_successor_prs": [
+        25
+      ],
+      "changed_files": 29,
+      "tip46_comparison": {
+        "total": 29,
+        "same": 29,
+        "removed": 0,
+        "different": 0,
+        "missing": 0
+      },
+      "ancestry_to_46": {
+        "status": "ahead",
+        "ahead": 20,
+        "behind": 0,
+        "merge_base": "63660e739a950141a0de90af06ca46df3f88c95a",
+        "total_commits": 20,
+        "too_large": null
+      },
+      "classification": "後続PRに包含済みの候補",
+      "classification_condition": "候補のみ。固有根拠・審査・保全の継承確認と別途判断が必要。終了・統合は未承認。",
+      "distinct_result": "移行停止・差分救済",
+      "review_test_report": "旧版の後着欠落を独立再現、候補の停止・中断再試行を本文に報告",
+      "custody_report": "原証拠の案件別状況は今回未確認",
+      "product_or_actual_environment_condition": "現用原稿移行・受入A HOLD",
+      "formal_review_at_exact_head": [],
+      "github_review_count": 0,
+      "github_issue_comment_count": 0,
+      "source_links": [
+        "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/23"
+      ],
+      "pr_event_runs_at_exact_head": [],
+      "ci_scope": "HEAD指定・event=pull_requestの照会では0件。他イベント、外部CI、check runsの不在は結論しない。",
+      "custody_directly_checked": false
+    },
+    {
+      "number": 22,
+      "url": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/22",
+      "title": "第16次 BY〜CN｜Memo-Nexus保護起動・通常編集バンク切替・独立対照",
+      "draft": true,
+      "head": "81296a438ad4e2369769a9988dbe1d3629d4f2f9",
+      "head_tree": "5d77299fa33693e552de0dbaf5e6fdc17e0b64d3",
+      "head_branch": "lab/cycle16-by-cn",
+      "base": "5ed3db2fb8f03fe9b9b6c8e0911150349dc3f0db",
+      "base_branch": "lab/cycle15-bi-bx",
+      "base_pr": 21,
+      "immediate_successor_prs": [
+        23
+      ],
+      "changed_files": 28,
+      "tip46_comparison": {
+        "total": 28,
+        "same": 28,
+        "removed": 0,
+        "different": 0,
+        "missing": 0
+      },
+      "ancestry_to_46": {
+        "status": "ahead",
+        "ahead": 21,
+        "behind": 0,
+        "merge_base": "81296a438ad4e2369769a9988dbe1d3629d4f2f9",
+        "total_commits": 21,
+        "too_large": null
+      },
+      "classification": "後続PRに包含済みの候補",
+      "classification_condition": "候補のみ。固有根拠・審査・保全の継承確認と別途判断が必要。終了・統合は未承認。",
+      "distinct_result": "保護起動・バンク切替・参照修正",
+      "review_test_report": "別担当の12対照、無改変旧版の後着欠落を本文に報告",
+      "custody_report": "既存暫定コピーへの原票参照修正を本文に記載、原票そのものは別",
+      "product_or_actual_environment_condition": "実効的ライター停止まで現用移行HOLD",
+      "formal_review_at_exact_head": [
+        {
+          "state": "COMMENTED",
+          "url": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/22#pullrequestreview-6313454868",
+          "commit": "81296a438ad4e2369769a9988dbe1d3629d4f2f9"
+        }
+      ],
+      "github_review_count": 1,
+      "github_issue_comment_count": 0,
+      "source_links": [
+        "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/22",
+        "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/22#pullrequestreview-6313454868"
+      ],
+      "pr_event_runs_at_exact_head": [],
+      "ci_scope": "HEAD指定・event=pull_requestの照会では0件。他イベント、外部CI、check runsの不在は結論しない。",
+      "custody_directly_checked": false
+    },
+    {
+      "number": 21,
+      "url": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/21",
+      "title": "第15次 BI–BX｜Memo-Nexus の巻き戻り再現と旧版書込み遮断",
+      "draft": true,
+      "head": "5ed3db2fb8f03fe9b9b6c8e0911150349dc3f0db",
+      "head_tree": "a81e7b87117416aff6289375151d96e2000c079e",
+      "head_branch": "lab/cycle15-bi-bx",
+      "base": "8bf24a40a42a2865f1f9acc7f70280b5850f70e1",
+      "base_branch": "research/stage11-fu-gl-20261212",
+      "base_pr": 20,
+      "immediate_successor_prs": [
+        22
+      ],
+      "changed_files": 26,
+      "tip46_comparison": {
+        "total": 26,
+        "same": 25,
+        "removed": 0,
+        "different": 1,
+        "missing": 0
+      },
+      "ancestry_to_46": {
+        "status": "ahead",
+        "ahead": 23,
+        "behind": 0,
+        "merge_base": "5ed3db2fb8f03fe9b9b6c8e0911150349dc3f0db",
+        "total_commits": 23,
+        "too_large": null
+      },
+      "classification": "集約統合候補",
+      "classification_condition": "候補のみ。固有根拠・審査・保全の継承確認と別途判断が必要。終了・統合は未承認。",
+      "distinct_result": "巻戻り再現と旧版書込み遮断",
+      "review_test_report": "実Edge 9対照と別担当再実行を本文に報告",
+      "custody_report": "原票参照の一部は#22で修正。元blobと修正blobを両方保持し、真正な原票への継承は別途確認",
+      "product_or_actual_environment_condition": "全書込み停止・実用移行は別判定",
+      "formal_review_at_exact_head": [
+        {
+          "state": "COMMENTED",
+          "url": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/21#pullrequestreview-6313102174",
+          "commit": "5ed3db2fb8f03fe9b9b6c8e0911150349dc3f0db"
+        }
+      ],
+      "github_review_count": 1,
+      "github_issue_comment_count": 0,
+      "source_links": [
+        "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/21",
+        "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/21#pullrequestreview-6313102174"
+      ],
+      "pr_event_runs_at_exact_head": [],
+      "ci_scope": "HEAD指定・event=pull_requestの照会では0件。他イベント、外部CI、check runsの不在は結論しない。",
+      "custody_directly_checked": false
+    },
+    {
+      "number": 20,
+      "url": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/20",
+      "title": "Draft: Storage Reliability Lab 第11次 FU–GL — 独立救済・最新性照合・保存実験室",
+      "draft": true,
+      "head": "8bf24a40a42a2865f1f9acc7f70280b5850f70e1",
+      "head_tree": "b6283437df22b23ce43d273c00a98ff06f9405b5",
+      "head_branch": "research/stage11-fu-gl-20261212",
+      "base": "ce5366146e9e1f258c1beda4d58ac8d181e9abaf",
+      "base_branch": "research/stage10-fi-gp-20261212",
+      "base_pr": 19,
+      "immediate_successor_prs": [
+        21
+      ],
+      "changed_files": 21,
+      "tip46_comparison": {
+        "total": 21,
+        "same": 21,
+        "removed": 0,
+        "different": 0,
+        "missing": 0
+      },
+      "ancestry_to_46": {
+        "status": "ahead",
+        "ahead": 24,
+        "behind": 0,
+        "merge_base": "8bf24a40a42a2865f1f9acc7f70280b5850f70e1",
+        "total_commits": 24,
+        "too_large": null
+      },
+      "classification": "後続PRに包含済みの候補",
+      "classification_condition": "候補のみ。固有根拠・審査・保全の継承確認と別途判断が必要。終了・統合は未承認。",
+      "distinct_result": "独立救済・最新性・保存実験室",
+      "review_test_report": "合成試作の記録は本文・関連記録参照、独立主体と実媒体は別確認",
+      "custody_report": "原証拠はPRに含めない旨の本文",
+      "product_or_actual_environment_condition": "物理復元・長期保全・EAM・正式CI未成立",
+      "formal_review_at_exact_head": [],
+      "github_review_count": 0,
+      "github_issue_comment_count": 0,
+      "source_links": [
+        "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/20"
+      ],
+      "pr_event_runs_at_exact_head": [],
+      "ci_scope": "HEAD指定・event=pull_requestの照会では0件。他イベント、外部CI、check runsの不在は結論しない。",
+      "custody_directly_checked": false
+    },
+    {
+      "number": 19,
+      "url": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/19",
+      "title": "Draft: Storage Reliability Lab 第10次 FI–GP — 原稿救済・独立復元・CI前確認",
+      "draft": true,
+      "head": "ce5366146e9e1f258c1beda4d58ac8d181e9abaf",
+      "head_tree": "b8c74cd95a4c00b45152add88e6d5afed788b0f1",
+      "head_branch": "research/stage10-fi-gp-20261212",
+      "base": "6e21ddd064a24dbc03a711e7e1d5a288377ea86f",
+      "base_branch": "research/stage9-eg-fh-20261212",
+      "base_pr": 18,
+      "immediate_successor_prs": [
+        20
+      ],
+      "changed_files": 19,
+      "tip46_comparison": {
+        "total": 19,
+        "same": 19,
+        "removed": 0,
+        "different": 0,
+        "missing": 0
+      },
+      "ancestry_to_46": {
+        "status": "ahead",
+        "ahead": 26,
+        "behind": 0,
+        "merge_base": "ce5366146e9e1f258c1beda4d58ac8d181e9abaf",
+        "total_commits": 26,
+        "too_large": null
+      },
+      "classification": "後続PRに包含済みの候補",
+      "classification_condition": "候補のみ。固有根拠・審査・保全の継承確認と別途判断が必要。終了・統合は未承認。",
+      "distinct_result": "原稿救済・独立復元・CI前確認",
+      "review_test_report": "合成故障対照と別媒体復元キットを本文に記載",
+      "custody_report": "原証拠・非公開保存先はPRに含めない旨の本文",
+      "product_or_actual_environment_condition": "独立物理復元・長期保全・EAM未成立",
+      "formal_review_at_exact_head": [
+        {
+          "state": "COMMENTED",
+          "url": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/19#pullrequestreview-6310027635",
+          "commit": "ce5366146e9e1f258c1beda4d58ac8d181e9abaf"
+        }
+      ],
+      "github_review_count": 1,
+      "github_issue_comment_count": 0,
+      "source_links": [
+        "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/19",
+        "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/19#pullrequestreview-6310027635"
+      ],
+      "pr_event_runs_at_exact_head": [],
+      "ci_scope": "HEAD指定・event=pull_requestの照会では0件。他イベント、外部CI、check runsの不在は結論しない。",
+      "custody_directly_checked": false
+    },
+    {
+      "number": 18,
+      "url": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/18",
+      "title": "Draft: Storage Reliability Lab 第9次 EG–FH — 独立復元・原稿救済・保存実験室",
+      "draft": true,
+      "head": "6e21ddd064a24dbc03a711e7e1d5a288377ea86f",
+      "head_tree": "bd4d1a4cdccdf0a1b4632ed1fc4074069bb08df6",
+      "head_branch": "research/stage9-eg-fh-20261212",
+      "base": "2f1c66f420516da9358633159aaa8da818f44f58",
+      "base_branch": "research/stage8-do-ef-20261212",
+      "base_pr": 17,
+      "immediate_successor_prs": [
+        19
+      ],
+      "changed_files": 22,
+      "tip46_comparison": {
+        "total": 22,
+        "same": 22,
+        "removed": 0,
+        "different": 0,
+        "missing": 0
+      },
+      "ancestry_to_46": {
+        "status": "ahead",
+        "ahead": 27,
+        "behind": 0,
+        "merge_base": "6e21ddd064a24dbc03a711e7e1d5a288377ea86f",
+        "total_commits": 27,
+        "too_large": null
+      },
+      "classification": "後続PRに包含済みの候補",
+      "classification_condition": "候補のみ。固有根拠・審査・保全の継承確認と別途判断が必要。終了・統合は未承認。",
+      "distinct_result": "独立復元と保存実験室",
+      "review_test_report": "合成・隔離救済、SQLite、同期模型を本文に記載",
+      "custody_report": "認証・原物・外部保存場所はPRに含めない旨の本文",
+      "product_or_actual_environment_condition": "長期保全・EAM・製品保護は当時未成立",
+      "formal_review_at_exact_head": [
+        {
+          "state": "COMMENTED",
+          "url": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/18#pullrequestreview-6309947006",
+          "commit": "6e21ddd064a24dbc03a711e7e1d5a288377ea86f"
+        }
+      ],
+      "github_review_count": 1,
+      "github_issue_comment_count": 0,
+      "source_links": [
+        "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/18",
+        "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/18#pullrequestreview-6309947006"
+      ],
+      "pr_event_runs_at_exact_head": [],
+      "ci_scope": "HEAD指定・event=pull_requestの照会では0件。他イベント、外部CI、check runsの不在は結論しない。",
+      "custody_directly_checked": false
+    },
+    {
+      "number": 17,
+      "url": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/17",
+      "title": "SRL 第8次｜原証拠暫定保全・保存技術比較試作（HOLD）",
+      "draft": true,
+      "head": "2f1c66f420516da9358633159aaa8da818f44f58",
+      "head_tree": "533bebf01e93b7ebd72b8b78f33337e2fadbd38c",
+      "head_branch": "research/stage8-do-ef-20261212",
+      "base": "0f69af6729f558b60b58ce8eb9906b8850c9f549",
+      "base_branch": "research/stage7-cu-dn-20261212",
+      "base_pr": 16,
+      "immediate_successor_prs": [
+        18
+      ],
+      "changed_files": 12,
+      "tip46_comparison": {
+        "total": 12,
+        "same": 12,
+        "removed": 0,
+        "different": 0,
+        "missing": 0
+      },
+      "ancestry_to_46": {
+        "status": "ahead",
+        "ahead": 28,
+        "behind": 0,
+        "merge_base": "2f1c66f420516da9358633159aaa8da818f44f58",
+        "total_commits": 28,
+        "too_large": null
+      },
+      "classification": "後続PRに包含済みの候補",
+      "classification_condition": "候補のみ。固有根拠・審査・保全の継承確認と別途判断が必要。終了・統合は未承認。",
+      "distinct_result": "暫定証拠保全・SQLite",
+      "review_test_report": "別エージェントによる原ZIP全バイト・CRC照合を本文に報告",
+      "custody_report": "Drive暫定保存、別資格・案件別長期保全は当時未成立。後続の対象限定認定は別票",
+      "product_or_actual_environment_condition": "当時正式保全・製品保護HOLD",
+      "formal_review_at_exact_head": [
+        {
+          "state": "COMMENTED",
+          "url": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/17#pullrequestreview-6309776820",
+          "commit": "2f1c66f420516da9358633159aaa8da818f44f58"
+        }
+      ],
+      "github_review_count": 1,
+      "github_issue_comment_count": 2,
+      "source_links": [
+        "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/17",
+        "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/17#pullrequestreview-6309776820"
+      ],
+      "pr_event_runs_at_exact_head": [],
+      "ci_scope": "HEAD指定・event=pull_requestの照会では0件。他イベント、外部CI、check runsの不在は結論しない。",
+      "custody_directly_checked": false
+    },
+    {
+      "number": 16,
+      "url": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/16",
+      "title": "SRL 第7次｜隔離保存実験室・最新性台帳・救済試作",
+      "draft": true,
+      "head": "0f69af6729f558b60b58ce8eb9906b8850c9f549",
+      "head_tree": "df2c82ec9ad4486834bda36b54716777176d670b",
+      "head_branch": "research/stage7-cu-dn-20261212",
+      "base": "3b5fd1d9a4fb44a753c84708580db6c99ef89fd9",
+      "base_branch": "main",
+      "base_pr": null,
+      "immediate_successor_prs": [
+        17
+      ],
+      "changed_files": 10,
+      "tip46_comparison": {
+        "total": 10,
+        "same": 10,
+        "removed": 0,
+        "different": 0,
+        "missing": 0
+      },
+      "ancestry_to_46": {
+        "status": "ahead",
+        "ahead": 29,
+        "behind": 0,
+        "merge_base": "0f69af6729f558b60b58ce8eb9906b8850c9f549",
+        "total_commits": 29,
+        "too_large": null
+      },
+      "classification": "後続PRに包含済みの候補",
+      "classification_condition": "候補のみ。固有根拠・審査・保全の継承確認と別途判断が必要。終了・統合は未承認。",
+      "distinct_result": "隔離保存実験室・最新性台帳",
+      "review_test_report": "実IndexedDB・SQLite合成対照と途中終了を本文に記載",
+      "custody_report": "暫定証拠票。正式保全は当時未成立",
+      "product_or_actual_environment_condition": "実機耐久・外部台帳・製品保護未成立",
+      "formal_review_at_exact_head": [],
+      "github_review_count": 0,
+      "github_issue_comment_count": 1,
+      "source_links": [
+        "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/16"
+      ],
+      "pr_event_runs_at_exact_head": [],
+      "ci_scope": "HEAD指定・event=pull_requestの照会では0件。他イベント、外部CI、check runsの不在は結論しない。",
+      "custody_directly_checked": false
+    },
+    {
+      "number": 15,
+      "url": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/15",
+      "title": "第5次研究開発 BQ〜CF 中間総合報告",
+      "draft": true,
+      "head": "5401fc22c14c2d9f76e6977331f52fe3e1b7fb53",
+      "head_tree": "08c056574aad41abce5ccba7244ed99f661593ab",
+      "head_branch": "research/stage5-integrated-status-20261212",
+      "base": "3b5fd1d9a4fb44a753c84708580db6c99ef89fd9",
+      "base_branch": "main",
+      "base_pr": null,
+      "immediate_successor_prs": [],
+      "changed_files": 1,
+      "tip46_comparison": {
+        "total": 1,
+        "same": 0,
+        "removed": 0,
+        "different": 0,
+        "missing": 1
+      },
+      "ancestry_to_46": {
+        "status": "diverged",
+        "ahead": 30,
+        "behind": 3,
+        "merge_base": "3b5fd1d9a4fb44a753c84708580db6c99ef89fd9",
+        "total_commits": 30,
+        "too_large": null
+      },
+      "classification": "継続研究候補",
+      "classification_condition": "候補のみ。固有根拠・審査・保全の継承確認と別途判断が必要。終了・統合は未承認。",
+      "distinct_result": "第5次中間総合報告",
+      "review_test_report": "固定版・審査・保全期限等を本文に記載、対象の確認が必要",
+      "custody_report": "正式保全は本文上HOLD",
+      "product_or_actual_environment_condition": "別Draft #13/#14を統合しないと明記",
+      "formal_review_at_exact_head": [],
+      "github_review_count": 0,
+      "github_issue_comment_count": 6,
+      "source_links": [
+        "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/15"
+      ],
+      "pr_event_runs_at_exact_head": [],
+      "ci_scope": "HEAD指定・event=pull_requestの照会では0件。他イベント、外部CI、check runsの不在は結論しない。",
+      "custody_directly_checked": false
+    },
+    {
+      "number": 14,
+      "url": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/14",
+      "title": "第5次：保存経路と IndexedDB 観察室の限定試作",
+      "draft": true,
+      "head": "666cec5c43b4e94edb0e09bc7d0231c6a7578739",
+      "head_tree": "8bd548ca4d800f18ed4ee7166916c6987b8b8517",
+      "head_branch": "research/stage5-museum",
+      "base": "ecb879d8b55a8339d7a212ae692a704673bdb88b",
+      "base_branch": "research/stage4-museum",
+      "base_pr": 12,
+      "immediate_successor_prs": [],
+      "changed_files": 3,
+      "tip46_comparison": {
+        "total": 3,
+        "same": 0,
+        "removed": 0,
+        "different": 0,
+        "missing": 3
+      },
+      "ancestry_to_46": {
+        "status": "diverged",
+        "ahead": 30,
+        "behind": 10,
+        "merge_base": "3b5fd1d9a4fb44a753c84708580db6c99ef89fd9",
+        "total_commits": 30,
+        "too_large": null
+      },
+      "classification": "集約統合候補（比較未了）",
+      "classification_condition": "候補のみ。固有根拠・審査・保全の継承確認と別途判断が必要。終了・統合は未承認。",
+      "distinct_result": "保存経路・IndexedDB観察室",
+      "review_test_report": "構文検査PASS、PR本文の当時ブラウザー未試験。後続CIは別範囲",
+      "custody_report": "保全に関する個別成果UNKNOWN",
+      "product_or_actual_environment_condition": "10シナリオ・独立審査未完の記録",
+      "formal_review_at_exact_head": [],
+      "github_review_count": 0,
+      "github_issue_comment_count": 0,
+      "source_links": [
+        "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/14"
+      ],
+      "pr_event_runs_at_exact_head": [
+        {
+          "id": 48873166868,
+          "status": "completed",
+          "conclusion": "success",
+          "name": "SRL synthetic storage"
+        }
+      ],
+      "ci_scope": "既存Node/模型/fixtureの共通スイート、新観察室固有の検証とは限らない",
+      "custody_directly_checked": false
+    },
+    {
+      "number": 13,
+      "url": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/13",
+      "title": "第5次 独立台帳の別ファイル合成実験",
+      "draft": true,
+      "head": "af07a48d8d0827b626b000a80d1195374315c0ab",
+      "head_tree": "46aceb444bad5554eec4172209cdbf11f39eb875",
+      "head_branch": "research/stage5-independent-ledger-20261212",
+      "base": "3b5fd1d9a4fb44a753c84708580db6c99ef89fd9",
+      "base_branch": "main",
+      "base_pr": null,
+      "immediate_successor_prs": [],
+      "changed_files": 2,
+      "tip46_comparison": {
+        "total": 2,
+        "same": 0,
+        "removed": 0,
+        "different": 0,
+        "missing": 2
+      },
+      "ancestry_to_46": {
+        "status": "diverged",
+        "ahead": 30,
+        "behind": 3,
+        "merge_base": "3b5fd1d9a4fb44a753c84708580db6c99ef89fd9",
+        "total_commits": 30,
+        "too_large": null
+      },
+      "classification": "保全・技術条件によるHOLD",
+      "classification_condition": "候補のみ。固有根拠・審査・保全の継承確認と別途判断が必要。終了・統合は未承認。",
+      "distinct_result": "独立台帳別ファイル合成",
+      "review_test_report": "Work Cloud自己試験。独立技術審査は本文上未検証",
+      "custody_report": "保全未検証",
+      "product_or_actual_environment_condition": "独立主体・権限・媒体・復元・統合HOLD",
+      "formal_review_at_exact_head": [],
+      "github_review_count": 0,
+      "github_issue_comment_count": 0,
+      "source_links": [
+        "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/13"
+      ],
+      "pr_event_runs_at_exact_head": [],
+      "ci_scope": "HEAD指定・event=pull_requestの照会では0件。他イベント、外部CI、check runsの不在は結論しない。",
+      "custody_directly_checked": false
+    },
+    {
+      "number": 12,
+      "url": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/12",
+      "title": "第4次：合成展示の操作とブラウザー試験キーの分離",
+      "draft": true,
+      "head": "ecb879d8b55a8339d7a212ae692a704673bdb88b",
+      "head_tree": "1ab8fec9fa8399426e3a8ee76faa69624e773612",
+      "head_branch": "research/stage4-museum",
+      "base": "c2daa1c8b7fea04b6aac23e1e03d99225345b0aa",
+      "base_branch": "research/stage3-ak-az",
+      "base_pr": 8,
+      "immediate_successor_prs": [
+        14
+      ],
+      "changed_files": 2,
+      "tip46_comparison": {
+        "total": 2,
+        "same": 0,
+        "removed": 0,
+        "different": 0,
+        "missing": 2
+      },
+      "ancestry_to_46": {
+        "status": "diverged",
+        "ahead": 30,
+        "behind": 6,
+        "merge_base": "3b5fd1d9a4fb44a753c84708580db6c99ef89fd9",
+        "total_commits": 30,
+        "too_large": null
+      },
+      "classification": "集約統合候補（比較未了）",
+      "classification_condition": "候補のみ。固有根拠・審査・保全の継承確認と別途判断が必要。終了・統合は未承認。",
+      "distinct_result": "合成展示・ブラウザー試験キー",
+      "review_test_report": "構文検査PASS、本文の当時ブラウザー未試験。後続CIの範囲は別",
+      "custody_report": "保全に関する個別成果UNKNOWN",
+      "product_or_actual_environment_condition": "独立審査・iPhone等は本文上未検証",
+      "formal_review_at_exact_head": [],
+      "github_review_count": 0,
+      "github_issue_comment_count": 1,
+      "source_links": [
+        "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/12"
+      ],
+      "pr_event_runs_at_exact_head": [
+        {
+          "id": 48866618139,
+          "status": "completed",
+          "conclusion": "success",
+          "name": "SRL synthetic storage"
+        }
+      ],
+      "ci_scope": "既存Node/模型/fixtureの共通スイート、変更展示固有の検証とは限らない",
+      "custody_directly_checked": false
+    },
+    {
+      "number": 11,
+      "url": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/11",
+      "title": "第4次：Windows・Linux・スナップショット試験キット",
+      "draft": true,
+      "head": "9401c78ba23d3418a5d9d3838d3e2bbe60c4b937",
+      "head_tree": "a01d6287cbc9581aa323ad684f27081dad7e3b4e",
+      "head_branch": "research/stage4-platform-kit",
+      "base": "c2daa1c8b7fea04b6aac23e1e03d99225345b0aa",
+      "base_branch": "research/stage3-ak-az",
+      "base_pr": 8,
+      "immediate_successor_prs": [],
+      "changed_files": 2,
+      "tip46_comparison": {
+        "total": 2,
+        "same": 0,
+        "removed": 0,
+        "different": 0,
+        "missing": 2
+      },
+      "ancestry_to_46": {
+        "status": "diverged",
+        "ahead": 30,
+        "behind": 6,
+        "merge_base": "3b5fd1d9a4fb44a753c84708580db6c99ef89fd9",
+        "total_commits": 30,
+        "too_large": null
+      },
+      "classification": "集約統合候補（比較未了）",
+      "classification_condition": "候補のみ。固有根拠・審査・保全の継承確認と別途判断が必要。終了・統合は未承認。",
+      "distinct_result": "Windows/Linux/スナップショットキット",
+      "review_test_report": "Work Cloud SQLite WALの合成読戻し・切詰め対照",
+      "custody_report": "独立審査・正式証拠保全は本文上未完",
+      "product_or_actual_environment_condition": "Windows、実Linux機、SSD等は当時未試験",
+      "formal_review_at_exact_head": [],
+      "github_review_count": 0,
+      "github_issue_comment_count": 0,
+      "source_links": [
+        "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/11"
+      ],
+      "pr_event_runs_at_exact_head": [],
+      "ci_scope": "HEAD指定・event=pull_requestの照会では0件。他イベント、外部CI、check runsの不在は結論しない。",
+      "custody_directly_checked": false
+    },
+    {
+      "number": 10,
+      "url": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/10",
+      "title": "第4次 SQLite 台帳・一体保存の限定試作",
+      "draft": true,
+      "head": "27b9b6641c7d59b6c6ef8d8efbcdedf887a8b705",
+      "head_tree": "2671f00a7547348bd13b5114329e2b46ba5d4e33",
+      "head_branch": "research/stage4-sqlite-ledger-20261212",
+      "base": "c2daa1c8b7fea04b6aac23e1e03d99225345b0aa",
+      "base_branch": "research/stage3-ak-az",
+      "base_pr": 8,
+      "immediate_successor_prs": [],
+      "changed_files": 3,
+      "tip46_comparison": {
+        "total": 3,
+        "same": 0,
+        "removed": 0,
+        "different": 0,
+        "missing": 3
+      },
+      "ancestry_to_46": {
+        "status": "diverged",
+        "ahead": 30,
+        "behind": 8,
+        "merge_base": "3b5fd1d9a4fb44a753c84708580db6c99ef89fd9",
+        "total_commits": 30,
+        "too_large": null
+      },
+      "classification": "集約統合候補（比較未了）",
+      "classification_condition": "候補のみ。固有根拠・審査・保全の継承確認と別途判断が必要。終了・統合は未承認。",
+      "distinct_result": "SQLite台帳・一体保存",
+      "review_test_report": "Work Cloud Python/SQLite 合成5/5、独立審査未了",
+      "custody_report": "保全は本文上未了",
+      "product_or_actual_environment_condition": "同時巻戻り検知不可、実媒体・製品未実装",
+      "formal_review_at_exact_head": [],
+      "github_review_count": 0,
+      "github_issue_comment_count": 0,
+      "source_links": [
+        "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/10"
+      ],
+      "pr_event_runs_at_exact_head": [],
+      "ci_scope": "HEAD指定・event=pull_requestの照会では0件。他イベント、外部CI、check runsの不在は結論しない。",
+      "custody_directly_checked": false
+    },
+    {
+      "number": 8,
+      "url": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/8",
+      "title": "第3次研究：保存保証モデル・合成試作と展示",
+      "draft": true,
+      "head": "c2daa1c8b7fea04b6aac23e1e03d99225345b0aa",
+      "head_tree": "721df9b0bf74a12f4829a7cedb4efb0a8d3cbad9",
+      "head_branch": "research/stage3-ak-az",
+      "base": "d456e6638305fe8eaa823472606da42285c2f7f6",
+      "base_branch": "research/srl-stage2-20261211",
+      "base_pr": 4,
+      "immediate_successor_prs": [
+        12,
+        11,
+        10
+      ],
+      "changed_files": 9,
+      "tip46_comparison": {
+        "total": 9,
+        "same": 0,
+        "removed": 0,
+        "different": 0,
+        "missing": 9
+      },
+      "ancestry_to_46": {
+        "status": "diverged",
+        "ahead": 30,
+        "behind": 5,
+        "merge_base": "3b5fd1d9a4fb44a753c84708580db6c99ef89fd9",
+        "total_commits": 30,
+        "too_large": null
+      },
+      "classification": "集約統合候補（比較未了）",
+      "classification_condition": "候補のみ。固有根拠・審査・保全の継承確認と別途判断が必要。終了・統合は未承認。",
+      "distinct_result": "6層モデル・合成試作と展示",
+      "review_test_report": "ローカル固定同一treeで別担当5/5。実ブラウザー展示は本文当時未試験",
+      "custody_report": "PR本文当時の独立保全未判定。第3次Artifactの後続認定は#45参照",
+      "product_or_actual_environment_condition": "製品受入・公開等HOLD",
+      "formal_review_at_exact_head": [],
+      "github_review_count": 0,
+      "github_issue_comment_count": 1,
+      "source_links": [
+        "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/8"
+      ],
+      "pr_event_runs_at_exact_head": [
+        {
+          "id": 48804195710,
+          "status": "completed",
+          "conclusion": "success",
+          "name": "SRL synthetic storage"
+        }
+      ],
+      "ci_scope": "Node保存25・stage2 20・stage3 5等、展示固有動作は別",
+      "custody_directly_checked": false
+    },
+    {
+      "number": 7,
+      "url": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/7",
+      "title": "第3次研究：6層モデル・保存試作・展示と実機試験準備",
+      "draft": true,
+      "head": "c0de042a9e0fe208a734e3198f1b87e812cd4e60",
+      "head_tree": "64e89230d4e74350b2eacdb80f8c65cebf9a349c",
+      "head_branch": "research/stage3-ak-az-20261211",
+      "base": "d456e6638305fe8eaa823472606da42285c2f7f6",
+      "base_branch": "research/srl-stage2-20261211",
+      "base_pr": 4,
+      "immediate_successor_prs": [],
+      "changed_files": 11,
+      "tip46_comparison": {
+        "total": 11,
+        "same": 0,
+        "removed": 0,
+        "different": 0,
+        "missing": 11
+      },
+      "ancestry_to_46": {
+        "status": "diverged",
+        "ahead": 30,
+        "behind": 5,
+        "merge_base": "3b5fd1d9a4fb44a753c84708580db6c99ef89fd9",
+        "total_commits": 30,
+        "too_large": null
+      },
+      "classification": "集約統合候補（比較未了）",
+      "classification_condition": "候補のみ。固有根拠・審査・保全の継承確認と別途判断が必要。終了・統合は未承認。",
+      "distinct_result": "6層モデル・保存試作・実機準備",
+      "review_test_report": "別担当が同一treeで合成6/6、新HEAD全体のGitHub独立再取得は本文上未了",
+      "custody_report": "案件別の現在の保全状況は今回未確認",
+      "product_or_actual_environment_condition": "実独立台帳・製品受入等は別判定",
+      "formal_review_at_exact_head": [
+        {
+          "state": "COMMENTED",
+          "url": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/7#pullrequestreview-6300515259",
+          "commit": "c0de042a9e0fe208a734e3198f1b87e812cd4e60"
+        }
+      ],
+      "github_review_count": 1,
+      "github_issue_comment_count": 2,
+      "source_links": [
+        "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/7",
+        "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/7#pullrequestreview-6300515259"
+      ],
+      "pr_event_runs_at_exact_head": [
+        {
+          "id": 48804006283,
+          "status": "completed",
+          "conclusion": "success",
+          "name": "Stage 3 synthetic checks"
+        }
+      ],
+      "ci_scope": "Python stage3/prototype合成6件",
+      "custody_directly_checked": false
+    },
+    {
+      "number": 6,
+      "url": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/6",
+      "title": "研究: Calculator Memo 保存課題の棚卸しと共通エンジン構想（途中）",
+      "draft": true,
+      "head": "542a21f453df58cb0cf4caa7da40250fbc11f822",
+      "head_tree": "c0c6812401df748c6ca0fc9675cffc8e5d20e4f6",
+      "head_branch": "research/calculator-memo-inventory-20261211",
+      "base": "d456e6638305fe8eaa823472606da42285c2f7f6",
+      "base_branch": "research/srl-stage2-20261211",
+      "base_pr": 4,
+      "immediate_successor_prs": [],
+      "changed_files": 1,
+      "tip46_comparison": {
+        "total": 1,
+        "same": 0,
+        "removed": 0,
+        "different": 0,
+        "missing": 1
+      },
+      "ancestry_to_46": {
+        "status": "diverged",
+        "ahead": 30,
+        "behind": 5,
+        "merge_base": "3b5fd1d9a4fb44a753c84708580db6c99ef89fd9",
+        "total_commits": 30,
+        "too_large": null
+      },
+      "classification": "継続研究候補",
+      "classification_condition": "候補のみ。固有根拠・審査・保全の継承確認と別途判断が必要。終了・統合は未承認。",
+      "distinct_result": "Calculator Memo保存課題棚卸し",
+      "review_test_report": "PR/Issue一覧調査、本文・レビュー等の網羅精読未完",
+      "custody_report": "新規の原証拠再保全は本文上未実施",
+      "product_or_actual_environment_condition": "調査PARTIAL、他PRへの継承未検証",
+      "formal_review_at_exact_head": [],
+      "github_review_count": 0,
+      "github_issue_comment_count": 0,
+      "source_links": [
+        "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/6"
+      ],
+      "pr_event_runs_at_exact_head": [],
+      "ci_scope": "HEAD指定・event=pull_requestの照会では0件。他イベント、外部CI、check runsの不在は結論しない。",
+      "custody_directly_checked": false
+    },
+    {
+      "number": 4,
+      "url": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/4",
+      "title": "第2次研究：最新性・巻き戻り・救済の合成試作",
+      "draft": true,
+      "head": "d456e6638305fe8eaa823472606da42285c2f7f6",
+      "head_tree": "f3345bc7bc8a597bf7b9bb2096220ae782a516f9",
+      "head_branch": "research/srl-stage2-20261211",
+      "base": "382154df6d62361ffc71b5b23089cbbf4a9f0710",
+      "base_branch": "research/srl-experiments-20261211",
+      "base_pr": 3,
+      "immediate_successor_prs": [
+        8,
+        7,
+        6
+      ],
+      "changed_files": 14,
+      "tip46_comparison": {
+        "total": 14,
+        "same": 0,
+        "removed": 0,
+        "different": 0,
+        "missing": 14
+      },
+      "ancestry_to_46": {
+        "status": "diverged",
+        "ahead": 30,
+        "behind": 4,
+        "merge_base": "3b5fd1d9a4fb44a753c84708580db6c99ef89fd9",
+        "total_commits": 30,
+        "too_large": null
+      },
+      "classification": "後続PRに包含済みの候補",
+      "classification_condition": "候補のみ。固有根拠・審査・保全の継承確認と別途判断が必要。終了・統合は未承認。",
+      "distinct_result": "最新性・巻戻り・救済の合成試作",
+      "review_test_report": "20合成試験と別担当3対照、Windowsキット18条件はLinux上",
+      "custody_report": "本文当時の非公開原証拠の保存・再取得は未完",
+      "product_or_actual_environment_condition": "第1次CIを第2次のCIに流用しない",
+      "formal_review_at_exact_head": [
+        {
+          "state": "COMMENTED",
+          "url": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/4#pullrequestreview-6300377694",
+          "commit": "d456e6638305fe8eaa823472606da42285c2f7f6"
+        }
+      ],
+      "github_review_count": 1,
+      "github_issue_comment_count": 0,
+      "source_links": [
+        "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/4",
+        "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/4#pullrequestreview-6300377694"
+      ],
+      "pr_event_runs_at_exact_head": [],
+      "ci_scope": "HEAD指定・event=pull_requestの照会では0件。他イベント、外部CI、check runsの不在は結論しない。",
+      "custody_directly_checked": false
+    },
+    {
+      "number": 3,
+      "url": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/3",
+      "title": "第1次試作：保存モジュール・故障注入・研究ポータル",
+      "draft": true,
+      "head": "382154df6d62361ffc71b5b23089cbbf4a9f0710",
+      "head_tree": "8c889b40edab089391a4e96984c0ec95edd597d4",
+      "head_branch": "research/srl-experiments-20261211",
+      "base": "a7c6ea76ac1b74341a8de609c8b2b1c34c0bc218",
+      "base_branch": "research/srl-first-study-20261211",
+      "base_pr": 2,
+      "immediate_successor_prs": [
+        4
+      ],
+      "changed_files": 14,
+      "tip46_comparison": {
+        "total": 14,
+        "same": 0,
+        "removed": 0,
+        "different": 1,
+        "missing": 13
+      },
+      "ancestry_to_46": {
+        "status": "diverged",
+        "ahead": 30,
+        "behind": 3,
+        "merge_base": "3b5fd1d9a4fb44a753c84708580db6c99ef89fd9",
+        "total_commits": 30,
+        "too_large": null
+      },
+      "classification": "集約統合候補（比較未了）",
+      "classification_condition": "候補のみ。固有根拠・審査・保全の継承確認と別途判断が必要。終了・統合は未承認。",
+      "distinct_result": "CAS・保存試作・故障注入",
+      "review_test_report": "固定版の正式CI 1/1、Node25/25・SQLite3/3等を本文に報告",
+      "custody_report": "個別原証拠の現在状態は未確認",
+      "product_or_actual_environment_condition": "CIは固定HEADと実行範囲に限定",
+      "formal_review_at_exact_head": [
+        {
+          "state": "COMMENTED",
+          "url": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/3#pullrequestreview-6297386782",
+          "commit": "382154df6d62361ffc71b5b23089cbbf4a9f0710"
+        }
+      ],
+      "github_review_count": 1,
+      "github_issue_comment_count": 0,
+      "source_links": [
+        "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/3",
+        "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/3#pullrequestreview-6297386782"
+      ],
+      "pr_event_runs_at_exact_head": [
+        {
+          "id": 48768007497,
+          "status": "completed",
+          "conclusion": "success",
+          "name": "SRL synthetic storage"
+        }
+      ],
+      "ci_scope": "正式CI成功、Node・SQLite・Chromiumの既存範囲",
+      "custody_directly_checked": false
+    },
+    {
+      "number": 2,
+      "url": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/2",
+      "title": "第1次研究：Memo-Nexus保存の棚卸し・基礎研究・受入契約",
+      "draft": true,
+      "head": "a7c6ea76ac1b74341a8de609c8b2b1c34c0bc218",
+      "head_tree": "5858d69e6d563aa6f6a53235d9cec5904873ff2d",
+      "head_branch": "research/srl-first-study-20261211",
+      "base": "3b5fd1d9a4fb44a753c84708580db6c99ef89fd9",
+      "base_branch": "main",
+      "base_pr": null,
+      "immediate_successor_prs": [
+        3
+      ],
+      "changed_files": 13,
+      "tip46_comparison": {
+        "total": 13,
+        "same": 0,
+        "removed": 0,
+        "different": 0,
+        "missing": 13
+      },
+      "ancestry_to_46": {
+        "status": "diverged",
+        "ahead": 30,
+        "behind": 1,
+        "merge_base": "3b5fd1d9a4fb44a753c84708580db6c99ef89fd9",
+        "total_commits": 30,
+        "too_large": null
+      },
+      "classification": "後続PRに包含済みの候補",
+      "classification_condition": "候補のみ。固有根拠・審査・保全の継承確認と別途判断が必要。終了・統合は未承認。",
+      "distinct_result": "Memo-Nexus保存棚卸し・受入契約",
+      "review_test_report": "GitHub一覧の重複・PR集合一致を本文に記載",
+      "custody_report": "原証拠案件別状態は未確認",
+      "product_or_actual_environment_condition": "候補全件の人手確定等は未完",
+      "formal_review_at_exact_head": [],
+      "github_review_count": 0,
+      "github_issue_comment_count": 0,
+      "source_links": [
+        "https://github.com/tetsujisugimori-coder/storage-reliability-lab/pull/2"
+      ],
+      "pr_event_runs_at_exact_head": [],
+      "ci_scope": "HEAD指定・event=pull_requestの照会では0件。他イベント、外部CI、check runsの不在は結論しない。",
+      "custody_directly_checked": false
+    }
+  ]
+}

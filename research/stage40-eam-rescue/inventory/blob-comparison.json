@@ -1,0 +1,598 @@
+{
+  "scope": "2026-12-28 20時台 GitHub非切詰め再帰tree。Git blob SHAとmodeのみ。来歴・審査・保全や意味上の同等性は未証明。",
+  "target_head": "a57463e67e3242667b22640d45e04b37c096be62",
+  "target_tree": "c623e5760cb9d9a88c1914f1be4f47914783a3cf",
+  "main_sha": "3b5fd1d9a4fb44a753c84708580db6c99ef89fd9",
+  "complement_base": "5513b353092789d9f9da37831ece1624175d45d0",
+  "complement_head": "a39b9a01075f5f6a9e5f9679978cfa6684400cfb",
+  "complement": [
+    {
+      "path": "research/stage31-kc-kp/.gitattributes",
+      "sha": "0d691ccdd55f022014af72c276976bea34ddefcb",
+      "mode": "100644",
+      "category": "otherpath",
+      "matching_paths": [
+        "research/stage29-ja-jn/.gitattributes",
+        "research/stage30-jo-kb/.gitattributes",
+        "research/stage32-kq-ld/.gitattributes"
+      ]
+    },
+    {
+      "path": "research/stage31-kc-kp/Execution-Register.md",
+      "sha": "bb38a32e5f1378310593ac8d252576349d28860c",
+      "mode": "100644",
+      "category": "absent",
+      "matching_paths": []
+    },
+    {
+      "path": "research/stage31-kc-kp/KE-Public-Result.json",
+      "sha": "59026a6d091a71477aabc47a1686439879d859bc",
+      "mode": "100644",
+      "category": "absent",
+      "matching_paths": []
+    },
+    {
+      "path": "research/stage31-kc-kp/KE-Synthetic.json",
+      "sha": "4668b115a3bf1ead7b3f41658fab6d0ad7c46877",
+      "mode": "100644",
+      "category": "absent",
+      "matching_paths": []
+    },
+    {
+      "path": "research/stage31-kc-kp/KJ-Synthetic.json",
+      "sha": "7ead9f4959f60dacdfa18f33ec3ddaf72e3f8623",
+      "mode": "100644",
+      "category": "absent",
+      "matching_paths": []
+    },
+    {
+      "path": "research/stage31-kc-kp/KL-Synthetic.json",
+      "sha": "94da0a89ab19eed694ac048cfe09a85144a3fea4",
+      "mode": "100644",
+      "category": "absent",
+      "matching_paths": []
+    },
+    {
+      "path": "research/stage31-kc-kp/README.md",
+      "sha": "fa4825c9b5909fcdc6737ca2a32f8532ff076963",
+      "mode": "100644",
+      "category": "absent",
+      "matching_paths": []
+    },
+    {
+      "path": "research/stage31-kc-kp/SRL31-Backup-Coverage.md",
+      "sha": "586f567c2c074c4465c9e9e129d2700b91bce8c2",
+      "mode": "100644",
+      "category": "absent",
+      "matching_paths": []
+    },
+    {
+      "path": "research/stage31-kc-kp/SRL31-Independent-Review.md",
+      "sha": "641ff9333317a6f71be4f36eab4ee920f0bd2a16",
+      "mode": "100644",
+      "category": "absent",
+      "matching_paths": []
+    },
+    {
+      "path": "research/stage31-kc-kp/SRL31-Media-Qualification.md",
+      "sha": "e21ed3e37e46ddb39d45aa3a5a4cd6cf6e2ccaf7",
+      "mode": "100644",
+      "category": "absent",
+      "matching_paths": []
+    },
+    {
+      "path": "research/stage31-kc-kp/SRL31-Owner-Static.html",
+      "sha": "8f57b5519f06cd72df41fcd2f91a723cd556cc21",
+      "mode": "100644",
+      "category": "absent",
+      "matching_paths": []
+    },
+    {
+      "path": "research/stage31-kc-kp/SRL31-Report.md",
+      "sha": "8c4a1e8d464b0bbfc35ce41481bd3f0b80d808b0",
+      "mode": "100644",
+      "category": "absent",
+      "matching_paths": []
+    },
+    {
+      "path": "research/stage31-kc-kp/SRL31-Restoration-Gate.md",
+      "sha": "e676a0234056c8f3da08fca01999c274676d4fc2",
+      "mode": "100644",
+      "category": "absent",
+      "matching_paths": []
+    },
+    {
+      "path": "research/stage31-kc-kp/START-CHECK.cmd",
+      "sha": "f9eb587939e20e692e6778a7abb9e35465d3f88e",
+      "mode": "100644",
+      "category": "otherpath",
+      "matching_paths": [
+        "research/stage26-hk-hx/START-CHECK.cmd",
+        "research/stage27-hy-il/START-CHECK.cmd",
+        "research/stage28-im-iz/START-CHECK.cmd",
+        "research/stage29-ja-jn/START-CHECK.cmd",
+        "research/stage30-jo-kb/START-CHECK.cmd",
+        "research/stage32-kq-ld/START-CHECK.cmd"
+      ]
+    },
+    {
+      "path": "research/stage31-kc-kp/Storage-Lab-31.html",
+      "sha": "e33a02de039f83a935e8f711b8e11767993cfcdb",
+      "mode": "100644",
+      "category": "absent",
+      "matching_paths": []
+    },
+    {
+      "path": "research/stage31-kc-kp/audit_zip.py",
+      "sha": "520b86cce496c71dfe4a6349a0d21d6d9a9259b2",
+      "mode": "100644",
+      "category": "otherpath",
+      "matching_paths": [
+        "research/stage29-ja-jn/audit_zip.py",
+        "research/stage30-jo-kb/audit_zip.py"
+      ]
+    },
+    {
+      "path": "research/stage31-kc-kp/build_lab.py",
+      "sha": "b8563ac2a1dc05fcca7af71f37e76a230582dff2",
+      "mode": "100644",
+      "category": "absent",
+      "matching_paths": []
+    },
+    {
+      "path": "research/stage31-kc-kp/check_lab.cjs",
+      "sha": "06756810f4167b60120adf83d9a9a0ecc49c604e",
+      "mode": "100644",
+      "category": "absent",
+      "matching_paths": []
+    },
+    {
+      "path": "research/stage31-kc-kp/check_legacy_boundary.cjs",
+      "sha": "d56bfa0ad3468cded7608022763b85f043a40a7c",
+      "mode": "100644",
+      "category": "absent",
+      "matching_paths": []
+    },
+    {
+      "path": "research/stage31-kc-kp/compare_generations.py",
+      "sha": "d482e1bfd19bac2ef7e80a36b22d7ff1ec677f17",
+      "mode": "100644",
+      "category": "absent",
+      "matching_paths": []
+    },
+    {
+      "path": "research/stage31-kc-kp/custody/KF-KM-SHA256SUMS.txt",
+      "sha": "aeed4d1f0bcd74d26d53e96dd20165fc8be48377",
+      "mode": "100644",
+      "category": "absent",
+      "matching_paths": []
+    },
+    {
+      "path": "research/stage31-kc-kp/custody/KF-Media-Readiness.json",
+      "sha": "ad2db74b1b3bb8600e95e840ff21569aefcb1d69",
+      "mode": "100644",
+      "category": "absent",
+      "matching_paths": []
+    },
+    {
+      "path": "research/stage31-kc-kp/custody/KF-Synthetic-Copy.json",
+      "sha": "a4bde806840f7dc3b69e1a04096769f13778b604",
+      "mode": "100644",
+      "category": "absent",
+      "matching_paths": []
+    },
+    {
+      "path": "research/stage31-kc-kp/custody/KM-CI-Readiness.json",
+      "sha": "ab7cfa3c701824d4c9a9a4a2be5383451c7c04b8",
+      "mode": "100644",
+      "category": "absent",
+      "matching_paths": []
+    },
+    {
+      "path": "research/stage31-kc-kp/custody/KM-Readback.json",
+      "sha": "f8cb226527d6ca26a79a82972b2e4dbc4c04b556",
+      "mode": "100644",
+      "category": "absent",
+      "matching_paths": []
+    },
+    {
+      "path": "research/stage31-kc-kp/custody/SRL31-KF-KM-Custody.md",
+      "sha": "76f444be2cc41bed1f9a6a23e7dd17dbeb68bee0",
+      "mode": "100644",
+      "category": "absent",
+      "matching_paths": []
+    },
+    {
+      "path": "research/stage31-kc-kp/custody/readback.py",
+      "sha": "c9791d3e188861d382ce65c3f4dacbb115c5312e",
+      "mode": "100644",
+      "category": "absent",
+      "matching_paths": []
+    },
+    {
+      "path": "research/stage31-kc-kp/custody/synthetic-copy.py",
+      "sha": "5755a44512868db86ce8790dbd078a4f6399bd0a",
+      "mode": "100644",
+      "category": "absent",
+      "matching_paths": []
+    },
+    {
+      "path": "research/stage31-kc-kp/launch-lab.py",
+      "sha": "41b5d82b348789f20de86a3ffbd148adf272852c",
+      "mode": "100644",
+      "category": "absent",
+      "matching_paths": []
+    },
+    {
+      "path": "research/stage31-kc-kp/package_kit.py",
+      "sha": "ac71314cbc2780c280116939cb954169228b51e0",
+      "mode": "100644",
+      "category": "absent",
+      "matching_paths": []
+    },
+    {
+      "path": "research/stage31-kc-kp/product/KI-Focused-Tests.json",
+      "sha": "6ecbb06e87eee909e638e4aeeadf40cd6accbbca",
+      "mode": "100644",
+      "category": "absent",
+      "matching_paths": []
+    },
+    {
+      "path": "research/stage31-kc-kp/product/KI-Full-Regression.json",
+      "sha": "ef0aeb5db0fe3f0f588b68570316252409b4aa4a",
+      "mode": "100644",
+      "category": "absent",
+      "matching_paths": []
+    },
+    {
+      "path": "research/stage31-kc-kp/product/KI-SHA256SUMS.json",
+      "sha": "72cd28253faf681a841dc0bc126215bd74a463cf",
+      "mode": "100644",
+      "category": "absent",
+      "matching_paths": []
+    },
+    {
+      "path": "research/stage31-kc-kp/product/SRL31-KI-Product.md",
+      "sha": "6b1d9f6b0e6f63eafd712e04dde545580e56e6c6",
+      "mode": "100644",
+      "category": "absent",
+      "matching_paths": []
+    },
+    {
+      "path": "research/stage31-kc-kp/product/build-public-receipts.py",
+      "sha": "d617f0183e4e1fd29ab638326f278916456f8a6e",
+      "mode": "100644",
+      "category": "absent",
+      "matching_paths": []
+    },
+    {
+      "path": "research/stage31-kc-kp/product/focus-check.py",
+      "sha": "b69319c65f7ec0afcb35f2aa7a5c55ebb3d9c367",
+      "mode": "100644",
+      "category": "absent",
+      "matching_paths": []
+    },
+    {
+      "path": "research/stage31-kc-kp/product/full-regression.py",
+      "sha": "f05f8e48c8faa860f57b958903c1a6d890f17f78",
+      "mode": "100644",
+      "category": "absent",
+      "matching_paths": []
+    },
+    {
+      "path": "research/stage31-kc-kp/product/portable-metadata-check.cjs",
+      "sha": "18e4fdd435c134d6a1233410ee522119829fc176",
+      "mode": "100644",
+      "category": "otherpath",
+      "matching_paths": [
+        "research/stage30-jo-kb/product/portable-metadata-check.cjs"
+      ]
+    },
+    {
+      "path": "research/stage31-kc-kp/product/public-source-readback.json",
+      "sha": "bbf4a3e9a3974312d809db25c33efff1e3fe5bdb",
+      "mode": "100644",
+      "category": "absent",
+      "matching_paths": []
+    },
+    {
+      "path": "research/stage31-kc-kp/product/public-source-readback.py",
+      "sha": "a0000f6d616cd02eb196fcce8fe10d3389437f10",
+      "mode": "100644",
+      "category": "absent",
+      "matching_paths": []
+    },
+    {
+      "path": "research/stage31-kc-kp/product/restore-oracle.cjs",
+      "sha": "5cae5af89d69e5e75ae57e40a714e10c5b65624f",
+      "mode": "100644",
+      "category": "absent",
+      "matching_paths": []
+    },
+    {
+      "path": "research/stage31-kc-kp/product/srl31-source-fixture.zip",
+      "sha": "2fa8170faaf5b4eeade8de44091cc7359087b3ca",
+      "mode": "100644",
+      "category": "otherpath",
+      "matching_paths": [
+        "research/stage29-ja-jn/product/JI-candidate-final-synthetic-inputs/after.zip",
+        "research/stage30-jo-kb/product/srl30-source-fixture.zip"
+      ]
+    },
+    {
+      "path": "research/stage31-kc-kp/review/KC-Independent-Receipt.json",
+      "sha": "b81ccef49df251b1c70699093fd8c47c54aa2556",
+      "mode": "100644",
+      "category": "absent",
+      "matching_paths": []
+    },
+    {
+      "path": "research/stage31-kc-kp/review/KI-Independent-Receipt.json",
+      "sha": "e383f0a26c01a188e1906a42435b057a6df9a3ed",
+      "mode": "100644",
+      "category": "absent",
+      "matching_paths": []
+    },
+    {
+      "path": "research/stage31-kc-kp/review/KI-frozen-regression-runner.py",
+      "sha": "f05f8e48c8faa860f57b958903c1a6d890f17f78",
+      "mode": "100644",
+      "category": "absent",
+      "matching_paths": []
+    },
+    {
+      "path": "research/stage31-kc-kp/review/KP-KE-KJ-Independent.json",
+      "sha": "80a97e2daf047839db1e5b3317bdb46db5dae03d",
+      "mode": "100644",
+      "category": "absent",
+      "matching_paths": []
+    },
+    {
+      "path": "research/stage31-kc-kp/review/verify-kc.py",
+      "sha": "f1f5215cdab0eb5270132ee3004bf1cb34f94ebf",
+      "mode": "100644",
+      "category": "absent",
+      "matching_paths": []
+    },
+    {
+      "path": "research/stage31-kc-kp/test_comparison.py",
+      "sha": "1a892d0527b4365a4eef6114c51f9b2250e879ce",
+      "mode": "100644",
+      "category": "absent",
+      "matching_paths": []
+    }
+  ],
+  "initial_pr_deltas": [
+    {
+      "number": 15,
+      "head": "5401fc22c14c2d9f76e6977331f52fe3e1b7fb53",
+      "base": "3b5fd1d9a4fb44a753c84708580db6c99ef89fd9",
+      "title": "第5次研究開発 BQ〜CF 中間総合報告",
+      "total": 1,
+      "same_path": 0,
+      "other_path": 0,
+      "absent": 1,
+      "deleted": 0,
+      "absent_paths": [
+        "research/stage5/INTEGRATED-STATUS-20261212.md"
+      ]
+    },
+    {
+      "number": 14,
+      "head": "666cec5c43b4e94edb0e09bc7d0231c6a7578739",
+      "base": "ecb879d8b55a8339d7a212ae692a704673bdb88b",
+      "title": "第5次：保存経路と IndexedDB 観察室の限定試作",
+      "total": 3,
+      "same_path": 0,
+      "other_path": 0,
+      "absent": 3,
+      "deleted": 0,
+      "absent_paths": [
+        "research/stage3/museum/STAGE5-NOTES.md",
+        "research/stage3/museum/experiment.html",
+        "research/stage3/museum/index.html"
+      ]
+    },
+    {
+      "number": 13,
+      "head": "af07a48d8d0827b626b000a80d1195374315c0ab",
+      "base": "3b5fd1d9a4fb44a753c84708580db6c99ef89fd9",
+      "title": "第5次 独立台帳の別ファイル合成実験",
+      "total": 2,
+      "same_path": 0,
+      "other_path": 0,
+      "absent": 2,
+      "deleted": 0,
+      "absent_paths": [
+        "research/stage5/independent-ledger/README.md",
+        "research/stage5/independent-ledger/experiment.py"
+      ]
+    },
+    {
+      "number": 12,
+      "head": "ecb879d8b55a8339d7a212ae692a704673bdb88b",
+      "base": "c2daa1c8b7fea04b6aac23e1e03d99225345b0aa",
+      "title": "第4次：合成展示の操作とブラウザー試験キーの分離",
+      "total": 2,
+      "same_path": 0,
+      "other_path": 0,
+      "absent": 2,
+      "deleted": 0,
+      "absent_paths": [
+        "research/stage3/museum/IPHONE-TEST.md",
+        "research/stage3/museum/index.html"
+      ]
+    },
+    {
+      "number": 11,
+      "head": "9401c78ba23d3418a5d9d3838d3e2bbe60c4b937",
+      "base": "c2daa1c8b7fea04b6aac23e1e03d99225345b0aa",
+      "title": "第4次：Windows・Linux・スナップショット試験キット",
+      "total": 2,
+      "same_path": 0,
+      "other_path": 0,
+      "absent": 2,
+      "deleted": 0,
+      "absent_paths": [
+        "research/stage4/platform/README.md",
+        "research/stage4/platform/snapshot_probe.py"
+      ]
+    },
+    {
+      "number": 10,
+      "head": "27b9b6641c7d59b6c6ef8d8efbcdedf887a8b705",
+      "base": "c2daa1c8b7fea04b6aac23e1e03d99225345b0aa",
+      "title": "第4次 SQLite 台帳・一体保存の限定試作",
+      "total": 3,
+      "same_path": 0,
+      "other_path": 0,
+      "absent": 3,
+      "deleted": 0,
+      "absent_paths": [
+        "research/stage4/ledger/README.md",
+        "research/stage4/ledger/ledger.py",
+        "research/stage4/ledger/test_ledger.py"
+      ]
+    },
+    {
+      "number": 8,
+      "head": "c2daa1c8b7fea04b6aac23e1e03d99225345b0aa",
+      "base": "d456e6638305fe8eaa823472606da42285c2f7f6",
+      "title": "第3次研究：保存保証モデル・合成試作と展示",
+      "total": 9,
+      "same_path": 0,
+      "other_path": 0,
+      "absent": 9,
+      "deleted": 0,
+      "absent_paths": [
+        ".github/workflows/srl.yml",
+        "research/stage3/REPORT.md",
+        "research/stage3/evidence/work-cloud-process-kill.json",
+        "research/stage3/model-and-platforms.md",
+        "research/stage3/model/DESIGN.md",
+        "research/stage3/model/README.md",
+        "research/stage3/model/bundle.py",
+        "research/stage3/model/test_bundle.py",
+        "research/stage3/museum/index.html"
+      ]
+    },
+    {
+      "number": 7,
+      "head": "c0de042a9e0fe208a734e3198f1b87e812cd4e60",
+      "base": "d456e6638305fe8eaa823472606da42285c2f7f6",
+      "title": "第3次研究：6層モデル・保存試作・展示と実機試験準備",
+      "total": 11,
+      "same_path": 0,
+      "other_path": 0,
+      "absent": 11,
+      "deleted": 0,
+      "absent_paths": [
+        ".github/workflows/stage3.yml",
+        "research/museum/index.html",
+        "research/stage3/REPORT.md",
+        "research/stage3/inventory.md",
+        "research/stage3/os-kit/README.md",
+        "research/stage3/os-kit/cloud-result.json",
+        "research/stage3/os-kit/sqlite_probe.py",
+        "research/stage3/prototype/README.md",
+        "research/stage3/prototype/bundle.py",
+        "research/stage3/prototype/test_bundle.py",
+        "research/stage3/six-layer-proposal.md"
+      ]
+    },
+    {
+      "number": 6,
+      "head": "542a21f453df58cb0cf4caa7da40250fbc11f822",
+      "base": "d456e6638305fe8eaa823472606da42285c2f7f6",
+      "title": "研究: Calculator Memo 保存課題の棚卸しと共通エンジン構想（途中）",
+      "total": 1,
+      "same_path": 0,
+      "other_path": 0,
+      "absent": 1,
+      "deleted": 0,
+      "absent_paths": [
+        "research/calculator-memo/inventory-interim-20261211.md"
+      ]
+    },
+    {
+      "number": 4,
+      "head": "d456e6638305fe8eaa823472606da42285c2f7f6",
+      "base": "382154df6d62361ffc71b5b23089cbbf4a9f0710",
+      "title": "第2次研究：最新性・巻き戻り・救済の合成試作",
+      "total": 14,
+      "same_path": 0,
+      "other_path": 0,
+      "absent": 14,
+      "deleted": 0,
+      "absent_paths": [
+        "research/stage2/portal/storage-lab-mobile.html",
+        "research/stage2/prototype/README.md",
+        "research/stage2/prototype/storage_lab.py",
+        "research/stage2/prototype/test-result.log",
+        "research/stage2/prototype/test_storage_lab.py",
+        "research/stage2/research/inventory-status.md",
+        "research/stage2/research/storage_research.md",
+        "research/stage2/stage2/REPORT.md",
+        "research/stage2/stage2/WORK-LOG.md",
+        "research/stage2/stage2/independent-review.md",
+        "research/stage2/windows-kit/README.md",
+        "research/stage2/windows-kit/START-WINDOWS.cmd",
+        "research/stage2/windows-kit/storage_probe.py",
+        "research/stage2/windows-kit/work-cloud-results.json"
+      ]
+    },
+    {
+      "number": 3,
+      "head": "382154df6d62361ffc71b5b23089cbbf4a9f0710",
+      "base": "a7c6ea76ac1b74341a8de609c8b2b1c34c0bc218",
+      "title": "第1次試作：保存モジュール・故障注入・研究ポータル",
+      "total": 14,
+      "same_path": 0,
+      "other_path": 0,
+      "absent": 14,
+      "deleted": 0,
+      "absent_paths": [
+        ".github/workflows/srl.yml",
+        "README.md",
+        "research/README.md",
+        "research/index.html",
+        "research/lib/indexeddb.js",
+        "research/lib/scenarios.js",
+        "research/lib/storage.js",
+        "research/portal/style.css",
+        "research/portal/template.html",
+        "research/portal/ui.js",
+        "research/tests/portal.cjs",
+        "research/tests/sqlite-faults.py",
+        "research/tests/storage.test.cjs",
+        "research/tools/build-portal.py"
+      ]
+    },
+    {
+      "number": 2,
+      "head": "a7c6ea76ac1b74341a8de609c8b2b1c34c0bc218",
+      "base": "3b5fd1d9a4fb44a753c84708580db6c99ef89fd9",
+      "title": "第1次研究：Memo-Nexus保存の棚卸し・基礎研究・受入契約",
+      "total": 13,
+      "same_path": 0,
+      "other_path": 0,
+      "absent": 13,
+      "deleted": 0,
+      "absent_paths": [
+        "research/data/memo-479-write-sites.csv",
+        "research/data/memo-coverage.json",
+        "research/data/memo-inventory.csv",
+        "research/data/memo-main-write-sites.csv",
+        "research/data/memo-pr-register.json",
+        "research/data/save-contract.json",
+        "research/data/topics.json",
+        "research/docs/device-sheet.md",
+        "research/docs/memo-audit.md",
+        "research/docs/research.md",
+        "research/docs/worklog.md",
+        "research/tools/audit-writes.py",
+        "research/tools/inventory.py"
+      ]
+    }
+  ]
+}
