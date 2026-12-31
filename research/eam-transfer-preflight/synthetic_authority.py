@@ -8,12 +8,18 @@ import sqlite3
 import time
 
 from preflight import ROLES, STATES, field
-from transfer_contract import Hold, SCHEMA, confirmed, digest, encode, valid_binding, valid_command
+from transfer_contract import Hold, SCHEMA, confirmed, digest, encode, reconcile, valid_binding, valid_command
 
 
 USER_VERSION = 4801
 INITIAL_GENERATION = 3
 KINDS = {"COPIED": "stored", "RECEIVED": "received", "RESTORED": "restored", "ACTIVATED": "restored"}
+COPY_STATES = {
+    None: ("ACTIVE", "ABSENT"),
+    "REQUESTED": ("ACTIVE", "ABSENT"), "COPIED": ("ACTIVE", "STAGED"),
+    "RECEIVED": ("ACTIVE", "RECEIVED"), "RESTORED": ("ACTIVE", "RESTORED"),
+    "ACTIVATED": ("RETAINED", "ACTIVE"),
+}
 DRIVE_FIELDS = {
     "origin_trial", "origin_revision", "evidence", "provenance", "object_id", "drive_revision",
     "drive_folder", "create_request", "recognition", "retain_until", "custody_subject",
@@ -107,7 +113,31 @@ class SyntheticAuthority:
             plan = json.loads(control["plan"])
             if self.anchor is not None:
                 self._verify_anchor(db, control, plan)
-            yield db, control, plan
+            history = self._validated_history(db, control, plan)
+            yield db, control, plan, history
+
+    @staticmethod
+    def _validated_history(db, control, plan):
+        commands, receipts, lookups = [], [], {}
+        for row in db.execute("SELECT * FROM receipts ORDER BY generation"):
+            command, receipt = json.loads(row["command"]), json.loads(row["receipt"])
+            if (type(receipt) is not dict or receipt.get("plan") != plan
+                    or receipt.get("request") != row["request"] or receipt.get("state") != row["state"]
+                    or receipt.get("generation") != row["generation"]
+                    or row["generation"] != INITIAL_GENERATION + len(receipts) + 1):
+                raise Hold("LEDGER_RECEIPT_INCONSISTENT")
+            commands.append(command)
+            receipts.append(receipt)
+            lookups[row["request"]] = {"status": "COMMITTED", "receipt": receipt}
+        checked = reconcile(commands, receipts, lookups)
+        if any(checked[state] != "MATCHED" for state in STATES[:len(receipts)]):
+            raise Hold("LEDGER_RECEIPT_INCONSISTENT")
+        last = receipts[-1]["state"] if receipts else None
+        if (control["generation"] != INITIAL_GENERATION + len(receipts)
+                or (control["source_state"], control["destination_state"]) != COPY_STATES[last]
+                or last == "ACTIVATED" and control["keep_source_active"] != 0):
+            raise Hold("LEDGER_STATE_INCONSISTENT")
+        return receipts
 
     def _authorize(self, db, plan, credential, now, *, role=None, lookup=False):
         if not isinstance(credential, str) or not credential:
@@ -116,6 +146,7 @@ class SyntheticAuthority:
         actor = db.execute("SELECT * FROM qualifications WHERE credential_ref=?", (ref,)).fetchone()
         if (actor is None or actor["trial"] != plan["trial"] or actor["revoked"] != 0
                 or actor["expires"] <= now or (role is not None and actor["role"] != role)
+                or not actor["subject"].strip() or not actor["grant_ref"].strip()
                 or (lookup and actor["may_lookup"] != 1)):
             raise Hold("QUALIFICATION_DENIED")
         return actor
@@ -137,7 +168,7 @@ class SyntheticAuthority:
         if not valid_command(command):
             raise Hold("INVALID_COMMAND")
         state = command["state"]
-        with self._transaction(write=True) as (db, control, plan):
+        with self._transaction(write=True) as (db, control, plan, history):
             now = int(self.clock())
             actor = self._authorize(db, plan, credential, now, role=ROLES[state])
             prior = self._recorded(db, command)
@@ -146,7 +177,7 @@ class SyntheticAuthority:
                     raise Hold("REQUEST_SUBJECT_CONFLICT")
                 return prior
             self._check_admission(control, plan, command, now)
-            previous = self._check_predecessor(db, command, actor, now)
+            previous = self._check_predecessor(history, command, actor, now, control["adoption_ref"])
             evidence = self._check_evidence(db, control, plan, state, actor, previous, now)
             receipt = {
                 "schema": SCHEMA, "plan": plan, "request": command["request"], "request_digest": digest(command),
@@ -163,11 +194,10 @@ class SyntheticAuthority:
             if issued < now:
                 raise Hold("CLOCK_REGRESSION")
             receipt["issued_at"] = issued
-            source, destination = {
-                "REQUESTED": ("ACTIVE", "ABSENT"), "COPIED": ("ACTIVE", "STAGED"),
-                "RECEIVED": ("ACTIVE", "RECEIVED"), "RESTORED": ("ACTIVE", "RESTORED"),
-                "ACTIVATED": ("RETAINED", "ACTIVE"),
-            }[state]
+            reply = {"status": "COMMITTED", "receipt": receipt}
+            if not confirmed(command, reply):
+                raise Hold("RECEIPT_INVALID")
+            source, destination = COPY_STATES[state]
             db.execute("INSERT INTO receipts VALUES (?,?,?,?,?)",
                        (command["request"], encode(command), receipt["generation"], state, encode(receipt)))
             db.execute("UPDATE control SET generation=?, source_state=?, destination_state=? WHERE id=1",
@@ -178,7 +208,7 @@ class SyntheticAuthority:
                 raise Hold("CLOCK_REGRESSION")
             self._check_admission(control, plan, command, final_time)
             self._authorize(db, plan, credential, final_time, role=ROLES[state])
-            return {"status": "COMMITTED", "receipt": receipt}
+            return reply
 
     @staticmethod
     def _check_admission(control, plan, command, now):
@@ -205,33 +235,18 @@ class SyntheticAuthority:
             raise Hold("SOURCE_MUST_STAY_ACTIVE")
 
     @staticmethod
-    def _check_predecessor(db, command, actor, now):
+    def _check_predecessor(history, command, actor, now, adoption_ref):
         index = STATES.index(command["state"])
-        rows = db.execute("SELECT command, receipt FROM receipts ORDER BY generation").fetchall()
-        if len(rows) != index:
+        if len(history) != index:
             raise Hold("PREDECESSOR_MISSING_OR_ORDER")
-        checked = None
-        subjects = set()
-        for state, row in zip(STATES, rows):
-            earlier_command = json.loads(row["command"])
-            receipt = json.loads(row["receipt"])
-            if (not confirmed(earlier_command, {"status": "COMMITTED", "receipt": receipt})
-                    or receipt["state"] != state or receipt["plan"] != command["plan"]
-                    or receipt["previous_request"] != (checked["request"] if checked else None)
-                    or receipt["previous_receipt"] != (digest(checked) if checked else None)
-                    or receipt["generation"] != (checked["generation"] if checked else INITIAL_GENERATION) + 1
-                    or checked and (receipt["adoption_ref"] != checked["adoption_ref"]
-                                    or receipt["issued_at"] < checked["issued_at"])
-                    or receipt["subject"] in subjects):
-                raise Hold("PREDECESSOR_MISMATCH")
-            checked = receipt
-            subjects.add(receipt["subject"])
+        checked = history[-1] if history else None
         if checked and (checked["request"] != command["previous_request"]
                         or digest(checked) != command["previous_receipt"]
                         or checked["generation"] != command["expected_generation"]
+                        or checked["adoption_ref"] != adoption_ref
                         or checked["issued_at"] > now):
             raise Hold("PREDECESSOR_MISMATCH")
-        if actor["subject"] in subjects:
+        if actor["subject"] in {receipt["subject"] for receipt in history}:
             raise Hold("SUBJECT_REUSED")
         return checked
 
@@ -263,17 +278,15 @@ class SyntheticAuthority:
     def lookup(self, command, credential):
         if not valid_command(command):
             raise Hold("INVALID_COMMAND")
-        with self._transaction() as (db, _control, plan):
+        with self._transaction() as (db, _control, plan, _history):
             self._authorize(db, plan, credential, int(self.clock()), lookup=True)
             if command["plan"] != plan:
                 raise Hold("TRIAL_OR_PLAN_MISMATCH")
             return self._recorded(db, command) or {"status": "UNKNOWN"}
 
     def readback(self, credential):
-        with self._transaction() as (db, control, plan):
+        with self._transaction() as (db, control, plan, history):
             actor = self._authorize(db, plan, credential, int(self.clock()), role="auditor", lookup=True)
-            rows = db.execute("SELECT receipt FROM receipts ORDER BY generation").fetchall()
-            history = [json.loads(row["receipt"]) for row in rows]
             if actor["subject"] in {row["subject"] for row in history}:
                 raise Hold("AUDIT_SUBJECT_REUSED")
             checkpoint = self._checkpoint(db, plan, control["generation"])

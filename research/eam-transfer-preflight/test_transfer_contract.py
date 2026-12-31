@@ -247,7 +247,7 @@ class TransferContractTests(unittest.TestCase):
             self.api.execute(command, self.credential("copier"))
         self.advance(1)
         self.update("DELETE FROM receipts")
-        with self.assertRaisesRegex(Hold, "PREDECESSOR_MISSING_OR_ORDER"):
+        with self.assertRaisesRegex(Hold, "LEDGER_STATE_INCONSISTENT"):
             self.api.execute(self.command("COPIED"), self.credential("copier"))
 
     def test_request_idempotence_and_conflicting_content(self):
@@ -323,6 +323,28 @@ class TransferContractTests(unittest.TestCase):
         self.assertEqual(calls, [command])
         self.assertEqual(self.history()["history"], [])
 
+    def test_earlier_unknown_blocks_progress_even_if_direct_predecessor_matches(self):
+        client = TransferClient(self.api, self.journal)
+        for state in STATES[:2]:
+            command = self.command(state)
+            self.commands.append(command)
+            self.results.append(client.advance(command, self.credential(ROLES[state])))
+        authority = self.api
+
+        class EarlierUnknown:
+            def execute(self, _command, _credential):
+                raise AssertionError("must not send the successor")
+
+            def lookup(self, command, credential):
+                if command["state"] == "REQUESTED":
+                    return {"status": "UNKNOWN"}
+                return authority.lookup(command, credential)
+
+        client = TransferClient(EarlierUnknown(), self.journal)
+        with self.assertRaisesRegex(Hold, "PREDECESSOR_UNKNOWN"):
+            client.advance(self.command("RECEIVED"), self.credential("receiver"))
+        self.assertEqual(len(self.history()["history"]), 2)
+
     def test_receipt_insertion_and_state_update_are_atomic(self):
         self.update("""CREATE TRIGGER fail_update BEFORE UPDATE ON control BEGIN
                        SELECT RAISE(ABORT, 'fixture write failure'); END""")
@@ -389,6 +411,22 @@ print(json.dumps({"pid": os.getpid(), "readback": api.readback(credential),
         self.update("PRAGMA user_version=3")
         with self.assertRaisesRegex(Hold, "SCHEMA_MISMATCH"):
             reopened.lookup(self.commands[0], self.credential("auditor"))
+
+    def test_anchor_cannot_mask_copy_state_rollback(self):
+        self.advance(4)
+        anchor = self.history()["checkpoint"]
+        self.update("UPDATE control SET destination_state='STAGED'")
+        reopened = SyntheticAuthority(self.durable_db, clock=lambda: NOW, anchor=anchor)
+        with self.assertRaisesRegex(Hold, "LEDGER_STATE_INCONSISTENT"):
+            reopened.readback(self.credential("auditor"))
+        with self.assertRaisesRegex(Hold, "LEDGER_STATE_INCONSISTENT"):
+            reopened.lookup(self.commands[-1], self.credential("auditor"))
+
+    def test_changed_adoption_reference_blocks_next_stage(self):
+        self.advance(1)
+        self.update("UPDATE control SET adoption_ref='a-different-adoption'")
+        with self.assertRaisesRegex(Hold, "PREDECESSOR_MISMATCH"):
+            self.api.execute(self.command("COPIED"), self.credential("copier"))
 
     def test_reconcile_blocks_unknown_and_mismatched_complete_receipt(self):
         self.advance(4)

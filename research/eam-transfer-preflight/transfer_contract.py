@@ -112,10 +112,12 @@ def reconcile(commands, receipts, lookups):
     results = dict.fromkeys(STATES, "UNKNOWN")
     previous = None
     subjects = set()
+    requests = set()
     blocked = False
     for state, command, row in zip(STATES, commands, receipts):
         if (not valid_command(command) or command["state"] != state
                 or not confirmed(command, {"status": "COMMITTED", "receipt": row})
+                or row["request"] in requests
                 or row["subject"] in subjects
                 or previous is not None and (
                     row["plan"] != previous["plan"] or row["adoption_ref"] != previous["adoption_ref"]
@@ -130,6 +132,7 @@ def reconcile(commands, receipts, lookups):
             results[state] = "FAIL"
             break
         subjects.add(row["subject"])
+        requests.add(row["request"])
         previous = row
         lookup = lookups.get(row["request"])
         if lookup is None or lookup == {"status": "UNKNOWN"}:
@@ -164,10 +167,7 @@ class TransferClient:
             stored = db.execute("SELECT command FROM intents WHERE slot=?", (slot,)).fetchone()
             if stored is not None and stored[0] != encode(command):
                 raise Hold("REQUEST_ALREADY_JOURNALED")
-            if index:
-                previous = db.execute("SELECT command FROM intents WHERE slot=?",
-                                      (encode([*lineage, index - 1]),)).fetchone()
-                self._check_previous(command, credential, previous)
+            self._check_predecessors(db, lineage, command, credential, index)
             if stored is None:
                 try:
                     db.execute("INSERT INTO intents VALUES (?,?,?)", (slot, encode(command), command["request"]))
@@ -185,16 +185,27 @@ class TransferClient:
             raise Hold("OUTCOME_UNKNOWN")
         return reply
 
-    def _check_previous(self, command, credential, stored):
-        if stored is None:
-            raise Hold("PREDECESSOR_UNKNOWN")
-        previous = json.loads(stored[0])
-        if previous["plan"] != command["plan"] or previous["request"] != command["previous_request"]:
+    def _check_predecessors(self, db, lineage, command, credential, index):
+        if not index:
+            return
+        commands, receipts, lookups = [], [], {}
+        for step in range(index):
+            stored = db.execute("SELECT command FROM intents WHERE slot=?", (encode([*lineage, step]),)).fetchone()
+            if stored is None:
+                raise Hold("PREDECESSOR_UNKNOWN")
+            earlier = json.loads(stored[0])
+            reply = self._lookup(earlier, credential)
+            if not confirmed(earlier, reply):
+                raise Hold("PREDECESSOR_UNKNOWN")
+            commands.append(earlier)
+            receipts.append(reply["receipt"])
+            lookups[earlier["request"]] = reply
+        results = reconcile(commands, receipts, lookups)
+        if any(results[state] != "MATCHED" for state in STATES[:index]):
             raise Hold("PREDECESSOR_MISMATCH")
-        outcome = self._lookup(previous, credential)
-        if not confirmed(previous, outcome):
-            raise Hold("PREDECESSOR_UNKNOWN")
-        receipt = outcome["receipt"]
+        receipt = receipts[-1]
+        if receipt["plan"] != command["plan"] or receipt["request"] != command["previous_request"]:
+            raise Hold("PREDECESSOR_MISMATCH")
         if (digest(receipt) != command["previous_receipt"]
                 or receipt["generation"] != command["expected_generation"]):
             raise Hold("PREDECESSOR_MISMATCH")
