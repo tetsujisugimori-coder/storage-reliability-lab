@@ -99,6 +99,7 @@ def ledger_readback(plan, stages, receipts, lookups):
         previous_request, previous_generation = request, generation
         lookup = lookups.get(request)
         if not isinstance(lookup, dict) or lookup.get("status") == "UNKNOWN":
+            chain_broken = True
             continue
         if lookup.get("status") != "COMMITTED" or compare(row, lookup, ("state", "generation")):
             results[state] = "FAIL"

@@ -97,6 +97,12 @@ class TransferPreflightTests(unittest.TestCase):
         self.assertEqual(self.audit()["COPIED"], "FAIL")
         self.assertEqual(self.audit()["ACTIVATED"], "UNKNOWN")
 
+    def test_unknown_predecessor_blocks_confirmed_later_lookups(self):
+        request = self.receipts[1]["request"]
+        self.lookups[request] = {"status": "UNKNOWN"}
+        self.assertEqual(list(self.audit().values()),
+                         ["MATCHED", "UNKNOWN", "UNKNOWN", "UNKNOWN", "UNKNOWN"])
+
 
 if __name__ == "__main__":
     unittest.main()
